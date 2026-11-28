@@ -1,0 +1,1202 @@
+{
+ "fam": {
+  "minerais": {
+   "stats": {
+    "has": 34,
+    "made": 24,
+    "sold": 3,
+    "drop": 1,
+    "quest": 11,
+    "asked": 20,
+    "named": 48,
+    "n": 50
+   },
+   "groups": [
+    {
+     "ref": "mat-minerais-minerais",
+     "id": "minerais",
+     "fr": "Minerais et charbon",
+     "en": "Ores and coal",
+     "n": 12
+    },
+    {
+     "ref": "mat-minerais-rares",
+     "id": "rares",
+     "fr": "Matériaux rares de Forever",
+     "en": "Forever scarce materials",
+     "n": 3
+    },
+    {
+     "ref": "mat-minerais-barres",
+     "id": "barres",
+     "fr": "Barres et lingots",
+     "en": "Bars and ingots",
+     "n": 18
+    },
+    {
+     "ref": "mat-minerais-pierres",
+     "id": "pierres",
+     "fr": "Pierres, éclats et silex",
+     "en": "Stones, shards and grinding stones",
+     "n": 13
+    },
+    {
+     "ref": "mat-minerais-autres",
+     "id": "autres",
+     "fr": "Autres",
+     "en": "Other",
+     "n": 2
+    },
+    {
+     "ref": "mat-minerais-sans-nom",
+     "id": "sans-nom",
+     "fr": "Nom non lisible dans les fichiers du jeu",
+     "en": "Name unreadable in the game files",
+     "n": 2
+    }
+   ],
+   "slug_fr": "materiaux-minerais-barres-pierres",
+   "slug_en": "materials-ore-bars-stone",
+   "fr": "Minerais, barres et pierres",
+   "en": "Ore, bars and stone",
+   "icon": 135241
+  },
+  "herbes": {
+   "stats": {
+    "has": 12,
+    "made": 0,
+    "sold": 1,
+    "drop": 0,
+    "quest": 11,
+    "asked": 11,
+    "named": 38,
+    "n": 38
+   },
+   "groups": [
+    {
+     "ref": "mat-herbes-niveau-1-15",
+     "id": "niveau-1-15",
+     "fr": "Niveau d’objet 1–15",
+     "en": "Item level 1–15",
+     "n": 6
+    },
+    {
+     "ref": "mat-herbes-niveau-16-30",
+     "id": "niveau-16-30",
+     "fr": "Niveau d’objet 16–30",
+     "en": "Item level 16–30",
+     "n": 7
+    },
+    {
+     "ref": "mat-herbes-niveau-31-45",
+     "id": "niveau-31-45",
+     "fr": "Niveau d’objet 31–45",
+     "en": "Item level 31–45",
+     "n": 9
+    },
+    {
+     "ref": "mat-herbes-niveau-46-plus",
+     "id": "niveau-46-plus",
+     "fr": "Niveau d’objet 46 et plus",
+     "en": "Item level 46 and up",
+     "n": 16
+    }
+   ],
+   "slug_fr": "materiaux-herbes",
+   "slug_en": "materials-herbs",
+   "fr": "Herbes",
+   "en": "Herbs",
+   "icon": 134187
+  },
+  "cuirs": {
+   "stats": {
+    "has": 25,
+    "made": 12,
+    "sold": 2,
+    "drop": 13,
+    "quest": 9,
+    "asked": 14,
+    "named": 62,
+    "n": 64
+   },
+   "groups": [
+    {
+     "ref": "mat-cuirs-niveau-1-15",
+     "id": "niveau-1-15",
+     "fr": "Niveau d’objet 1–15",
+     "en": "Item level 1–15",
+     "n": 14
+    },
+    {
+     "ref": "mat-cuirs-niveau-16-30",
+     "id": "niveau-16-30",
+     "fr": "Niveau d’objet 16–30",
+     "en": "Item level 16–30",
+     "n": 9
+    },
+    {
+     "ref": "mat-cuirs-niveau-31-45",
+     "id": "niveau-31-45",
+     "fr": "Niveau d’objet 31–45",
+     "en": "Item level 31–45",
+     "n": 13
+    },
+    {
+     "ref": "mat-cuirs-niveau-46-plus",
+     "id": "niveau-46-plus",
+     "fr": "Niveau d’objet 46 et plus",
+     "en": "Item level 46 and up",
+     "n": 26
+    },
+    {
+     "ref": "mat-cuirs-sans-nom",
+     "id": "sans-nom",
+     "fr": "Nom non lisible dans les fichiers du jeu",
+     "en": "Name unreadable in the game files",
+     "n": 2
+    }
+   ],
+   "slug_fr": "materiaux-cuirs-peaux",
+   "slug_en": "materials-leather-hides",
+   "fr": "Cuirs, peaux et écailles",
+   "en": "Leather, hides and scales",
+   "icon": 134310
+  },
+  "tissus": {
+   "stats": {
+    "has": 23,
+    "made": 8,
+    "sold": 5,
+    "drop": 7,
+    "quest": 12,
+    "asked": 13,
+    "named": 23,
+    "n": 25
+   },
+   "groups": [
+    {
+     "ref": "mat-tissus-niveau-1-15",
+     "id": "niveau-1-15",
+     "fr": "Niveau d’objet 1–15",
+     "en": "Item level 1–15",
+     "n": 4
+    },
+    {
+     "ref": "mat-tissus-niveau-16-30",
+     "id": "niveau-16-30",
+     "fr": "Niveau d’objet 16–30",
+     "en": "Item level 16–30",
+     "n": 5
+    },
+    {
+     "ref": "mat-tissus-niveau-31-45",
+     "id": "niveau-31-45",
+     "fr": "Niveau d’objet 31–45",
+     "en": "Item level 31–45",
+     "n": 8
+    },
+    {
+     "ref": "mat-tissus-niveau-46-plus",
+     "id": "niveau-46-plus",
+     "fr": "Niveau d’objet 46 et plus",
+     "en": "Item level 46 and up",
+     "n": 6
+    },
+    {
+     "ref": "mat-tissus-sans-nom",
+     "id": "sans-nom",
+     "fr": "Nom non lisible dans les fichiers du jeu",
+     "en": "Name unreadable in the game files",
+     "n": 2
+    }
+   ],
+   "slug_fr": "materiaux-tissus",
+   "slug_en": "materials-cloth",
+   "fr": "Tissus",
+   "en": "Cloth",
+   "icon": 132891
+  },
+  "viandes": {
+   "stats": {
+    "has": 41,
+    "made": 0,
+    "sold": 7,
+    "drop": 26,
+    "quest": 20,
+    "asked": 23,
+    "named": 73,
+    "n": 73
+   },
+   "groups": [
+    {
+     "ref": "mat-viandes-niveau-1-15",
+     "id": "niveau-1-15",
+     "fr": "Niveau d’objet 1–15",
+     "en": "Item level 1–15",
+     "n": 32
+    },
+    {
+     "ref": "mat-viandes-niveau-16-30",
+     "id": "niveau-16-30",
+     "fr": "Niveau d’objet 16–30",
+     "en": "Item level 16–30",
+     "n": 18
+    },
+    {
+     "ref": "mat-viandes-niveau-31-45",
+     "id": "niveau-31-45",
+     "fr": "Niveau d’objet 31–45",
+     "en": "Item level 31–45",
+     "n": 18
+    },
+    {
+     "ref": "mat-viandes-niveau-46-plus",
+     "id": "niveau-46-plus",
+     "fr": "Niveau d’objet 46 et plus",
+     "en": "Item level 46 and up",
+     "n": 5
+    }
+   ],
+   "slug_fr": "materiaux-viandes-ingredients",
+   "slug_en": "materials-meat-ingredients",
+   "fr": "Viandes et ingrédients de cuisine",
+   "en": "Meat and cooking ingredients",
+   "icon": 133210
+  },
+  "elements": {
+   "stats": {
+    "has": 23,
+    "made": 13,
+    "sold": 3,
+    "drop": 0,
+    "quest": 11,
+    "asked": 18,
+    "named": 47,
+    "n": 47
+   },
+   "groups": [
+    {
+     "ref": "mat-elements-niveau-1-15",
+     "id": "niveau-1-15",
+     "fr": "Niveau d’objet 1–15",
+     "en": "Item level 1–15",
+     "n": 5
+    },
+    {
+     "ref": "mat-elements-niveau-16-30",
+     "id": "niveau-16-30",
+     "fr": "Niveau d’objet 16–30",
+     "en": "Item level 16–30",
+     "n": 13
+    },
+    {
+     "ref": "mat-elements-niveau-31-45",
+     "id": "niveau-31-45",
+     "fr": "Niveau d’objet 31–45",
+     "en": "Item level 31–45",
+     "n": 15
+    },
+    {
+     "ref": "mat-elements-niveau-46-plus",
+     "id": "niveau-46-plus",
+     "fr": "Niveau d’objet 46 et plus",
+     "en": "Item level 46 and up",
+     "n": 14
+    }
+   ],
+   "slug_fr": "materiaux-elements-enchantement",
+   "slug_en": "materials-elemental-enchanting",
+   "fr": "Éléments et matériaux d’enchantement",
+   "en": "Elemental and enchanting materials",
+   "icon": 133942
+  },
+  "pieces": {
+   "stats": {
+    "has": 42,
+    "made": 38,
+    "sold": 8,
+    "drop": 1,
+    "quest": 8,
+    "asked": 16,
+    "named": 44,
+    "n": 46
+   },
+   "groups": [
+    {
+     "ref": "mat-pieces-niveau-1-15",
+     "id": "niveau-1-15",
+     "fr": "Niveau d’objet 1–15",
+     "en": "Item level 1–15",
+     "n": 10
+    },
+    {
+     "ref": "mat-pieces-niveau-16-30",
+     "id": "niveau-16-30",
+     "fr": "Niveau d’objet 16–30",
+     "en": "Item level 16–30",
+     "n": 10
+    },
+    {
+     "ref": "mat-pieces-niveau-31-45",
+     "id": "niveau-31-45",
+     "fr": "Niveau d’objet 31–45",
+     "en": "Item level 31–45",
+     "n": 16
+    },
+    {
+     "ref": "mat-pieces-niveau-46-plus",
+     "id": "niveau-46-plus",
+     "fr": "Niveau d’objet 46 et plus",
+     "en": "Item level 46 and up",
+     "n": 8
+    },
+    {
+     "ref": "mat-pieces-sans-nom",
+     "id": "sans-nom",
+     "fr": "Nom non lisible dans les fichiers du jeu",
+     "en": "Name unreadable in the game files",
+     "n": 2
+    }
+   ],
+   "slug_fr": "materiaux-pieces-ingenierie",
+   "slug_en": "materials-engineering-parts",
+   "fr": "Pièces d’ingénierie",
+   "en": "Engineering parts",
+   "icon": 132794
+  },
+  "divers": {
+   "stats": {
+    "has": 63,
+    "made": 9,
+    "sold": 26,
+    "drop": 12,
+    "quest": 26,
+    "asked": 28,
+    "named": 83,
+    "n": 90
+   },
+   "groups": [
+    {
+     "ref": "mat-divers-niveau-1-15",
+     "id": "niveau-1-15",
+     "fr": "Niveau d’objet 1–15",
+     "en": "Item level 1–15",
+     "n": 23
+    },
+    {
+     "ref": "mat-divers-niveau-16-30",
+     "id": "niveau-16-30",
+     "fr": "Niveau d’objet 16–30",
+     "en": "Item level 16–30",
+     "n": 18
+    },
+    {
+     "ref": "mat-divers-niveau-31-45",
+     "id": "niveau-31-45",
+     "fr": "Niveau d’objet 31–45",
+     "en": "Item level 31–45",
+     "n": 16
+    },
+    {
+     "ref": "mat-divers-niveau-46-plus",
+     "id": "niveau-46-plus",
+     "fr": "Niveau d’objet 46 et plus",
+     "en": "Item level 46 and up",
+     "n": 26
+    },
+    {
+     "ref": "mat-divers-sans-nom",
+     "id": "sans-nom",
+     "fr": "Nom non lisible dans les fichiers du jeu",
+     "en": "Name unreadable in the game files",
+     "n": 7
+    }
+   ],
+   "slug_fr": "materiaux-composants-divers",
+   "slug_en": "materials-other-reagents",
+   "fr": "Fils, fioles, teintures et autres composants",
+   "en": "Thread, vials, dyes and other reagents",
+   "icon": 134564
+  },
+  "objets": {
+   "stats": {
+    "has": 127,
+    "made": 84,
+    "sold": 16,
+    "drop": 14,
+    "quest": 55,
+    "asked": 69,
+    "named": 149,
+    "n": 156
+   },
+   "groups": [
+    {
+     "ref": "mat-objets-classe-0",
+     "id": "classe-0",
+     "fr": "Consommables (potions, élixirs, nourriture…)",
+     "en": "Consumables (potions, elixirs, food…)",
+     "n": 77
+    },
+    {
+     "ref": "mat-objets-classe-12",
+     "id": "classe-12",
+     "fr": "Objets de quête",
+     "en": "Quest items",
+     "n": 26
+    },
+    {
+     "ref": "mat-objets-classe-15",
+     "id": "classe-15",
+     "fr": "Divers",
+     "en": "Miscellaneous",
+     "n": 17
+    },
+    {
+     "ref": "mat-objets-classe-2",
+     "id": "classe-2",
+     "fr": "Armes",
+     "en": "Weapons",
+     "n": 5
+    },
+    {
+     "ref": "mat-objets-classe-4",
+     "id": "classe-4",
+     "fr": "Armures et bijoux",
+     "en": "Armour and jewellery",
+     "n": 23
+    },
+    {
+     "ref": "mat-objets-classe-6",
+     "id": "classe-6",
+     "fr": "Projectiles",
+     "en": "Projectiles",
+     "n": 1
+    },
+    {
+     "ref": "mat-objets-sans-nom",
+     "id": "sans-nom",
+     "fr": "Nom non lisible dans les fichiers du jeu",
+     "en": "Name unreadable in the game files",
+     "n": 7
+    }
+   ],
+   "slug_fr": "materiaux-objets-utilises",
+   "slug_en": "materials-items-used",
+   "fr": "Objets utilisés comme composants",
+   "en": "Items used as reagents",
+   "icon": 134071
+  }
+ },
+ "recipes": {
+  "first-aid": {
+   "recipes": 31,
+   "materials": 42,
+   "page_recipes": 31
+  },
+  "blacksmithing": {
+   "recipes": 420,
+   "materials": 118,
+   "page_recipes": 420
+  },
+  "leatherworking": {
+   "recipes": 508,
+   "materials": 158,
+   "page_recipes": 508
+  },
+  "alchemy": {
+   "recipes": 179,
+   "materials": 84,
+   "page_recipes": 179
+  },
+  "herbalism": {
+   "recipes": 3,
+   "materials": 8,
+   "page_recipes": 3
+  },
+  "cooking": {
+   "recipes": 119,
+   "materials": 105,
+   "page_recipes": 123
+  },
+  "mining": {
+   "recipes": 18,
+   "materials": 27,
+   "page_recipes": 18
+  },
+  "tailoring": {
+   "recipes": 401,
+   "materials": 113,
+   "page_recipes": 401
+  },
+  "engineering": {
+   "recipes": 241,
+   "materials": 166,
+   "page_recipes": 241
+  },
+  "enchanting": {
+   "recipes": 223,
+   "materials": 103,
+   "page_recipes": 223
+  },
+  "fishing": {
+   "recipes": 2,
+   "materials": 5,
+   "page_recipes": 3
+  },
+  "skinning": {
+   "recipes": 3,
+   "materials": 7,
+   "page_recipes": 3
+  }
+ },
+ "zones": {
+  "forever-zone-zephras-isle": {
+   "trainers": 16,
+   "trainers_xy": 16,
+   "questnpcs": 72,
+   "qitems": 40,
+   "qitems_src": 0,
+   "qobjects": 1,
+   "others": 1,
+   "npcs_list": 72,
+   "german": 0,
+   "ref": "pnj-zephras-isle",
+   "zone": "Zephras Isle"
+  },
+  "forever-zone-riverglades": {
+   "trainers": 2,
+   "trainers_xy": 0,
+   "vendors": 6,
+   "vendor_items": 69,
+   "vendors_xy": 0,
+   "others": 71,
+   "npcs_list": 79,
+   "german": 20,
+   "ref": "pnj-riverglades",
+   "zone": "Riverglades"
+  },
+  "forever-zone-mount-hyjal": {
+   "npcs_list": 0,
+   "german": 0,
+   "empty": true
+  },
+  "forever-zone-shendralas": {
+   "qitems": 5,
+   "qitems_src": 0,
+   "others": 7,
+   "npcs_list": 7,
+   "german": 0,
+   "ref": "pnj-shendralas",
+   "zone": "Shen'dralas"
+  },
+  "forever-zone-dun-morogh": {
+   "trainers": 37,
+   "trainers_xy": 37,
+   "questnpcs": 166,
+   "qitems": 69,
+   "qitems_src": 31,
+   "qobjects": 3,
+   "others": 24,
+   "npcs_list": 183,
+   "german": 0,
+   "ref": "pnj-dun-morogh",
+   "zone": "Dun Morogh"
+  },
+  "forever-zone-the-barrens": {
+   "trainers": 20,
+   "trainers_xy": 20,
+   "vendors": 12,
+   "vendor_items": 75,
+   "vendors_xy": 1,
+   "questnpcs": 79,
+   "qitems": 112,
+   "qitems_src": 76,
+   "qobjects": 6,
+   "others": 129,
+   "npcs_list": 215,
+   "german": 56,
+   "ref": "pnj-the-barrens",
+   "zone": "The Barrens"
+  },
+  "forever-zone-stranglethorn-vale": {
+   "trainers": 4,
+   "trainers_xy": 3,
+   "vendors": 1,
+   "vendor_items": 11,
+   "vendors_xy": 0,
+   "questnpcs": 68,
+   "qitems": 149,
+   "qitems_src": 94,
+   "qobjects": 3,
+   "others": 69,
+   "npcs_list": 135,
+   "german": 10,
+   "ref": "pnj-stranglethorn-vale",
+   "zone": "Stranglethorn Vale"
+  },
+  "forever-zone-orgrimmar": {
+   "trainers": 25,
+   "trainers_xy": 21,
+   "vendors": 20,
+   "vendor_items": 272,
+   "vendors_xy": 4,
+   "questnpcs": 105,
+   "qitems": 116,
+   "qitems_src": 96,
+   "npcs_list": 124,
+   "german": 3,
+   "ref": "pnj-orgrimmar",
+   "zone": "Orgrimmar"
+  },
+  "forever-zone-stormwind-city": {
+   "trainers": 26,
+   "trainers_xy": 26,
+   "questnpcs": 103,
+   "qitems": 50,
+   "qitems_src": 28,
+   "qobjects": 1,
+   "npcs_list": 102,
+   "german": 0,
+   "ref": "pnj-stormwind-city",
+   "zone": "Stormwind City"
+  },
+  "forever-zone-tirisfal-glades": {
+   "trainers": 21,
+   "trainers_xy": 21,
+   "vendors": 6,
+   "vendor_items": 68,
+   "vendors_xy": 0,
+   "excluded": 2,
+   "questnpcs": 75,
+   "qitems": 55,
+   "qitems_src": 31,
+   "qobjects": 2,
+   "others": 78,
+   "npcs_list": 158,
+   "german": 16,
+   "ref": "pnj-tirisfal-glades",
+   "zone": "Tirisfal Glades"
+  },
+  "forever-zone-durotar": {
+   "trainers": 20,
+   "trainers_xy": 20,
+   "vendors": 13,
+   "vendor_items": 115,
+   "vendors_xy": 2,
+   "questnpcs": 60,
+   "qitems": 48,
+   "qitems_src": 19,
+   "qobjects": 4,
+   "others": 63,
+   "npcs_list": 131,
+   "german": 16,
+   "ref": "pnj-durotar",
+   "zone": "Durotar"
+  },
+  "forever-zone-elwynn-forest": {
+   "trainers": 17,
+   "trainers_xy": 17,
+   "questnpcs": 71,
+   "qitems": 50,
+   "qitems_src": 18,
+   "qobjects": 2,
+   "others": 17,
+   "npcs_list": 86,
+   "german": 0,
+   "ref": "pnj-elwynn-forest",
+   "zone": "Elwynn Forest"
+  },
+  "forever-zone-hillsbrad-foothills": {
+   "trainers": 7,
+   "trainers_xy": 5,
+   "questnpcs": 41,
+   "qitems": 46,
+   "qitems_src": 32,
+   "qobjects": 3,
+   "others": 58,
+   "npcs_list": 98,
+   "german": 14,
+   "ref": "pnj-hillsbrad-foothills",
+   "zone": "Hillsbrad Foothills"
+  },
+  "forever-zone-ashenvale": {
+   "trainers": 3,
+   "trainers_xy": 2,
+   "questnpcs": 54,
+   "qitems": 57,
+   "qitems_src": 34,
+   "qobjects": 2,
+   "others": 22,
+   "npcs_list": 75,
+   "german": 1,
+   "ref": "pnj-ashenvale",
+   "zone": "Ashenvale"
+  },
+  "forever-zone-mulgore": {
+   "trainers": 11,
+   "trainers_xy": 11,
+   "questnpcs": 55,
+   "qitems": 48,
+   "qitems_src": 24,
+   "qobjects": 2,
+   "others": 27,
+   "npcs_list": 79,
+   "german": 3,
+   "ref": "pnj-mulgore",
+   "zone": "Mulgore"
+  },
+  "forever-zone-teldrassil": {
+   "trainers": 10,
+   "trainers_xy": 10,
+   "questnpcs": 57,
+   "qitems": 52,
+   "qitems_src": 25,
+   "qobjects": 2,
+   "others": 16,
+   "npcs_list": 71,
+   "german": 0,
+   "ref": "pnj-teldrassil",
+   "zone": "Teldrassil"
+  },
+  "forever-zone-silithus": {
+   "questnpcs": 41,
+   "qitems": 176,
+   "qitems_src": 65,
+   "qobjects": 1,
+   "others": 30,
+   "npcs_list": 70,
+   "german": 0,
+   "ref": "pnj-silithus",
+   "zone": "Silithus"
+  },
+  "forever-zone-feralas": {
+   "trainers": 1,
+   "trainers_xy": 0,
+   "vendors": 3,
+   "vendor_items": 31,
+   "vendors_xy": 1,
+   "questnpcs": 40,
+   "qitems": 69,
+   "qitems_src": 36,
+   "qobjects": 3,
+   "others": 28,
+   "npcs_list": 68,
+   "german": 0,
+   "ref": "pnj-feralas",
+   "zone": "Feralas"
+  },
+  "forever-zone-desolace": {
+   "vendors": 1,
+   "vendor_items": 5,
+   "vendors_xy": 0,
+   "questnpcs": 38,
+   "qitems": 64,
+   "qitems_src": 36,
+   "qobjects": 2,
+   "others": 54,
+   "npcs_list": 90,
+   "german": 17,
+   "ref": "pnj-desolace",
+   "zone": "Desolace"
+  },
+  "forever-zone-tanaris": {
+   "questnpcs": 38,
+   "qitems": 103,
+   "qitems_src": 53,
+   "qobjects": 6,
+   "others": 31,
+   "npcs_list": 66,
+   "german": 0,
+   "ref": "pnj-tanaris",
+   "zone": "Tanaris"
+  },
+  "forever-zone-wetlands": {
+   "trainers": 1,
+   "trainers_xy": 1,
+   "questnpcs": 43,
+   "qitems": 44,
+   "qitems_src": 17,
+   "qobjects": 6,
+   "others": 26,
+   "npcs_list": 63,
+   "german": 0,
+   "ref": "pnj-wetlands",
+   "zone": "Wetlands"
+  },
+  "forever-zone-loch-modan": {
+   "trainers": 3,
+   "trainers_xy": 3,
+   "questnpcs": 38,
+   "qitems": 40,
+   "qitems_src": 25,
+   "qobjects": 2,
+   "others": 24,
+   "npcs_list": 60,
+   "german": 0,
+   "ref": "pnj-loch-modan",
+   "zone": "Loch Modan"
+  },
+  "forever-zone-duskwood": {
+   "questnpcs": 30,
+   "qitems": 54,
+   "qitems_src": 23,
+   "qobjects": 3,
+   "others": 32,
+   "npcs_list": 59,
+   "german": 0,
+   "ref": "pnj-duskwood",
+   "zone": "Duskwood"
+  },
+  "forever-zone-felwood": {
+   "trainers": 4,
+   "trainers_xy": 4,
+   "questnpcs": 27,
+   "qitems": 73,
+   "qitems_src": 25,
+   "qobjects": 1,
+   "others": 32,
+   "npcs_list": 58,
+   "german": 0,
+   "ref": "pnj-felwood",
+   "zone": "Felwood"
+  },
+  "forever-zone-thousand-needles": {
+   "trainers": 2,
+   "trainers_xy": 2,
+   "vendors": 2,
+   "vendor_items": 13,
+   "vendors_xy": 0,
+   "questnpcs": 33,
+   "qitems": 50,
+   "qitems_src": 27,
+   "qobjects": 2,
+   "others": 61,
+   "npcs_list": 94,
+   "german": 19,
+   "ref": "pnj-thousand-needles",
+   "zone": "Thousand Needles"
+  },
+  "forever-zone-eastern-plaguelands": {
+   "trainers": 1,
+   "trainers_xy": 1,
+   "questnpcs": 39,
+   "qitems": 139,
+   "qitems_src": 47,
+   "qobjects": 1,
+   "others": 20,
+   "npcs_list": 56,
+   "german": 0,
+   "ref": "pnj-eastern-plaguelands",
+   "zone": "Eastern Plaguelands"
+  },
+  "forever-zone-darkshore": {
+   "trainers": 2,
+   "trainers_xy": 2,
+   "questnpcs": 38,
+   "qitems": 53,
+   "qitems_src": 36,
+   "qobjects": 5,
+   "others": 20,
+   "npcs_list": 55,
+   "german": 0,
+   "ref": "pnj-darkshore",
+   "zone": "Darkshore"
+  },
+  "forever-zone-undercity": {
+   "trainers": 17,
+   "trainers_xy": 15,
+   "vendors": 12,
+   "vendor_items": 122,
+   "vendors_xy": 0,
+   "questnpcs": 54,
+   "qitems": 38,
+   "qitems_src": 25,
+   "npcs_list": 68,
+   "german": 1,
+   "ref": "pnj-undercity",
+   "zone": "Undercity"
+  },
+  "forever-zone-arathi-highlands": {
+   "trainers": 2,
+   "trainers_xy": 1,
+   "vendors": 2,
+   "vendor_items": 20,
+   "vendors_xy": 0,
+   "questnpcs": 36,
+   "qitems": 45,
+   "qitems_src": 32,
+   "qobjects": 5,
+   "others": 44,
+   "npcs_list": 78,
+   "german": 13,
+   "ref": "pnj-arathi-highlands",
+   "zone": "Arathi Highlands"
+  },
+  "forever-zone-thunder-bluff": {
+   "trainers": 18,
+   "trainers_xy": 12,
+   "vendors": 10,
+   "vendor_items": 153,
+   "vendors_xy": 0,
+   "questnpcs": 48,
+   "qitems": 36,
+   "qitems_src": 22,
+   "npcs_list": 64,
+   "german": 2,
+   "ref": "pnj-thunder-bluff",
+   "zone": "Thunder Bluff"
+  },
+  "forever-zone-the-hinterlands": {
+   "questnpcs": 22,
+   "qitems": 25,
+   "qitems_src": 20,
+   "others": 26,
+   "npcs_list": 47,
+   "german": 0,
+   "ref": "pnj-the-hinterlands",
+   "zone": "The Hinterlands"
+  },
+  "forever-zone-badlands": {
+   "questnpcs": 24,
+   "qitems": 67,
+   "qitems_src": 54,
+   "qobjects": 3,
+   "others": 25,
+   "npcs_list": 46,
+   "german": 0,
+   "ref": "pnj-badlands",
+   "zone": "Badlands"
+  },
+  "forever-zone-burning-steppes": {
+   "trainers": 2,
+   "trainers_xy": 2,
+   "questnpcs": 20,
+   "qitems": 64,
+   "qitems_src": 27,
+   "others": 25,
+   "npcs_list": 45,
+   "german": 0,
+   "ref": "pnj-burning-steppes",
+   "zone": "Burning Steppes"
+  },
+  "forever-zone-stonetalon-mountains": {
+   "trainers": 2,
+   "trainers_xy": 2,
+   "questnpcs": 24,
+   "qitems": 36,
+   "qitems_src": 23,
+   "qobjects": 3,
+   "others": 25,
+   "npcs_list": 45,
+   "german": 0,
+   "ref": "pnj-stonetalon-mountains",
+   "zone": "Stonetalon Mountains"
+  },
+  "forever-zone-winterspring": {
+   "questnpcs": 28,
+   "qitems": 53,
+   "qitems_src": 34,
+   "qobjects": 2,
+   "others": 19,
+   "npcs_list": 45,
+   "german": 0,
+   "ref": "pnj-winterspring",
+   "zone": "Winterspring"
+  },
+  "forever-zone-dustwallow-marsh": {
+   "trainers": 2,
+   "trainers_xy": 2,
+   "questnpcs": 33,
+   "qitems": 37,
+   "qitems_src": 23,
+   "qobjects": 4,
+   "others": 13,
+   "npcs_list": 44,
+   "german": 0,
+   "ref": "pnj-dustwallow-marsh",
+   "zone": "Dustwallow Marsh"
+  },
+  "forever-zone-western-plaguelands": {
+   "trainers": 2,
+   "trainers_xy": 2,
+   "questnpcs": 29,
+   "qitems": 91,
+   "qitems_src": 50,
+   "qobjects": 2,
+   "others": 16,
+   "npcs_list": 44,
+   "german": 0,
+   "ref": "pnj-western-plaguelands",
+   "zone": "Western Plaguelands"
+  },
+  "forever-zone-darnassus": {
+   "trainers": 12,
+   "trainers_xy": 12,
+   "questnpcs": 41,
+   "qitems": 15,
+   "qitems_src": 8,
+   "npcs_list": 41,
+   "german": 0,
+   "ref": "pnj-darnassus",
+   "zone": "Darnassus"
+  },
+  "forever-zone-redridge-mountains": {
+   "trainers": 3,
+   "trainers_xy": 3,
+   "questnpcs": 28,
+   "qitems": 49,
+   "qitems_src": 22,
+   "retail_skipped": 1,
+   "qobjects": 5,
+   "others": 16,
+   "npcs_list": 40,
+   "german": 0,
+   "ref": "pnj-redridge-mountains",
+   "zone": "Redridge Mountains"
+  },
+  "forever-zone-alterac-valley": {
+   "qitems": 45,
+   "qitems_src": 26,
+   "others": 37,
+   "npcs_list": 37,
+   "german": 0,
+   "ref": "pnj-alterac-valley",
+   "zone": "Alterac Valley"
+  },
+  "forever-zone-un-goro-crater": {
+   "trainers": 1,
+   "trainers_xy": 1,
+   "questnpcs": 22,
+   "qitems": 53,
+   "qitems_src": 40,
+   "qobjects": 6,
+   "others": 17,
+   "npcs_list": 36,
+   "german": 0,
+   "ref": "pnj-un-goro-crater",
+   "zone": "Un'Goro Crater"
+  },
+  "forever-zone-alterac-mountains": {
+   "trainers": 9,
+   "trainers_xy": 9,
+   "questnpcs": 29,
+   "qitems": 20,
+   "qitems_src": 8,
+   "qobjects": 1,
+   "others": 19,
+   "npcs_list": 47,
+   "german": 4,
+   "ref": "pnj-alterac-mountains",
+   "zone": "Alterac Mountains"
+  },
+  "forever-zone-silverpine-forest": {
+   "trainers": 6,
+   "trainers_xy": 6,
+   "questnpcs": 29,
+   "qitems": 41,
+   "qitems_src": 20,
+   "qobjects": 8,
+   "others": 13,
+   "npcs_list": 35,
+   "german": 0,
+   "ref": "pnj-silverpine-forest",
+   "zone": "Silverpine Forest"
+  },
+  "forever-zone-searing-gorge": {
+   "questnpcs": 20,
+   "qitems": 31,
+   "qitems_src": 28,
+   "qobjects": 5,
+   "others": 18,
+   "npcs_list": 34,
+   "german": 0,
+   "ref": "pnj-searing-gorge",
+   "zone": "Searing Gorge"
+  },
+  "forever-zone-westfall": {
+   "trainers": 2,
+   "trainers_xy": 2,
+   "questnpcs": 27,
+   "qitems": 45,
+   "qitems_src": 22,
+   "qobjects": 5,
+   "others": 11,
+   "npcs_list": 32,
+   "german": 0,
+   "ref": "pnj-westfall",
+   "zone": "Westfall"
+  },
+  "forever-zone-azshara": {
+   "trainers": 5,
+   "trainers_xy": 5,
+   "questnpcs": 16,
+   "qitems": 33,
+   "qitems_src": 24,
+   "qobjects": 1,
+   "others": 14,
+   "npcs_list": 28,
+   "german": 0,
+   "ref": "pnj-azshara",
+   "zone": "Azshara"
+  },
+  "forever-zone-swamp-of-sorrows": {
+   "trainers": 2,
+   "trainers_xy": 2,
+   "questnpcs": 20,
+   "qitems": 19,
+   "qitems_src": 12,
+   "qobjects": 2,
+   "others": 11,
+   "npcs_list": 27,
+   "german": 0,
+   "ref": "pnj-swamp-of-sorrows",
+   "zone": "Swamp of Sorrows"
+  },
+  "forever-zone-blasted-lands": {
+   "trainers": 1,
+   "trainers_xy": 1,
+   "questnpcs": 10,
+   "qitems": 36,
+   "qitems_src": 35,
+   "others": 11,
+   "npcs_list": 21,
+   "german": 0,
+   "ref": "pnj-blasted-lands",
+   "zone": "Blasted Lands"
+  },
+  "forever-zone-ironforge": {
+   "trainers": 2,
+   "trainers_xy": 2,
+   "questnpcs": 16,
+   "qitems": 109,
+   "qitems_src": 89,
+   "npcs_list": 16,
+   "german": 0,
+   "ref": "pnj-ironforge",
+   "zone": "Ironforge"
+  },
+  "forever-zone-moonglade": {
+   "trainers": 4,
+   "trainers_xy": 4,
+   "questnpcs": 9,
+   "qitems": 8,
+   "qitems_src": 5,
+   "others": 3,
+   "npcs_list": 12,
+   "german": 0,
+   "ref": "pnj-moonglade",
+   "zone": "Moonglade"
+  },
+  "forever-zone-blackrock-mountain": {
+   "qitems": 15,
+   "qitems_src": 12,
+   "others": 5,
+   "npcs_list": 5,
+   "german": 0,
+   "ref": "pnj-blackrock-mountain",
+   "zone": "Blackrock Mountain"
+  }
+ },
+ "icons": 469,
+ "icons_new": 469
+}

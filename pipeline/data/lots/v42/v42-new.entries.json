@@ -1,0 +1,3718 @@
+[
+  {
+    "id": "forever-professions-materials-cuirs",
+    "title": {
+      "fr": "Cuirs, peaux et écailles : où les trouver",
+      "en": "Leather, hides and scales: where to find them"
+    },
+    "category": "professions",
+    "subcategory": "materiaux",
+    "description": {
+      "fr": "Cuirs, peaux et écailles de WoW Forever : 64 matériaux de métier, où les trouver (fabrication, vendeurs, butin, quêtes), à quoi ils servent et quelles quêtes les demandent.",
+      "en": "WoW Forever leather, hides and scales: 64 profession materials, where to find them (crafting, vendors, loot, quests), what they are used for and which quests ask for them."
+    },
+    "sources": [
+      {
+        "key": "bz-24303313-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24303313/recapitulatif-de-la-presentation-au-cur-de-world-of-warcraft-forever",
+        "title": "Récapitulatif de la présentation « Au cœur de World of Warcraft: Forever »",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-12",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "bz-24303313-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24303313/world-of-warcraft-forever-deep-dive-panel-recap",
+        "title": "World of Warcraft: Forever Deep Dive Panel Recap",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-12",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "client-fichiers-en",
+        "language": "en",
+        "url": "https://us.cdn.blizzard.com/tpr/wow/config/5a/da/5ada954223f7c409ea172361f5c9e565",
+        "title": "WoW Forever client files, build 1.60.1.70862 — data tables and icons read from Blizzard’s official CDN",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Fichiers du jeu World of Warcraft: Forever (build 1.60.1.70862) lus sur le CDN officiel Blizzard : noms, prix, niveaux et icônes ; icônes converties en WebP sans retouche. Contenus et images du jeu © Blizzard Entertainment ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
+        "clientBuild": "1.60.1.70862",
+        "verification": "données du jeu"
+      },
+      {
+        "key": "client-quetes-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/daten/quests/0.json",
+        "title": "Quest data JSON (Forever game data 1.60.1, partly completed by player-addon contributions; 64 files consulted)",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "tiers-pnj-fiches-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/npc/",
+        "title": "WoW Forever NPC pages (unofficial fan database): vendors and their stock, trainers, observed loot, positions — 501 pages consulted",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "tiers-cartes-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/karte/",
+        "title": "WoW Forever zone maps (unofficial fan database): positions of quest givers, vendors and trainers — 45 maps consulted",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      }
+    ],
+    "status": "draft",
+    "identityConfirmed": false,
+    "updatedAt": "2026-11-17T21:05:00.000Z",
+    "version": 1,
+    "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
+    "relations": [
+      "forever-professions-materials",
+      "forever-professions-overview"
+    ],
+    "history": [
+      {
+        "at": "2026-11-17T21:00:00.000Z",
+        "actor": "GrokBot",
+        "note": "v42 (t407u) : brouillon (test, non publié).",
+        "version": 1
+      }
+    ],
+    "article": {
+      "format": 1,
+      "slug": {
+        "fr": "materiaux-cuirs-peaux",
+        "en": "materials-leather-hides"
+      },
+      "illustration": "professions",
+      "noAmbiance": true,
+      "lead": {
+        "fr": "Cuirs, peaux et écailles : les 64 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "en": "Leather, hides and scales: the 64 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "src": [
+          "client-fichiers",
+          "tiers-pnj-fiches",
+          "client-quetes"
+        ]
+      },
+      "keyPoints": [
+        {
+          "fr": "64 matériaux, dont 25 avec au moins une source : 12 fabriqués par une recette des fichiers du jeu, 2 vendus par un PNJ, 13 vus en butin, 9 liés à une quête (vendeurs, butin et quêtes à confirmer).",
+          "en": "64 materials, 25 with at least one source: 12 crafted by a game-file recipe, 2 sold by an NPC, 13 seen as loot, 9 tied to a quest (vendors, loot and quests to be confirmed).",
+          "src": [
+            "client-fichiers",
+            "tiers-pnj-fiches",
+            "client-quetes"
+          ]
+        },
+        {
+          "fr": "14 matériaux sont demandés par au moins une quête (à confirmer).",
+          "en": "14 materials are asked for by at least one quest (to be confirmed).",
+          "src": [
+            "client-quetes"
+          ]
+        },
+        {
+          "fr": "Quelles créatures dépecer dans Forever : non indiqué en général. Seul le butin observé sur certaines créatures est repris, à confirmer.",
+          "en": "Which creatures to skin in Forever: generally not given. Only loot observed on some creatures is listed, to be confirmed.",
+          "src": [
+            "tiers-cartes"
+          ]
+        },
+        {
+          "fr": "2 objets sans nom lisible dans les fichiers du jeu : seul le numéro d’objet est affiché.",
+          "en": "2 items with no readable name in the game files: only the item number is shown.",
+          "src": [
+            "client-fichiers"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "lire-cette-liste",
+          "title": {
+            "fr": "Comment lire cette liste",
+            "en": "How to read this list"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Chaque fiche dit où trouver le matériau, à quoi il sert et quelles quêtes le demandent. Les noms français et anglais, la qualité, le niveau d’objet, les recettes de fabrication, les composants, les métiers qui l’utilisent, le prix de revente et l’icône viennent des fichiers du jeu (client 1.60.1.70862). Les vendeurs et leur prix, le butin observé, les quêtes et les positions (x, y en % de la carte de zone) viennent d’une base de données Forever non officielle : ils portent la mention « à confirmer ». Quand une information manque, la fiche écrit « non indiqué » : rien n’est ajouté de mémoire ni d’après une autre version du jeu.",
+              "en": "Each card says where to find the material, what it is used for and which quests ask for it. French and English names, quality, item level, crafting recipes, reagents, the professions using it, vendor sell price and icon come from the game files (client 1.60.1.70862). Vendors and their prices, observed loot, quests and positions (x, y in % of the zone map) come from an unofficial Forever database: they are marked “to be confirmed”. When information is missing, the card says “not given”: nothing is added from memory or from another version of the game.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Vendeurs : la base de données consultée liste surtout des vendeurs de la Horde (Orgrimmar, Durotar, Les Tarides, Fossoyeuse, Les Pitons-du-Tonnerre…). Les vendeurs de l’Alliance manquent presque tous : l’absence de vendeur sur une fiche ne prouve pas que personne ne le vend. Les noms allemands présents dans la source sont signalés comme tels.",
+              "en": "Vendors: the database consulted lists mostly Horde vendors (Orgrimmar, Durotar, The Barrens, Undercity, Thunder Bluff…). Alliance vendors are almost all missing: no vendor on a card does not prove nobody sells it. German names found in the source are flagged as such.",
+              "src": [
+                "tiers-pnj-fiches"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Toutes les familles de matériaux : [Matériaux : où les trouver](/fr/metiers/materiaux/).",
+              "en": "All material families: [Materials: where to find them](/en/professions/materials/).",
+              "src": [
+                "client-fichiers"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-1-15",
+          "title": {
+            "fr": "Niveau d’objet 1–15 — 14",
+            "en": "Item level 1–15 — 14"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-cuirs-niveau-1-15",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-16-30",
+          "title": {
+            "fr": "Niveau d’objet 16–30 — 9",
+            "en": "Item level 16–30 — 9"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-cuirs-niveau-16-30",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-31-45",
+          "title": {
+            "fr": "Niveau d’objet 31–45 — 13",
+            "en": "Item level 31–45 — 13"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-cuirs-niveau-31-45",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-46-plus",
+          "title": {
+            "fr": "Niveau d’objet 46 et plus — 26",
+            "en": "Item level 46 and up — 26"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-cuirs-niveau-46-plus",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sans-nom",
+          "title": {
+            "fr": "Nom non lisible dans les fichiers du jeu — 2",
+            "en": "Name unreadable in the game files — 2"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-cuirs-sans-nom",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historique-des-corrections",
+          "title": {
+            "fr": "Historique des corrections",
+            "en": "Correction history"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "fr": "17 novembre 2026 (v42) : création de la fiche — matériaux de métiers avec « où le trouver » (fabrication et composants : fichiers du jeu ; vendeurs, butin et quêtes : base non officielle, à confirmer).",
+                  "en": "17 November 2026 (v42): sheet created — profession materials with “where to find it” (crafting and reagents: game files; vendors, loot and quests: unofficial database, to be confirmed).",
+                  "src": [
+                    "client-fichiers"
+                  ]
+                }
+              ],
+              "src": [
+                "client-fichiers"
+              ]
+            }
+          ]
+        }
+      ],
+      "confirmed": [
+        {
+          "fr": "Blizzard a annoncé plus de 600 nouvelles recettes, sans en publier la liste complète.",
+          "en": "Blizzard announced over 600 new recipes, without publishing a complete list.",
+          "src": [
+            "bz-24303313"
+          ]
+        }
+      ],
+      "pending": [
+        {
+          "fr": "Positions des gisements de minerai, des plantes et des créatures à dépecer : non indiqué dans les sources Forever autorisées.",
+          "en": "Locations of ore nodes, herbs and creatures to skin: not given in the allowed Forever sources."
+        },
+        {
+          "fr": "Vendeurs de l’Alliance, prix réels en jeu et taux de butin : non indiqués ; seuls des nombres d’observations de butin sont connus.",
+          "en": "Alliance vendors, real in-game prices and drop rates: not given; only loot observation counts are known."
+        },
+        {
+          "fr": "Vendeurs, butin observé, quêtes et positions : base de données Forever non officielle, à confirmer en jeu.",
+          "en": "Vendors, observed loot, quests and positions: unofficial Forever database, to be confirmed in game."
+        }
+      ]
+    }
+  },
+  {
+    "id": "forever-professions-materials-divers",
+    "title": {
+      "fr": "Fils, fioles, teintures et autres composants : où les trouver",
+      "en": "Thread, vials, dyes and other reagents: where to find them"
+    },
+    "category": "professions",
+    "subcategory": "materiaux",
+    "description": {
+      "fr": "Fils, fioles, teintures et autres composants de WoW Forever : 90 matériaux de métier, où les trouver (fabrication, vendeurs, butin, quêtes), à quoi ils servent et quelles quêtes les demandent.",
+      "en": "WoW Forever thread, vials, dyes and other reagents: 90 profession materials, where to find them (crafting, vendors, loot, quests), what they are used for and which quests ask for them."
+    },
+    "sources": [
+      {
+        "key": "bz-24303313-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24303313/recapitulatif-de-la-presentation-au-cur-de-world-of-warcraft-forever",
+        "title": "Récapitulatif de la présentation « Au cœur de World of Warcraft: Forever »",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-12",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "bz-24303313-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24303313/world-of-warcraft-forever-deep-dive-panel-recap",
+        "title": "World of Warcraft: Forever Deep Dive Panel Recap",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-12",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "client-fichiers-en",
+        "language": "en",
+        "url": "https://us.cdn.blizzard.com/tpr/wow/config/5a/da/5ada954223f7c409ea172361f5c9e565",
+        "title": "WoW Forever client files, build 1.60.1.70862 — data tables and icons read from Blizzard’s official CDN",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Fichiers du jeu World of Warcraft: Forever (build 1.60.1.70862) lus sur le CDN officiel Blizzard : noms, prix, niveaux et icônes ; icônes converties en WebP sans retouche. Contenus et images du jeu © Blizzard Entertainment ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
+        "clientBuild": "1.60.1.70862",
+        "verification": "données du jeu"
+      },
+      {
+        "key": "client-quetes-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/daten/quests/0.json",
+        "title": "Quest data JSON (Forever game data 1.60.1, partly completed by player-addon contributions; 64 files consulted)",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "tiers-pnj-fiches-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/npc/",
+        "title": "WoW Forever NPC pages (unofficial fan database): vendors and their stock, trainers, observed loot, positions — 501 pages consulted",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "tiers-cartes-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/karte/",
+        "title": "WoW Forever zone maps (unofficial fan database): positions of quest givers, vendors and trainers — 45 maps consulted",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      }
+    ],
+    "status": "draft",
+    "identityConfirmed": false,
+    "updatedAt": "2026-11-17T21:05:00.000Z",
+    "version": 1,
+    "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
+    "relations": [
+      "forever-professions-materials",
+      "forever-professions-overview"
+    ],
+    "history": [
+      {
+        "at": "2026-11-17T21:00:00.000Z",
+        "actor": "GrokBot",
+        "note": "v42 (t407u) : brouillon (test, non publié).",
+        "version": 1
+      }
+    ],
+    "article": {
+      "format": 1,
+      "slug": {
+        "fr": "materiaux-composants-divers",
+        "en": "materials-other-reagents"
+      },
+      "illustration": "professions",
+      "noAmbiance": true,
+      "lead": {
+        "fr": "Fils, fioles, teintures et autres composants : les 90 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "en": "Thread, vials, dyes and other reagents: the 90 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "src": [
+          "client-fichiers",
+          "tiers-pnj-fiches",
+          "client-quetes"
+        ]
+      },
+      "keyPoints": [
+        {
+          "fr": "90 matériaux, dont 63 avec au moins une source : 9 fabriqués par une recette des fichiers du jeu, 26 vendus par un PNJ, 12 vus en butin, 26 liés à une quête (vendeurs, butin et quêtes à confirmer).",
+          "en": "90 materials, 63 with at least one source: 9 crafted by a game-file recipe, 26 sold by an NPC, 12 seen as loot, 26 tied to a quest (vendors, loot and quests to be confirmed).",
+          "src": [
+            "client-fichiers",
+            "tiers-pnj-fiches",
+            "client-quetes"
+          ]
+        },
+        {
+          "fr": "28 matériaux sont demandés par au moins une quête (à confirmer).",
+          "en": "28 materials are asked for by at least one quest (to be confirmed).",
+          "src": [
+            "client-quetes"
+          ]
+        },
+        {
+          "fr": "7 objets sans nom lisible dans les fichiers du jeu : seul le numéro d’objet est affiché.",
+          "en": "7 items with no readable name in the game files: only the item number is shown.",
+          "src": [
+            "client-fichiers"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "lire-cette-liste",
+          "title": {
+            "fr": "Comment lire cette liste",
+            "en": "How to read this list"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Chaque fiche dit où trouver le matériau, à quoi il sert et quelles quêtes le demandent. Les noms français et anglais, la qualité, le niveau d’objet, les recettes de fabrication, les composants, les métiers qui l’utilisent, le prix de revente et l’icône viennent des fichiers du jeu (client 1.60.1.70862). Les vendeurs et leur prix, le butin observé, les quêtes et les positions (x, y en % de la carte de zone) viennent d’une base de données Forever non officielle : ils portent la mention « à confirmer ». Quand une information manque, la fiche écrit « non indiqué » : rien n’est ajouté de mémoire ni d’après une autre version du jeu.",
+              "en": "Each card says where to find the material, what it is used for and which quests ask for it. French and English names, quality, item level, crafting recipes, reagents, the professions using it, vendor sell price and icon come from the game files (client 1.60.1.70862). Vendors and their prices, observed loot, quests and positions (x, y in % of the zone map) come from an unofficial Forever database: they are marked “to be confirmed”. When information is missing, the card says “not given”: nothing is added from memory or from another version of the game.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Vendeurs : la base de données consultée liste surtout des vendeurs de la Horde (Orgrimmar, Durotar, Les Tarides, Fossoyeuse, Les Pitons-du-Tonnerre…). Les vendeurs de l’Alliance manquent presque tous : l’absence de vendeur sur une fiche ne prouve pas que personne ne le vend. Les noms allemands présents dans la source sont signalés comme tels.",
+              "en": "Vendors: the database consulted lists mostly Horde vendors (Orgrimmar, Durotar, The Barrens, Undercity, Thunder Bluff…). Alliance vendors are almost all missing: no vendor on a card does not prove nobody sells it. German names found in the source are flagged as such.",
+              "src": [
+                "tiers-pnj-fiches"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Toutes les familles de matériaux : [Matériaux : où les trouver](/fr/metiers/materiaux/).",
+              "en": "All material families: [Materials: where to find them](/en/professions/materials/).",
+              "src": [
+                "client-fichiers"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-1-15",
+          "title": {
+            "fr": "Niveau d’objet 1–15 — 23",
+            "en": "Item level 1–15 — 23"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-divers-niveau-1-15",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-16-30",
+          "title": {
+            "fr": "Niveau d’objet 16–30 — 18",
+            "en": "Item level 16–30 — 18"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-divers-niveau-16-30",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-31-45",
+          "title": {
+            "fr": "Niveau d’objet 31–45 — 16",
+            "en": "Item level 31–45 — 16"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-divers-niveau-31-45",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-46-plus",
+          "title": {
+            "fr": "Niveau d’objet 46 et plus — 26",
+            "en": "Item level 46 and up — 26"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-divers-niveau-46-plus",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sans-nom",
+          "title": {
+            "fr": "Nom non lisible dans les fichiers du jeu — 7",
+            "en": "Name unreadable in the game files — 7"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-divers-sans-nom",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historique-des-corrections",
+          "title": {
+            "fr": "Historique des corrections",
+            "en": "Correction history"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "fr": "17 novembre 2026 (v42) : création de la fiche — matériaux de métiers avec « où le trouver » (fabrication et composants : fichiers du jeu ; vendeurs, butin et quêtes : base non officielle, à confirmer).",
+                  "en": "17 November 2026 (v42): sheet created — profession materials with “where to find it” (crafting and reagents: game files; vendors, loot and quests: unofficial database, to be confirmed).",
+                  "src": [
+                    "client-fichiers"
+                  ]
+                }
+              ],
+              "src": [
+                "client-fichiers"
+              ]
+            }
+          ]
+        }
+      ],
+      "confirmed": [
+        {
+          "fr": "Blizzard a annoncé plus de 600 nouvelles recettes, sans en publier la liste complète.",
+          "en": "Blizzard announced over 600 new recipes, without publishing a complete list.",
+          "src": [
+            "bz-24303313"
+          ]
+        }
+      ],
+      "pending": [
+        {
+          "fr": "Positions des gisements de minerai, des plantes et des créatures à dépecer : non indiqué dans les sources Forever autorisées.",
+          "en": "Locations of ore nodes, herbs and creatures to skin: not given in the allowed Forever sources."
+        },
+        {
+          "fr": "Vendeurs de l’Alliance, prix réels en jeu et taux de butin : non indiqués ; seuls des nombres d’observations de butin sont connus.",
+          "en": "Alliance vendors, real in-game prices and drop rates: not given; only loot observation counts are known."
+        },
+        {
+          "fr": "Vendeurs, butin observé, quêtes et positions : base de données Forever non officielle, à confirmer en jeu.",
+          "en": "Vendors, observed loot, quests and positions: unofficial Forever database, to be confirmed in game."
+        }
+      ]
+    }
+  },
+  {
+    "id": "forever-professions-materials-elements",
+    "title": {
+      "fr": "Éléments et matériaux d’enchantement : où les trouver",
+      "en": "Elemental and enchanting materials: where to find them"
+    },
+    "category": "professions",
+    "subcategory": "materiaux",
+    "description": {
+      "fr": "Éléments et matériaux d’enchantement de WoW Forever : 47 matériaux de métier, où les trouver (fabrication, vendeurs, butin, quêtes), à quoi ils servent et quelles quêtes les demandent.",
+      "en": "WoW Forever elemental and enchanting materials: 47 profession materials, where to find them (crafting, vendors, loot, quests), what they are used for and which quests ask for them."
+    },
+    "sources": [
+      {
+        "key": "bz-24303313-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24303313/recapitulatif-de-la-presentation-au-cur-de-world-of-warcraft-forever",
+        "title": "Récapitulatif de la présentation « Au cœur de World of Warcraft: Forever »",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-12",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "bz-24303313-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24303313/world-of-warcraft-forever-deep-dive-panel-recap",
+        "title": "World of Warcraft: Forever Deep Dive Panel Recap",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-12",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "client-fichiers-en",
+        "language": "en",
+        "url": "https://us.cdn.blizzard.com/tpr/wow/config/5a/da/5ada954223f7c409ea172361f5c9e565",
+        "title": "WoW Forever client files, build 1.60.1.70862 — data tables and icons read from Blizzard’s official CDN",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Fichiers du jeu World of Warcraft: Forever (build 1.60.1.70862) lus sur le CDN officiel Blizzard : noms, prix, niveaux et icônes ; icônes converties en WebP sans retouche. Contenus et images du jeu © Blizzard Entertainment ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
+        "clientBuild": "1.60.1.70862",
+        "verification": "données du jeu"
+      },
+      {
+        "key": "client-quetes-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/daten/quests/0.json",
+        "title": "Quest data JSON (Forever game data 1.60.1, partly completed by player-addon contributions; 64 files consulted)",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "tiers-pnj-fiches-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/npc/",
+        "title": "WoW Forever NPC pages (unofficial fan database): vendors and their stock, trainers, observed loot, positions — 501 pages consulted",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "tiers-cartes-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/karte/",
+        "title": "WoW Forever zone maps (unofficial fan database): positions of quest givers, vendors and trainers — 45 maps consulted",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      }
+    ],
+    "status": "draft",
+    "identityConfirmed": false,
+    "updatedAt": "2026-11-17T21:05:00.000Z",
+    "version": 1,
+    "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
+    "relations": [
+      "forever-professions-materials",
+      "forever-professions-overview"
+    ],
+    "history": [
+      {
+        "at": "2026-11-17T21:00:00.000Z",
+        "actor": "GrokBot",
+        "note": "v42 (t407u) : brouillon (test, non publié).",
+        "version": 1
+      }
+    ],
+    "article": {
+      "format": 1,
+      "slug": {
+        "fr": "materiaux-elements-enchantement",
+        "en": "materials-elemental-enchanting"
+      },
+      "illustration": "professions",
+      "noAmbiance": true,
+      "lead": {
+        "fr": "Éléments et matériaux d’enchantement : les 47 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "en": "Elemental and enchanting materials: the 47 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "src": [
+          "client-fichiers",
+          "tiers-pnj-fiches",
+          "client-quetes"
+        ]
+      },
+      "keyPoints": [
+        {
+          "fr": "47 matériaux, dont 23 avec au moins une source : 13 fabriqués par une recette des fichiers du jeu, 3 vendus par un PNJ, 0 vus en butin, 11 liés à une quête (vendeurs, butin et quêtes à confirmer).",
+          "en": "47 materials, 23 with at least one source: 13 crafted by a game-file recipe, 3 sold by an NPC, 0 seen as loot, 11 tied to a quest (vendors, loot and quests to be confirmed).",
+          "src": [
+            "client-fichiers",
+            "tiers-pnj-fiches",
+            "client-quetes"
+          ]
+        },
+        {
+          "fr": "18 matériaux sont demandés par au moins une quête (à confirmer).",
+          "en": "18 materials are asked for by at least one quest (to be confirmed).",
+          "src": [
+            "client-quetes"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "lire-cette-liste",
+          "title": {
+            "fr": "Comment lire cette liste",
+            "en": "How to read this list"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Chaque fiche dit où trouver le matériau, à quoi il sert et quelles quêtes le demandent. Les noms français et anglais, la qualité, le niveau d’objet, les recettes de fabrication, les composants, les métiers qui l’utilisent, le prix de revente et l’icône viennent des fichiers du jeu (client 1.60.1.70862). Les vendeurs et leur prix, le butin observé, les quêtes et les positions (x, y en % de la carte de zone) viennent d’une base de données Forever non officielle : ils portent la mention « à confirmer ». Quand une information manque, la fiche écrit « non indiqué » : rien n’est ajouté de mémoire ni d’après une autre version du jeu.",
+              "en": "Each card says where to find the material, what it is used for and which quests ask for it. French and English names, quality, item level, crafting recipes, reagents, the professions using it, vendor sell price and icon come from the game files (client 1.60.1.70862). Vendors and their prices, observed loot, quests and positions (x, y in % of the zone map) come from an unofficial Forever database: they are marked “to be confirmed”. When information is missing, the card says “not given”: nothing is added from memory or from another version of the game.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Vendeurs : la base de données consultée liste surtout des vendeurs de la Horde (Orgrimmar, Durotar, Les Tarides, Fossoyeuse, Les Pitons-du-Tonnerre…). Les vendeurs de l’Alliance manquent presque tous : l’absence de vendeur sur une fiche ne prouve pas que personne ne le vend. Les noms allemands présents dans la source sont signalés comme tels.",
+              "en": "Vendors: the database consulted lists mostly Horde vendors (Orgrimmar, Durotar, The Barrens, Undercity, Thunder Bluff…). Alliance vendors are almost all missing: no vendor on a card does not prove nobody sells it. German names found in the source are flagged as such.",
+              "src": [
+                "tiers-pnj-fiches"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Toutes les familles de matériaux : [Matériaux : où les trouver](/fr/metiers/materiaux/).",
+              "en": "All material families: [Materials: where to find them](/en/professions/materials/).",
+              "src": [
+                "client-fichiers"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-1-15",
+          "title": {
+            "fr": "Niveau d’objet 1–15 — 5",
+            "en": "Item level 1–15 — 5"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-elements-niveau-1-15",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-16-30",
+          "title": {
+            "fr": "Niveau d’objet 16–30 — 13",
+            "en": "Item level 16–30 — 13"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-elements-niveau-16-30",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-31-45",
+          "title": {
+            "fr": "Niveau d’objet 31–45 — 15",
+            "en": "Item level 31–45 — 15"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-elements-niveau-31-45",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-46-plus",
+          "title": {
+            "fr": "Niveau d’objet 46 et plus — 14",
+            "en": "Item level 46 and up — 14"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-elements-niveau-46-plus",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historique-des-corrections",
+          "title": {
+            "fr": "Historique des corrections",
+            "en": "Correction history"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "fr": "17 novembre 2026 (v42) : création de la fiche — matériaux de métiers avec « où le trouver » (fabrication et composants : fichiers du jeu ; vendeurs, butin et quêtes : base non officielle, à confirmer).",
+                  "en": "17 November 2026 (v42): sheet created — profession materials with “where to find it” (crafting and reagents: game files; vendors, loot and quests: unofficial database, to be confirmed).",
+                  "src": [
+                    "client-fichiers"
+                  ]
+                }
+              ],
+              "src": [
+                "client-fichiers"
+              ]
+            }
+          ]
+        }
+      ],
+      "confirmed": [
+        {
+          "fr": "Blizzard a annoncé plus de 600 nouvelles recettes, sans en publier la liste complète.",
+          "en": "Blizzard announced over 600 new recipes, without publishing a complete list.",
+          "src": [
+            "bz-24303313"
+          ]
+        }
+      ],
+      "pending": [
+        {
+          "fr": "Positions des gisements de minerai, des plantes et des créatures à dépecer : non indiqué dans les sources Forever autorisées.",
+          "en": "Locations of ore nodes, herbs and creatures to skin: not given in the allowed Forever sources."
+        },
+        {
+          "fr": "Vendeurs de l’Alliance, prix réels en jeu et taux de butin : non indiqués ; seuls des nombres d’observations de butin sont connus.",
+          "en": "Alliance vendors, real in-game prices and drop rates: not given; only loot observation counts are known."
+        },
+        {
+          "fr": "Vendeurs, butin observé, quêtes et positions : base de données Forever non officielle, à confirmer en jeu.",
+          "en": "Vendors, observed loot, quests and positions: unofficial Forever database, to be confirmed in game."
+        }
+      ]
+    }
+  },
+  {
+    "id": "forever-professions-materials-herbes",
+    "title": {
+      "fr": "Herbes : où les trouver",
+      "en": "Herbs: where to find them"
+    },
+    "category": "professions",
+    "subcategory": "materiaux",
+    "description": {
+      "fr": "Herbes de WoW Forever : 38 matériaux de métier, où les trouver (fabrication, vendeurs, butin, quêtes), à quoi ils servent et quelles quêtes les demandent.",
+      "en": "WoW Forever herbs: 38 profession materials, where to find them (crafting, vendors, loot, quests), what they are used for and which quests ask for them."
+    },
+    "sources": [
+      {
+        "key": "bz-24303313-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24303313/recapitulatif-de-la-presentation-au-cur-de-world-of-warcraft-forever",
+        "title": "Récapitulatif de la présentation « Au cœur de World of Warcraft: Forever »",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-12",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "bz-24303313-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24303313/world-of-warcraft-forever-deep-dive-panel-recap",
+        "title": "World of Warcraft: Forever Deep Dive Panel Recap",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-12",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "client-fichiers-en",
+        "language": "en",
+        "url": "https://us.cdn.blizzard.com/tpr/wow/config/5a/da/5ada954223f7c409ea172361f5c9e565",
+        "title": "WoW Forever client files, build 1.60.1.70862 — data tables and icons read from Blizzard’s official CDN",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Fichiers du jeu World of Warcraft: Forever (build 1.60.1.70862) lus sur le CDN officiel Blizzard : noms, prix, niveaux et icônes ; icônes converties en WebP sans retouche. Contenus et images du jeu © Blizzard Entertainment ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
+        "clientBuild": "1.60.1.70862",
+        "verification": "données du jeu"
+      },
+      {
+        "key": "client-quetes-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/daten/quests/0.json",
+        "title": "Quest data JSON (Forever game data 1.60.1, partly completed by player-addon contributions; 64 files consulted)",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "tiers-pnj-fiches-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/npc/",
+        "title": "WoW Forever NPC pages (unofficial fan database): vendors and their stock, trainers, observed loot, positions — 501 pages consulted",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "tiers-cartes-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/karte/",
+        "title": "WoW Forever zone maps (unofficial fan database): positions of quest givers, vendors and trainers — 45 maps consulted",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      }
+    ],
+    "status": "draft",
+    "identityConfirmed": false,
+    "updatedAt": "2026-11-17T21:05:00.000Z",
+    "version": 1,
+    "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
+    "relations": [
+      "forever-professions-materials",
+      "forever-professions-overview"
+    ],
+    "history": [
+      {
+        "at": "2026-11-17T21:00:00.000Z",
+        "actor": "GrokBot",
+        "note": "v42 (t407u) : brouillon (test, non publié).",
+        "version": 1
+      }
+    ],
+    "article": {
+      "format": 1,
+      "slug": {
+        "fr": "materiaux-herbes",
+        "en": "materials-herbs"
+      },
+      "illustration": "professions",
+      "noAmbiance": true,
+      "lead": {
+        "fr": "Herbes : les 38 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "en": "Herbs: the 38 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "src": [
+          "client-fichiers",
+          "tiers-pnj-fiches",
+          "client-quetes"
+        ]
+      },
+      "keyPoints": [
+        {
+          "fr": "38 matériaux, dont 12 avec au moins une source : 0 fabriqués par une recette des fichiers du jeu, 1 vendus par un PNJ, 0 vus en butin, 11 liés à une quête (vendeurs, butin et quêtes à confirmer).",
+          "en": "38 materials, 12 with at least one source: 0 crafted by a game-file recipe, 1 sold by an NPC, 0 seen as loot, 11 tied to a quest (vendors, loot and quests to be confirmed).",
+          "src": [
+            "client-fichiers",
+            "tiers-pnj-fiches",
+            "client-quetes"
+          ]
+        },
+        {
+          "fr": "11 matériaux sont demandés par au moins une quête (à confirmer).",
+          "en": "11 materials are asked for by at least one quest (to be confirmed).",
+          "src": [
+            "client-quetes"
+          ]
+        },
+        {
+          "fr": "Où poussent les plantes dans Forever : non indiqué. Aucune source Forever autorisée ne donne leur position ; la fiche le dit au lieu d’inventer une zone.",
+          "en": "Where herbs grow in Forever: not given. No allowed Forever source gives their location; the card says so instead of making up a zone.",
+          "src": [
+            "tiers-cartes"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "lire-cette-liste",
+          "title": {
+            "fr": "Comment lire cette liste",
+            "en": "How to read this list"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Chaque fiche dit où trouver le matériau, à quoi il sert et quelles quêtes le demandent. Les noms français et anglais, la qualité, le niveau d’objet, les recettes de fabrication, les composants, les métiers qui l’utilisent, le prix de revente et l’icône viennent des fichiers du jeu (client 1.60.1.70862). Les vendeurs et leur prix, le butin observé, les quêtes et les positions (x, y en % de la carte de zone) viennent d’une base de données Forever non officielle : ils portent la mention « à confirmer ». Quand une information manque, la fiche écrit « non indiqué » : rien n’est ajouté de mémoire ni d’après une autre version du jeu.",
+              "en": "Each card says where to find the material, what it is used for and which quests ask for it. French and English names, quality, item level, crafting recipes, reagents, the professions using it, vendor sell price and icon come from the game files (client 1.60.1.70862). Vendors and their prices, observed loot, quests and positions (x, y in % of the zone map) come from an unofficial Forever database: they are marked “to be confirmed”. When information is missing, the card says “not given”: nothing is added from memory or from another version of the game.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Vendeurs : la base de données consultée liste surtout des vendeurs de la Horde (Orgrimmar, Durotar, Les Tarides, Fossoyeuse, Les Pitons-du-Tonnerre…). Les vendeurs de l’Alliance manquent presque tous : l’absence de vendeur sur une fiche ne prouve pas que personne ne le vend. Les noms allemands présents dans la source sont signalés comme tels.",
+              "en": "Vendors: the database consulted lists mostly Horde vendors (Orgrimmar, Durotar, The Barrens, Undercity, Thunder Bluff…). Alliance vendors are almost all missing: no vendor on a card does not prove nobody sells it. German names found in the source are flagged as such.",
+              "src": [
+                "tiers-pnj-fiches"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Toutes les familles de matériaux : [Matériaux : où les trouver](/fr/metiers/materiaux/).",
+              "en": "All material families: [Materials: where to find them](/en/professions/materials/).",
+              "src": [
+                "client-fichiers"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-1-15",
+          "title": {
+            "fr": "Niveau d’objet 1–15 — 6",
+            "en": "Item level 1–15 — 6"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-herbes-niveau-1-15",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-16-30",
+          "title": {
+            "fr": "Niveau d’objet 16–30 — 7",
+            "en": "Item level 16–30 — 7"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-herbes-niveau-16-30",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-31-45",
+          "title": {
+            "fr": "Niveau d’objet 31–45 — 9",
+            "en": "Item level 31–45 — 9"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-herbes-niveau-31-45",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-46-plus",
+          "title": {
+            "fr": "Niveau d’objet 46 et plus — 16",
+            "en": "Item level 46 and up — 16"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-herbes-niveau-46-plus",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historique-des-corrections",
+          "title": {
+            "fr": "Historique des corrections",
+            "en": "Correction history"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "fr": "17 novembre 2026 (v42) : création de la fiche — matériaux de métiers avec « où le trouver » (fabrication et composants : fichiers du jeu ; vendeurs, butin et quêtes : base non officielle, à confirmer).",
+                  "en": "17 November 2026 (v42): sheet created — profession materials with “where to find it” (crafting and reagents: game files; vendors, loot and quests: unofficial database, to be confirmed).",
+                  "src": [
+                    "client-fichiers"
+                  ]
+                }
+              ],
+              "src": [
+                "client-fichiers"
+              ]
+            }
+          ]
+        }
+      ],
+      "confirmed": [
+        {
+          "fr": "Blizzard a annoncé plus de 600 nouvelles recettes, sans en publier la liste complète.",
+          "en": "Blizzard announced over 600 new recipes, without publishing a complete list.",
+          "src": [
+            "bz-24303313"
+          ]
+        }
+      ],
+      "pending": [
+        {
+          "fr": "Positions des gisements de minerai, des plantes et des créatures à dépecer : non indiqué dans les sources Forever autorisées.",
+          "en": "Locations of ore nodes, herbs and creatures to skin: not given in the allowed Forever sources."
+        },
+        {
+          "fr": "Vendeurs de l’Alliance, prix réels en jeu et taux de butin : non indiqués ; seuls des nombres d’observations de butin sont connus.",
+          "en": "Alliance vendors, real in-game prices and drop rates: not given; only loot observation counts are known."
+        },
+        {
+          "fr": "Vendeurs, butin observé, quêtes et positions : base de données Forever non officielle, à confirmer en jeu.",
+          "en": "Vendors, observed loot, quests and positions: unofficial Forever database, to be confirmed in game."
+        }
+      ]
+    }
+  },
+  {
+    "id": "forever-professions-materials-minerais",
+    "title": {
+      "fr": "Minerais, barres et pierres : où les trouver",
+      "en": "Ore, bars and stone: where to find them"
+    },
+    "category": "professions",
+    "subcategory": "materiaux",
+    "description": {
+      "fr": "Minerais, barres et pierres de WoW Forever : 50 matériaux de métier, où les trouver (fabrication, vendeurs, butin, quêtes), à quoi ils servent et quelles quêtes les demandent.",
+      "en": "WoW Forever ore, bars and stone: 50 profession materials, where to find them (crafting, vendors, loot, quests), what they are used for and which quests ask for them."
+    },
+    "sources": [
+      {
+        "key": "bz-24303313-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24303313/recapitulatif-de-la-presentation-au-cur-de-world-of-warcraft-forever",
+        "title": "Récapitulatif de la présentation « Au cœur de World of Warcraft: Forever »",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-12",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "bz-24303313-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24303313/world-of-warcraft-forever-deep-dive-panel-recap",
+        "title": "World of Warcraft: Forever Deep Dive Panel Recap",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-12",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "client-fichiers-en",
+        "language": "en",
+        "url": "https://us.cdn.blizzard.com/tpr/wow/config/5a/da/5ada954223f7c409ea172361f5c9e565",
+        "title": "WoW Forever client files, build 1.60.1.70862 — data tables and icons read from Blizzard’s official CDN",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Fichiers du jeu World of Warcraft: Forever (build 1.60.1.70862) lus sur le CDN officiel Blizzard : noms, prix, niveaux et icônes ; icônes converties en WebP sans retouche. Contenus et images du jeu © Blizzard Entertainment ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
+        "clientBuild": "1.60.1.70862",
+        "verification": "données du jeu"
+      },
+      {
+        "key": "client-quetes-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/daten/quests/0.json",
+        "title": "Quest data JSON (Forever game data 1.60.1, partly completed by player-addon contributions; 64 files consulted)",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "tiers-pnj-fiches-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/npc/",
+        "title": "WoW Forever NPC pages (unofficial fan database): vendors and their stock, trainers, observed loot, positions — 501 pages consulted",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "tiers-cartes-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/karte/",
+        "title": "WoW Forever zone maps (unofficial fan database): positions of quest givers, vendors and trainers — 45 maps consulted",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      }
+    ],
+    "status": "draft",
+    "identityConfirmed": false,
+    "updatedAt": "2026-11-17T21:05:00.000Z",
+    "version": 1,
+    "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
+    "relations": [
+      "forever-professions-materials",
+      "forever-professions-overview"
+    ],
+    "history": [
+      {
+        "at": "2026-11-17T21:00:00.000Z",
+        "actor": "GrokBot",
+        "note": "v42 (t407u) : brouillon (test, non publié).",
+        "version": 1
+      }
+    ],
+    "article": {
+      "format": 1,
+      "slug": {
+        "fr": "materiaux-minerais-barres-pierres",
+        "en": "materials-ore-bars-stone"
+      },
+      "illustration": "professions",
+      "noAmbiance": true,
+      "lead": {
+        "fr": "Minerais, barres et pierres : les 50 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "en": "Ore, bars and stone: the 50 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "src": [
+          "client-fichiers",
+          "tiers-pnj-fiches",
+          "client-quetes"
+        ]
+      },
+      "keyPoints": [
+        {
+          "fr": "50 matériaux, dont 34 avec au moins une source : 24 fabriqués par une recette des fichiers du jeu, 3 vendus par un PNJ, 1 vus en butin, 11 liés à une quête (vendeurs, butin et quêtes à confirmer).",
+          "en": "50 materials, 34 with at least one source: 24 crafted by a game-file recipe, 3 sold by an NPC, 1 seen as loot, 11 tied to a quest (vendors, loot and quests to be confirmed).",
+          "src": [
+            "client-fichiers",
+            "tiers-pnj-fiches",
+            "client-quetes"
+          ]
+        },
+        {
+          "fr": "20 matériaux sont demandés par au moins une quête (à confirmer).",
+          "en": "20 materials are asked for by at least one quest (to be confirmed).",
+          "src": [
+            "client-quetes"
+          ]
+        },
+        {
+          "fr": "Où se trouvent les gisements de minerai et de pierre dans Forever : non indiqué. Aucune source Forever autorisée ne donne leur position ; la fiche le dit au lieu d’inventer une zone.",
+          "en": "Where ore and stone nodes are in Forever: not given. No allowed Forever source gives their location; the card says so instead of making up a zone.",
+          "src": [
+            "tiers-cartes"
+          ]
+        },
+        {
+          "fr": "2 objets sans nom lisible dans les fichiers du jeu : seul le numéro d’objet est affiché.",
+          "en": "2 items with no readable name in the game files: only the item number is shown.",
+          "src": [
+            "client-fichiers"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "lire-cette-liste",
+          "title": {
+            "fr": "Comment lire cette liste",
+            "en": "How to read this list"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Chaque fiche dit où trouver le matériau, à quoi il sert et quelles quêtes le demandent. Les noms français et anglais, la qualité, le niveau d’objet, les recettes de fabrication, les composants, les métiers qui l’utilisent, le prix de revente et l’icône viennent des fichiers du jeu (client 1.60.1.70862). Les vendeurs et leur prix, le butin observé, les quêtes et les positions (x, y en % de la carte de zone) viennent d’une base de données Forever non officielle : ils portent la mention « à confirmer ». Quand une information manque, la fiche écrit « non indiqué » : rien n’est ajouté de mémoire ni d’après une autre version du jeu.",
+              "en": "Each card says where to find the material, what it is used for and which quests ask for it. French and English names, quality, item level, crafting recipes, reagents, the professions using it, vendor sell price and icon come from the game files (client 1.60.1.70862). Vendors and their prices, observed loot, quests and positions (x, y in % of the zone map) come from an unofficial Forever database: they are marked “to be confirmed”. When information is missing, the card says “not given”: nothing is added from memory or from another version of the game.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Vendeurs : la base de données consultée liste surtout des vendeurs de la Horde (Orgrimmar, Durotar, Les Tarides, Fossoyeuse, Les Pitons-du-Tonnerre…). Les vendeurs de l’Alliance manquent presque tous : l’absence de vendeur sur une fiche ne prouve pas que personne ne le vend. Les noms allemands présents dans la source sont signalés comme tels.",
+              "en": "Vendors: the database consulted lists mostly Horde vendors (Orgrimmar, Durotar, The Barrens, Undercity, Thunder Bluff…). Alliance vendors are almost all missing: no vendor on a card does not prove nobody sells it. German names found in the source are flagged as such.",
+              "src": [
+                "tiers-pnj-fiches"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Toutes les familles de matériaux : [Matériaux : où les trouver](/fr/metiers/materiaux/).",
+              "en": "All material families: [Materials: where to find them](/en/professions/materials/).",
+              "src": [
+                "client-fichiers"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "minerais",
+          "title": {
+            "fr": "Minerais et charbon — 12",
+            "en": "Ores and coal — 12"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-minerais-minerais",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rares",
+          "title": {
+            "fr": "Matériaux rares de Forever — 3",
+            "en": "Forever scarce materials — 3"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-minerais-rares",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "barres",
+          "title": {
+            "fr": "Barres et lingots — 18",
+            "en": "Bars and ingots — 18"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-minerais-barres",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pierres",
+          "title": {
+            "fr": "Pierres, éclats et silex — 13",
+            "en": "Stones, shards and grinding stones — 13"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-minerais-pierres",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "autres",
+          "title": {
+            "fr": "Autres — 2",
+            "en": "Other — 2"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-minerais-autres",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sans-nom",
+          "title": {
+            "fr": "Nom non lisible dans les fichiers du jeu — 2",
+            "en": "Name unreadable in the game files — 2"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-minerais-sans-nom",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historique-des-corrections",
+          "title": {
+            "fr": "Historique des corrections",
+            "en": "Correction history"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "fr": "17 novembre 2026 (v42) : création de la fiche — matériaux de métiers avec « où le trouver » (fabrication et composants : fichiers du jeu ; vendeurs, butin et quêtes : base non officielle, à confirmer).",
+                  "en": "17 November 2026 (v42): sheet created — profession materials with “where to find it” (crafting and reagents: game files; vendors, loot and quests: unofficial database, to be confirmed).",
+                  "src": [
+                    "client-fichiers"
+                  ]
+                }
+              ],
+              "src": [
+                "client-fichiers"
+              ]
+            }
+          ]
+        }
+      ],
+      "confirmed": [
+        {
+          "fr": "Blizzard a annoncé plus de 600 nouvelles recettes, sans en publier la liste complète.",
+          "en": "Blizzard announced over 600 new recipes, without publishing a complete list.",
+          "src": [
+            "bz-24303313"
+          ]
+        }
+      ],
+      "pending": [
+        {
+          "fr": "Positions des gisements de minerai, des plantes et des créatures à dépecer : non indiqué dans les sources Forever autorisées.",
+          "en": "Locations of ore nodes, herbs and creatures to skin: not given in the allowed Forever sources."
+        },
+        {
+          "fr": "Vendeurs de l’Alliance, prix réels en jeu et taux de butin : non indiqués ; seuls des nombres d’observations de butin sont connus.",
+          "en": "Alliance vendors, real in-game prices and drop rates: not given; only loot observation counts are known."
+        },
+        {
+          "fr": "Vendeurs, butin observé, quêtes et positions : base de données Forever non officielle, à confirmer en jeu.",
+          "en": "Vendors, observed loot, quests and positions: unofficial Forever database, to be confirmed in game."
+        }
+      ]
+    }
+  },
+  {
+    "id": "forever-professions-materials-objets",
+    "title": {
+      "fr": "Objets utilisés comme composants : où les trouver",
+      "en": "Items used as reagents: where to find them"
+    },
+    "category": "professions",
+    "subcategory": "materiaux",
+    "description": {
+      "fr": "Objets utilisés comme composants de WoW Forever : 156 matériaux de métier, où les trouver (fabrication, vendeurs, butin, quêtes), à quoi ils servent et quelles quêtes les demandent.",
+      "en": "WoW Forever items used as reagents: 156 profession materials, where to find them (crafting, vendors, loot, quests), what they are used for and which quests ask for them."
+    },
+    "sources": [
+      {
+        "key": "bz-24303313-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24303313/recapitulatif-de-la-presentation-au-cur-de-world-of-warcraft-forever",
+        "title": "Récapitulatif de la présentation « Au cœur de World of Warcraft: Forever »",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-12",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "bz-24303313-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24303313/world-of-warcraft-forever-deep-dive-panel-recap",
+        "title": "World of Warcraft: Forever Deep Dive Panel Recap",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-12",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "client-fichiers-en",
+        "language": "en",
+        "url": "https://us.cdn.blizzard.com/tpr/wow/config/5a/da/5ada954223f7c409ea172361f5c9e565",
+        "title": "WoW Forever client files, build 1.60.1.70862 — data tables and icons read from Blizzard’s official CDN",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Fichiers du jeu World of Warcraft: Forever (build 1.60.1.70862) lus sur le CDN officiel Blizzard : noms, prix, niveaux et icônes ; icônes converties en WebP sans retouche. Contenus et images du jeu © Blizzard Entertainment ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
+        "clientBuild": "1.60.1.70862",
+        "verification": "données du jeu"
+      },
+      {
+        "key": "client-quetes-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/daten/quests/0.json",
+        "title": "Quest data JSON (Forever game data 1.60.1, partly completed by player-addon contributions; 64 files consulted)",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "tiers-pnj-fiches-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/npc/",
+        "title": "WoW Forever NPC pages (unofficial fan database): vendors and their stock, trainers, observed loot, positions — 501 pages consulted",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "tiers-cartes-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/karte/",
+        "title": "WoW Forever zone maps (unofficial fan database): positions of quest givers, vendors and trainers — 45 maps consulted",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      }
+    ],
+    "status": "draft",
+    "identityConfirmed": false,
+    "updatedAt": "2026-11-17T21:05:00.000Z",
+    "version": 1,
+    "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
+    "relations": [
+      "forever-professions-materials",
+      "forever-professions-overview"
+    ],
+    "history": [
+      {
+        "at": "2026-11-17T21:00:00.000Z",
+        "actor": "GrokBot",
+        "note": "v42 (t407u) : brouillon (test, non publié).",
+        "version": 1
+      }
+    ],
+    "article": {
+      "format": 1,
+      "slug": {
+        "fr": "materiaux-objets-utilises",
+        "en": "materials-items-used"
+      },
+      "illustration": "professions",
+      "noAmbiance": true,
+      "lead": {
+        "fr": "Objets utilisés comme composants : les 156 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "en": "Items used as reagents: the 156 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "src": [
+          "client-fichiers",
+          "tiers-pnj-fiches",
+          "client-quetes"
+        ]
+      },
+      "keyPoints": [
+        {
+          "fr": "156 matériaux, dont 127 avec au moins une source : 84 fabriqués par une recette des fichiers du jeu, 16 vendus par un PNJ, 14 vus en butin, 55 liés à une quête (vendeurs, butin et quêtes à confirmer).",
+          "en": "156 materials, 127 with at least one source: 84 crafted by a game-file recipe, 16 sold by an NPC, 14 seen as loot, 55 tied to a quest (vendors, loot and quests to be confirmed).",
+          "src": [
+            "client-fichiers",
+            "tiers-pnj-fiches",
+            "client-quetes"
+          ]
+        },
+        {
+          "fr": "69 matériaux sont demandés par au moins une quête (à confirmer).",
+          "en": "69 materials are asked for by at least one quest (to be confirmed).",
+          "src": [
+            "client-quetes"
+          ]
+        },
+        {
+          "fr": "7 objets sans nom lisible dans les fichiers du jeu : seul le numéro d’objet est affiché.",
+          "en": "7 items with no readable name in the game files: only the item number is shown.",
+          "src": [
+            "client-fichiers"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "lire-cette-liste",
+          "title": {
+            "fr": "Comment lire cette liste",
+            "en": "How to read this list"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Chaque fiche dit où trouver le matériau, à quoi il sert et quelles quêtes le demandent. Les noms français et anglais, la qualité, le niveau d’objet, les recettes de fabrication, les composants, les métiers qui l’utilisent, le prix de revente et l’icône viennent des fichiers du jeu (client 1.60.1.70862). Les vendeurs et leur prix, le butin observé, les quêtes et les positions (x, y en % de la carte de zone) viennent d’une base de données Forever non officielle : ils portent la mention « à confirmer ». Quand une information manque, la fiche écrit « non indiqué » : rien n’est ajouté de mémoire ni d’après une autre version du jeu.",
+              "en": "Each card says where to find the material, what it is used for and which quests ask for it. French and English names, quality, item level, crafting recipes, reagents, the professions using it, vendor sell price and icon come from the game files (client 1.60.1.70862). Vendors and their prices, observed loot, quests and positions (x, y in % of the zone map) come from an unofficial Forever database: they are marked “to be confirmed”. When information is missing, the card says “not given”: nothing is added from memory or from another version of the game.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Vendeurs : la base de données consultée liste surtout des vendeurs de la Horde (Orgrimmar, Durotar, Les Tarides, Fossoyeuse, Les Pitons-du-Tonnerre…). Les vendeurs de l’Alliance manquent presque tous : l’absence de vendeur sur une fiche ne prouve pas que personne ne le vend. Les noms allemands présents dans la source sont signalés comme tels.",
+              "en": "Vendors: the database consulted lists mostly Horde vendors (Orgrimmar, Durotar, The Barrens, Undercity, Thunder Bluff…). Alliance vendors are almost all missing: no vendor on a card does not prove nobody sells it. German names found in the source are flagged as such.",
+              "src": [
+                "tiers-pnj-fiches"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Toutes les familles de matériaux : [Matériaux : où les trouver](/fr/metiers/materiaux/).",
+              "en": "All material families: [Materials: where to find them](/en/professions/materials/).",
+              "src": [
+                "client-fichiers"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "classe-0",
+          "title": {
+            "fr": "Consommables (potions, élixirs, nourriture…) — 77",
+            "en": "Consumables (potions, elixirs, food…) — 77"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-objets-classe-0",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "classe-12",
+          "title": {
+            "fr": "Objets de quête — 26",
+            "en": "Quest items — 26"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-objets-classe-12",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "classe-15",
+          "title": {
+            "fr": "Divers — 17",
+            "en": "Miscellaneous — 17"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-objets-classe-15",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "classe-2",
+          "title": {
+            "fr": "Armes — 5",
+            "en": "Weapons — 5"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-objets-classe-2",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "classe-4",
+          "title": {
+            "fr": "Armures et bijoux — 23",
+            "en": "Armour and jewellery — 23"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-objets-classe-4",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "classe-6",
+          "title": {
+            "fr": "Projectiles — 1",
+            "en": "Projectiles — 1"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-objets-classe-6",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sans-nom",
+          "title": {
+            "fr": "Nom non lisible dans les fichiers du jeu — 7",
+            "en": "Name unreadable in the game files — 7"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-objets-sans-nom",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historique-des-corrections",
+          "title": {
+            "fr": "Historique des corrections",
+            "en": "Correction history"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "fr": "17 novembre 2026 (v42) : création de la fiche — matériaux de métiers avec « où le trouver » (fabrication et composants : fichiers du jeu ; vendeurs, butin et quêtes : base non officielle, à confirmer).",
+                  "en": "17 November 2026 (v42): sheet created — profession materials with “where to find it” (crafting and reagents: game files; vendors, loot and quests: unofficial database, to be confirmed).",
+                  "src": [
+                    "client-fichiers"
+                  ]
+                }
+              ],
+              "src": [
+                "client-fichiers"
+              ]
+            }
+          ]
+        }
+      ],
+      "confirmed": [
+        {
+          "fr": "Blizzard a annoncé plus de 600 nouvelles recettes, sans en publier la liste complète.",
+          "en": "Blizzard announced over 600 new recipes, without publishing a complete list.",
+          "src": [
+            "bz-24303313"
+          ]
+        }
+      ],
+      "pending": [
+        {
+          "fr": "Positions des gisements de minerai, des plantes et des créatures à dépecer : non indiqué dans les sources Forever autorisées.",
+          "en": "Locations of ore nodes, herbs and creatures to skin: not given in the allowed Forever sources."
+        },
+        {
+          "fr": "Vendeurs de l’Alliance, prix réels en jeu et taux de butin : non indiqués ; seuls des nombres d’observations de butin sont connus.",
+          "en": "Alliance vendors, real in-game prices and drop rates: not given; only loot observation counts are known."
+        },
+        {
+          "fr": "Vendeurs, butin observé, quêtes et positions : base de données Forever non officielle, à confirmer en jeu.",
+          "en": "Vendors, observed loot, quests and positions: unofficial Forever database, to be confirmed in game."
+        }
+      ]
+    }
+  },
+  {
+    "id": "forever-professions-materials-pieces",
+    "title": {
+      "fr": "Pièces d’ingénierie : où les trouver",
+      "en": "Engineering parts: where to find them"
+    },
+    "category": "professions",
+    "subcategory": "materiaux",
+    "description": {
+      "fr": "Pièces d’ingénierie de WoW Forever : 46 matériaux de métier, où les trouver (fabrication, vendeurs, butin, quêtes), à quoi ils servent et quelles quêtes les demandent.",
+      "en": "WoW Forever engineering parts: 46 profession materials, where to find them (crafting, vendors, loot, quests), what they are used for and which quests ask for them."
+    },
+    "sources": [
+      {
+        "key": "bz-24303313-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24303313/recapitulatif-de-la-presentation-au-cur-de-world-of-warcraft-forever",
+        "title": "Récapitulatif de la présentation « Au cœur de World of Warcraft: Forever »",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-12",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "bz-24303313-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24303313/world-of-warcraft-forever-deep-dive-panel-recap",
+        "title": "World of Warcraft: Forever Deep Dive Panel Recap",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-12",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "client-fichiers-en",
+        "language": "en",
+        "url": "https://us.cdn.blizzard.com/tpr/wow/config/5a/da/5ada954223f7c409ea172361f5c9e565",
+        "title": "WoW Forever client files, build 1.60.1.70862 — data tables and icons read from Blizzard’s official CDN",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Fichiers du jeu World of Warcraft: Forever (build 1.60.1.70862) lus sur le CDN officiel Blizzard : noms, prix, niveaux et icônes ; icônes converties en WebP sans retouche. Contenus et images du jeu © Blizzard Entertainment ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
+        "clientBuild": "1.60.1.70862",
+        "verification": "données du jeu"
+      },
+      {
+        "key": "client-quetes-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/daten/quests/0.json",
+        "title": "Quest data JSON (Forever game data 1.60.1, partly completed by player-addon contributions; 64 files consulted)",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "tiers-pnj-fiches-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/npc/",
+        "title": "WoW Forever NPC pages (unofficial fan database): vendors and their stock, trainers, observed loot, positions — 501 pages consulted",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "tiers-cartes-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/karte/",
+        "title": "WoW Forever zone maps (unofficial fan database): positions of quest givers, vendors and trainers — 45 maps consulted",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      }
+    ],
+    "status": "draft",
+    "identityConfirmed": false,
+    "updatedAt": "2026-11-17T21:05:00.000Z",
+    "version": 1,
+    "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
+    "relations": [
+      "forever-professions-materials",
+      "forever-professions-overview"
+    ],
+    "history": [
+      {
+        "at": "2026-11-17T21:00:00.000Z",
+        "actor": "GrokBot",
+        "note": "v42 (t407u) : brouillon (test, non publié).",
+        "version": 1
+      }
+    ],
+    "article": {
+      "format": 1,
+      "slug": {
+        "fr": "materiaux-pieces-ingenierie",
+        "en": "materials-engineering-parts"
+      },
+      "illustration": "professions",
+      "noAmbiance": true,
+      "lead": {
+        "fr": "Pièces d’ingénierie : les 46 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "en": "Engineering parts: the 46 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "src": [
+          "client-fichiers",
+          "tiers-pnj-fiches",
+          "client-quetes"
+        ]
+      },
+      "keyPoints": [
+        {
+          "fr": "46 matériaux, dont 42 avec au moins une source : 38 fabriqués par une recette des fichiers du jeu, 8 vendus par un PNJ, 1 vus en butin, 8 liés à une quête (vendeurs, butin et quêtes à confirmer).",
+          "en": "46 materials, 42 with at least one source: 38 crafted by a game-file recipe, 8 sold by an NPC, 1 seen as loot, 8 tied to a quest (vendors, loot and quests to be confirmed).",
+          "src": [
+            "client-fichiers",
+            "tiers-pnj-fiches",
+            "client-quetes"
+          ]
+        },
+        {
+          "fr": "16 matériaux sont demandés par au moins une quête (à confirmer).",
+          "en": "16 materials are asked for by at least one quest (to be confirmed).",
+          "src": [
+            "client-quetes"
+          ]
+        },
+        {
+          "fr": "2 objets sans nom lisible dans les fichiers du jeu : seul le numéro d’objet est affiché.",
+          "en": "2 items with no readable name in the game files: only the item number is shown.",
+          "src": [
+            "client-fichiers"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "lire-cette-liste",
+          "title": {
+            "fr": "Comment lire cette liste",
+            "en": "How to read this list"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Chaque fiche dit où trouver le matériau, à quoi il sert et quelles quêtes le demandent. Les noms français et anglais, la qualité, le niveau d’objet, les recettes de fabrication, les composants, les métiers qui l’utilisent, le prix de revente et l’icône viennent des fichiers du jeu (client 1.60.1.70862). Les vendeurs et leur prix, le butin observé, les quêtes et les positions (x, y en % de la carte de zone) viennent d’une base de données Forever non officielle : ils portent la mention « à confirmer ». Quand une information manque, la fiche écrit « non indiqué » : rien n’est ajouté de mémoire ni d’après une autre version du jeu.",
+              "en": "Each card says where to find the material, what it is used for and which quests ask for it. French and English names, quality, item level, crafting recipes, reagents, the professions using it, vendor sell price and icon come from the game files (client 1.60.1.70862). Vendors and their prices, observed loot, quests and positions (x, y in % of the zone map) come from an unofficial Forever database: they are marked “to be confirmed”. When information is missing, the card says “not given”: nothing is added from memory or from another version of the game.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Vendeurs : la base de données consultée liste surtout des vendeurs de la Horde (Orgrimmar, Durotar, Les Tarides, Fossoyeuse, Les Pitons-du-Tonnerre…). Les vendeurs de l’Alliance manquent presque tous : l’absence de vendeur sur une fiche ne prouve pas que personne ne le vend. Les noms allemands présents dans la source sont signalés comme tels.",
+              "en": "Vendors: the database consulted lists mostly Horde vendors (Orgrimmar, Durotar, The Barrens, Undercity, Thunder Bluff…). Alliance vendors are almost all missing: no vendor on a card does not prove nobody sells it. German names found in the source are flagged as such.",
+              "src": [
+                "tiers-pnj-fiches"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Toutes les familles de matériaux : [Matériaux : où les trouver](/fr/metiers/materiaux/).",
+              "en": "All material families: [Materials: where to find them](/en/professions/materials/).",
+              "src": [
+                "client-fichiers"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-1-15",
+          "title": {
+            "fr": "Niveau d’objet 1–15 — 10",
+            "en": "Item level 1–15 — 10"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-pieces-niveau-1-15",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-16-30",
+          "title": {
+            "fr": "Niveau d’objet 16–30 — 10",
+            "en": "Item level 16–30 — 10"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-pieces-niveau-16-30",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-31-45",
+          "title": {
+            "fr": "Niveau d’objet 31–45 — 16",
+            "en": "Item level 31–45 — 16"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-pieces-niveau-31-45",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-46-plus",
+          "title": {
+            "fr": "Niveau d’objet 46 et plus — 8",
+            "en": "Item level 46 and up — 8"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-pieces-niveau-46-plus",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sans-nom",
+          "title": {
+            "fr": "Nom non lisible dans les fichiers du jeu — 2",
+            "en": "Name unreadable in the game files — 2"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-pieces-sans-nom",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historique-des-corrections",
+          "title": {
+            "fr": "Historique des corrections",
+            "en": "Correction history"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "fr": "17 novembre 2026 (v42) : création de la fiche — matériaux de métiers avec « où le trouver » (fabrication et composants : fichiers du jeu ; vendeurs, butin et quêtes : base non officielle, à confirmer).",
+                  "en": "17 November 2026 (v42): sheet created — profession materials with “where to find it” (crafting and reagents: game files; vendors, loot and quests: unofficial database, to be confirmed).",
+                  "src": [
+                    "client-fichiers"
+                  ]
+                }
+              ],
+              "src": [
+                "client-fichiers"
+              ]
+            }
+          ]
+        }
+      ],
+      "confirmed": [
+        {
+          "fr": "Blizzard a annoncé plus de 600 nouvelles recettes, sans en publier la liste complète.",
+          "en": "Blizzard announced over 600 new recipes, without publishing a complete list.",
+          "src": [
+            "bz-24303313"
+          ]
+        }
+      ],
+      "pending": [
+        {
+          "fr": "Positions des gisements de minerai, des plantes et des créatures à dépecer : non indiqué dans les sources Forever autorisées.",
+          "en": "Locations of ore nodes, herbs and creatures to skin: not given in the allowed Forever sources."
+        },
+        {
+          "fr": "Vendeurs de l’Alliance, prix réels en jeu et taux de butin : non indiqués ; seuls des nombres d’observations de butin sont connus.",
+          "en": "Alliance vendors, real in-game prices and drop rates: not given; only loot observation counts are known."
+        },
+        {
+          "fr": "Vendeurs, butin observé, quêtes et positions : base de données Forever non officielle, à confirmer en jeu.",
+          "en": "Vendors, observed loot, quests and positions: unofficial Forever database, to be confirmed in game."
+        }
+      ]
+    }
+  },
+  {
+    "id": "forever-professions-materials-tissus",
+    "title": {
+      "fr": "Tissus : où les trouver",
+      "en": "Cloth: where to find them"
+    },
+    "category": "professions",
+    "subcategory": "materiaux",
+    "description": {
+      "fr": "Tissus de WoW Forever : 25 matériaux de métier, où les trouver (fabrication, vendeurs, butin, quêtes), à quoi ils servent et quelles quêtes les demandent.",
+      "en": "WoW Forever cloth: 25 profession materials, where to find them (crafting, vendors, loot, quests), what they are used for and which quests ask for them."
+    },
+    "sources": [
+      {
+        "key": "bz-24303313-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24303313/recapitulatif-de-la-presentation-au-cur-de-world-of-warcraft-forever",
+        "title": "Récapitulatif de la présentation « Au cœur de World of Warcraft: Forever »",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-12",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "bz-24303313-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24303313/world-of-warcraft-forever-deep-dive-panel-recap",
+        "title": "World of Warcraft: Forever Deep Dive Panel Recap",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-12",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "client-fichiers-en",
+        "language": "en",
+        "url": "https://us.cdn.blizzard.com/tpr/wow/config/5a/da/5ada954223f7c409ea172361f5c9e565",
+        "title": "WoW Forever client files, build 1.60.1.70862 — data tables and icons read from Blizzard’s official CDN",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Fichiers du jeu World of Warcraft: Forever (build 1.60.1.70862) lus sur le CDN officiel Blizzard : noms, prix, niveaux et icônes ; icônes converties en WebP sans retouche. Contenus et images du jeu © Blizzard Entertainment ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
+        "clientBuild": "1.60.1.70862",
+        "verification": "données du jeu"
+      },
+      {
+        "key": "client-quetes-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/daten/quests/0.json",
+        "title": "Quest data JSON (Forever game data 1.60.1, partly completed by player-addon contributions; 64 files consulted)",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "tiers-pnj-fiches-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/npc/",
+        "title": "WoW Forever NPC pages (unofficial fan database): vendors and their stock, trainers, observed loot, positions — 501 pages consulted",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "tiers-cartes-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/karte/",
+        "title": "WoW Forever zone maps (unofficial fan database): positions of quest givers, vendors and trainers — 45 maps consulted",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      }
+    ],
+    "status": "draft",
+    "identityConfirmed": false,
+    "updatedAt": "2026-11-17T21:05:00.000Z",
+    "version": 1,
+    "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
+    "relations": [
+      "forever-professions-materials",
+      "forever-professions-overview"
+    ],
+    "history": [
+      {
+        "at": "2026-11-17T21:00:00.000Z",
+        "actor": "GrokBot",
+        "note": "v42 (t407u) : brouillon (test, non publié).",
+        "version": 1
+      }
+    ],
+    "article": {
+      "format": 1,
+      "slug": {
+        "fr": "materiaux-tissus",
+        "en": "materials-cloth"
+      },
+      "illustration": "professions",
+      "noAmbiance": true,
+      "lead": {
+        "fr": "Tissus : les 25 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "en": "Cloth: the 25 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "src": [
+          "client-fichiers",
+          "tiers-pnj-fiches",
+          "client-quetes"
+        ]
+      },
+      "keyPoints": [
+        {
+          "fr": "25 matériaux, dont 23 avec au moins une source : 8 fabriqués par une recette des fichiers du jeu, 5 vendus par un PNJ, 7 vus en butin, 12 liés à une quête (vendeurs, butin et quêtes à confirmer).",
+          "en": "25 materials, 23 with at least one source: 8 crafted by a game-file recipe, 5 sold by an NPC, 7 seen as loot, 12 tied to a quest (vendors, loot and quests to be confirmed).",
+          "src": [
+            "client-fichiers",
+            "tiers-pnj-fiches",
+            "client-quetes"
+          ]
+        },
+        {
+          "fr": "13 matériaux sont demandés par au moins une quête (à confirmer).",
+          "en": "13 materials are asked for by at least one quest (to be confirmed).",
+          "src": [
+            "client-quetes"
+          ]
+        },
+        {
+          "fr": "2 objets sans nom lisible dans les fichiers du jeu : seul le numéro d’objet est affiché.",
+          "en": "2 items with no readable name in the game files: only the item number is shown.",
+          "src": [
+            "client-fichiers"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "lire-cette-liste",
+          "title": {
+            "fr": "Comment lire cette liste",
+            "en": "How to read this list"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Chaque fiche dit où trouver le matériau, à quoi il sert et quelles quêtes le demandent. Les noms français et anglais, la qualité, le niveau d’objet, les recettes de fabrication, les composants, les métiers qui l’utilisent, le prix de revente et l’icône viennent des fichiers du jeu (client 1.60.1.70862). Les vendeurs et leur prix, le butin observé, les quêtes et les positions (x, y en % de la carte de zone) viennent d’une base de données Forever non officielle : ils portent la mention « à confirmer ». Quand une information manque, la fiche écrit « non indiqué » : rien n’est ajouté de mémoire ni d’après une autre version du jeu.",
+              "en": "Each card says where to find the material, what it is used for and which quests ask for it. French and English names, quality, item level, crafting recipes, reagents, the professions using it, vendor sell price and icon come from the game files (client 1.60.1.70862). Vendors and their prices, observed loot, quests and positions (x, y in % of the zone map) come from an unofficial Forever database: they are marked “to be confirmed”. When information is missing, the card says “not given”: nothing is added from memory or from another version of the game.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Vendeurs : la base de données consultée liste surtout des vendeurs de la Horde (Orgrimmar, Durotar, Les Tarides, Fossoyeuse, Les Pitons-du-Tonnerre…). Les vendeurs de l’Alliance manquent presque tous : l’absence de vendeur sur une fiche ne prouve pas que personne ne le vend. Les noms allemands présents dans la source sont signalés comme tels.",
+              "en": "Vendors: the database consulted lists mostly Horde vendors (Orgrimmar, Durotar, The Barrens, Undercity, Thunder Bluff…). Alliance vendors are almost all missing: no vendor on a card does not prove nobody sells it. German names found in the source are flagged as such.",
+              "src": [
+                "tiers-pnj-fiches"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Toutes les familles de matériaux : [Matériaux : où les trouver](/fr/metiers/materiaux/).",
+              "en": "All material families: [Materials: where to find them](/en/professions/materials/).",
+              "src": [
+                "client-fichiers"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-1-15",
+          "title": {
+            "fr": "Niveau d’objet 1–15 — 4",
+            "en": "Item level 1–15 — 4"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-tissus-niveau-1-15",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-16-30",
+          "title": {
+            "fr": "Niveau d’objet 16–30 — 5",
+            "en": "Item level 16–30 — 5"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-tissus-niveau-16-30",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-31-45",
+          "title": {
+            "fr": "Niveau d’objet 31–45 — 8",
+            "en": "Item level 31–45 — 8"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-tissus-niveau-31-45",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-46-plus",
+          "title": {
+            "fr": "Niveau d’objet 46 et plus — 6",
+            "en": "Item level 46 and up — 6"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-tissus-niveau-46-plus",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sans-nom",
+          "title": {
+            "fr": "Nom non lisible dans les fichiers du jeu — 2",
+            "en": "Name unreadable in the game files — 2"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-tissus-sans-nom",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historique-des-corrections",
+          "title": {
+            "fr": "Historique des corrections",
+            "en": "Correction history"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "fr": "17 novembre 2026 (v42) : création de la fiche — matériaux de métiers avec « où le trouver » (fabrication et composants : fichiers du jeu ; vendeurs, butin et quêtes : base non officielle, à confirmer).",
+                  "en": "17 November 2026 (v42): sheet created — profession materials with “where to find it” (crafting and reagents: game files; vendors, loot and quests: unofficial database, to be confirmed).",
+                  "src": [
+                    "client-fichiers"
+                  ]
+                }
+              ],
+              "src": [
+                "client-fichiers"
+              ]
+            }
+          ]
+        }
+      ],
+      "confirmed": [
+        {
+          "fr": "Blizzard a annoncé plus de 600 nouvelles recettes, sans en publier la liste complète.",
+          "en": "Blizzard announced over 600 new recipes, without publishing a complete list.",
+          "src": [
+            "bz-24303313"
+          ]
+        }
+      ],
+      "pending": [
+        {
+          "fr": "Positions des gisements de minerai, des plantes et des créatures à dépecer : non indiqué dans les sources Forever autorisées.",
+          "en": "Locations of ore nodes, herbs and creatures to skin: not given in the allowed Forever sources."
+        },
+        {
+          "fr": "Vendeurs de l’Alliance, prix réels en jeu et taux de butin : non indiqués ; seuls des nombres d’observations de butin sont connus.",
+          "en": "Alliance vendors, real in-game prices and drop rates: not given; only loot observation counts are known."
+        },
+        {
+          "fr": "Vendeurs, butin observé, quêtes et positions : base de données Forever non officielle, à confirmer en jeu.",
+          "en": "Vendors, observed loot, quests and positions: unofficial Forever database, to be confirmed in game."
+        }
+      ]
+    }
+  },
+  {
+    "id": "forever-professions-materials-viandes",
+    "title": {
+      "fr": "Viandes et ingrédients de cuisine : où les trouver",
+      "en": "Meat and cooking ingredients: where to find them"
+    },
+    "category": "professions",
+    "subcategory": "materiaux",
+    "description": {
+      "fr": "Viandes et ingrédients de cuisine de WoW Forever : 73 matériaux de métier, où les trouver (fabrication, vendeurs, butin, quêtes), à quoi ils servent et quelles quêtes les demandent.",
+      "en": "WoW Forever meat and cooking ingredients: 73 profession materials, where to find them (crafting, vendors, loot, quests), what they are used for and which quests ask for them."
+    },
+    "sources": [
+      {
+        "key": "bz-24303313-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24303313/recapitulatif-de-la-presentation-au-cur-de-world-of-warcraft-forever",
+        "title": "Récapitulatif de la présentation « Au cœur de World of Warcraft: Forever »",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-12",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "bz-24303313-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24303313/world-of-warcraft-forever-deep-dive-panel-recap",
+        "title": "World of Warcraft: Forever Deep Dive Panel Recap",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-12",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "client-fichiers-en",
+        "language": "en",
+        "url": "https://us.cdn.blizzard.com/tpr/wow/config/5a/da/5ada954223f7c409ea172361f5c9e565",
+        "title": "WoW Forever client files, build 1.60.1.70862 — data tables and icons read from Blizzard’s official CDN",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Fichiers du jeu World of Warcraft: Forever (build 1.60.1.70862) lus sur le CDN officiel Blizzard : noms, prix, niveaux et icônes ; icônes converties en WebP sans retouche. Contenus et images du jeu © Blizzard Entertainment ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
+        "clientBuild": "1.60.1.70862",
+        "verification": "données du jeu"
+      },
+      {
+        "key": "client-quetes-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/daten/quests/0.json",
+        "title": "Quest data JSON (Forever game data 1.60.1, partly completed by player-addon contributions; 64 files consulted)",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "tiers-pnj-fiches-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/npc/",
+        "title": "WoW Forever NPC pages (unofficial fan database): vendors and their stock, trainers, observed loot, positions — 501 pages consulted",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "tiers-cartes-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/karte/",
+        "title": "WoW Forever zone maps (unofficial fan database): positions of quest givers, vendors and trainers — 45 maps consulted",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      }
+    ],
+    "status": "draft",
+    "identityConfirmed": false,
+    "updatedAt": "2026-11-17T21:05:00.000Z",
+    "version": 1,
+    "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
+    "relations": [
+      "forever-professions-materials",
+      "forever-professions-overview"
+    ],
+    "history": [
+      {
+        "at": "2026-11-17T21:00:00.000Z",
+        "actor": "GrokBot",
+        "note": "v42 (t407u) : brouillon (test, non publié).",
+        "version": 1
+      }
+    ],
+    "article": {
+      "format": 1,
+      "slug": {
+        "fr": "materiaux-viandes-ingredients",
+        "en": "materials-meat-ingredients"
+      },
+      "illustration": "professions",
+      "noAmbiance": true,
+      "lead": {
+        "fr": "Viandes et ingrédients de cuisine : les 73 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "en": "Meat and cooking ingredients: the 73 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "src": [
+          "client-fichiers",
+          "tiers-pnj-fiches",
+          "client-quetes"
+        ]
+      },
+      "keyPoints": [
+        {
+          "fr": "73 matériaux, dont 41 avec au moins une source : 0 fabriqués par une recette des fichiers du jeu, 7 vendus par un PNJ, 26 vus en butin, 20 liés à une quête (vendeurs, butin et quêtes à confirmer).",
+          "en": "73 materials, 41 with at least one source: 0 crafted by a game-file recipe, 7 sold by an NPC, 26 seen as loot, 20 tied to a quest (vendors, loot and quests to be confirmed).",
+          "src": [
+            "client-fichiers",
+            "tiers-pnj-fiches",
+            "client-quetes"
+          ]
+        },
+        {
+          "fr": "23 matériaux sont demandés par au moins une quête (à confirmer).",
+          "en": "23 materials are asked for by at least one quest (to be confirmed).",
+          "src": [
+            "client-quetes"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "lire-cette-liste",
+          "title": {
+            "fr": "Comment lire cette liste",
+            "en": "How to read this list"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Chaque fiche dit où trouver le matériau, à quoi il sert et quelles quêtes le demandent. Les noms français et anglais, la qualité, le niveau d’objet, les recettes de fabrication, les composants, les métiers qui l’utilisent, le prix de revente et l’icône viennent des fichiers du jeu (client 1.60.1.70862). Les vendeurs et leur prix, le butin observé, les quêtes et les positions (x, y en % de la carte de zone) viennent d’une base de données Forever non officielle : ils portent la mention « à confirmer ». Quand une information manque, la fiche écrit « non indiqué » : rien n’est ajouté de mémoire ni d’après une autre version du jeu.",
+              "en": "Each card says where to find the material, what it is used for and which quests ask for it. French and English names, quality, item level, crafting recipes, reagents, the professions using it, vendor sell price and icon come from the game files (client 1.60.1.70862). Vendors and their prices, observed loot, quests and positions (x, y in % of the zone map) come from an unofficial Forever database: they are marked “to be confirmed”. When information is missing, the card says “not given”: nothing is added from memory or from another version of the game.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Vendeurs : la base de données consultée liste surtout des vendeurs de la Horde (Orgrimmar, Durotar, Les Tarides, Fossoyeuse, Les Pitons-du-Tonnerre…). Les vendeurs de l’Alliance manquent presque tous : l’absence de vendeur sur une fiche ne prouve pas que personne ne le vend. Les noms allemands présents dans la source sont signalés comme tels.",
+              "en": "Vendors: the database consulted lists mostly Horde vendors (Orgrimmar, Durotar, The Barrens, Undercity, Thunder Bluff…). Alliance vendors are almost all missing: no vendor on a card does not prove nobody sells it. German names found in the source are flagged as such.",
+              "src": [
+                "tiers-pnj-fiches"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Toutes les familles de matériaux : [Matériaux : où les trouver](/fr/metiers/materiaux/).",
+              "en": "All material families: [Materials: where to find them](/en/professions/materials/).",
+              "src": [
+                "client-fichiers"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-1-15",
+          "title": {
+            "fr": "Niveau d’objet 1–15 — 32",
+            "en": "Item level 1–15 — 32"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-viandes-niveau-1-15",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-16-30",
+          "title": {
+            "fr": "Niveau d’objet 16–30 — 18",
+            "en": "Item level 16–30 — 18"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-viandes-niveau-16-30",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-31-45",
+          "title": {
+            "fr": "Niveau d’objet 31–45 — 18",
+            "en": "Item level 31–45 — 18"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-viandes-niveau-31-45",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niveau-46-plus",
+          "title": {
+            "fr": "Niveau d’objet 46 et plus — 5",
+            "en": "Item level 46 and up — 5"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-viandes-niveau-46-plus",
+              "fr": "Fabrication et composants : fichiers du jeu. Vendeurs, butin observé et quêtes : à confirmer.",
+              "en": "Crafting and reagents: game files. Vendors, observed loot and quests: to be confirmed.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historique-des-corrections",
+          "title": {
+            "fr": "Historique des corrections",
+            "en": "Correction history"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "fr": "17 novembre 2026 (v42) : création de la fiche — matériaux de métiers avec « où le trouver » (fabrication et composants : fichiers du jeu ; vendeurs, butin et quêtes : base non officielle, à confirmer).",
+                  "en": "17 November 2026 (v42): sheet created — profession materials with “where to find it” (crafting and reagents: game files; vendors, loot and quests: unofficial database, to be confirmed).",
+                  "src": [
+                    "client-fichiers"
+                  ]
+                }
+              ],
+              "src": [
+                "client-fichiers"
+              ]
+            }
+          ]
+        }
+      ],
+      "confirmed": [
+        {
+          "fr": "Blizzard a annoncé plus de 600 nouvelles recettes, sans en publier la liste complète.",
+          "en": "Blizzard announced over 600 new recipes, without publishing a complete list.",
+          "src": [
+            "bz-24303313"
+          ]
+        }
+      ],
+      "pending": [
+        {
+          "fr": "Positions des gisements de minerai, des plantes et des créatures à dépecer : non indiqué dans les sources Forever autorisées.",
+          "en": "Locations of ore nodes, herbs and creatures to skin: not given in the allowed Forever sources."
+        },
+        {
+          "fr": "Vendeurs de l’Alliance, prix réels en jeu et taux de butin : non indiqués ; seuls des nombres d’observations de butin sont connus.",
+          "en": "Alliance vendors, real in-game prices and drop rates: not given; only loot observation counts are known."
+        },
+        {
+          "fr": "Vendeurs, butin observé, quêtes et positions : base de données Forever non officielle, à confirmer en jeu.",
+          "en": "Vendors, observed loot, quests and positions: unofficial Forever database, to be confirmed in game."
+        }
+      ]
+    }
+  },
+  {
+    "id": "forever-professions-materials",
+    "title": {
+      "fr": "Matériaux de métier : où les trouver",
+      "en": "Profession materials: where to find them"
+    },
+    "category": "professions",
+    "subcategory": "materiaux",
+    "description": {
+      "fr": "Les 589 matériaux utilisés par les recettes de métier de WoW Forever, rangés en 9 familles : où les trouver, à quoi ils servent, quelles quêtes les demandent.",
+      "en": "The 589 materials used by WoW Forever profession recipes, sorted into 9 families: where to find them, what they are for, which quests ask for them."
+    },
+    "sources": [
+      {
+        "key": "bz-24303313-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24303313/recapitulatif-de-la-presentation-au-cur-de-world-of-warcraft-forever",
+        "title": "Récapitulatif de la présentation « Au cœur de World of Warcraft: Forever »",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-12",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "bz-24303313-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24303313/world-of-warcraft-forever-deep-dive-panel-recap",
+        "title": "World of Warcraft: Forever Deep Dive Panel Recap",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-12",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "client-fichiers-en",
+        "language": "en",
+        "url": "https://us.cdn.blizzard.com/tpr/wow/config/5a/da/5ada954223f7c409ea172361f5c9e565",
+        "title": "WoW Forever client files, build 1.60.1.70862 — data tables and icons read from Blizzard’s official CDN",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Fichiers du jeu World of Warcraft: Forever (build 1.60.1.70862) lus sur le CDN officiel Blizzard : noms, prix, niveaux et icônes ; icônes converties en WebP sans retouche. Contenus et images du jeu © Blizzard Entertainment ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
+        "clientBuild": "1.60.1.70862",
+        "verification": "données du jeu"
+      },
+      {
+        "key": "client-quetes-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/daten/quests/0.json",
+        "title": "Quest data JSON (Forever game data 1.60.1, partly completed by player-addon contributions; 64 files consulted)",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "tiers-pnj-fiches-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/npc/",
+        "title": "WoW Forever NPC pages (unofficial fan database): vendors and their stock, trainers, observed loot, positions — 501 pages consulted",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "tiers-cartes-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/karte/",
+        "title": "WoW Forever zone maps (unofficial fan database): positions of quest givers, vendors and trainers — 45 maps consulted",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      },
+      {
+        "key": "tiers-pnj-liste-en",
+        "language": "en",
+        "url": "https://eternadex.com/en/daten/npc-liste.json",
+        "title": "WoW Forever NPC list (unofficial fan database: names, zones, roles; partly completed by players)",
+        "accessedAt": "2026-11-17",
+        "undated": true,
+        "license": "Base de fans sans licence de réutilisation : faits courts repris avec lien, à confirmer ; site non commercial. Contenus de jeu © Blizzard Entertainment.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17"
+      }
+    ],
+    "status": "draft",
+    "identityConfirmed": false,
+    "updatedAt": "2026-11-17T21:10:00.000Z",
+    "version": 1,
+    "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
+    "relations": [
+      "forever-professions-overview",
+      "forever-professions-materials-minerais",
+      "forever-professions-materials-herbes",
+      "forever-professions-materials-cuirs",
+      "forever-professions-materials-tissus",
+      "forever-professions-materials-viandes",
+      "forever-professions-materials-elements",
+      "forever-professions-materials-pieces",
+      "forever-professions-materials-divers",
+      "forever-professions-materials-objets",
+      "forever-professions-recipes-alchemy",
+      "forever-professions-recipes-blacksmithing",
+      "forever-professions-recipes-enchanting",
+      "forever-professions-recipes-engineering",
+      "forever-professions-recipes-leatherworking",
+      "forever-professions-recipes-tailoring",
+      "forever-professions-recipes-cooking",
+      "forever-professions-recipes-first-aid",
+      "forever-professions-recipes-mining",
+      "forever-professions-recipes-herbalism",
+      "forever-professions-recipes-skinning",
+      "forever-professions-recipes-fishing"
+    ],
+    "history": [
+      {
+        "at": "2026-11-17T21:00:00.000Z",
+        "actor": "GrokBot",
+        "note": "v42 (t407u) : brouillon (test, non publié).",
+        "version": 1
+      }
+    ],
+    "article": {
+      "format": 1,
+      "slug": {
+        "fr": "materiaux",
+        "en": "materials"
+      },
+      "illustration": "professions",
+      "noAmbiance": true,
+      "lead": {
+        "fr": "Tous les matériaux demandés par les recettes de métier de Forever — 589 au total — rangés en 9 familles. Pour chacun : où le trouver (fabrication, vendeur, butin observé, quête), quels métiers l’utilisent et quelles quêtes le demandent. Les recettes et les composants viennent des fichiers du jeu (client 1.60.1.70862) ; les vendeurs, le butin et les quêtes viennent d’une base de données Forever non officielle et restent à confirmer.",
+        "en": "Every material asked for by Forever profession recipes — 589 in all — sorted into 9 families. For each one: where to find it (crafting, vendor, observed loot, quest), which professions use it and which quests ask for it. Recipes and reagents come from the game files (client 1.60.1.70862); vendors, loot and quests come from an unofficial Forever database and remain to be confirmed.",
+        "src": [
+          "client-fichiers",
+          "tiers-pnj-fiches",
+          "client-quetes"
+        ]
+      },
+      "keyPoints": [
+        {
+          "fr": "390 matériaux sur 589 ont au moins une source : 188 fabriqués (fichiers du jeu), 71 vendus, 74 vus en butin, 163 liés à une quête (à confirmer).",
+          "en": "390 of 589 materials have at least one source: 188 crafted (game files), 71 sold, 74 seen as loot, 163 tied to a quest (to be confirmed).",
+          "src": [
+            "client-fichiers",
+            "tiers-pnj-fiches",
+            "client-quetes"
+          ]
+        },
+        {
+          "fr": "Positions des gisements de minerai, des plantes et des créatures à dépecer : non indiqué (aucune source Forever autorisée).",
+          "en": "Locations of ore nodes, herbs and creatures to skin: not given (no allowed Forever source).",
+          "src": [
+            "tiers-cartes"
+          ]
+        },
+        {
+          "fr": "Chaque page de recettes liste maintenant ses matériaux et les composants de chaque recette, avec un lien vers la fiche du matériau.",
+          "en": "Each recipe page now lists its materials and the reagents of each recipe, with a link to the material card.",
+          "src": [
+            "client-fichiers"
+          ]
+        },
+        {
+          "fr": "Les PNJ de chaque zone (formateurs, vendeurs, donneurs de quêtes avec position, objets de quête) sont sur les fiches de zone, section « PNJ : où les trouver ».",
+          "en": "Each zone’s NPCs (trainers, vendors, quest givers with position, quest items) are on the zone sheets, section “NPCs: where to find them”.",
+          "src": [
+            "tiers-pnj-liste",
+            "tiers-cartes"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "familles",
+          "title": {
+            "fr": "Les 9 familles de matériaux",
+            "en": "The 9 material families"
+          },
+          "blocks": [
+            {
+              "type": "collection",
+              "ref": "mat-hub",
+              "fr": "Choisissez une famille : chaque page regroupe les fiches « où le trouver ».",
+              "en": "Pick a family: each page groups the “where to find it” cards.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "couverture",
+          "title": {
+            "fr": "Ce que l’on sait par famille",
+            "en": "What is known per family"
+          },
+          "blocks": [
+            {
+              "type": "table",
+              "caption": {
+                "fr": "Matériaux par famille et sources connues (vendeurs, butin et quêtes à confirmer)",
+                "en": "Materials per family and known sources (vendors, loot and quests to be confirmed)"
+              },
+              "head": [
+                {
+                  "fr": "Famille",
+                  "en": "Family"
+                },
+                {
+                  "fr": "Matériaux",
+                  "en": "Materials"
+                },
+                {
+                  "fr": "Au moins une source",
+                  "en": "At least one source"
+                },
+                {
+                  "fr": "Fabriqués",
+                  "en": "Crafted"
+                },
+                {
+                  "fr": "Vendus",
+                  "en": "Sold"
+                },
+                {
+                  "fr": "Butin observé",
+                  "en": "Observed loot"
+                },
+                {
+                  "fr": "Quête",
+                  "en": "Quest"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "fr": "[Minerais, barres et pierres](/fr/metiers/materiaux-minerais-barres-pierres/)",
+                    "en": "[Ore, bars and stone](/en/professions/materials-ore-bars-stone/)"
+                  },
+                  {
+                    "fr": "50",
+                    "en": "50"
+                  },
+                  {
+                    "fr": "34",
+                    "en": "34"
+                  },
+                  {
+                    "fr": "24",
+                    "en": "24"
+                  },
+                  {
+                    "fr": "3",
+                    "en": "3"
+                  },
+                  {
+                    "fr": "1",
+                    "en": "1"
+                  },
+                  {
+                    "fr": "11",
+                    "en": "11"
+                  }
+                ],
+                [
+                  {
+                    "fr": "[Herbes](/fr/metiers/materiaux-herbes/)",
+                    "en": "[Herbs](/en/professions/materials-herbs/)"
+                  },
+                  {
+                    "fr": "38",
+                    "en": "38"
+                  },
+                  {
+                    "fr": "12",
+                    "en": "12"
+                  },
+                  {
+                    "fr": "0",
+                    "en": "0"
+                  },
+                  {
+                    "fr": "1",
+                    "en": "1"
+                  },
+                  {
+                    "fr": "0",
+                    "en": "0"
+                  },
+                  {
+                    "fr": "11",
+                    "en": "11"
+                  }
+                ],
+                [
+                  {
+                    "fr": "[Cuirs, peaux et écailles](/fr/metiers/materiaux-cuirs-peaux/)",
+                    "en": "[Leather, hides and scales](/en/professions/materials-leather-hides/)"
+                  },
+                  {
+                    "fr": "64",
+                    "en": "64"
+                  },
+                  {
+                    "fr": "25",
+                    "en": "25"
+                  },
+                  {
+                    "fr": "12",
+                    "en": "12"
+                  },
+                  {
+                    "fr": "2",
+                    "en": "2"
+                  },
+                  {
+                    "fr": "13",
+                    "en": "13"
+                  },
+                  {
+                    "fr": "9",
+                    "en": "9"
+                  }
+                ],
+                [
+                  {
+                    "fr": "[Tissus](/fr/metiers/materiaux-tissus/)",
+                    "en": "[Cloth](/en/professions/materials-cloth/)"
+                  },
+                  {
+                    "fr": "25",
+                    "en": "25"
+                  },
+                  {
+                    "fr": "23",
+                    "en": "23"
+                  },
+                  {
+                    "fr": "8",
+                    "en": "8"
+                  },
+                  {
+                    "fr": "5",
+                    "en": "5"
+                  },
+                  {
+                    "fr": "7",
+                    "en": "7"
+                  },
+                  {
+                    "fr": "12",
+                    "en": "12"
+                  }
+                ],
+                [
+                  {
+                    "fr": "[Viandes et ingrédients de cuisine](/fr/metiers/materiaux-viandes-ingredients/)",
+                    "en": "[Meat and cooking ingredients](/en/professions/materials-meat-ingredients/)"
+                  },
+                  {
+                    "fr": "73",
+                    "en": "73"
+                  },
+                  {
+                    "fr": "41",
+                    "en": "41"
+                  },
+                  {
+                    "fr": "0",
+                    "en": "0"
+                  },
+                  {
+                    "fr": "7",
+                    "en": "7"
+                  },
+                  {
+                    "fr": "26",
+                    "en": "26"
+                  },
+                  {
+                    "fr": "20",
+                    "en": "20"
+                  }
+                ],
+                [
+                  {
+                    "fr": "[Éléments et matériaux d’enchantement](/fr/metiers/materiaux-elements-enchantement/)",
+                    "en": "[Elemental and enchanting materials](/en/professions/materials-elemental-enchanting/)"
+                  },
+                  {
+                    "fr": "47",
+                    "en": "47"
+                  },
+                  {
+                    "fr": "23",
+                    "en": "23"
+                  },
+                  {
+                    "fr": "13",
+                    "en": "13"
+                  },
+                  {
+                    "fr": "3",
+                    "en": "3"
+                  },
+                  {
+                    "fr": "0",
+                    "en": "0"
+                  },
+                  {
+                    "fr": "11",
+                    "en": "11"
+                  }
+                ],
+                [
+                  {
+                    "fr": "[Pièces d’ingénierie](/fr/metiers/materiaux-pieces-ingenierie/)",
+                    "en": "[Engineering parts](/en/professions/materials-engineering-parts/)"
+                  },
+                  {
+                    "fr": "46",
+                    "en": "46"
+                  },
+                  {
+                    "fr": "42",
+                    "en": "42"
+                  },
+                  {
+                    "fr": "38",
+                    "en": "38"
+                  },
+                  {
+                    "fr": "8",
+                    "en": "8"
+                  },
+                  {
+                    "fr": "1",
+                    "en": "1"
+                  },
+                  {
+                    "fr": "8",
+                    "en": "8"
+                  }
+                ],
+                [
+                  {
+                    "fr": "[Fils, fioles, teintures et autres composants](/fr/metiers/materiaux-composants-divers/)",
+                    "en": "[Thread, vials, dyes and other reagents](/en/professions/materials-other-reagents/)"
+                  },
+                  {
+                    "fr": "90",
+                    "en": "90"
+                  },
+                  {
+                    "fr": "63",
+                    "en": "63"
+                  },
+                  {
+                    "fr": "9",
+                    "en": "9"
+                  },
+                  {
+                    "fr": "26",
+                    "en": "26"
+                  },
+                  {
+                    "fr": "12",
+                    "en": "12"
+                  },
+                  {
+                    "fr": "26",
+                    "en": "26"
+                  }
+                ],
+                [
+                  {
+                    "fr": "[Objets utilisés comme composants](/fr/metiers/materiaux-objets-utilises/)",
+                    "en": "[Items used as reagents](/en/professions/materials-items-used/)"
+                  },
+                  {
+                    "fr": "156",
+                    "en": "156"
+                  },
+                  {
+                    "fr": "127",
+                    "en": "127"
+                  },
+                  {
+                    "fr": "84",
+                    "en": "84"
+                  },
+                  {
+                    "fr": "16",
+                    "en": "16"
+                  },
+                  {
+                    "fr": "14",
+                    "en": "14"
+                  },
+                  {
+                    "fr": "55",
+                    "en": "55"
+                  }
+                ],
+                [
+                  {
+                    "fr": "Total",
+                    "en": "Total"
+                  },
+                  {
+                    "fr": "589",
+                    "en": "589"
+                  },
+                  {
+                    "fr": "390",
+                    "en": "390"
+                  },
+                  {
+                    "fr": "188",
+                    "en": "188"
+                  },
+                  {
+                    "fr": "71",
+                    "en": "71"
+                  },
+                  {
+                    "fr": "74",
+                    "en": "74"
+                  },
+                  {
+                    "fr": "163",
+                    "en": "163"
+                  }
+                ]
+              ],
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "par-metier",
+          "title": {
+            "fr": "Par métier",
+            "en": "By profession"
+          },
+          "blocks": [
+            {
+              "type": "table",
+              "caption": {
+                "fr": "Recettes de chaque page et matériaux qu’elles demandent (fichiers du jeu)",
+                "en": "Recipes of each page and the materials they ask for (game files)"
+              },
+              "head": [
+                {
+                  "fr": "Métier",
+                  "en": "Profession"
+                },
+                {
+                  "fr": "Recettes avec composants",
+                  "en": "Recipes with reagents"
+                },
+                {
+                  "fr": "Matériaux différents",
+                  "en": "Distinct materials"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "fr": "[Alchimie](/fr/metiers/recettes-alchimie/)",
+                    "en": "[Alchemy](/en/professions/alchemy-recipes/)"
+                  },
+                  {
+                    "fr": "179",
+                    "en": "179"
+                  },
+                  {
+                    "fr": "84",
+                    "en": "84"
+                  }
+                ],
+                [
+                  {
+                    "fr": "[Forge](/fr/metiers/recettes-forge/)",
+                    "en": "[Blacksmithing](/en/professions/blacksmithing-recipes/)"
+                  },
+                  {
+                    "fr": "420",
+                    "en": "420"
+                  },
+                  {
+                    "fr": "118",
+                    "en": "118"
+                  }
+                ],
+                [
+                  {
+                    "fr": "[Enchantement](/fr/metiers/recettes-enchantement/)",
+                    "en": "[Enchanting](/en/professions/enchanting-recipes/)"
+                  },
+                  {
+                    "fr": "223",
+                    "en": "223"
+                  },
+                  {
+                    "fr": "103",
+                    "en": "103"
+                  }
+                ],
+                [
+                  {
+                    "fr": "[Ingénierie](/fr/metiers/recettes-ingenierie/)",
+                    "en": "[Engineering](/en/professions/engineering-recipes/)"
+                  },
+                  {
+                    "fr": "241",
+                    "en": "241"
+                  },
+                  {
+                    "fr": "166",
+                    "en": "166"
+                  }
+                ],
+                [
+                  {
+                    "fr": "[Travail du cuir](/fr/metiers/recettes-travail-du-cuir/)",
+                    "en": "[Leatherworking](/en/professions/leatherworking-recipes/)"
+                  },
+                  {
+                    "fr": "508",
+                    "en": "508"
+                  },
+                  {
+                    "fr": "158",
+                    "en": "158"
+                  }
+                ],
+                [
+                  {
+                    "fr": "[Couture](/fr/metiers/recettes-couture/)",
+                    "en": "[Tailoring](/en/professions/tailoring-recipes/)"
+                  },
+                  {
+                    "fr": "401",
+                    "en": "401"
+                  },
+                  {
+                    "fr": "113",
+                    "en": "113"
+                  }
+                ],
+                [
+                  {
+                    "fr": "[Cuisine](/fr/metiers/recettes-cuisine/)",
+                    "en": "[Cooking](/en/professions/cooking-recipes/)"
+                  },
+                  {
+                    "fr": "119",
+                    "en": "119"
+                  },
+                  {
+                    "fr": "105",
+                    "en": "105"
+                  }
+                ],
+                [
+                  {
+                    "fr": "[Secourisme](/fr/metiers/recettes-secourisme/)",
+                    "en": "[First Aid](/en/professions/first-aid-recipes/)"
+                  },
+                  {
+                    "fr": "31",
+                    "en": "31"
+                  },
+                  {
+                    "fr": "42",
+                    "en": "42"
+                  }
+                ],
+                [
+                  {
+                    "fr": "[Minage](/fr/metiers/recettes-minage/)",
+                    "en": "[Mining](/en/professions/mining-recipes/)"
+                  },
+                  {
+                    "fr": "18",
+                    "en": "18"
+                  },
+                  {
+                    "fr": "27",
+                    "en": "27"
+                  }
+                ],
+                [
+                  {
+                    "fr": "[Herboristerie](/fr/metiers/recettes-herboristerie/)",
+                    "en": "[Herbalism](/en/professions/herbalism-recipes/)"
+                  },
+                  {
+                    "fr": "3",
+                    "en": "3"
+                  },
+                  {
+                    "fr": "8",
+                    "en": "8"
+                  }
+                ],
+                [
+                  {
+                    "fr": "[Dépeçage](/fr/metiers/recettes-depecage/)",
+                    "en": "[Skinning](/en/professions/skinning-recipes/)"
+                  },
+                  {
+                    "fr": "3",
+                    "en": "3"
+                  },
+                  {
+                    "fr": "7",
+                    "en": "7"
+                  }
+                ],
+                [
+                  {
+                    "fr": "[Pêche](/fr/metiers/recettes-peche/)",
+                    "en": "[Fishing](/en/professions/fishing-recipes/)"
+                  },
+                  {
+                    "fr": "2",
+                    "en": "2"
+                  },
+                  {
+                    "fr": "5",
+                    "en": "5"
+                  }
+                ]
+              ],
+              "src": [
+                "client-fichiers"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lire-ces-fiches",
+          "title": {
+            "fr": "Comment lire ces fiches",
+            "en": "How to read these cards"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Chaque fiche dit où trouver le matériau, à quoi il sert et quelles quêtes le demandent. Les noms français et anglais, la qualité, le niveau d’objet, les recettes de fabrication, les composants, les métiers qui l’utilisent, le prix de revente et l’icône viennent des fichiers du jeu (client 1.60.1.70862). Les vendeurs et leur prix, le butin observé, les quêtes et les positions (x, y en % de la carte de zone) viennent d’une base de données Forever non officielle : ils portent la mention « à confirmer ». Quand une information manque, la fiche écrit « non indiqué » : rien n’est ajouté de mémoire ni d’après une autre version du jeu.",
+              "en": "Each card says where to find the material, what it is used for and which quests ask for it. French and English names, quality, item level, crafting recipes, reagents, the professions using it, vendor sell price and icon come from the game files (client 1.60.1.70862). Vendors and their prices, observed loot, quests and positions (x, y in % of the zone map) come from an unofficial Forever database: they are marked “to be confirmed”. When information is missing, the card says “not given”: nothing is added from memory or from another version of the game.",
+              "src": [
+                "client-fichiers",
+                "tiers-pnj-fiches",
+                "client-quetes"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Vendeurs : la base de données consultée liste surtout des vendeurs de la Horde (Orgrimmar, Durotar, Les Tarides, Fossoyeuse, Les Pitons-du-Tonnerre…). Les vendeurs de l’Alliance manquent presque tous : l’absence de vendeur sur une fiche ne prouve pas que personne ne le vend. Les noms allemands présents dans la source sont signalés comme tels.",
+              "en": "Vendors: the database consulted lists mostly Horde vendors (Orgrimmar, Durotar, The Barrens, Undercity, Thunder Bluff…). Alliance vendors are almost all missing: no vendor on a card does not prove nobody sells it. German names found in the source are flagged as such.",
+              "src": [
+                "tiers-pnj-fiches"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historique-des-corrections",
+          "title": {
+            "fr": "Historique des corrections",
+            "en": "Correction history"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "fr": "17 novembre 2026 (v42) : création de la fiche — matériaux de métiers avec « où le trouver » (fabrication et composants : fichiers du jeu ; vendeurs, butin et quêtes : base non officielle, à confirmer).",
+                  "en": "17 November 2026 (v42): sheet created — profession materials with “where to find it” (crafting and reagents: game files; vendors, loot and quests: unofficial database, to be confirmed).",
+                  "src": [
+                    "client-fichiers"
+                  ]
+                }
+              ],
+              "src": [
+                "client-fichiers"
+              ]
+            }
+          ]
+        }
+      ],
+      "confirmed": [
+        {
+          "fr": "Blizzard a annoncé plus de 600 nouvelles recettes, sans en publier la liste complète.",
+          "en": "Blizzard announced over 600 new recipes, without publishing a complete list.",
+          "src": [
+            "bz-24303313"
+          ]
+        }
+      ],
+      "pending": [
+        {
+          "fr": "Positions des gisements de minerai, des plantes et des créatures à dépecer : non indiqué dans les sources Forever autorisées.",
+          "en": "Locations of ore nodes, herbs and creatures to skin: not given in the allowed Forever sources."
+        },
+        {
+          "fr": "Vendeurs de l’Alliance, prix réels en jeu et taux de butin : non indiqués ; seuls des nombres d’observations de butin sont connus.",
+          "en": "Alliance vendors, real in-game prices and drop rates: not given; only loot observation counts are known."
+        },
+        {
+          "fr": "Vendeurs, butin observé, quêtes et positions : base de données Forever non officielle, à confirmer en jeu.",
+          "en": "Vendors, observed loot, quests and positions: unofficial Forever database, to be confirmed in game."
+        }
+      ]
+    }
+  }
+]

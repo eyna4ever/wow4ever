@@ -1,6 +1,6 @@
 # PROJECT_STATE
 
-Journal unique de progression Wowkipedia (protocole V44). Point d’entrée des sessions suivantes. Ne pas dupliquer les rapports détaillés : voir `docs/SYNC-LIVE-v43d.md`, `docs/v43d/`, `/workspace/wowkipedia-v21-elite/v43e-test/RAPPORT-v43e.txt` et `pipeline/data/lots/collections/compare-v41-v43e.json`.
+Journal unique de progression Wowkipedia (protocole V44). Point d’entrée des sessions suivantes. Ne pas dupliquer les rapports détaillés : voir `docs/SYNC-LIVE-v43d.md`, `docs/v43d/`, `/workspace/wowkipedia-v21-elite/v43e-test/RAPPORT-v43e.txt` et `pipeline/data/lots/v42/compare-v42-v43e.json`.
 
 ## Version actuelle
 
@@ -8,7 +8,7 @@ v43e en ligne sur wowkipedia.com depuis le 28/11/2026 vers 21:33 (Europe/Paris).
 
 ## Dernière étape validée
 
-Réintégration partielle des lots v40–v41 dans le pipeline (Oui t431u). v40 n’ajoute aucune fiche (correctif CSS seulement). v41 : hub Collections ajouté, 4 fiches collections révisées, instantané `pipeline/data/entries-runtime-v41.json` (212 fiches). Instantané v39 conservé. Aucune régénération du wiki, aucun déploiement, `main` et le serveur inchangés.
+Réintégration du lot v42 dans le pipeline (Oui t432u). `counts42.json` reconstruit depuis les sources déjà présentes (`gen_v41.py`, `frag42.py`, `data42.py`). Instantané `pipeline/data/entries-runtime-v42.json` : 222 fiches (10 nouvelles fiches matériaux, 94 révisions). Les 3 fiches Collections mascottes/jouets/héritage n’ont pas été réémises (libellé v42 déjà dans l’instantané v41). Aucune régénération du wiki, aucun déploiement, `main` et le serveur inchangés.
 
 ## Décisions techniques importantes
 
@@ -29,26 +29,23 @@ Réintégration partielle des lots v40–v41 dans le pipeline (Oui t431u). v40 n
 
 ## Fichiers concernés
 
-- `pipeline/data/entries-runtime-v41.json` : instantané compilé v41 (212 fiches).
-- `pipeline/data/entries-runtime-v39.json` : instantané v39 conservé (211 fiches).
-- `pipeline/data/lots/collections/` : lot v41 (hub + 4 révisions) et `compare-v41-v43e.json`.
-- `pipeline/scripts/compile-runtime-v41.py`, `pipeline/scripts/compare-runtime-v41-to-v43e.py`.
+- `pipeline/data/entries-runtime-v42.json` : instantané compilé v42 (222 fiches).
+- `pipeline/data/entries-runtime-v41.json` (212 fiches) et `entries-runtime-v39.json` (211 fiches) conservés.
+- `pipeline/data/lots/v42/` : `v42-new.entries.json`, `v42-rev.entries.json`, `counts42.json`, `compare-v42-v43e.json`.
+- `pipeline/scripts/compile-runtime-v42.py`, `pipeline/scripts/compare-runtime-v42-to-v43e.py`.
+- `pipeline/data/lots/collections/`, `pipeline/scripts/compile-runtime-v41.py`.
 - `wiki/` : site encyclopédique FR/EN (sync v43d dans le dépôt ; v43e = delta déployé).
-- `pipeline/data/lots/`, `pipeline/data/batches/` : lots structurés.
-- `outils/` : scripts de génération et d’importation (v40b à v43d sur la branche de sync).
-- `deploy/production/`, `docs/SYNC-LIVE-v43d.md`, `docs/v43d/`, `docs/v21-elite/`, `docs/sources/`.
+- `outils/`, `deploy/production/`, `docs/SYNC-LIVE-v43d.md`, `docs/v43d/`, `docs/v21-elite/`, `docs/sources/`.
 - `tests/`, `tools/`, `community/` (pages communauté non publiées).
 - Assets de release `deploy-v5-20261030` ; paquet v43e hors branche : `/workspace/wowkipedia-v21-elite/v43e-test/`.
 
 ## Tests et résultats
 
-Compilation v41 : 212 fiches, les 5 identifiants v41 sont présents. Comparaison à blanc contre le paquet local v43e (5 fiches Collections, titres OK). 10 écarts, tous imputables à des ajouts v42 encore absents du runtime : obtention des montures 28→32 (vendeurs à confirmer), mention du client au chapô des jouets, chemins d’hub héritage rendus autrement dans le HTML. v43e live : 50/50 tests OK, 477 pages (contrôles curl déjà faits, non relancés ici).
+Compilation v42 : 222 fiches ; les 10 identifiants matériaux et les 5 fiches Collections sont présents. Comparaison à blanc contre le paquet local v43e (5 Collections + 10 matériaux) : 0 écart de contenu ; les 10 écarts v42 précédemment signalés ont disparu. L’ancien extracteur signale encore 4 différences de présentation : pastille « Données du jeu » au chapô des jouets, chemins d’hub héritage présents en href HTML plutôt qu’en texte brut.
 
 ## Blocages
 
-- Le JSON compilé s’arrête à la v41 ; les lots v42–v43e (matériaux, 97 révisions, correctifs, Blackmaw, abonnement, etc.) restent hors de cette source unique.
-- `gen_entries42.py` exige `out/counts42.json`, artefact absent et non régénéré ici.
-- `v40-cross-links.json` n’est pas un lot d’entrées et n’a pas été réintégré.
+- Le JSON compilé s’arrête à la v42 ; les lots v43c–v43e (correctifs, Blackmaw, abonnement, podcast) restent hors de cette source unique, de même que `v40-cross-links.json` et d’éventuels ajustements v42b/v43b (recherche, carte).
 - 28 fiches du runtime n’ont toujours pas de corps `article` (contenu seulement dans le HTML) — écart antérieur à v40.
 - Un ancien `DISCORD_CLIENT_SECRET` reste dans l’historique de `main` (non réécrit).
 - La console VNC Hetzner brouille, perd et réordonne les touches ; les commandes longues n’y sont pas fiables.
@@ -56,4 +53,4 @@ Compilation v41 : 212 fiches, les 5 identifiants v41 sont présents. Comparaison
 
 ## Prochaine mission prioritaire
 
-Réintégrer le lot v42 (10 fiches matériaux et 97 révisions) dans le JSON compilé du pipeline, sans régénérer ni déployer le wiki.
+Réintégrer les mises à jour d’articles v43c–v43e (correctifs, Blackmaw, abonnement, podcast) dans le JSON compilé du pipeline, sans régénérer ni déployer le wiki.

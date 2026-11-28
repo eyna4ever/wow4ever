@@ -1,0 +1,341 @@
+{
+  "runtime": "/workspace/wow4ever-sync-v43d/pipeline/data/entries-runtime-v42.json",
+  "wiki": "/workspace/wowkipedia-v21-elite/v43e-test/tree/wiki",
+  "runtime_entries": 222,
+  "covers_v42_ids": true,
+  "pages": {
+    "forever-items-collections": {
+      "id": "forever-items-collections",
+      "status": "published",
+      "fr": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Collections : montures, mascottes, jouets et héritage",
+        "entry_lead": "Tout ce qui se collectionne dans WoW Forever, au même endroit : 127 montures, 99 mascottes, 12 jouets et les récompenses d’héritage. Chaque élément a sa fiche avec l’image du jeu, son nom officiel en français et en anglais, et son moyen d’obtention quand il est connu.",
+        "html_lead": "Tout ce qui se collectionne dans WoW Forever, au même endroit : 127 montures, 99 mascottes, 12 jouets et les récompenses d’héritage. Chaque élément a sa fiche avec l’image du jeu, son nom officiel en français et en anglais, et son moyen d’obtention quand il est connu.",
+        "phrases": 61,
+        "missing_in_html": []
+      },
+      "en": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Collections: mounts, pets, toys and Legacy",
+        "entry_lead": "Everything collectible in WoW Forever in one place: 127 mounts, 99 pets, 12 toys and the Legacy rewards. Each entry has its card with the game image, its official French and English name, and how to get it when known.",
+        "html_lead": "Everything collectible in WoW Forever in one place: 127 mounts, 99 pets, 12 toys and the Legacy rewards. Each entry has its card with the game image, its official French and English name, and how to get it when known.",
+        "phrases": 61,
+        "missing_in_html": []
+      }
+    },
+    "forever-items-mounts": {
+      "id": "forever-items-mounts",
+      "status": "published",
+      "fr": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Montures",
+        "entry_lead": "127 montures de WoW Forever, chacune avec son icône du jeu : nom officiel français et anglais, faction, niveau, prix inscrit dans les fichiers du jeu et effet. L’obtention est indiquée pour 32 d’entre elles (héritage, pack boutique, sort de classe, quête d’échange, vendeur à confirmer) ; pour les autres, les fichiers du jeu ne la donnent pas.",
+        "html_lead": "127 montures de WoW Forever, chacune avec son icône du jeu : nom officiel français et anglais, faction, niveau, prix inscrit dans les fichiers du jeu et effet. L’obtention est indiquée pour 32 d’entre elles (héritage, pack boutique, sort de classe, quête d’échange, vendeur à confirmer) ; pour les autres, les fichiers du jeu ne la donnent pas.",
+        "phrases": 74,
+        "missing_in_html": []
+      },
+      "en": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Mounts",
+        "entry_lead": "127 WoW Forever mounts, each with its game icon: official French and English name, faction, level, price recorded in the game files and effect. Acquisition is given for 32 of them (Legacy, shop pack, class spell, exchange quest, vendor to be confirmed); for the others, the game files do not give it.",
+        "html_lead": "127 WoW Forever mounts, each with its game icon: official French and English name, faction, level, price recorded in the game files and effect. Acquisition is given for 32 of them (Legacy, shop pack, class spell, exchange quest, vendor to be confirmed); for the others, the game files do not give it.",
+        "phrases": 74,
+        "missing_in_html": []
+      }
+    },
+    "forever-items-pets": {
+      "id": "forever-items-pets",
+      "status": "published",
+      "fr": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Mascottes",
+        "entry_lead": "99 mascottes de WoW Forever avec l’icône du jeu, le nom officiel français et anglais, le prix inscrit dans les fichiers du jeu et l’obtention quand elle est connue (22). Deux obtentions sont officielles : Ourson spectral (héritage) et Azurbie (abonnement).",
+        "html_lead": "99 mascottes de WoW Forever avec l’icône du jeu, le nom officiel français et anglais, le prix inscrit dans les fichiers du jeu et l’obtention quand elle est connue (22). Deux obtentions sont officielles : Ourson spectral (héritage) et Azurbie (abonnement).",
+        "phrases": 43,
+        "missing_in_html": []
+      },
+      "en": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Companion pets",
+        "entry_lead": "99 WoW Forever companion pets with the game icon, official French and English name, price recorded in the game files and acquisition when known (22). Two acquisitions are official: Spectral Bear Cub (Legacy) and Azurky (subscription).",
+        "html_lead": "99 WoW Forever companion pets with the game icon, official French and English name, price recorded in the game files and acquisition when known (22). Two acquisitions are official: Spectral Bear Cub (Legacy) and Azurky (subscription).",
+        "phrases": 43,
+        "missing_in_html": []
+      }
+    },
+    "forever-items-toys": {
+      "id": "forever-items-toys",
+      "status": "published",
+      "fr": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Jouets",
+        "entry_lead": "12 jouets de WoW Forever (table des jouets des fichiers du jeu) avec l’icône du jeu, le nom officiel français et anglais et l’obtention quand elle est connue (8).",
+        "html_lead": "12 jouets de WoW Forever (table des jouets des fichiers du jeu) avec l’icône du jeu, le nom officiel français et anglais et l’obtention quand elle est connue (8).",
+        "phrases": 39,
+        "missing_in_html": []
+      },
+      "en": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Toys",
+        "entry_lead": "12 WoW Forever toys (toy table of the game files) with the game icon, official French and English name and acquisition when known (8).",
+        "html_lead": "12 WoW Forever toys (toy table of the game files) with the game icon, official French and English name and acquisition when known (8).",
+        "phrases": 39,
+        "missing_in_html": []
+      }
+    },
+    "forever-legacy-rewards": {
+      "id": "forever-legacy-rewards",
+      "status": "published",
+      "fr": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Récompenses d’héritage : les 4 récompenses du lancement",
+        "entry_lead": "En plus des avantages par personnage, les points d’héritage s’accumulent sur tout le compte et débloquent des jouets et des objets ornementaux. Quatre récompenses sont annoncées au lancement.",
+        "html_lead": "En plus des avantages par personnage, les points d’héritage s’accumulent sur tout le compte et débloquent des jouets et des objets ornementaux. Quatre récompenses sont annoncées au lancement.",
+        "phrases": 40,
+        "missing_in_html": []
+      },
+      "en": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Legacy Rewards: the 4 launch rewards",
+        "entry_lead": "Besides per-character perks, Legacy Points accumulate across the account and unlock toys and cosmetic items. Four rewards are announced at launch.",
+        "html_lead": "Besides per-character perks, Legacy Points accumulate across the account and unlock toys and cosmetic items. Four rewards are announced at launch.",
+        "phrases": 40,
+        "missing_in_html": []
+      }
+    },
+    "forever-professions-materials": {
+      "id": "forever-professions-materials",
+      "status": "published",
+      "fr": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Matériaux de métier : où les trouver",
+        "entry_lead": "Tous les matériaux demandés par les recettes de métier de Forever — 589 au total — rangés en 9 familles. Pour chacun : où le trouver (fabrication, vendeur, butin observé, quête), quels métiers l’utilisent et quelles quêtes le demandent. Les recettes et les composants viennent des fichiers du jeu (client 1.60.1.70862) ; les vendeurs, le butin et les quêtes viennent d’une base de données Forever non officielle et restent à confirmer.",
+        "html_lead": "Tous les matériaux demandés par les recettes de métier de Forever — 589 au total — rangés en 9 familles. Pour chacun : où le trouver (fabrication, vendeur, butin observé, quête), quels métiers l’utilisent et quelles quêtes le demandent. Les recettes et les composants viennent des fichiers du jeu (client 1.60.1.70862) ; les vendeurs, le butin et les quêtes viennent d’une base de données Forever non officielle et restent à confirmer.",
+        "phrases": 136,
+        "missing_in_html": []
+      },
+      "en": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Profession materials: where to find them",
+        "entry_lead": "Every material asked for by Forever profession recipes — 589 in all — sorted into 9 families. For each one: where to find it (crafting, vendor, observed loot, quest), which professions use it and which quests ask for it. Recipes and reagents come from the game files (client 1.60.1.70862); vendors, loot and quests come from an unofficial Forever database and remain to be confirmed.",
+        "html_lead": "Every material asked for by Forever profession recipes — 589 in all — sorted into 9 families. For each one: where to find it (crafting, vendor, observed loot, quest), which professions use it and which quests ask for it. Recipes and reagents come from the game files (client 1.60.1.70862); vendors, loot and quests come from an unofficial Forever database and remain to be confirmed.",
+        "phrases": 136,
+        "missing_in_html": []
+      }
+    },
+    "forever-professions-materials-cuirs": {
+      "id": "forever-professions-materials-cuirs",
+      "status": "published",
+      "fr": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Cuirs, peaux et écailles : où les trouver",
+        "entry_lead": "Cuirs, peaux et écailles : les 64 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "html_lead": "Cuirs, peaux et écailles : les 64 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "phrases": 25,
+        "missing_in_html": []
+      },
+      "en": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Leather, hides and scales: where to find them",
+        "entry_lead": "Leather, hides and scales: the 64 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "html_lead": "Leather, hides and scales: the 64 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "phrases": 25,
+        "missing_in_html": []
+      }
+    },
+    "forever-professions-materials-divers": {
+      "id": "forever-professions-materials-divers",
+      "status": "published",
+      "fr": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Fils, fioles, teintures et autres composants : où les trouver",
+        "entry_lead": "Fils, fioles, teintures et autres composants : les 90 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "html_lead": "Fils, fioles, teintures et autres composants : les 90 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "phrases": 24,
+        "missing_in_html": []
+      },
+      "en": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Thread, vials, dyes and other reagents: where to find them",
+        "entry_lead": "Thread, vials, dyes and other reagents: the 90 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "html_lead": "Thread, vials, dyes and other reagents: the 90 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "phrases": 24,
+        "missing_in_html": []
+      }
+    },
+    "forever-professions-materials-elements": {
+      "id": "forever-professions-materials-elements",
+      "status": "published",
+      "fr": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Éléments et matériaux d’enchantement : où les trouver",
+        "entry_lead": "Éléments et matériaux d’enchantement : les 47 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "html_lead": "Éléments et matériaux d’enchantement : les 47 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "phrases": 21,
+        "missing_in_html": []
+      },
+      "en": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Elemental and enchanting materials: where to find them",
+        "entry_lead": "Elemental and enchanting materials: the 47 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "html_lead": "Elemental and enchanting materials: the 47 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "phrases": 21,
+        "missing_in_html": []
+      }
+    },
+    "forever-professions-materials-herbes": {
+      "id": "forever-professions-materials-herbes",
+      "status": "published",
+      "fr": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Herbes : où les trouver",
+        "entry_lead": "Herbes : les 38 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "html_lead": "Herbes : les 38 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "phrases": 22,
+        "missing_in_html": []
+      },
+      "en": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Herbs: where to find them",
+        "entry_lead": "Herbs: the 38 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "html_lead": "Herbs: the 38 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "phrases": 22,
+        "missing_in_html": []
+      }
+    },
+    "forever-professions-materials-minerais": {
+      "id": "forever-professions-materials-minerais",
+      "status": "published",
+      "fr": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Minerais, barres et pierres : où les trouver",
+        "entry_lead": "Minerais, barres et pierres : les 50 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "html_lead": "Minerais, barres et pierres : les 50 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "phrases": 27,
+        "missing_in_html": []
+      },
+      "en": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Ore, bars and stone: where to find them",
+        "entry_lead": "Ore, bars and stone: the 50 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "html_lead": "Ore, bars and stone: the 50 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "phrases": 27,
+        "missing_in_html": []
+      }
+    },
+    "forever-professions-materials-objets": {
+      "id": "forever-professions-materials-objets",
+      "status": "published",
+      "fr": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Objets utilisés comme composants : où les trouver",
+        "entry_lead": "Objets utilisés comme composants : les 156 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "html_lead": "Objets utilisés comme composants : les 156 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "phrases": 28,
+        "missing_in_html": []
+      },
+      "en": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Items used as reagents: where to find them",
+        "entry_lead": "Items used as reagents: the 156 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "html_lead": "Items used as reagents: the 156 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "phrases": 28,
+        "missing_in_html": []
+      }
+    },
+    "forever-professions-materials-pieces": {
+      "id": "forever-professions-materials-pieces",
+      "status": "published",
+      "fr": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Pièces d’ingénierie : où les trouver",
+        "entry_lead": "Pièces d’ingénierie : les 46 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "html_lead": "Pièces d’ingénierie : les 46 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "phrases": 24,
+        "missing_in_html": []
+      },
+      "en": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Engineering parts: where to find them",
+        "entry_lead": "Engineering parts: the 46 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "html_lead": "Engineering parts: the 46 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "phrases": 24,
+        "missing_in_html": []
+      }
+    },
+    "forever-professions-materials-tissus": {
+      "id": "forever-professions-materials-tissus",
+      "status": "published",
+      "fr": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Tissus : où les trouver",
+        "entry_lead": "Tissus : les 25 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "html_lead": "Tissus : les 25 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "phrases": 24,
+        "missing_in_html": []
+      },
+      "en": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Cloth: where to find them",
+        "entry_lead": "Cloth: the 25 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "html_lead": "Cloth: the 25 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "phrases": 24,
+        "missing_in_html": []
+      }
+    },
+    "forever-professions-materials-viandes": {
+      "id": "forever-professions-materials-viandes",
+      "status": "published",
+      "fr": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Viandes et ingrédients de cuisine : où les trouver",
+        "entry_lead": "Viandes et ingrédients de cuisine : les 73 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "html_lead": "Viandes et ingrédients de cuisine : les 73 matériaux de cette famille utilisés par les recettes de métier de Forever, avec pour chacun où le trouver, à quoi il sert et quelles quêtes le demandent. Noms, recettes, composants et icônes : fichiers du jeu (client 1.60.1.70862). Vendeurs, butin observé et quêtes : base de données Forever non officielle, à confirmer.",
+        "phrases": 21,
+        "missing_in_html": []
+      },
+      "en": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Meat and cooking ingredients: where to find them",
+        "entry_lead": "Meat and cooking ingredients: the 73 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "html_lead": "Meat and cooking ingredients: the 73 materials of this family used by Forever profession recipes, each with where to find it, what it is used for and which quests ask for it. Names, recipes, reagents and icons: game files (client 1.60.1.70862). Vendors, observed loot and quests: unofficial Forever database, to be confirmed.",
+        "phrases": 21,
+        "missing_in_html": []
+      }
+    }
+  },
+  "gaps": [],
+  "previous_v42_gaps_remaining": [],
+  "previous_v42_gaps_cleared": 10
+}
