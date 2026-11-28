@@ -1,0 +1,1675 @@
+{
+  "v": 1,
+  "note": "V45 MM2 (t437u). Curated search aliases, not game lore. Each group lists equivalent folded terms: the FR and EN titles of a published search-index entry (and slash-separated name forms already in that title), type/category labels from search-detail/search-index, and a short list of common abbreviations (HV, SW, BFD, AV, WC, SM, ZF, SFK, RFC, IF, Org, UC, TB, PNJ, NPC, JCJ, PvP) that only point at those existing names. No invented entity names.",
+  "groups": [
+    {
+      "from": "forever-class-hunter",
+      "terms": [
+        "chasseur chasseresse",
+        "chasseur",
+        "chasseresse",
+        "hunter"
+      ]
+    },
+    {
+      "from": "forever-class-druid",
+      "terms": [
+        "druide druidesse",
+        "druide",
+        "druidesse",
+        "druid"
+      ]
+    },
+    {
+      "from": "forever-class-priest",
+      "terms": [
+        "pretre pretresse",
+        "pretre",
+        "pretresse",
+        "priest"
+      ]
+    },
+    {
+      "from": "forever-class-warrior",
+      "terms": [
+        "guerrier guerriere",
+        "guerrier",
+        "guerriere",
+        "warrior"
+      ]
+    },
+    {
+      "from": "forever-class-shaman",
+      "terms": [
+        "chaman",
+        "shaman"
+      ]
+    },
+    {
+      "from": "forever-class-rogue",
+      "terms": [
+        "voleur voleuse",
+        "voleur",
+        "voleuse",
+        "rogue"
+      ]
+    },
+    {
+      "from": "forever-class-warlock",
+      "terms": [
+        "demoniste",
+        "warlock"
+      ]
+    },
+    {
+      "from": "forever-race-skyborne",
+      "terms": [
+        "eolides",
+        "skyborne"
+      ]
+    },
+    {
+      "from": "forever-zone-zephras-isle",
+      "terms": [
+        "ile de zephras",
+        "zephras isle"
+      ]
+    },
+    {
+      "from": "forever-zone-riverglades",
+      "terms": [
+        "rives claires",
+        "riverglades"
+      ]
+    },
+    {
+      "from": "forever-zone-mount-hyjal",
+      "terms": [
+        "mont hyjal",
+        "mount hyjal"
+      ]
+    },
+    {
+      "from": "forever-raid-barrow-deeps",
+      "terms": [
+        "profondeurs des saisons",
+        "barrow deeps"
+      ]
+    },
+    {
+      "from": "forever-raid-hyjal-summit",
+      "terms": [
+        "sommet d hyjal",
+        "hyjal summit"
+      ]
+    },
+    {
+      "from": "forever-dungeon-hall-of-thanes",
+      "terms": [
+        "salle des thanes",
+        "hall of thanes"
+      ]
+    },
+    {
+      "from": "forever-item-ladimore-heirloom-ring",
+      "terms": [
+        "anneau d heritage de ladimore",
+        "ladimore heirloom ring"
+      ]
+    },
+    {
+      "from": "forever-item-worgenbane-talisman",
+      "terms": [
+        "talisman de fleau des worgens",
+        "worgenbane talisman"
+      ]
+    },
+    {
+      "from": "forever-creature-family-fox",
+      "terms": [
+        "renards",
+        "foxes"
+      ]
+    },
+    {
+      "from": "forever-professions-camping",
+      "terms": [
+        "artisanat du campement",
+        "campsite crafting"
+      ]
+    },
+    {
+      "from": "forever-professions-blueprints",
+      "terms": [
+        "recettes et plans avances",
+        "recipes and advanced blueprints"
+      ]
+    },
+    {
+      "from": "forever-pvp-honor",
+      "terms": [
+        "honneur",
+        "honor"
+      ]
+    },
+    {
+      "from": "forever-pvp-rank-points",
+      "terms": [
+        "points de rang",
+        "rank points"
+      ]
+    },
+    {
+      "from": "forever-pvp-darkspear-islands",
+      "terms": [
+        "iles des sombrelances",
+        "darkspear islands"
+      ]
+    },
+    {
+      "from": "forever-progression-legacy",
+      "terms": [
+        "progression par l heritage",
+        "legacy progression"
+      ]
+    },
+    {
+      "from": "forever-quests-new-adventures",
+      "terms": [
+        "nouvelles aventures de niveau 1 a 60",
+        "new level 1 60 adventures"
+      ]
+    },
+    {
+      "from": "forever-questline-lord-valthalak",
+      "terms": [
+        "suite de quetes du seigneur valthalak",
+        "lord valthalak questline"
+      ]
+    },
+    {
+      "from": "forever-guide-choose-ruleset",
+      "terms": [
+        "choisir ou jouer avec ses proches",
+        "choose where to play with friends"
+      ]
+    },
+    {
+      "from": "forever-guide-track-pvp",
+      "terms": [
+        "consulter sa progression jcj",
+        "check pvp progress"
+      ]
+    },
+    {
+      "from": "forever-news-launch",
+      "terms": [
+        "lancement mondial annonce",
+        "announced worldwide launch"
+      ]
+    },
+    {
+      "from": "forever-news-access",
+      "terms": [
+        "abonnement et acces au jeu",
+        "subscription and game access"
+      ]
+    },
+    {
+      "from": "forever-glossary-realmless",
+      "terms": [
+        "sans royaumes et ensembles de regles",
+        "realmless play and rulesets"
+      ]
+    },
+    {
+      "from": "forever-glossary-legacy-points",
+      "terms": [
+        "points d heritage",
+        "legacy points"
+      ]
+    },
+    {
+      "from": "article-forever-classes",
+      "terms": [
+        "les neuf classes de world of warcraft forever",
+        "the nine classes of world of warcraft forever"
+      ]
+    },
+    {
+      "from": "article-forever-creatures",
+      "terms": [
+        "creatures documentees onyxia et la famille des renards",
+        "documented creatures onyxia and the fox family"
+      ]
+    },
+    {
+      "from": "article-forever-legacy",
+      "terms": [
+        "points d heritage et jeu sans royaumes lexique forever",
+        "legacy points and realmless play forever glossary"
+      ]
+    },
+    {
+      "from": "article-forever-rulesets",
+      "terms": [
+        "choisir son ensemble de regles normal jcj jeu de role jdr jcj et extreme",
+        "choosing a ruleset normal pvp roleplaying roleplay pvp and hardcore"
+      ]
+    },
+    {
+      "from": "article-forever-prepare-launch",
+      "terms": [
+        "preparer le lancement noms en deux parties et reservation anticipee",
+        "getting ready for launch two part names and early name reservation"
+      ]
+    },
+    {
+      "from": "article-forever-raids",
+      "terms": [
+        "raids et donjons de world of warcraft forever",
+        "raids and dungeons in world of warcraft forever"
+      ]
+    },
+    {
+      "from": "article-forever-items",
+      "terms": [
+        "objets documentes anneau de ladimore talisman anti worgens et recompenses d abonnement",
+        "documented items ladimore ring worgenbane talisman and subscription rewards"
+      ]
+    },
+    {
+      "from": "article-forever-calendar",
+      "terms": [
+        "calendrier de world of warcraft forever de la beta aux premiers raids",
+        "world of warcraft forever schedule from beta to the first raids"
+      ]
+    },
+    {
+      "from": "article-forever-beta-recap",
+      "terms": [
+        "la beta de world of warcraft forever 17 septembre 23 octobre 2026",
+        "the world of warcraft forever beta september 17 october 23 2026"
+      ]
+    },
+    {
+      "from": "article-forever-poster",
+      "terms": [
+        "seance de dedicaces forever a l irvine improv 2 novembre 2026",
+        "forever poster signing at the irvine improv november 2 2026"
+      ]
+    },
+    {
+      "from": "article-forever-campfire",
+      "terms": [
+        "campement et artisanat le feu de cuisine devient un lieu partage",
+        "camping and crafting the cooking fire becomes a shared campsite"
+      ]
+    },
+    {
+      "from": "article-forever-pvp",
+      "terms": [
+        "jcj dans world of warcraft forever honneur rangs et iles des sombrelances",
+        "pvp in world of warcraft forever honor ranks and darkspear islands"
+      ]
+    },
+    {
+      "from": "article-forever-quests",
+      "terms": [
+        "quetes et progression plus de mille nouvelles aventures heritage et valthalak",
+        "quests and progression a thousand+ new adventures legacy and valthalak"
+      ]
+    },
+    {
+      "from": "article-forever-skyborne",
+      "terms": [
+        "les eolides race jouable de l ile de zephras",
+        "the skyborne playable race of zephras isle"
+      ]
+    },
+    {
+      "from": "article-forever-zones",
+      "terms": [
+        "zones nouvelles et reinventees zephras rives claires hyjal et shen dralas",
+        "new and reimagined zones zephras riverglades hyjal and shen dralas"
+      ]
+    },
+    {
+      "from": "forever-news-golive-nov4",
+      "terms": [
+        "world of warcraft forever ouvre ses portes dans la nuit du 4 au 5 novembre",
+        "world of warcraft forever opens on november 4 at 3 p m pst"
+      ]
+    },
+    {
+      "from": "forever-news-return-guide",
+      "terms": [
+        "guide du retour sur azeroth",
+        "returning players guide"
+      ]
+    },
+    {
+      "from": "forever-news-starter-guide",
+      "terms": [
+        "guide de demarrage pour les nouveaux joueurs",
+        "new player s starter guide"
+      ]
+    },
+    {
+      "from": "forever-news-story-unbowed",
+      "terms": [
+        "les nouvelles officielles de wow forever",
+        "official wow forever short stories"
+      ]
+    },
+    {
+      "from": "forever-news-portal-room",
+      "terms": [
+        "le discord officiel wow portal room accueille les joueurs forever",
+        "official wow portal room discord welcomes forever players"
+      ]
+    },
+    {
+      "from": "forever-race-human",
+      "terms": [
+        "humain humaine",
+        "humain",
+        "humaine",
+        "human"
+      ]
+    },
+    {
+      "from": "forever-race-dwarf",
+      "terms": [
+        "nain naine",
+        "nain",
+        "naine",
+        "dwarf"
+      ]
+    },
+    {
+      "from": "forever-race-night-elf",
+      "terms": [
+        "elfe de la nuit",
+        "night elf"
+      ]
+    },
+    {
+      "from": "forever-race-orc",
+      "terms": [
+        "orc orque",
+        "orc",
+        "orque"
+      ]
+    },
+    {
+      "from": "forever-race-tauren",
+      "terms": [
+        "tauren taurene",
+        "tauren",
+        "taurene"
+      ]
+    },
+    {
+      "from": "forever-race-troll",
+      "terms": [
+        "troll trollesse",
+        "troll",
+        "trollesse"
+      ]
+    },
+    {
+      "from": "forever-race-undead",
+      "terms": [
+        "mort vivant morte vivante",
+        "mort vivant",
+        "morte vivante",
+        "undead"
+      ]
+    },
+    {
+      "from": "forever-dungeon-ruins-of-lordaeron",
+      "terms": [
+        "ruines de lordaeron",
+        "ruins of lordaeron"
+      ]
+    },
+    {
+      "from": "forever-dungeon-excavation-site",
+      "terms": [
+        "excavations",
+        "excavation site"
+      ]
+    },
+    {
+      "from": "forever-dungeon-city-of-dalaran",
+      "terms": [
+        "cite de dalaran",
+        "city of dalaran"
+      ]
+    },
+    {
+      "from": "forever-dungeon-drowned-city",
+      "terms": [
+        "la cite submergee",
+        "the drowned city"
+      ]
+    },
+    {
+      "from": "forever-dungeon-kroldok-stronghold",
+      "terms": [
+        "bastion krol dok",
+        "krol dok stronghold"
+      ]
+    },
+    {
+      "from": "forever-dungeon-alcaz-prison",
+      "terms": [
+        "prison d alcaz",
+        "alcaz prison"
+      ]
+    },
+    {
+      "from": "forever-dungeon-blackmaw-hold",
+      "terms": [
+        "repaire des noiregueules",
+        "blackmaw hold"
+      ]
+    },
+    {
+      "from": "forever-dungeon-shapers-terrace",
+      "terms": [
+        "la terrasse du faconneur",
+        "shaper s terrace"
+      ]
+    },
+    {
+      "from": "forever-raid-onyxias-lair",
+      "terms": [
+        "repaire d onyxia",
+        "onyxia s lair"
+      ]
+    },
+    {
+      "from": "forever-questline-dalaran-attunement",
+      "terms": [
+        "harmonisation de la cite de dalaran",
+        "city of dalaran attunement"
+      ]
+    },
+    {
+      "from": "forever-questline-onyxia-attunement",
+      "terms": [
+        "harmonisation du repaire d onyxia amulette drakefeu",
+        "onyxia s lair attunement drakefire amulet"
+      ]
+    },
+    {
+      "from": "forever-pvp-gear-rank-rewards",
+      "terms": [
+        "equipement jcj et recompenses de rang",
+        "pvp gear and rank rewards"
+      ]
+    },
+    {
+      "from": "forever-pvp-seasons",
+      "terms": [
+        "saisons jcj et taches hebdomadaires",
+        "pvp seasons and weekly tasks"
+      ]
+    },
+    {
+      "from": "forever-guide-experience-preset",
+      "terms": [
+        "choisir son prereglage classique ou ameliore",
+        "choosing a preset classic or enhanced"
+      ]
+    },
+    {
+      "from": "forever-guide-install-account",
+      "terms": [
+        "installer le jeu et recuperer son compte",
+        "installing the game and recovering your account"
+      ]
+    },
+    {
+      "from": "forever-news-racials-final-pass",
+      "terms": [
+        "traits raciaux derniere passe avant le lancement 26 27 octobre",
+        "racial traits final pass before launch october 26 27"
+      ]
+    },
+    {
+      "from": "forever-news-podcast-series",
+      "terms": [
+        "le podcast officiel wow forever",
+        "the official wow forever podcast"
+      ]
+    },
+    {
+      "from": "article-forever-races-classes",
+      "terms": [
+        "races et classes toutes les combinaisons de world of warcraft forever",
+        "races and classes every combination in world of warcraft forever"
+      ]
+    },
+    {
+      "from": "guide-debutant-avant-de-jouer",
+      "terms": [
+        "guide debutant 1 6 avant de jouer compte abonnement installation",
+        "guide debutant 1",
+        "6 avant de jouer compte abonnement installation",
+        "beginner guide 1 6 before you play account subscription installation",
+        "beginner guide 1",
+        "6 before you play account subscription installation"
+      ]
+    },
+    {
+      "from": "guide-debutant-premiere-connexion",
+      "terms": [
+        "guide debutant 2 6 premiere connexion prereglage d experience et ensemble de regles",
+        "guide debutant 2",
+        "6 premiere connexion prereglage d experience et ensemble de regles",
+        "beginner guide 2 6 first login experience preset and ruleset",
+        "beginner guide 2",
+        "6 first login experience preset and ruleset"
+      ]
+    },
+    {
+      "from": "guide-debutant-premier-personnage",
+      "terms": [
+        "guide debutant 3 6 creer son premier personnage faction race classe nom",
+        "guide debutant 3",
+        "6 creer son premier personnage faction race classe nom",
+        "beginner guide 3 6 create your first character faction race class name",
+        "beginner guide 3",
+        "6 create your first character faction race class name"
+      ]
+    },
+    {
+      "from": "guide-debutant-histoire-alliance",
+      "terms": [
+        "guide debutant annexe histoire des races l alliance",
+        "beginner guide appendix race history the alliance"
+      ]
+    },
+    {
+      "from": "guide-debutant-histoire-horde",
+      "terms": [
+        "guide debutant annexe histoire des races la horde",
+        "beginner guide appendix race history the horde"
+      ]
+    },
+    {
+      "from": "guide-debutant-histoire-eolides",
+      "terms": [
+        "guide debutant annexe histoire des races les eolides",
+        "beginner guide appendix race history the skyborne"
+      ]
+    },
+    {
+      "from": "guide-debutant-premiers-pas",
+      "terms": [
+        "guide debutant 4 6 premiers pas quetes et combat",
+        "guide debutant 4",
+        "6 premiers pas quetes et combat",
+        "beginner guide 4 6 first steps quests and combat",
+        "beginner guide 4",
+        "6 first steps quests and combat"
+      ]
+    },
+    {
+      "from": "guide-debutant-equipement-metiers",
+      "terms": [
+        "guide debutant 5 6 equipement sacs et metiers",
+        "guide debutant 5",
+        "6 equipement sacs et metiers",
+        "beginner guide 5 6 gear bags and professions",
+        "beginner guide 5",
+        "6 gear bags and professions"
+      ]
+    },
+    {
+      "from": "guide-debutant-jouer-a-plusieurs",
+      "terms": [
+        "guide debutant 6 6 jouer a plusieurs groupes donjons campements discord",
+        "guide debutant 6",
+        "6 jouer a plusieurs groupes donjons campements discord",
+        "beginner guide 6 6 playing together groups dungeons campsites discord",
+        "beginner guide 6",
+        "6 playing together groups dungeons campsites discord"
+      ]
+    },
+    {
+      "from": "article-forever-launch-notes",
+      "terms": [
+        "notes de lancement blizzard releve les degats de toutes les classes",
+        "launch notes blizzard raises damage for every class"
+      ]
+    },
+    {
+      "from": "guide-forever-gamepad-support",
+      "terms": [
+        "prise en charge de la manette",
+        "gamepad support"
+      ]
+    },
+    {
+      "from": "article-forever-familiar",
+      "terms": [
+        "entre tradition et modernite ce que blizzard dit aux joueurs du jeu moderne",
+        "what s new and what feels familiar what blizzard tells modern wow players"
+      ]
+    },
+    {
+      "from": "forever-news-violet-dust-drops",
+      "terms": [
+        "drops twitch la bourse de poussiere pourpre prolonge les bonus du campement jusqu au 13 novembre",
+        "twitch drops the pouch of violet dust extends campfire benefits until november 12"
+      ]
+    },
+    {
+      "from": "forever-news-forging-forever-taldramir",
+      "terms": [
+        "forging forever blizzard presente taldramir le bois des murmures premiere legendaire de forever",
+        "forging forever blizzard presents taldramir the whispering wood forever s first legendary"
+      ]
+    },
+    {
+      "from": "forever-news-class-tuning-nov10",
+      "terms": [
+        "equilibrage des classes du 10 novembre chaman amelioration demoniste affliction et familiers",
+        "november 10 class tuning enhancement shaman affliction warlock and pets"
+      ]
+    },
+    {
+      "from": "forever-news-hotfixes-nov5-6",
+      "terms": [
+        "correctifs forever du 5 au 25 novembre xp en donjon classes objets et quetes",
+        "forever hotfixes november 5 25 dungeon xp classes items and quests"
+      ]
+    },
+    {
+      "from": "forever-legacy-challenges",
+      "terms": [
+        "defis d heritage les 65 defis et leurs 6 categories",
+        "legacy challenges the 65 challenges and their 6 categories"
+      ]
+    },
+    {
+      "from": "forever-legacy-perks",
+      "terms": [
+        "avantages d heritage les 3 arbres et leurs 21 avantages",
+        "legacy perks the 3 trees and their 21 perks"
+      ]
+    },
+    {
+      "from": "forever-legacy-rewards",
+      "terms": [
+        "recompenses d heritage les 4 recompenses du lancement",
+        "legacy rewards the 4 launch rewards"
+      ]
+    },
+    {
+      "from": "forever-camp-features",
+      "terms": [
+        "campements fonctionnalites par metier effets et restrictions",
+        "camping features by profession effects and restrictions"
+      ]
+    },
+    {
+      "from": "forever-professions-overview",
+      "terms": [
+        "metiers principaux secondaires rangs et maitres de metier",
+        "professions primary secondary ranks and trainers"
+      ]
+    },
+    {
+      "from": "forever-quest-rewards-expanded",
+      "terms": [
+        "recompenses de quetes elargies mor ladim et hemet nesingwary",
+        "expanded quest rewards mor ladim and hemet nesingwary"
+      ]
+    },
+    {
+      "from": "forever-questline-gelkis-magram",
+      "terms": [
+        "quetes des gelkis et des magram desolace",
+        "gelkis and magram quests desolace"
+      ]
+    },
+    {
+      "from": "forever-reputations-confirmed",
+      "terms": [
+        "reputations ce que blizzard a confirme kirin tor diplomatie",
+        "reputations what blizzard has confirmed kirin tor diplomat"
+      ]
+    },
+    {
+      "from": "forever-exploration-named-places",
+      "terms": [
+        "exploration lieux nommes par blizzard et reperes d acces",
+        "exploration places named by blizzard and access landmarks"
+      ]
+    },
+    {
+      "from": "forever-creatures-official-notes",
+      "terms": [
+        "bestiaire creatures nommees par les notes officielles apparitions et butins corriges",
+        "bestiary creatures named in the official notes spawns and loot fixes"
+      ]
+    },
+    {
+      "from": "forever-items-loot-appearances",
+      "terms": [
+        "objets butin de donjon apparences et itemisation de forever",
+        "items dungeon loot appearances and itemization in forever"
+      ]
+    },
+    {
+      "from": "forever-news-pvp-faction-balance",
+      "terms": [
+        "forever blizzard durcit la creation de personnages pour equilibrer les factions en jcj",
+        "forever blizzard tightens character creation to balance pvp factions"
+      ]
+    },
+    {
+      "from": "forever-professions-recipes-alchemy",
+      "terms": [
+        "recettes d alchimie",
+        "alchemy recipes"
+      ]
+    },
+    {
+      "from": "forever-professions-recipes-blacksmithing",
+      "terms": [
+        "recettes de forge",
+        "blacksmithing recipes"
+      ]
+    },
+    {
+      "from": "forever-professions-recipes-enchanting",
+      "terms": [
+        "recettes d enchantement",
+        "enchanting recipes"
+      ]
+    },
+    {
+      "from": "forever-professions-recipes-engineering",
+      "terms": [
+        "recettes d ingenierie",
+        "engineering recipes"
+      ]
+    },
+    {
+      "from": "forever-professions-recipes-leatherworking",
+      "terms": [
+        "recettes de travail du cuir",
+        "leatherworking recipes"
+      ]
+    },
+    {
+      "from": "forever-professions-recipes-tailoring",
+      "terms": [
+        "recettes de couture",
+        "tailoring recipes"
+      ]
+    },
+    {
+      "from": "forever-professions-recipes-cooking",
+      "terms": [
+        "recettes de cuisine",
+        "cooking recipes"
+      ]
+    },
+    {
+      "from": "forever-professions-recipes-first-aid",
+      "terms": [
+        "recettes de secourisme",
+        "first aid recipes"
+      ]
+    },
+    {
+      "from": "forever-professions-recipes-mining",
+      "terms": [
+        "recettes de minage",
+        "mining recipes"
+      ]
+    },
+    {
+      "from": "forever-professions-recipes-herbalism",
+      "terms": [
+        "recettes d herboristerie",
+        "herbalism recipes"
+      ]
+    },
+    {
+      "from": "forever-professions-recipes-skinning",
+      "terms": [
+        "recettes de depecage",
+        "skinning recipes"
+      ]
+    },
+    {
+      "from": "forever-professions-recipes-fishing",
+      "terms": [
+        "recettes de peche",
+        "fishing recipes"
+      ]
+    },
+    {
+      "from": "forever-items-toys",
+      "terms": [
+        "jouets",
+        "toys"
+      ]
+    },
+    {
+      "from": "forever-items-pets",
+      "terms": [
+        "mascottes",
+        "companion pets"
+      ]
+    },
+    {
+      "from": "forever-items-mounts",
+      "terms": [
+        "montures",
+        "mounts"
+      ]
+    },
+    {
+      "from": "forever-bestiary",
+      "terms": [
+        "bestiaire",
+        "bestiary"
+      ]
+    },
+    {
+      "from": "forever-bestiary-bosses",
+      "terms": [
+        "bestiaire boss",
+        "bestiary bosses"
+      ]
+    },
+    {
+      "from": "forever-bestiary-zephras",
+      "terms": [
+        "bestiaire ile de zephras",
+        "bestiary zephras isle"
+      ]
+    },
+    {
+      "from": "forever-bestiary-shendralas",
+      "terms": [
+        "bestiaire shen dralas",
+        "bestiary shen dralas"
+      ]
+    },
+    {
+      "from": "forever-bestiary-forever-dungeons",
+      "terms": [
+        "bestiaire donjons forever",
+        "bestiary forever dungeons"
+      ]
+    },
+    {
+      "from": "forever-bestiary-classic-dungeons",
+      "terms": [
+        "bestiaire donjons classiques base forever non officielle",
+        "bestiary classic named dungeons unofficial forever database"
+      ]
+    },
+    {
+      "from": "forever-bestiary-raids",
+      "terms": [
+        "bestiaire raids base forever non officielle et annonces",
+        "bestiary raids unofficial forever database and announcements"
+      ]
+    },
+    {
+      "from": "forever-bestiary-kalimdor",
+      "terms": [
+        "bestiaire kalimdor exterieur",
+        "bestiary kalimdor overworld"
+      ]
+    },
+    {
+      "from": "forever-bestiary-eastern-kingdoms",
+      "terms": [
+        "bestiaire royaumes de l est exterieur",
+        "bestiary eastern kingdoms overworld"
+      ]
+    },
+    {
+      "from": "forever-bestiary-unlocated",
+      "terms": [
+        "bestiaire zone non indiquee",
+        "bestiary zone not given"
+      ]
+    },
+    {
+      "from": "forever-professions-fish",
+      "terms": [
+        "poissons",
+        "fish"
+      ]
+    },
+    {
+      "from": "forever-zones-directory",
+      "terms": [
+        "liste des zones",
+        "zone list"
+      ]
+    },
+    {
+      "from": "forever-zone-the-barrens",
+      "terms": [
+        "les tarides",
+        "the barrens"
+      ]
+    },
+    {
+      "from": "forever-zone-stranglethorn-vale",
+      "terms": [
+        "vallee de strangleronce",
+        "stranglethorn vale"
+      ]
+    },
+    {
+      "from": "forever-zone-stormwind-city",
+      "terms": [
+        "hurlevent",
+        "stormwind city",
+        "hv",
+        "sw"
+      ]
+    },
+    {
+      "from": "forever-zone-tirisfal-glades",
+      "terms": [
+        "clairieres de tirisfal",
+        "tirisfal glades"
+      ]
+    },
+    {
+      "from": "forever-zone-elwynn-forest",
+      "terms": [
+        "foret d elwynn",
+        "elwynn forest"
+      ]
+    },
+    {
+      "from": "forever-zone-hillsbrad-foothills",
+      "terms": [
+        "contreforts de hautebrande",
+        "hillsbrad foothills"
+      ]
+    },
+    {
+      "from": "forever-zone-ashenvale",
+      "terms": [
+        "orneval",
+        "ashenvale"
+      ]
+    },
+    {
+      "from": "forever-zone-wetlands",
+      "terms": [
+        "les paluns",
+        "wetlands"
+      ]
+    },
+    {
+      "from": "forever-zone-duskwood",
+      "terms": [
+        "bois de la penombre",
+        "duskwood"
+      ]
+    },
+    {
+      "from": "forever-zone-felwood",
+      "terms": [
+        "gangrebois",
+        "felwood"
+      ]
+    },
+    {
+      "from": "forever-zone-thousand-needles",
+      "terms": [
+        "mille pointes",
+        "thousand needles"
+      ]
+    },
+    {
+      "from": "forever-zone-eastern-plaguelands",
+      "terms": [
+        "maleterres de l est",
+        "eastern plaguelands"
+      ]
+    },
+    {
+      "from": "forever-zone-darkshore",
+      "terms": [
+        "sombrivage",
+        "darkshore"
+      ]
+    },
+    {
+      "from": "forever-zone-undercity",
+      "terms": [
+        "fossoyeuse",
+        "undercity",
+        "uc"
+      ]
+    },
+    {
+      "from": "forever-zone-arathi-highlands",
+      "terms": [
+        "hautes terres arathies",
+        "arathi highlands"
+      ]
+    },
+    {
+      "from": "forever-zone-the-hinterlands",
+      "terms": [
+        "les hinterlands",
+        "the hinterlands"
+      ]
+    },
+    {
+      "from": "forever-zone-badlands",
+      "terms": [
+        "terres ingrates",
+        "badlands"
+      ]
+    },
+    {
+      "from": "forever-zone-burning-steppes",
+      "terms": [
+        "steppes ardentes",
+        "burning steppes"
+      ]
+    },
+    {
+      "from": "forever-zone-stonetalon-mountains",
+      "terms": [
+        "les serres rocheuses",
+        "stonetalon mountains"
+      ]
+    },
+    {
+      "from": "forever-zone-winterspring",
+      "terms": [
+        "berceau de l hiver",
+        "winterspring"
+      ]
+    },
+    {
+      "from": "forever-zone-dustwallow-marsh",
+      "terms": [
+        "marecage d aprefange",
+        "dustwallow marsh"
+      ]
+    },
+    {
+      "from": "forever-zone-western-plaguelands",
+      "terms": [
+        "maleterres de l ouest",
+        "western plaguelands"
+      ]
+    },
+    {
+      "from": "forever-zone-redridge-mountains",
+      "terms": [
+        "les carmines",
+        "redridge mountains"
+      ]
+    },
+    {
+      "from": "forever-zone-alterac-valley",
+      "terms": [
+        "vallee d alterac",
+        "alterac valley",
+        "av"
+      ]
+    },
+    {
+      "from": "forever-zone-un-goro-crater",
+      "terms": [
+        "cratere d un goro",
+        "un goro crater"
+      ]
+    },
+    {
+      "from": "forever-zone-alterac-mountains",
+      "terms": [
+        "montagnes d alterac",
+        "alterac mountains"
+      ]
+    },
+    {
+      "from": "forever-zone-silverpine-forest",
+      "terms": [
+        "foret des pins argentes",
+        "silverpine forest"
+      ]
+    },
+    {
+      "from": "forever-zone-searing-gorge",
+      "terms": [
+        "gorge des vents brulants",
+        "searing gorge"
+      ]
+    },
+    {
+      "from": "forever-zone-westfall",
+      "terms": [
+        "marche de l ouest",
+        "westfall"
+      ]
+    },
+    {
+      "from": "forever-zone-swamp-of-sorrows",
+      "terms": [
+        "marais des chagrins",
+        "swamp of sorrows"
+      ]
+    },
+    {
+      "from": "forever-zone-blasted-lands",
+      "terms": [
+        "terres foudroyees",
+        "blasted lands"
+      ]
+    },
+    {
+      "from": "forever-zone-ironforge",
+      "terms": [
+        "forgefer",
+        "ironforge",
+        "if"
+      ]
+    },
+    {
+      "from": "forever-zone-moonglade",
+      "terms": [
+        "reflet de lune",
+        "moonglade"
+      ]
+    },
+    {
+      "from": "forever-zone-blackrock-mountain",
+      "terms": [
+        "mont rochenoire",
+        "blackrock mountain"
+      ]
+    },
+    {
+      "from": "forever-dungeon-ragefire-chasm",
+      "terms": [
+        "gouffre de ragefeu",
+        "ragefire chasm",
+        "rfc"
+      ]
+    },
+    {
+      "from": "forever-dungeon-deadmines",
+      "terms": [
+        "les mortemines",
+        "the deadmines"
+      ]
+    },
+    {
+      "from": "forever-dungeon-wailing-caverns",
+      "terms": [
+        "cavernes des lamentations",
+        "wailing caverns",
+        "wc"
+      ]
+    },
+    {
+      "from": "forever-dungeon-shadowfang-keep",
+      "terms": [
+        "donjon d ombrecroc",
+        "shadowfang keep",
+        "sfk"
+      ]
+    },
+    {
+      "from": "forever-dungeon-blackfathom-deeps",
+      "terms": [
+        "profondeurs de brassenoire",
+        "blackfathom deeps",
+        "bfd"
+      ]
+    },
+    {
+      "from": "forever-dungeon-stockade",
+      "terms": [
+        "la prison",
+        "the stockade"
+      ]
+    },
+    {
+      "from": "forever-dungeon-razorfen-kraul",
+      "terms": [
+        "kraal de tranchebauge",
+        "razorfen kraul"
+      ]
+    },
+    {
+      "from": "forever-dungeon-scarlet-monastery",
+      "terms": [
+        "monastere ecarlate",
+        "scarlet monastery",
+        "sm"
+      ]
+    },
+    {
+      "from": "forever-dungeon-razorfen-downs",
+      "terms": [
+        "souilles de tranchebauge",
+        "razorfen downs"
+      ]
+    },
+    {
+      "from": "forever-quests-class-warrior",
+      "terms": [
+        "quetes de classe guerrier guerriere",
+        "quetes de classe guerrier",
+        "guerriere",
+        "warrior class quests"
+      ]
+    },
+    {
+      "from": "forever-quests-class-paladin",
+      "terms": [
+        "quetes de classe paladin",
+        "paladin class quests"
+      ]
+    },
+    {
+      "from": "forever-quests-class-hunter",
+      "terms": [
+        "quetes de classe chasseur chasseresse",
+        "quetes de classe chasseur",
+        "chasseresse",
+        "hunter class quests"
+      ]
+    },
+    {
+      "from": "forever-quests-class-rogue",
+      "terms": [
+        "quetes de classe voleur voleuse",
+        "quetes de classe voleur",
+        "voleuse",
+        "rogue class quests"
+      ]
+    },
+    {
+      "from": "forever-quests-class-priest",
+      "terms": [
+        "quetes de classe pretre pretresse",
+        "quetes de classe pretre",
+        "pretresse",
+        "priest class quests"
+      ]
+    },
+    {
+      "from": "forever-quests-class-shaman",
+      "terms": [
+        "quetes de classe chaman",
+        "shaman class quests"
+      ]
+    },
+    {
+      "from": "forever-quests-class-mage",
+      "terms": [
+        "quetes de classe mage",
+        "mage class quests"
+      ]
+    },
+    {
+      "from": "forever-quests-class-warlock",
+      "terms": [
+        "quetes de classe demoniste",
+        "warlock class quests"
+      ]
+    },
+    {
+      "from": "forever-quests-class-druid",
+      "terms": [
+        "quetes de classe druide druidesse",
+        "quetes de classe druide",
+        "druidesse",
+        "druid class quests"
+      ]
+    },
+    {
+      "from": "forever-quests-professions",
+      "terms": [
+        "quetes de metiers",
+        "profession quests"
+      ]
+    },
+    {
+      "from": "forever-quests-by-zone",
+      "terms": [
+        "quetes par zone",
+        "quests by zone"
+      ]
+    },
+    {
+      "from": "forever-class-trainers",
+      "terms": [
+        "maitres de classe et armes par classe",
+        "class trainers and weapons by class"
+      ]
+    },
+    {
+      "from": "forever-items-armor-sets",
+      "terms": [
+        "ensembles d armure",
+        "armor sets"
+      ]
+    },
+    {
+      "from": "forever-items-collections",
+      "terms": [
+        "collections montures mascottes jouets et heritage",
+        "collections mounts pets toys and legacy"
+      ]
+    },
+    {
+      "from": "forever-professions-materials-cuirs",
+      "terms": [
+        "cuirs peaux et ecailles ou les trouver",
+        "leather hides and scales where to find them"
+      ]
+    },
+    {
+      "from": "forever-professions-materials-divers",
+      "terms": [
+        "fils fioles teintures et autres composants ou les trouver",
+        "thread vials dyes and other reagents where to find them"
+      ]
+    },
+    {
+      "from": "forever-professions-materials-elements",
+      "terms": [
+        "elements et materiaux d enchantement ou les trouver",
+        "elemental and enchanting materials where to find them"
+      ]
+    },
+    {
+      "from": "forever-professions-materials-herbes",
+      "terms": [
+        "herbes ou les trouver",
+        "herbs where to find them"
+      ]
+    },
+    {
+      "from": "forever-professions-materials-minerais",
+      "terms": [
+        "minerais barres et pierres ou les trouver",
+        "ore bars and stone where to find them"
+      ]
+    },
+    {
+      "from": "forever-professions-materials-objets",
+      "terms": [
+        "objets utilises comme composants ou les trouver",
+        "items used as reagents where to find them"
+      ]
+    },
+    {
+      "from": "forever-professions-materials-pieces",
+      "terms": [
+        "pieces d ingenierie ou les trouver",
+        "engineering parts where to find them"
+      ]
+    },
+    {
+      "from": "forever-professions-materials-tissus",
+      "terms": [
+        "tissus ou les trouver",
+        "cloth where to find them"
+      ]
+    },
+    {
+      "from": "forever-professions-materials-viandes",
+      "terms": [
+        "viandes et ingredients de cuisine ou les trouver",
+        "meat and cooking ingredients where to find them"
+      ]
+    },
+    {
+      "from": "forever-professions-materials",
+      "terms": [
+        "materiaux de metier ou les trouver",
+        "profession materials where to find them"
+      ]
+    },
+    {
+      "from": "article-blackmaw-hold-abuse-actions",
+      "terms": [
+        "forever blizzard retire l or et suspend des comptes apres l abus de butin au repaire des noiregueules",
+        "forever blizzard removes gold and suspends accounts after the blackmaw hold loot abuse"
+      ]
+    },
+    {
+      "from": "type:npc",
+      "terms": [
+        "pnj",
+        "npc"
+      ]
+    },
+    {
+      "from": "type:quest",
+      "terms": [
+        "quete",
+        "quest"
+      ]
+    },
+    {
+      "from": "type:quest_item",
+      "terms": [
+        "objet de quete",
+        "quest item"
+      ]
+    },
+    {
+      "from": "type:vendor_item",
+      "terms": [
+        "objet vendu",
+        "vendor item"
+      ]
+    },
+    {
+      "from": "type:material",
+      "terms": [
+        "materiau",
+        "material"
+      ]
+    },
+    {
+      "from": "type:recipe",
+      "terms": [
+        "recette",
+        "recipe"
+      ]
+    },
+    {
+      "from": "type:mount",
+      "terms": [
+        "monture",
+        "mount"
+      ]
+    },
+    {
+      "from": "type:pet",
+      "terms": [
+        "mascotte",
+        "pet"
+      ]
+    },
+    {
+      "from": "type:toy",
+      "terms": [
+        "jouet",
+        "toy"
+      ]
+    },
+    {
+      "from": "type:heritage",
+      "terms": [
+        "heritage",
+        "legacy"
+      ]
+    },
+    {
+      "from": "type:item",
+      "terms": [
+        "objet",
+        "item"
+      ]
+    },
+    {
+      "from": "type:object",
+      "terms": [
+        "objet du decor",
+        "world object",
+        "object"
+      ]
+    },
+    {
+      "from": "type:class",
+      "terms": [
+        "classe sort ou maitre",
+        "class spell or trainer",
+        "class"
+      ]
+    },
+    {
+      "from": "type:passage",
+      "terms": [
+        "article guide ou actualite",
+        "article guide or news",
+        "passage"
+      ]
+    },
+    {
+      "from": "type:place",
+      "terms": [
+        "lieu",
+        "place"
+      ]
+    },
+    {
+      "from": "type:section",
+      "terms": [
+        "section de page",
+        "page section",
+        "section"
+      ]
+    },
+    {
+      "from": "type:entry",
+      "terms": [
+        "element de page",
+        "page entry",
+        "entry"
+      ]
+    },
+    {
+      "from": "category:classes",
+      "terms": [
+        "classes et specialisations",
+        "classes and specializations",
+        "classes"
+      ]
+    },
+    {
+      "from": "category:races",
+      "terms": [
+        "races et factions",
+        "races and factions",
+        "races"
+      ]
+    },
+    {
+      "from": "category:zones",
+      "terms": [
+        "zones et exploration",
+        "zones and exploration",
+        "zones"
+      ]
+    },
+    {
+      "from": "category:instances",
+      "terms": [
+        "donjons et raids",
+        "dungeons and raids",
+        "instances"
+      ]
+    },
+    {
+      "from": "category:professions",
+      "terms": [
+        "metiers et artisanat",
+        "professions and crafting",
+        "professions"
+      ]
+    },
+    {
+      "from": "category:items",
+      "terms": [
+        "objets et equipements",
+        "items and equipment",
+        "items"
+      ]
+    },
+    {
+      "from": "category:quests",
+      "terms": [
+        "quetes et progression",
+        "quests and progression",
+        "quests"
+      ]
+    },
+    {
+      "from": "category:pvp",
+      "terms": [
+        "pvp et activites",
+        "pvp and activities",
+        "pvp",
+        "jcj"
+      ]
+    },
+    {
+      "from": "category:creatures",
+      "terms": [
+        "creatures et boss",
+        "creatures and bosses",
+        "creatures"
+      ]
+    },
+    {
+      "from": "category:news",
+      "terms": [
+        "actualites et annonces",
+        "news and announcements",
+        "news"
+      ]
+    },
+    {
+      "from": "category:glossary",
+      "terms": [
+        "glossaire et references",
+        "glossary and references",
+        "glossary"
+      ]
+    }
+  ]
+}

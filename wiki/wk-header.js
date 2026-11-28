@@ -4,7 +4,7 @@
  * home search. No inline script/style, no network request other than the same-origin search-index.json and, once the reader
  * types, search-detail-fr.json / search-detail-en.json (v42b: NPCs, items, quests, materials, recipes… with their exact anchor).
  */
-import {prepareSearch, searchPrepared, entryTitle, localized, normalizeQuery, detailSnippet, prepareDetails, searchDetails} from './ui-core.mjs?v=42c';  // v42c: versioned URL (no stale module after an update)
+import {prepareSearch, searchPrepared, entryTitle, localized, normalizeQuery, detailSnippet, prepareDetails, searchDetails} from './ui-core.mjs?v=45mm2';  // v42c: versioned URL (no stale module after an update)
 
 const header = document.querySelector('[data-wk-header]');
 if (header && !header.dataset.wkReady) {
@@ -128,8 +128,11 @@ if (header && !header.dataset.wkReady) {
     node.append(text.slice(last));
   };
   const categoryName = id => (index?.categories ?? []).find(item => item[0] === id)?.[lang === 'en' ? 2 : 1] ?? '';
-  const loadDetails = () => detailLoading ??= getJSON(detailURL)
-    .then(data => { details = prepareDetails(data, lang) ?? {failed: true}; })
+  const synURL = new URL('search-synonyms.json', import.meta.url);  // v45 mm2: curated FR↔EN aliases + abbreviations
+  const loadDetails = () => detailLoading ??= Promise.all([
+    getJSON(detailURL),
+    getJSON(synURL).catch(() => null),
+  ]).then(([data, synonyms]) => { details = prepareDetails(data, lang, synonyms) ?? {failed: true}; })
     .catch(() => { details = {failed: true}; });
   // v42b: results inside the pages (NPC, creature, quest, item, material, recipe, mount…), each linking to its anchor.
   const dbox = document.createElement('div');
@@ -146,7 +149,10 @@ if (header && !header.dataset.wkReady) {
     if (details.failed) return;
     const found = searchDetails(details, {query, type: dtype, limit: dlimit});
     const pages = pageTotal ? plural(pageTotal, 'page', 'page') : t('aucune page', 'no page');
-    if (found.total) status.textContent = t(`${pages} · ${found.total} élément${found.total > 1 ? 's' : ''} dans les pages`, `${pages} · ${found.total} item${found.total > 1 ? 's' : ''} inside pages`);
+    if (found.total) {
+      status.textContent = t(`${pages} · ${found.total} élément${found.total > 1 ? 's' : ''} dans les pages`, `${pages} · ${found.total} item${found.total > 1 ? 's' : ''} inside pages`);
+      if (found.corrected?.length) status.textContent += t(` · Résultats pour « ${found.corrected.map(pair => pair[1]).join(' ')} »`, ` · Results for “${found.corrected.map(pair => pair[1]).join(' ')}”`);
+    }
     if (!found.total) return;
     dbox.hidden = false;
     const head = document.createElement('p'); head.className = 'wk-dhead';

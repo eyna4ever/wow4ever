@@ -119,16 +119,54 @@ function vocabulary(prepared, language) {
   return byLanguage[language] = [...counts].map(([word, count]) => ({word, count}));
 }
 /** Closest index words for a term that matches nothing exactly: best first, at most `limit`. */
-export function fuzzyWords(prepared, language, term, limit = 4) {
-  if (term.length < 4) return [];
+export function fuzzyTerms(vocab, term, limit = 4) {
+  if (term.length < 4 || !Array.isArray(vocab)) return [];
   const max = term.length >= 8 ? 2 : 1, found = [];
-  for (const {word, count} of vocabulary(prepared, language)) {
+  for (const {word, count} of vocab) {
     let distance = Math.abs(word.length - term.length) <= max ? editDistance(term, word, max) : max + 1;
     // typing in progress: one typo in the beginning of a longer word (« chaseu » → « chasseur »)
-    if (distance > max && word.length > term.length) distance = Math.min(distance, editDistance(term, word.slice(0, term.length), 1) + 0.5);
-    if (distance <= max + 0.5) found.push({word, distance, count});
+    // editDistance(..., 1) returns 2 when it gives up; that must not pass the threshold (was a bug for terms ≥ 8).
+    if (distance > max && word.length > term.length && word[0] === term[0]) {
+      const prefix = editDistance(term, word.slice(0, term.length), 1);
+      if (prefix <= 1) distance = prefix + 0.5;
+    }
+    if (distance <= max || (distance === 0.5 || distance === 1.5)) found.push({word, distance, count});
   }
   return found.sort((a, b) => a.distance - b.distance || b.count - a.count || a.word.localeCompare(b.word)).slice(0, limit).map(item => item.word);
+}
+export function fuzzyWords(prepared, language, term, limit = 4) {
+  return fuzzyTerms(vocabulary(prepared, language), term, limit);
+}
+
+/** Build a lookup from a curated {groups:[{terms:[...]}]} file (wiki/search-synonyms.json). */
+export function prepareSynonyms(data) {
+  const index = new Map();
+  if (!data || !Array.isArray(data.groups)) return index;
+  for (const group of data.groups) {
+    const terms = [...new Set((group.terms ?? []).map(foldSearch).filter(Boolean))];
+    if (terms.length < 2) continue;
+    for (const term of terms) {
+      const keys = [term, ...term.split(' ').filter(word => word.length >= 4)];
+      for (const key of keys) {
+        const list = index.get(key);
+        if (list) { if (!list.includes(terms)) list.push(terms); }
+        else index.set(key, [terms]);
+      }
+    }
+  }
+  return index;
+}
+function synonymPhrases(index, key) {
+  if (!index || !key) return [];
+  const groups = index.get(key) ? [...index.get(key)] : [];
+  if (key.length >= 4) {
+    for (const [alias, list] of index) {
+      if (alias.startsWith(key) && alias !== key) {
+        for (const group of list) if (!groups.includes(group)) groups.push(group);
+      }
+    }
+  }
+  return [...new Set(groups.flat())].filter(term => term !== key && (term.length >= 4 || key.length <= 3));
 }
 
 export function searchPrepared(prepared, {query = '', lang = 'fr', limit = 8} = {}) {
@@ -241,7 +279,7 @@ export function detailAnchor(name) {
   const base = String(name ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
   return `r-${base || 'x'}`;
 }
-export function prepareDetails(data, lang = 'fr') {
+export function prepareDetails(data, lang = 'fr', synonyms = null) {
   if (!data || !Array.isArray(data.r) || !Array.isArray(data.pages) || !Array.isArray(data.types)) return null;
   const language = normalizeLanguage(lang), col = language === 'en' ? 2 : 1;
   const types = data.types.map(type => ({key: String(type[0]), label: String(type[col] ?? '')}));
@@ -250,7 +288,7 @@ export function prepareDetails(data, lang = 'fr') {
   const items = [];
   // t411u: hidden French keywords for creatures whose names exist only in English (FR index only; page text unchanged).
   const syn = Array.isArray(data.syn) ? data.syn.filter(pair => Array.isArray(pair) && typeof pair[0] === 'string' && typeof pair[1] === 'string')
-    .map(([word, keywords]) => [normalizeQuery(word), normalizeQuery(keywords)]) : [];
+    .map(([word, keywords]) => [foldSearch(word), foldSearch(keywords)]) : [];
   for (const row of data.r) {
     if (!Array.isArray(row) || typeof row[0] !== 'string' || !types[row[1]] || !pages[row[2]]) continue;
     const detail = typeof row[4] === 'number' ? String(table[row[4]] ?? '') : String(row[4] ?? '');
@@ -258,38 +296,122 @@ export function prepareDetails(data, lang = 'fr') {
     const anchor = row[3] ? String(row[3]) : detailAnchor(name);
     const text = typeof row[5] === 'string' ? row[5] : '';
     if (!/^(fr|en)\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(page.path) || !/^[a-z0-9-]{1,80}$/.test(anchor)) continue;
-    const folded = normalizeQuery(name), words = folded.split(/[\s'’(),.:/-]+/).filter(Boolean);
+    const folded = foldSearch(name), words = folded.split(' ').filter(Boolean);
     const hidden = syn.length && (type.key === 'creature' || type.key === 'boss')
-      ? syn.filter(([word]) => word.includes(' ') ? folded.includes(word) : words.some(w => w === word || w === `${word}s`)).map(([, keywords]) => keywords).join(' ') : '';
-    items.push({name, type: row[1], detail, text, page: row[2], anchor, folded, words, syn: hidden,
-      rest: normalizeQuery(`${detail} ${text} ${type.label} ${type.key.replace('_', ' ')}`), where: normalizeQuery(page.title)});
+      ? syn.filter(([word]) => word.includes(' ') ? folded.includes(word) : words.some(w => w === word || w === `${word}s`)).map(([, keywords]) => foldSearch(keywords)).filter(Boolean).join(' ') : '';
+    const rest = foldSearch(`${detail} ${text} ${type.label} ${type.key.replace('_', ' ')}`), where = foldSearch(page.title);
+    const hay = `${folded} ${hidden} ${rest} ${where}`;
+    items.push({name, type: row[1], detail, text, page: row[2], anchor, folded, words, syn: hidden, rest, where, hay,
+      hayWords: hay.split(' ').filter(Boolean)});
   }
-  return {types, pages, items};
+  return {types, pages, items, synonyms: prepareSynonyms(synonyms)};
 }
+
+const detailVocabularies = new WeakMap();
+function detailIndex(prepared) {
+  const cached = detailVocabularies.get(prepared);
+  if (cached) return cached;
+  const counts = new Map(), known = new Set();
+  for (const item of prepared.items) {
+    const seen = new Set();
+    for (const word of [...item.words, ...(item.syn ? item.syn.split(' ') : []), ...item.where.split(' ')]) {
+      if (word.length >= 3 && !seen.has(word)) { seen.add(word); counts.set(word, (counts.get(word) ?? 0) + 1); }
+      if (word) known.add(word);
+    }
+    for (const word of item.words) if (word.length >= 3 && counts.has(word)) counts.set(word, counts.get(word) + 3);
+  }
+  if (prepared.synonyms) {
+    for (const key of prepared.synonyms.keys()) {
+      for (const word of key.split(' ')) {
+        if (word.length >= 3) { counts.set(word, (counts.get(word) ?? 0) + 2); known.add(word); }
+      }
+    }
+  }
+  const index = {vocab: [...counts].map(([word, count]) => ({word, count})), known};
+  detailVocabularies.set(prepared, index);
+  return index;
+}
+function detailVocabulary(prepared) { return detailIndex(prepared).vocab; }
+function detailKnown(prepared, term) { return detailIndex(prepared).known.has(term); }
+
+/** Score one variant (a word or a synonym phrase) against a detailed entry. Short tokens (≤3) must match a whole word. */
+function scoreDetailVariant(item, word) {
+  const parts = word.split(' ').filter(Boolean);
+  const hay = item.hay, hayWords = item.hayWords;
+  const whole = token => hayWords.includes(token);
+  const starts = token => item.words.some(w => w.startsWith(token)) || (item.syn ? item.syn.split(' ').some(w => w.startsWith(token)) : false);
+  if (parts.length > 1) {
+    // Synonym phrases only score on the name and the page title, never on the article body
+    // (long titles would otherwise match every creature whose text merely mentions the place).
+    if (item.folded.includes(word) || item.where.includes(word)) return 5;
+    if (parts.every(part => starts(part) || item.folded.includes(part) || item.where.split(' ').includes(part))) return 4;
+    return -1;
+  }
+  if (word.length <= 3) {
+    if (item.syn && item.syn.split(' ').some(w => w === word)) return 5;
+    if (item.words.includes(word)) return 4;
+    if (whole(word) && item.rest.split(' ').includes(word)) return 1;
+    if (whole(word) && item.where.split(' ').includes(word)) return 0;
+    return -1;
+  }
+  if (item.words.includes(word) || item.words.some(w => w.startsWith(word))) return 6;
+  if (item.syn && item.syn.split(' ').some(w => w.startsWith(word))) return 5;  // t411u: « sanglier » lists the boars first
+  if (item.folded.includes(word)) return 2;
+  if (item.rest.includes(word)) return 1;
+  if (item.where.includes(word)) return 0;
+  return -1;
+}
+
 export function searchDetails(prepared, {query = '', type = -1, limit = 20} = {}) {
-  const terms = normalizeQuery(query).split(' ').filter(Boolean);
-  const empty = {total: 0, counts: {}, results: [], terms};
+  const phrase = foldSearch(query), terms = phrase.split(' ').filter(Boolean);
+  const empty = {total: 0, counts: {}, results: [], terms, corrected: []};
   if (!terms.length || !prepared) return empty;
+  const synIndex = prepared.synonyms;
+  const corrected = [];
+  const variants = terms.map(term => {
+    const options = [{word: term, fuzzy: false, syn: false}];
+    for (const extra of synonymPhrases(synIndex, term)) options.push({word: extra, fuzzy: false, syn: true});
+    // multi-word query: "blackfathom deeps" as a whole alias
+    const known = options.length > 1 || detailKnown(prepared, term);
+    if (term.length >= 4 && !known) {
+      const close = fuzzyTerms(detailVocabulary(prepared), term);
+      if (close.length) {
+        corrected.push([term, close[0]]);
+        for (const word of close) {
+          options.push({word, fuzzy: true, syn: false});
+          for (const extra of synonymPhrases(synIndex, word)) options.push({word: extra, fuzzy: true, syn: true});
+        }
+      }
+    }
+    return options;
+  });
+  // whole-phrase synonym (e.g. « blackfathom deeps » or « ile de zephras »)
+  const phraseExtras = synonymPhrases(synIndex, phrase);
   const scored = [], counts = {};
   for (const item of prepared.items) {
     let score = 0, ok = true;
-    for (const term of terms) {
-      if (item.syn && item.syn.split(' ').some(word => word.startsWith(term))) score += 5;  // t411u: « sanglier » lists the boars first
-      else if (item.words.some(word => word.startsWith(term))) score += 4;
-      else if (item.folded.includes(term)) score += 2;
-      else if (item.rest.includes(term)) score += 1;
-      else if (item.where.includes(term)) score += 0;
-      else { ok = false; break; }
+    if (phraseExtras.length && (scoreDetailVariant(item, phrase) >= 0 || phraseExtras.some(extra => scoreDetailVariant(item, extra) >= 0))) {
+      score += 6;
     }
-    if (!ok || (score === 0 && terms.length === 1)) continue;
+    for (const options of variants) {
+      let best = -1;
+      for (const option of options) {
+        const value = scoreDetailVariant(item, option.word);
+        if (value >= 0) best = Math.max(best, option.fuzzy ? Math.max(0, value - 3) : option.syn && value >= 4 ? value + 1 : value);
+      }
+      if (best < 0) { ok = false; break; }
+      score += best;
+    }
+    if (!ok || (score === 0 && terms.length === 1 && !phraseExtras.length)) continue;
     counts[item.type] = (counts[item.type] ?? 0) + 1;
     if (type >= 0 && item.type !== type) continue;
     scored.push({score, item});
   }
   scored.sort((a, b) => b.score - a.score || a.item.name.length - b.item.name.length || a.item.type - b.item.type || a.item.name.localeCompare(b.item.name));
   const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
-  return {total, shown: scored.length, counts, results: scored.slice(0, Math.max(0, limit)).map(({item}) => item), terms};
+  return {total, shown: scored.length, counts, results: scored.slice(0, Math.max(0, limit)).map(({item}) => item), terms: [...new Set(variants.flat().map(option => option.word))], corrected};
 }
+
 
 // v42b: short excerpt of an article passage around the first matching term (same length per character, so positions match).
 export function detailSnippet(item, terms = [], size = 90) {
