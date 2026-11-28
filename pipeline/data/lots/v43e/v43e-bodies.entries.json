@@ -1,0 +1,2999 @@
+[
+  {
+    "id": "forever-raid-barrow-deeps",
+    "title": {
+      "fr": "Profondeurs des Saisons",
+      "en": "Barrow Deeps"
+    },
+    "category": "instances",
+    "subcategory": "raid-annonce",
+    "description": {
+      "fr": "Raid de niveau 60 pour 10 joueurs, ouvert le 9 décembre 2026. Cette prison cachée sous Kalimdor a retenu Illidan Hurlorage pendant 10 000 ans ; on y descend pour savoir ce qu’il est advenu de celles et ceux restés derrière et comment les Gardiennes comptent contenir le danger. Entrées depuis le mont Hyjal, le Berceau-de-l’Hiver et le repaire des Noiregueules ; huit boss. Réinitialisation hebdomadaire prévue.",
+      "en": "Level-60 raid for 10 players, opening December 9, 2026. This prison hidden beneath Kalimdor held Illidan Stormrage for 10,000 years; players descend to learn what became of those left behind and how the wardens plan to contain the danger. Entrances from Mount Hyjal, Winterspring and Blackmaw Hold; eight bosses. Weekly reset planned."
+    },
+    "sources": [
+      {
+        "key": "bz-24303009-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24303009/apercu-des-raids-de-world-of-warcraft-forever-emplacements-taille-des-raids-et-harmonisation",
+        "title": "Aperçu des raids de World of Warcraft: Forever – Emplacements, taille des raids et harmonisation",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-20",
+        "accessedAt": "2026-10-24"
+      },
+      {
+        "key": "bz-24303009-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24303009/world-of-warcraft-forever-raid-overviewlocations-raid-sizes-and-attunement",
+        "title": "World of Warcraft: Forever Raid Overview—Locations, Raid Sizes, and Attunement",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-20",
+        "accessedAt": "2026-10-24"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-10-30T21:32:30.006Z",
+    "version": 9,
+    "gameVersion": "World of Warcraft: Forever — annonces, état documentaire 2026-10-30",
+    "relations": [
+      "article-forever-raids",
+      "forever-dungeon-blackmaw-hold"
+    ],
+    "history": [
+      {
+        "at": "2026-10-19",
+        "actor": "AI-documentary-draft",
+        "note": "Brouillon candidat issu de sources consultées ; relecture humaine des faits, traductions et droits requise ; périmètre du wiki non confirmé. Aucune publication.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:12.021Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:22.321Z",
+        "actor": "Mathieu",
+        "note": "submit: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 2
+      },
+      {
+        "at": "2026-10-24T21:30:22.372Z",
+        "actor": "Mathieu",
+        "note": "approve: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 3
+      },
+      {
+        "at": "2026-10-24T21:30:22.426Z",
+        "actor": "Mathieu",
+        "note": "publish: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 4
+      },
+      {
+        "at": "2026-10-30T21:32:20.235Z",
+        "actor": "Grok Bot (correction v10 pour Mathieu)",
+        "note": "revise: Noms FR officiels / fiche complétée depuis les articles officiels donjons et raids (news.blizzard.com)",
+        "version": 5
+      },
+      {
+        "at": "2026-10-30T21:32:29.789Z",
+        "actor": "Mathieu",
+        "note": "submit: submit: Décision de Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-30 à 22 h 30 (option 2, message t229u) : publier les brouillons contenu-v10 et corriger les pages signalées, sources Blizzard officielles relues",
+        "version": 6
+      },
+      {
+        "at": "2026-10-30T21:32:29.897Z",
+        "actor": "Mathieu",
+        "note": "approve: Publication approuvée par Mathieu le 2026-10-30 (faits, droits, FR/EN) — Décision de Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-30 à 22 h 30 (option 2, message t229u) : publier les brouillons contenu-v10 et corriger les pages signalées, sources Blizzard officielles relues",
+        "version": 7
+      },
+      {
+        "at": "2026-10-30T21:32:30.006Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication validée par Mathieu le 2026-10-30 (option 2)",
+        "version": 8
+      },
+      {
+        "at": "2026-11-28T21:28:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t434u) : corps d’article extrait de la fiche courte déjà en ligne (paquet v43e). Pas une nouvelle publication ni un déploiement.",
+        "version": 9
+      }
+    ],
+    "importMeta": {
+      "fingerprint": "0a3ce9cac5987bde04cdc3ce069f5301ab413cc6056f0968ff6af244202499be",
+      "importedAt": "2026-10-30T21:32:20.235Z",
+      "sourceStatus": "published"
+    },
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-10-30T21:32:29.897Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "0dddaf169e57cd13d847276da499cce8dc5d67b62a45224bfea3630f4d31f51c"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "instances",
+      "slug": {
+        "fr": "profondeurs-des-saisons",
+        "en": "barrow-deeps"
+      },
+      "lead": {
+        "fr": "Raid de niveau 60 pour 10 joueurs, ouvert le 9 décembre 2026. Cette prison cachée sous Kalimdor a retenu Illidan Hurlorage pendant 10 000 ans ; on y descend pour savoir ce qu’il est advenu de celles et ceux restés derrière et comment les Gardiennes comptent contenir le danger. Entrées depuis le mont Hyjal, le Berceau-de-l’Hiver et le repaire des Noiregueules ; huit boss. Réinitialisation hebdomadaire prévue.",
+        "en": "Level-60 raid for 10 players, opening December 9, 2026. This prison hidden beneath Kalimdor held Illidan Stormrage for 10,000 years; players descend to learn what became of those left behind and how the wardens plan to contain the danger. Entrances from Mount Hyjal, Winterspring and Blackmaw Hold; eight bosses. Weekly reset planned.",
+        "src": [
+          "bz-24303009-fr",
+          "bz-24303009-en"
+        ]
+      }
+    }
+  },
+  {
+    "id": "forever-raid-hyjal-summit",
+    "title": {
+      "fr": "Sommet d’Hyjal",
+      "en": "Hyjal Summit"
+    },
+    "category": "instances",
+    "subcategory": "raid-annonce",
+    "description": {
+      "fr": "Raid de niveau 60 pour 20 joueurs, ouvert le 9 décembre 2026, au sommet du mont Hyjal près de Nordrassil, l’Arbre-Monde. Treize boss : le raid commence par un combat contre un ancien gardien, puis plusieurs chemins traversent les ruines, en surface comme en profondeur, jusqu’aux combats finaux. Réinitialisation hebdomadaire prévue.",
+      "en": "Level-60 raid for 20 players, opening December 9, 2026, at the summit of Mount Hyjal near the World Tree Nordrassil. Thirteen bosses: it opens with a battle against an ancient guardian, then several paths cross ruins above and below ground on the way to the final encounters. Weekly reset planned."
+    },
+    "sources": [
+      {
+        "key": "bz-24303009-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24303009/apercu-des-raids-de-world-of-warcraft-forever-emplacements-taille-des-raids-et-harmonisation",
+        "title": "Aperçu des raids de World of Warcraft: Forever – Emplacements, taille des raids et harmonisation",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-20",
+        "accessedAt": "2026-10-24"
+      },
+      {
+        "key": "bz-24303009-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24303009/world-of-warcraft-forever-raid-overviewlocations-raid-sizes-and-attunement",
+        "title": "World of Warcraft: Forever Raid Overview—Locations, Raid Sizes, and Attunement",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-20",
+        "accessedAt": "2026-10-24"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-10-30T21:32:30.324Z",
+    "version": 9,
+    "gameVersion": "World of Warcraft: Forever — annonces, état documentaire 2026-10-30",
+    "relations": [
+      "forever-zone-mount-hyjal",
+      "article-forever-raids"
+    ],
+    "history": [
+      {
+        "at": "2026-10-19",
+        "actor": "AI-documentary-draft",
+        "note": "Brouillon candidat issu de sources consultées ; relecture humaine des faits, traductions et droits requise ; périmètre du wiki non confirmé. Aucune publication.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:12.021Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:22.481Z",
+        "actor": "Mathieu",
+        "note": "submit: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 2
+      },
+      {
+        "at": "2026-10-24T21:30:22.531Z",
+        "actor": "Mathieu",
+        "note": "approve: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 3
+      },
+      {
+        "at": "2026-10-24T21:30:22.587Z",
+        "actor": "Mathieu",
+        "note": "publish: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 4
+      },
+      {
+        "at": "2026-10-30T21:32:20.347Z",
+        "actor": "Grok Bot (correction v10 pour Mathieu)",
+        "note": "revise: Noms FR officiels / fiche complétée depuis les articles officiels donjons et raids (news.blizzard.com)",
+        "version": 5
+      },
+      {
+        "at": "2026-10-30T21:32:30.110Z",
+        "actor": "Mathieu",
+        "note": "submit: submit: Décision de Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-30 à 22 h 30 (option 2, message t229u) : publier les brouillons contenu-v10 et corriger les pages signalées, sources Blizzard officielles relues",
+        "version": 6
+      },
+      {
+        "at": "2026-10-30T21:32:30.221Z",
+        "actor": "Mathieu",
+        "note": "approve: Publication approuvée par Mathieu le 2026-10-30 (faits, droits, FR/EN) — Décision de Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-30 à 22 h 30 (option 2, message t229u) : publier les brouillons contenu-v10 et corriger les pages signalées, sources Blizzard officielles relues",
+        "version": 7
+      },
+      {
+        "at": "2026-10-30T21:32:30.324Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication validée par Mathieu le 2026-10-30 (option 2)",
+        "version": 8
+      },
+      {
+        "at": "2026-11-28T21:28:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t434u) : corps d’article extrait de la fiche courte déjà en ligne (paquet v43e). Pas une nouvelle publication ni un déploiement.",
+        "version": 9
+      }
+    ],
+    "importMeta": {
+      "fingerprint": "7d0abe0a226f8be00d158e3e296be6fc876dc6bccddb19232a210e403f6024f6",
+      "importedAt": "2026-10-30T21:32:20.347Z",
+      "sourceStatus": "published"
+    },
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-10-30T21:32:30.221Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "b2520ab9e5f0b7ed7210b0d0863712e0f1a905ac1473a7b1953efa125c9152c9"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "instances",
+      "slug": {
+        "fr": "sommet-d-hyjal",
+        "en": "hyjal-summit"
+      },
+      "lead": {
+        "fr": "Raid de niveau 60 pour 20 joueurs, ouvert le 9 décembre 2026, au sommet du mont Hyjal près de Nordrassil, l’Arbre-Monde. Treize boss : le raid commence par un combat contre un ancien gardien, puis plusieurs chemins traversent les ruines, en surface comme en profondeur, jusqu’aux combats finaux. Réinitialisation hebdomadaire prévue.",
+        "en": "Level-60 raid for 20 players, opening December 9, 2026, at the summit of Mount Hyjal near the World Tree Nordrassil. Thirteen bosses: it opens with a battle against an ancient guardian, then several paths cross ruins above and below ground on the way to the final encounters. Weekly reset planned.",
+        "src": [
+          "bz-24303009-fr",
+          "bz-24303009-en"
+        ]
+      }
+    }
+  },
+  {
+    "id": "forever-item-ladimore-heirloom-ring",
+    "title": {
+      "fr": "Anneau d’héritage de Ladimore",
+      "en": "Ladimore Heirloom Ring"
+    },
+    "category": "items",
+    "subcategory": "recompense-de-quete-annoncee",
+    "description": {
+      "fr": "Récompense annoncée pour lanceurs de sorts dans la quête de Mor’Ladim au bois de la Pénombre.",
+      "en": "Announced caster reward for Mor’ladim’s quest in Duskwood."
+    },
+    "sources": [
+      {
+        "key": "bz-24303313-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24303313/recapitulatif-de-la-presentation-au-cur-de-world-of-warcraft-forever",
+        "title": "Récapitulatif de la présentation « Au cœur de World of Warcraft: Forever »",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "accessedAt": "2026-10-19"
+      },
+      {
+        "key": "bz-24303313-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24303313/world-of-warcraft-forever-deep-dive-panel-recap",
+        "title": "World of Warcraft: Forever Deep Dive Panel Recap",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "accessedAt": "2026-10-19"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-11-04T17:26:59.269Z",
+    "version": 9,
+    "gameVersion": "World of Warcraft: Forever — annonces, état documentaire 2026-11-04",
+    "relations": [],
+    "importMeta": {
+      "fingerprint": "daf98111b80125b3a7ab88dd8156f70b45dedc2b55d402d55c70c31e26e1a6bf",
+      "importedAt": "2026-11-04T17:26:58.783Z",
+      "sourceStatus": "draft"
+    },
+    "history": [
+      {
+        "at": "2026-10-19",
+        "actor": "AI-documentary-draft",
+        "note": "Brouillon candidat issu de sources consultées ; relecture humaine des faits, traductions et droits requise ; périmètre du wiki non confirmé. Aucune publication.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:12.021Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:23.198Z",
+        "actor": "Mathieu",
+        "note": "submit: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 2
+      },
+      {
+        "at": "2026-10-24T21:30:23.252Z",
+        "actor": "Mathieu",
+        "note": "approve: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 3
+      },
+      {
+        "at": "2026-10-24T21:30:23.309Z",
+        "actor": "Mathieu",
+        "note": "publish: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 4
+      },
+      {
+        "at": "2026-11-04T17:26:58.783Z",
+        "actor": "Mathieu",
+        "note": "revise: v28 — audit du 04/11/2026 (sources officielles Blizzard datées) — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 5
+      },
+      {
+        "at": "2026-11-04T17:26:58.959Z",
+        "actor": "Mathieu",
+        "note": "submit: submit v28: « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 6
+      },
+      {
+        "at": "2026-11-04T17:26:59.115Z",
+        "actor": "Mathieu",
+        "note": "approve: v28 approuvé par Mathieu (sources officielles Blizzard datées, droits, FR/EN) — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 7
+      },
+      {
+        "at": "2026-11-04T17:26:59.269Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication v28 validée par Mathieu — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 8
+      },
+      {
+        "at": "2026-11-28T21:28:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t434u) : corps d’article extrait de la fiche courte déjà en ligne (paquet v43e). Pas une nouvelle publication ni un déploiement.",
+        "version": 9
+      }
+    ],
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-11-04T17:26:59.115Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "df2ee36e580c7d75ff9780fa0235026888730455c79f90c6ba245a336ee1bea1"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "items",
+      "slug": {
+        "fr": "anneau-d-heritage-de-ladimore",
+        "en": "ladimore-heirloom-ring"
+      },
+      "lead": {
+        "fr": "Récompense annoncée pour lanceurs de sorts dans la quête de Mor’Ladim au bois de la Pénombre.",
+        "en": "Announced caster reward for Mor’ladim’s quest in Duskwood.",
+        "src": [
+          "bz-24303313-fr",
+          "bz-24303313-en"
+        ]
+      }
+    }
+  },
+  {
+    "id": "forever-item-worgenbane-talisman",
+    "title": {
+      "fr": "Talisman de fléau des Worgens",
+      "en": "Worgenbane Talisman"
+    },
+    "category": "items",
+    "subcategory": "bijou-annonce",
+    "description": {
+      "fr": "Bijou cité pour illustrer les effets situationnels du nouvel équipement.",
+      "en": "Trinket illustrating situational gear effects."
+    },
+    "sources": [
+      {
+        "key": "bz-24303313-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24303313/recapitulatif-de-la-presentation-au-cur-de-world-of-warcraft-forever",
+        "title": "Récapitulatif de la présentation « Au cœur de World of Warcraft: Forever »",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "accessedAt": "2026-10-19"
+      },
+      {
+        "key": "bz-24303313-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24303313/world-of-warcraft-forever-deep-dive-panel-recap",
+        "title": "World of Warcraft: Forever Deep Dive Panel Recap",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "accessedAt": "2026-10-19"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-11-04T17:26:59.894Z",
+    "version": 9,
+    "gameVersion": "World of Warcraft: Forever — annonces, état documentaire 2026-11-04",
+    "relations": [],
+    "importMeta": {
+      "fingerprint": "cc6f3a911dbb3d8ae34c2d3b40b4a50cc747a82296b0ae4079cadc706856f8ef",
+      "importedAt": "2026-11-04T17:26:59.422Z",
+      "sourceStatus": "draft"
+    },
+    "history": [
+      {
+        "at": "2026-10-19",
+        "actor": "AI-documentary-draft",
+        "note": "Brouillon candidat issu de sources consultées ; relecture humaine des faits, traductions et droits requise ; périmètre du wiki non confirmé. Aucune publication.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:12.021Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:23.360Z",
+        "actor": "Mathieu",
+        "note": "submit: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 2
+      },
+      {
+        "at": "2026-10-24T21:30:23.417Z",
+        "actor": "Mathieu",
+        "note": "approve: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 3
+      },
+      {
+        "at": "2026-10-24T21:30:23.475Z",
+        "actor": "Mathieu",
+        "note": "publish: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 4
+      },
+      {
+        "at": "2026-11-04T17:26:59.422Z",
+        "actor": "Mathieu",
+        "note": "revise: v28 — audit du 04/11/2026 (sources officielles Blizzard datées) — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 5
+      },
+      {
+        "at": "2026-11-04T17:26:59.595Z",
+        "actor": "Mathieu",
+        "note": "submit: submit v28: « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 6
+      },
+      {
+        "at": "2026-11-04T17:26:59.744Z",
+        "actor": "Mathieu",
+        "note": "approve: v28 approuvé par Mathieu (sources officielles Blizzard datées, droits, FR/EN) — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 7
+      },
+      {
+        "at": "2026-11-04T17:26:59.894Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication v28 validée par Mathieu — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 8
+      },
+      {
+        "at": "2026-11-28T21:28:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t434u) : corps d’article extrait de la fiche courte déjà en ligne (paquet v43e). Pas une nouvelle publication ni un déploiement.",
+        "version": 9
+      }
+    ],
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-11-04T17:26:59.744Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "ae3879af396f70aec5700fd95b668cbbeff3a2d3ae746a99e4533c8fcd680623"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "items",
+      "slug": {
+        "fr": "talisman-de-fleau-des-worgens",
+        "en": "worgenbane-talisman"
+      },
+      "lead": {
+        "fr": "Bijou cité pour illustrer les effets situationnels du nouvel équipement.",
+        "en": "Trinket illustrating situational gear effects.",
+        "src": [
+          "bz-24303313-fr",
+          "bz-24303313-en"
+        ]
+      }
+    }
+  },
+  {
+    "id": "forever-pvp-darkspear-islands",
+    "title": {
+      "fr": "Îles des Sombrelances",
+      "en": "Darkspear Islands"
+    },
+    "category": "pvp",
+    "subcategory": "champs-de-bataille",
+    "description": {
+      "fr": "Champ de bataille annoncé à 15 contre 15, mêlant contrôle de positions et capture de drapeaux. Aucune carte tactique ni coordonnée n’est validée ici. Mise à jour du 4 novembre 2026 : lâcher le drapeau n’applique plus le débuff Recently Dropped Flag au joueur qui le lâche.",
+      "en": "Announced 15-versus-15 battleground combining control points and flag captures. No tactical map or coordinates have been validated here. Update of November 4, 2026: dropping the flag no longer applies the Recently Dropped Flag debuff to the player who dropped it."
+    },
+    "sources": [
+      {
+        "key": "bz-24303862-fr",
+        "language": "en",
+        "url": "https://news.blizzard.com/fr-fr/article/24303862/recapitulatif-de-la-conference-lavenir-de-world-of-warcraft-forever",
+        "title": "L’avenir de World of Warcraft: Forever",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "accessedAt": "2026-10-19"
+      },
+      {
+        "key": "bz-24303862-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24303862/world-of-warcraft-forever-whats-next-panel-recap",
+        "title": "World of Warcraft: Forever What’s Next Panel Recap",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "accessedAt": "2026-10-19"
+      },
+      {
+        "key": "bz-us-2360696-9",
+        "language": "en",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2360696/9",
+        "title": "WoW Forever Beta Development Notes – Updated November 2 (Kaivax, forum officiel US, message n° 9)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-02",
+        "accessedAt": "2026-11-04"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-11-04T17:27:02.937Z",
+    "version": 13,
+    "gameVersion": "World of Warcraft: Forever — annonces, état documentaire 2026-11-04",
+    "relations": [
+      "forever-guide-track-pvp"
+    ],
+    "importMeta": {
+      "fingerprint": "13a111909436a917048889c23f00fb2bcb5ff6e18bb906c8b1653916cd6bb2e1",
+      "importedAt": "2026-11-04T17:27:02.456Z",
+      "sourceStatus": "draft"
+    },
+    "history": [
+      {
+        "actor": "AI-documentary-draft",
+        "note": "Synthèse originale de sources officielles consultées ; brouillon à relire. Périmètre du wiki, droits et traductions non confirmés par un humain.",
+        "at": "2026-10-19",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:12.021Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:24.478Z",
+        "actor": "Mathieu",
+        "note": "submit: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 2
+      },
+      {
+        "at": "2026-10-24T21:30:24.537Z",
+        "actor": "Mathieu",
+        "note": "approve: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 3
+      },
+      {
+        "at": "2026-10-24T21:30:24.591Z",
+        "actor": "Mathieu",
+        "note": "publish: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 4
+      },
+      {
+        "at": "2026-11-04T12:59:46.643Z",
+        "actor": "Mathieu",
+        "note": "revise: revise: v22 — mise à jour datée du 04/11/2026 (sources officielles Blizzard) — « Oui » de Mathieu (04/11/2026 13:54) pour les 9 brouillons prêts de la veille du 04/11",
+        "version": 5
+      },
+      {
+        "at": "2026-11-04T12:59:49.302Z",
+        "actor": "Mathieu",
+        "note": "submit: submit v22: « Oui » de Mathieu (04/11/2026 13:54) pour les 9 brouillons prêts de la veille du 04/11",
+        "version": 6
+      },
+      {
+        "at": "2026-11-04T12:59:49.410Z",
+        "actor": "Mathieu",
+        "note": "approve: v22 approuvé par Mathieu (faits issus des seules sources officielles Blizzard datées, droits, FR/EN) — « Oui » de Mathieu (04/11/2026 13:54) pour les 9 brouillons prêts de la veille du 04/11",
+        "version": 7
+      },
+      {
+        "at": "2026-11-04T12:59:49.531Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication v22 validée par Mathieu — « Oui » de Mathieu (04/11/2026 13:54) pour les 9 brouillons prêts de la veille du 04/11",
+        "version": 8
+      },
+      {
+        "at": "2026-11-04T17:27:02.456Z",
+        "actor": "Mathieu",
+        "note": "revise: v28 — audit du 04/11/2026 (sources officielles Blizzard datées) — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 9
+      },
+      {
+        "at": "2026-11-04T17:27:02.626Z",
+        "actor": "Mathieu",
+        "note": "submit: submit v28: « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 10
+      },
+      {
+        "at": "2026-11-04T17:27:02.781Z",
+        "actor": "Mathieu",
+        "note": "approve: v28 approuvé par Mathieu (sources officielles Blizzard datées, droits, FR/EN) — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 11
+      },
+      {
+        "at": "2026-11-04T17:27:02.937Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication v28 validée par Mathieu — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 12
+      },
+      {
+        "at": "2026-11-28T21:28:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t434u) : corps d’article extrait de la fiche courte déjà en ligne (paquet v43e). Pas une nouvelle publication ni un déploiement.",
+        "version": 13
+      }
+    ],
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-11-04T17:27:02.781Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "d33d1ebfb4b0c67063bdf308982394ec766393db9bc3ae6213d825533976e829"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "pvp",
+      "slug": {
+        "fr": "iles-des-sombrelances",
+        "en": "darkspear-islands"
+      },
+      "lead": {
+        "fr": "Champ de bataille annoncé à 15 contre 15, mêlant contrôle de positions et capture de drapeaux. Aucune carte tactique ni coordonnée n’est validée ici. Mise à jour du 4 novembre 2026 : lâcher le drapeau n’applique plus le débuff Recently Dropped Flag au joueur qui le lâche.",
+        "en": "Announced 15-versus-15 battleground combining control points and flag captures. No tactical map or coordinates have been validated here. Update of November 4, 2026: dropping the flag no longer applies the Recently Dropped Flag debuff to the player who dropped it.",
+        "src": [
+          "bz-24303862-fr",
+          "bz-24303862-en",
+          "bz-us-2360696-9"
+        ]
+      }
+    }
+  },
+  {
+    "id": "forever-progression-legacy",
+    "title": {
+      "fr": "Progression par l’héritage",
+      "en": "Legacy progression"
+    },
+    "category": "quests",
+    "subcategory": "progression",
+    "description": {
+      "fr": "L’héritage récompense des défis à l’échelle du compte. Les personnages non Extrême partagent les points, mais choisissent leurs avantages séparément. Le plafond annoncé au lancement est de 16 points dépensés par personnage.",
+      "en": "Legacy rewards account-wide challenges. Non-Hardcore characters share points but choose their perks separately. The announced launch spending cap is 16 points per character."
+    },
+    "sources": [
+      {
+        "key": "bz-24307383-fr",
+        "language": "en",
+        "url": "https://news.blizzard.com/fr-fr/article/24307383/decouvrez-le-systeme-dheritage-de-world-of-warcraft-forever",
+        "title": "Découvrez le système d’héritage de World of Warcraft: Forever",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "accessedAt": "2026-10-19"
+      },
+      {
+        "key": "bz-24307383-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24307383/get-to-know-the-world-of-warcraft-forever-legacy-system",
+        "title": "Get to Know the World of Warcraft: Forever Legacy System",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "accessedAt": "2026-10-19"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-11-04T17:27:02.314Z",
+    "version": 9,
+    "gameVersion": "World of Warcraft: Forever — annonces, état documentaire 2026-11-04",
+    "relations": [
+      "forever-glossary-legacy-points",
+      "forever-questline-lord-valthalak"
+    ],
+    "importMeta": {
+      "fingerprint": "aab86956309cbe7a9df57cbed7ba0050523b66f6b6318932b6770c2e85859e73",
+      "importedAt": "2026-11-04T17:27:01.865Z",
+      "sourceStatus": "draft"
+    },
+    "history": [
+      {
+        "actor": "AI-documentary-draft",
+        "note": "Synthèse originale de sources officielles consultées ; brouillon à relire. Périmètre du wiki, droits et traductions non confirmés par un humain.",
+        "at": "2026-10-19",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:12.021Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:23.529Z",
+        "actor": "Mathieu",
+        "note": "submit: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 2
+      },
+      {
+        "at": "2026-10-24T21:30:23.581Z",
+        "actor": "Mathieu",
+        "note": "approve: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 3
+      },
+      {
+        "at": "2026-10-24T21:30:23.650Z",
+        "actor": "Mathieu",
+        "note": "publish: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 4
+      },
+      {
+        "at": "2026-11-04T17:27:01.865Z",
+        "actor": "Mathieu",
+        "note": "revise: v28 — audit du 04/11/2026 (sources officielles Blizzard datées) — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 5
+      },
+      {
+        "at": "2026-11-04T17:27:02.030Z",
+        "actor": "Mathieu",
+        "note": "submit: submit v28: « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 6
+      },
+      {
+        "at": "2026-11-04T17:27:02.170Z",
+        "actor": "Mathieu",
+        "note": "approve: v28 approuvé par Mathieu (sources officielles Blizzard datées, droits, FR/EN) — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 7
+      },
+      {
+        "at": "2026-11-04T17:27:02.314Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication v28 validée par Mathieu — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 8
+      },
+      {
+        "at": "2026-11-28T21:28:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t434u) : corps d’article extrait de la fiche courte déjà en ligne (paquet v43e). Pas une nouvelle publication ni un déploiement.",
+        "version": 9
+      }
+    ],
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-11-04T17:27:02.170Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "fda863e9ccbd0694a751cc5f50a1f08fa422516c5362ea0fb5a40d2be8a987a9"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "quests",
+      "slug": {
+        "fr": "progression-par-l-heritage",
+        "en": "legacy-progression"
+      },
+      "lead": {
+        "fr": "L’héritage récompense des défis à l’échelle du compte. Les personnages non Extrême partagent les points, mais choisissent leurs avantages séparément. Le plafond annoncé au lancement est de 16 points dépensés par personnage.",
+        "en": "Legacy rewards account-wide challenges. Non-Hardcore characters share points but choose their perks separately. The announced launch spending cap is 16 points per character.",
+        "src": [
+          "bz-24307383-fr",
+          "bz-24307383-en"
+        ]
+      }
+    }
+  },
+  {
+    "id": "forever-quests-new-adventures",
+    "title": {
+      "fr": "Nouvelles aventures de niveau 1 à 60",
+      "en": "New level 1–60 adventures"
+    },
+    "category": "quests",
+    "subcategory": "exploration",
+    "description": {
+      "fr": "Plus d’un millier de nouvelles quêtes sont annoncées pendant la progression. Ce total ne fournit pas leurs identifiants, objectifs ou récompenses individuels.",
+      "en": "Over a thousand new quests are announced across the leveling journey. This total does not establish individual quest IDs, objectives or rewards."
+    },
+    "sources": [
+      {
+        "key": "bz-24303862-fr",
+        "language": "en",
+        "url": "https://news.blizzard.com/fr-fr/article/24303862/recapitulatif-de-la-conference-lavenir-de-world-of-warcraft-forever",
+        "title": "L’avenir de World of Warcraft: Forever",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "accessedAt": "2026-10-19"
+      },
+      {
+        "key": "bz-24303862-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24303862/world-of-warcraft-forever-whats-next-panel-recap",
+        "title": "World of Warcraft: Forever What’s Next Panel Recap",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "accessedAt": "2026-10-19"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-11-04T17:27:05.381Z",
+    "version": 9,
+    "gameVersion": "World of Warcraft: Forever — annonces, état documentaire 2026-11-04",
+    "relations": [
+      "forever-progression-legacy"
+    ],
+    "importMeta": {
+      "fingerprint": "bd78fb7f66d247b269eb9c9477dd7d96de0cda7c46f5a277c0d57c10f3bb6d01",
+      "importedAt": "2026-11-04T17:27:04.942Z",
+      "sourceStatus": "draft"
+    },
+    "history": [
+      {
+        "actor": "AI-documentary-draft",
+        "note": "Synthèse originale de sources officielles consultées ; brouillon à relire. Périmètre du wiki, droits et traductions non confirmés par un humain.",
+        "at": "2026-10-19",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:12.021Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:23.770Z",
+        "actor": "Mathieu",
+        "note": "submit: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 2
+      },
+      {
+        "at": "2026-10-24T21:30:23.840Z",
+        "actor": "Mathieu",
+        "note": "approve: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 3
+      },
+      {
+        "at": "2026-10-24T21:30:23.900Z",
+        "actor": "Mathieu",
+        "note": "publish: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 4
+      },
+      {
+        "at": "2026-11-04T17:27:04.942Z",
+        "actor": "Mathieu",
+        "note": "revise: v28 — audit du 04/11/2026 (sources officielles Blizzard datées) — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 5
+      },
+      {
+        "at": "2026-11-04T17:27:05.097Z",
+        "actor": "Mathieu",
+        "note": "submit: submit v28: « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 6
+      },
+      {
+        "at": "2026-11-04T17:27:05.244Z",
+        "actor": "Mathieu",
+        "note": "approve: v28 approuvé par Mathieu (sources officielles Blizzard datées, droits, FR/EN) — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 7
+      },
+      {
+        "at": "2026-11-04T17:27:05.381Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication v28 validée par Mathieu — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 8
+      },
+      {
+        "at": "2026-11-28T21:28:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t434u) : corps d’article extrait de la fiche courte déjà en ligne (paquet v43e). Pas une nouvelle publication ni un déploiement.",
+        "version": 9
+      }
+    ],
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-11-04T17:27:05.244Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "e18be2effe2a88de72fbe78d6c9cd5537069bb6fc0cb0c8ca41755a599aea516"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "quests",
+      "slug": {
+        "fr": "nouvelles-aventures-de-niveau-1-a-60",
+        "en": "new-level-1-60-adventures"
+      },
+      "lead": {
+        "fr": "Plus d’un millier de nouvelles quêtes sont annoncées pendant la progression. Ce total ne fournit pas leurs identifiants, objectifs ou récompenses individuels.",
+        "en": "Over a thousand new quests are announced across the leveling journey. This total does not establish individual quest IDs, objectives or rewards.",
+        "src": [
+          "bz-24303862-fr",
+          "bz-24303862-en"
+        ]
+      }
+    }
+  },
+  {
+    "id": "forever-questline-lord-valthalak",
+    "title": {
+      "fr": "Suite de quêtes du seigneur Valthalak",
+      "en": "Lord Valthalak questline"
+    },
+    "category": "quests",
+    "subcategory": "suites-de-quetes",
+    "description": {
+      "fr": "La suite du seigneur Valthalak figure parmi les défis d’aventure de l’héritage. Ses étapes détaillées restent à vérifier.",
+      "en": "The Lord Valthalak questline is listed among Legacy adventure challenges. Its individual steps still require verification."
+    },
+    "sources": [
+      {
+        "key": "bz-24307383-fr",
+        "language": "en",
+        "url": "https://news.blizzard.com/fr-fr/article/24307383/decouvrez-le-systeme-dheritage-de-world-of-warcraft-forever",
+        "title": "Découvrez le système d’héritage de World of Warcraft: Forever",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "accessedAt": "2026-10-19"
+      },
+      {
+        "key": "bz-24307383-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24307383/get-to-know-the-world-of-warcraft-forever-legacy-system",
+        "title": "Get to Know the World of Warcraft: Forever Legacy System",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "accessedAt": "2026-10-19"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-11-04T17:27:04.800Z",
+    "version": 9,
+    "gameVersion": "World of Warcraft: Forever — annonces, état documentaire 2026-11-04",
+    "relations": [
+      "forever-progression-legacy"
+    ],
+    "importMeta": {
+      "fingerprint": "0268237324ab9719a2818db024e4b8c78ac6326d1bd2d7e2c4d194ca95e689ed",
+      "importedAt": "2026-11-04T17:27:04.285Z",
+      "sourceStatus": "draft"
+    },
+    "history": [
+      {
+        "actor": "AI-documentary-draft",
+        "note": "Synthèse originale de sources officielles consultées ; brouillon à relire. Périmètre du wiki, droits et traductions non confirmés par un humain.",
+        "at": "2026-10-19",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:12.021Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:23.955Z",
+        "actor": "Mathieu",
+        "note": "submit: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 2
+      },
+      {
+        "at": "2026-10-24T21:30:24.022Z",
+        "actor": "Mathieu",
+        "note": "approve: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 3
+      },
+      {
+        "at": "2026-10-24T21:30:24.080Z",
+        "actor": "Mathieu",
+        "note": "publish: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 4
+      },
+      {
+        "at": "2026-11-04T17:27:04.285Z",
+        "actor": "Mathieu",
+        "note": "revise: v28 — audit du 04/11/2026 (sources officielles Blizzard datées) — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 5
+      },
+      {
+        "at": "2026-11-04T17:27:04.483Z",
+        "actor": "Mathieu",
+        "note": "submit: submit v28: « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 6
+      },
+      {
+        "at": "2026-11-04T17:27:04.649Z",
+        "actor": "Mathieu",
+        "note": "approve: v28 approuvé par Mathieu (sources officielles Blizzard datées, droits, FR/EN) — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 7
+      },
+      {
+        "at": "2026-11-04T17:27:04.800Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication v28 validée par Mathieu — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 8
+      },
+      {
+        "at": "2026-11-28T21:28:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t434u) : corps d’article extrait de la fiche courte déjà en ligne (paquet v43e). Pas une nouvelle publication ni un déploiement.",
+        "version": 9
+      }
+    ],
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-11-04T17:27:04.649Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "2c42402a463ce4cd06480a0a2244f96a2b24c6f861ec1c86804008d4fec02b7b"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "quests",
+      "slug": {
+        "fr": "suite-de-quetes-du-seigneur-valthalak",
+        "en": "lord-valthalak-questline"
+      },
+      "lead": {
+        "fr": "La suite du seigneur Valthalak figure parmi les défis d’aventure de l’héritage. Ses étapes détaillées restent à vérifier.",
+        "en": "The Lord Valthalak questline is listed among Legacy adventure challenges. Its individual steps still require verification.",
+        "src": [
+          "bz-24307383-fr",
+          "bz-24307383-en"
+        ]
+      }
+    }
+  },
+  {
+    "id": "forever-guide-choose-ruleset",
+    "title": {
+      "fr": "Choisir où jouer avec ses proches",
+      "en": "Choose where to play with friends"
+    },
+    "category": "guides",
+    "subcategory": "debutants",
+    "description": {
+      "fr": "Pour jouer ensemble, les personnages doivent partager ensemble de règles et faction. Les champs de bataille prévoient une exception entre ensembles, hors Extrême.",
+      "en": "Ordinary grouping requires the same ruleset and faction. Battlegrounds allow a cross-ruleset exception, excluding Hardcore."
+    },
+    "sources": [
+      {
+        "key": "bz-24302070-fr",
+        "language": "en",
+        "url": "https://news.blizzard.com/fr-fr/article/24302070/choisissez-votre-ensemble-de-regles-dans-world-of-warcraft-forever",
+        "title": "Choisissez votre ensemble de règles dans World of Warcraft: Forever",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "accessedAt": "2026-10-19"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-11-04T17:26:57.986Z",
+    "version": 9,
+    "gameVersion": "World of Warcraft: Forever — guides, état documentaire 2026-11-04",
+    "relations": [
+      "forever-glossary-realmless"
+    ],
+    "steps": [
+      {
+        "fr": "Choisir ensemble un ensemble de règles.",
+        "en": "Choose the same ruleset together."
+      },
+      {
+        "fr": "Vérifier que les personnages rejoignent la même faction.",
+        "en": "Check that the characters join the same faction."
+      },
+      {
+        "fr": "Créer les personnages avec ces choix communs.",
+        "en": "Create characters using those shared choices."
+      }
+    ],
+    "importMeta": {
+      "fingerprint": "9694a2edf96ad54d7c920484b1f31ae768a1343a70861c0bacec323f5406f64c",
+      "importedAt": "2026-11-04T17:26:57.500Z",
+      "sourceStatus": "draft"
+    },
+    "history": [
+      {
+        "actor": "AI-documentary-draft",
+        "note": "Synthèse originale de sources officielles consultées ; brouillon à relire. Périmètre du wiki, droits et traductions non confirmés par un humain.",
+        "at": "2026-10-19",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:12.021Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:25.017Z",
+        "actor": "Mathieu",
+        "note": "submit: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 2
+      },
+      {
+        "at": "2026-10-24T21:30:25.072Z",
+        "actor": "Mathieu",
+        "note": "approve: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 3
+      },
+      {
+        "at": "2026-10-24T21:30:25.131Z",
+        "actor": "Mathieu",
+        "note": "publish: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 4
+      },
+      {
+        "at": "2026-11-04T17:26:57.500Z",
+        "actor": "Mathieu",
+        "note": "revise: v28 — audit du 04/11/2026 (sources officielles Blizzard datées) — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 5
+      },
+      {
+        "at": "2026-11-04T17:26:57.678Z",
+        "actor": "Mathieu",
+        "note": "submit: submit v28: « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 6
+      },
+      {
+        "at": "2026-11-04T17:26:57.831Z",
+        "actor": "Mathieu",
+        "note": "approve: v28 approuvé par Mathieu (sources officielles Blizzard datées, droits, FR/EN) — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 7
+      },
+      {
+        "at": "2026-11-04T17:26:57.986Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication v28 validée par Mathieu — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 8
+      },
+      {
+        "at": "2026-11-28T21:28:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t434u) : corps d’article extrait de la fiche courte déjà en ligne (paquet v43e). Pas une nouvelle publication ni un déploiement.",
+        "version": 9
+      }
+    ],
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-11-04T17:26:57.831Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "d31cbee8dff13fde22f85e8e991738ddeb9d2178e3677e4574eba2bda65e5682"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "guides",
+      "slug": {
+        "fr": "choisir-ou-jouer-avec-ses-proches",
+        "en": "choose-where-to-play-with-friends"
+      },
+      "lead": {
+        "fr": "Pour jouer ensemble, les personnages doivent partager ensemble de règles et faction. Les champs de bataille prévoient une exception entre ensembles, hors Extrême.",
+        "en": "Ordinary grouping requires the same ruleset and faction. Battlegrounds allow a cross-ruleset exception, excluding Hardcore.",
+        "src": [
+          "bz-24302070-fr"
+        ]
+      }
+    }
+  },
+  {
+    "id": "forever-guide-track-pvp",
+    "title": {
+      "fr": "Consulter sa progression JcJ",
+      "en": "Check PvP progress"
+    },
+    "category": "guides",
+    "subcategory": "jcj",
+    "description": {
+      "fr": "La feuille de personnage affiche rang, points et récompenses disponibles.",
+      "en": "The character sheet displays rank, points and available rewards."
+    },
+    "sources": [
+      {
+        "key": "bz-24303316-fr",
+        "language": "en",
+        "url": "https://news.blizzard.com/fr-fr/article/24303316/fonctionnement-de-la-progression-jcj-dans-world-of-warcraft-forever",
+        "title": "Fonctionnement de la progression JcJ dans World of Warcraft: Forever",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "accessedAt": "2026-10-19"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-11-04T17:26:58.632Z",
+    "version": 9,
+    "gameVersion": "World of Warcraft: Forever — guides, état documentaire 2026-11-04",
+    "relations": [
+      "forever-pvp-honor",
+      "forever-pvp-rank-points"
+    ],
+    "steps": [
+      {
+        "fr": "Ouvrir la feuille de personnage, raccourci C.",
+        "en": "Open the character sheet using C."
+      },
+      {
+        "fr": "Sélectionner l’onglet Joueur contre joueur.",
+        "en": "Select the Player versus Player tab."
+      },
+      {
+        "fr": "Lire rang, points et récompenses accessibles.",
+        "en": "Read rank, points and accessible rewards."
+      }
+    ],
+    "importMeta": {
+      "fingerprint": "8ef8fbb01e64f1d09598e7e8f530d2cf09015048fe809fb4368017c605d824da",
+      "importedAt": "2026-11-04T17:26:58.151Z",
+      "sourceStatus": "draft"
+    },
+    "history": [
+      {
+        "actor": "AI-documentary-draft",
+        "note": "Synthèse originale de sources officielles consultées ; brouillon à relire. Périmètre du wiki, droits et traductions non confirmés par un humain.",
+        "at": "2026-10-19",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:12.021Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:25.198Z",
+        "actor": "Mathieu",
+        "note": "submit: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 2
+      },
+      {
+        "at": "2026-10-24T21:30:25.255Z",
+        "actor": "Mathieu",
+        "note": "approve: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 3
+      },
+      {
+        "at": "2026-10-24T21:30:25.320Z",
+        "actor": "Mathieu",
+        "note": "publish: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 4
+      },
+      {
+        "at": "2026-11-04T17:26:58.151Z",
+        "actor": "Mathieu",
+        "note": "revise: v28 — audit du 04/11/2026 (sources officielles Blizzard datées) — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 5
+      },
+      {
+        "at": "2026-11-04T17:26:58.322Z",
+        "actor": "Mathieu",
+        "note": "submit: submit v28: « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 6
+      },
+      {
+        "at": "2026-11-04T17:26:58.474Z",
+        "actor": "Mathieu",
+        "note": "approve: v28 approuvé par Mathieu (sources officielles Blizzard datées, droits, FR/EN) — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 7
+      },
+      {
+        "at": "2026-11-04T17:26:58.632Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication v28 validée par Mathieu — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 8
+      },
+      {
+        "at": "2026-11-28T21:28:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t434u) : corps d’article extrait de la fiche courte déjà en ligne (paquet v43e). Pas une nouvelle publication ni un déploiement.",
+        "version": 9
+      }
+    ],
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-11-04T17:26:58.474Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "d556c861a22e110432952d01bbe3be10d65089dabf1d4ae87bb487774f518c05"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "guides",
+      "slug": {
+        "fr": "consulter-sa-progression-jcj",
+        "en": "check-pvp-progress"
+      },
+      "lead": {
+        "fr": "La feuille de personnage affiche rang, points et récompenses disponibles.",
+        "en": "The character sheet displays rank, points and available rewards.",
+        "src": [
+          "bz-24303316-fr"
+        ]
+      }
+    }
+  },
+  {
+    "id": "forever-news-launch",
+    "title": {
+      "fr": "Lancement mondial annoncé",
+      "en": "Announced worldwide launch"
+    },
+    "category": "news",
+    "subcategory": "annonces",
+    "description": {
+      "fr": "Annoncé à la BlizzCon le 13 septembre 2026 puis confirmé par Blizzard le 29 octobre : World of Warcraft: Forever sort partout dans le monde le 4 novembre 2026 à 15 h PST, soit le 5 novembre à 0 h en France métropolitaine (23 h UTC le 4 novembre). L’accès est inclus dans l’abonnement World of Warcraft ou le temps de jeu ; les éditions supérieures sont optionnelles. Au lancement : des régions inédites ou réinventées (mont Hyjal, Shen’dralas, rives Claires, île de Zéphras) et plus de 1 000 nouvelles quêtes du niveau 1 au niveau 60, les Éolides comme nouvelle race jouable et de nouvelles combinaisons race-classe. À la première connexion, on choisit un préréglage d’expérience, Classique ou Amélioré (modifiable ensuite dans les options), puis un ensemble de règles, qui remplace le choix d’un royaume.",
+      "en": "Announced at BlizzCon on September 13, 2026 and confirmed by Blizzard on October 29: World of Warcraft: Forever goes live globally on November 4, 2026 at 3:00 p.m. PST, which is midnight on November 5 in mainland France (23:00 UTC on November 4). Access is included with a World of Warcraft subscription or Game Time; upgrade editions are optional. At launch: new and reimagined zones (Mount Hyjal, Shen’dralas, the Riverglades, Zephras Isle) and more than 1,000 new quests from level 1 to 60, the Skyborne as a new playable race and new race and class combinations. On first login, players pick an Experience Preset, Classic or Enhanced (its settings can be changed later in the options), then a Ruleset, which replaces realm selection."
+    },
+    "sources": [
+      {
+        "key": "bz-golive-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24315820/world-of-warcraft-forever-goes-live-globally-november-4",
+        "title": "World of Warcraft: Forever Goes Live Globally November 4!",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-29",
+        "accessedAt": "2026-11-01"
+      },
+      {
+        "key": "bz-golive-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24315820/world-of-warcraft-forever-sort-partout-dans-le-monde-le-5-novembre",
+        "title": "World of Warcraft: Forever sort partout dans le monde le 5 novembre !",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-29",
+        "accessedAt": "2026-11-01"
+      },
+      {
+        "key": "bz-roundup-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24301145/world-of-warcraft-at-blizzcon-2026-news-round-up",
+        "title": "World of Warcraft at BlizzCon 2026 News Round-Up",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-01"
+      },
+      {
+        "key": "bz-roundup-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24301145/world-of-warcraft-a-la-blizzcon-2026-resume-des-actualites",
+        "title": "World of Warcraft à la BlizzCon 2026 : résumé des actualités",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-01"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-11-01T03:39:33.340Z",
+    "version": 9,
+    "gameVersion": "World of Warcraft: Forever — annonces, état documentaire 2026-11-01",
+    "relations": [
+      "forever-news-beta",
+      "forever-news-access",
+      "article-forever-calendar",
+      "forever-guide-experience-preset"
+    ],
+    "history": [
+      {
+        "actor": "AI-documentary-draft",
+        "note": "Synthèse originale de sources officielles consultées ; brouillon à relire. Périmètre du wiki, droits et traductions non confirmés par un humain.",
+        "at": "2026-10-19",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:12.021Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:25.378Z",
+        "actor": "Mathieu",
+        "note": "submit: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 2
+      },
+      {
+        "at": "2026-10-24T21:30:25.430Z",
+        "actor": "Mathieu",
+        "note": "approve: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 3
+      },
+      {
+        "at": "2026-10-24T21:30:25.486Z",
+        "actor": "Mathieu",
+        "note": "publish: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 4
+      },
+      {
+        "at": "2026-11-01T03:39:32.653Z",
+        "actor": "Grok Bot (fusion v15 pour Mathieu)",
+        "note": "revise: Correction v15 : fusion des doublons — faits et sources officielles réunis (news.blizzard.com FR + EN, relus le 01/11/2026). Mathieu, Oui explicite dans le chat Grok Bot le 2026-11-01 04:39 Europe/Paris : fusion v15 des doublons lancement et podcast",
+        "version": 5
+      },
+      {
+        "at": "2026-11-01T03:39:33.133Z",
+        "actor": "Mathieu",
+        "note": "submit: submit: Mathieu, Oui explicite dans le chat Grok Bot le 2026-11-01 04:39 Europe/Paris : fusion v15 des doublons lancement et podcast",
+        "version": 6
+      },
+      {
+        "at": "2026-11-01T03:39:33.235Z",
+        "actor": "Mathieu",
+        "note": "approve: Fusion v15 approuvée par Mathieu (faits, droits, FR/EN) — Mathieu, Oui explicite dans le chat Grok Bot le 2026-11-01 04:39 Europe/Paris : fusion v15 des doublons lancement et podcast",
+        "version": 7
+      },
+      {
+        "at": "2026-11-01T03:39:33.340Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication de la fusion v15 validée par Mathieu",
+        "version": 8
+      },
+      {
+        "at": "2026-11-28T21:28:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t434u) : corps d’article extrait de la fiche courte déjà en ligne (paquet v43e). Pas une nouvelle publication ni un déploiement.",
+        "version": 9
+      }
+    ],
+    "importMeta": {
+      "fingerprint": "da71080511fdbae2eaa3414fa269a61b47cd1f009854eaedeb7eee14abc9ea21",
+      "importedAt": "2026-11-01T03:39:32.653Z",
+      "sourceStatus": "published"
+    },
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-11-01T03:39:33.235Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "81b64c248c015d0500eac93b9c75b46aa89e8ea9eb8d1c0e0faa64e019708765"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "news",
+      "slug": {
+        "fr": "lancement-mondial-annonce",
+        "en": "announced-worldwide-launch"
+      },
+      "lead": {
+        "fr": "Annoncé à la BlizzCon le 13 septembre 2026 puis confirmé par Blizzard le 29 octobre : World of Warcraft: Forever sort partout dans le monde le 4 novembre 2026 à 15 h PST, soit le 5 novembre à 0 h en France métropolitaine (23 h UTC le 4 novembre). L’accès est inclus dans l’abonnement World of Warcraft ou le temps de jeu ; les éditions supérieures sont optionnelles. Au lancement : des régions inédites ou réinventées (mont Hyjal, Shen’dralas, rives Claires, île de Zéphras) et plus de 1 000 nouvelles quêtes du niveau 1 au niveau 60, les Éolides comme nouvelle race jouable et de nouvelles combinaisons race-classe. À la première connexion, on choisit un préréglage d’expérience, Classique ou Amélioré (modifiable ensuite dans les options), puis un ensemble de règles, qui remplace le choix d’un royaume.",
+        "en": "Announced at BlizzCon on September 13, 2026 and confirmed by Blizzard on October 29: World of Warcraft: Forever goes live globally on November 4, 2026 at 3:00 p.m. PST, which is midnight on November 5 in mainland France (23:00 UTC on November 4). Access is included with a World of Warcraft subscription or Game Time; upgrade editions are optional. At launch: new and reimagined zones (Mount Hyjal, Shen’dralas, the Riverglades, Zephras Isle) and more than 1,000 new quests from level 1 to 60, the Skyborne as a new playable race and new race and class combinations. On first login, players pick an Experience Preset, Classic or Enhanced (its settings can be changed later in the options), then a Ruleset, which replaces realm selection.",
+        "src": [
+          "bz-golive-en",
+          "bz-golive-fr",
+          "bz-roundup-en",
+          "bz-roundup-fr"
+        ]
+      }
+    }
+  },
+  {
+    "id": "forever-glossary-realmless",
+    "title": {
+      "fr": "Sans royaumes et ensembles de règles",
+      "en": "Realmless play and rulesets"
+    },
+    "category": "glossary",
+    "subcategory": "systemes",
+    "description": {
+      "fr": "« Sans royaumes » remplace le choix traditionnel de royaume par un ensemble de règles. Cela ne supprime pas les restrictions de groupe entre factions et ensembles.",
+      "en": "Realmless play replaces traditional realm selection with rulesets. It does not remove faction and ruleset restrictions on grouping."
+    },
+    "sources": [
+      {
+        "key": "bz-24302070-fr",
+        "language": "en",
+        "url": "https://news.blizzard.com/fr-fr/article/24302070/choisissez-votre-ensemble-de-regles-dans-world-of-warcraft-forever",
+        "title": "Choisissez votre ensemble de règles dans World of Warcraft: Forever",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "accessedAt": "2026-10-19"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-11-04T17:26:57.342Z",
+    "version": 9,
+    "gameVersion": "World of Warcraft: Forever — annonces, état documentaire 2026-11-04",
+    "relations": [
+      "forever-guide-choose-ruleset"
+    ],
+    "importMeta": {
+      "fingerprint": "e150e3f74e0126bdbef683dbc8fb26f81ea80551bda09ef78174409050dc267f",
+      "importedAt": "2026-11-04T17:26:56.865Z",
+      "sourceStatus": "draft"
+    },
+    "history": [
+      {
+        "actor": "AI-documentary-draft",
+        "note": "Synthèse originale de sources officielles consultées ; brouillon à relire. Périmètre du wiki, droits et traductions non confirmés par un humain.",
+        "at": "2026-10-19",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:12.021Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:25.733Z",
+        "actor": "Mathieu",
+        "note": "submit: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 2
+      },
+      {
+        "at": "2026-10-24T21:30:25.791Z",
+        "actor": "Mathieu",
+        "note": "approve: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 3
+      },
+      {
+        "at": "2026-10-24T21:30:25.844Z",
+        "actor": "Mathieu",
+        "note": "publish: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 4
+      },
+      {
+        "at": "2026-11-04T17:26:56.865Z",
+        "actor": "Mathieu",
+        "note": "revise: v28 — audit du 04/11/2026 (sources officielles Blizzard datées) — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 5
+      },
+      {
+        "at": "2026-11-04T17:26:57.036Z",
+        "actor": "Mathieu",
+        "note": "submit: submit v28: « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 6
+      },
+      {
+        "at": "2026-11-04T17:26:57.191Z",
+        "actor": "Mathieu",
+        "note": "approve: v28 approuvé par Mathieu (sources officielles Blizzard datées, droits, FR/EN) — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 7
+      },
+      {
+        "at": "2026-11-04T17:26:57.342Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication v28 validée par Mathieu — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 8
+      },
+      {
+        "at": "2026-11-28T21:28:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t434u) : corps d’article extrait de la fiche courte déjà en ligne (paquet v43e). Pas une nouvelle publication ni un déploiement.",
+        "version": 9
+      }
+    ],
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-11-04T17:26:57.191Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "2750c2cc7b4e2873dbb13fa93ece6d5a70f158d7164b8145f2a80c14948ae463"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "glossary",
+      "slug": {
+        "fr": "sans-royaumes-et-ensembles-de-regles",
+        "en": "realmless-play-and-rulesets"
+      },
+      "lead": {
+        "fr": "« Sans royaumes » remplace le choix traditionnel de royaume par un ensemble de règles. Cela ne supprime pas les restrictions de groupe entre factions et ensembles.",
+        "en": "Realmless play replaces traditional realm selection with rulesets. It does not remove faction and ruleset restrictions on grouping.",
+        "src": [
+          "bz-24302070-fr"
+        ]
+      }
+    }
+  },
+  {
+    "id": "forever-glossary-legacy-points",
+    "title": {
+      "fr": "Points d’héritage",
+      "en": "Legacy Points"
+    },
+    "category": "glossary",
+    "subcategory": "progression",
+    "description": {
+      "fr": "Un point d’héritage provient d’un défi accompli. Les points acquis et le plafond de dépense par personnage sont distincts. Les règles du futur mode Extrême diffèrent.",
+      "en": "A Legacy Point comes from a completed challenge. Earned points and each character’s spending cap are separate concepts. The future Hardcore rules differ."
+    },
+    "sources": [
+      {
+        "key": "bz-24307383-fr",
+        "language": "en",
+        "url": "https://news.blizzard.com/fr-fr/article/24307383/decouvrez-le-systeme-dheritage-de-world-of-warcraft-forever",
+        "title": "Découvrez le système d’héritage de World of Warcraft: Forever",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "accessedAt": "2026-10-19"
+      },
+      {
+        "key": "bz-24307383-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24307383/get-to-know-the-world-of-warcraft-forever-legacy-system",
+        "title": "Get to Know the World of Warcraft: Forever Legacy System",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "accessedAt": "2026-10-19"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-11-04T17:26:56.713Z",
+    "version": 9,
+    "gameVersion": "World of Warcraft: Forever — annonces, état documentaire 2026-11-04",
+    "relations": [
+      "forever-progression-legacy"
+    ],
+    "importMeta": {
+      "fingerprint": "6bbc56052ae24847733054bb9d1e450559d18cafeeed9933389611dad2e3c907",
+      "importedAt": "2026-11-04T17:26:56.216Z",
+      "sourceStatus": "draft"
+    },
+    "history": [
+      {
+        "actor": "AI-documentary-draft",
+        "note": "Synthèse originale de sources officielles consultées ; brouillon à relire. Périmètre du wiki, droits et traductions non confirmés par un humain.",
+        "at": "2026-10-19",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:12.021Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:25.908Z",
+        "actor": "Mathieu",
+        "note": "submit: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 2
+      },
+      {
+        "at": "2026-10-24T21:30:25.969Z",
+        "actor": "Mathieu",
+        "note": "approve: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 3
+      },
+      {
+        "at": "2026-10-24T21:30:26.042Z",
+        "actor": "Mathieu",
+        "note": "publish: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 4
+      },
+      {
+        "at": "2026-11-04T17:26:56.216Z",
+        "actor": "Mathieu",
+        "note": "revise: v28 — audit du 04/11/2026 (sources officielles Blizzard datées) — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 5
+      },
+      {
+        "at": "2026-11-04T17:26:56.385Z",
+        "actor": "Mathieu",
+        "note": "submit: submit v28: « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 6
+      },
+      {
+        "at": "2026-11-04T17:26:56.551Z",
+        "actor": "Mathieu",
+        "note": "approve: v28 approuvé par Mathieu (sources officielles Blizzard datées, droits, FR/EN) — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 7
+      },
+      {
+        "at": "2026-11-04T17:26:56.713Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication v28 validée par Mathieu — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 8
+      },
+      {
+        "at": "2026-11-28T21:28:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t434u) : corps d’article extrait de la fiche courte déjà en ligne (paquet v43e). Pas une nouvelle publication ni un déploiement.",
+        "version": 9
+      }
+    ],
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-11-04T17:26:56.551Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "3d749f96bf4701706ef70dab584c22021eda9bb19c2ec292c6bc3587e8a08df6"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "glossary",
+      "slug": {
+        "fr": "points-d-heritage",
+        "en": "legacy-points"
+      },
+      "lead": {
+        "fr": "Un point d’héritage provient d’un défi accompli. Les points acquis et le plafond de dépense par personnage sont distincts. Les règles du futur mode Extrême diffèrent.",
+        "en": "A Legacy Point comes from a completed challenge. Earned points and each character’s spending cap are separate concepts. The future Hardcore rules differ.",
+        "src": [
+          "bz-24307383-fr",
+          "bz-24307383-en"
+        ]
+      }
+    }
+  },
+  {
+    "id": "forever-news-return-guide",
+    "title": {
+      "fr": "Guide du retour sur Azeroth",
+      "en": "Returning players guide"
+    },
+    "category": "news",
+    "subcategory": "annonces",
+    "description": {
+      "fr": "Article officiel pour les anciens joueurs : WoW Forever se situe dans la « première année » du jeu original et présente neuf nouveaux donjons à cinq, de nouvelles combinaisons race-classe, le système d'héritage, la progression JcJ revue et le champ de bataille des îles Sombrelance.",
+      "en": "Official article for returning players: WoW Forever is set in original WoW's \"Year 1\" and features nine new five-player dungeons, new race and class combinations, the Legacy System, updated PvP progression and the Darkspear Islands battleground."
+    },
+    "sources": [
+      {
+        "key": "bz-24315643-fr",
+        "language": "en",
+        "url": "https://news.blizzard.com/fr-fr/article/24315643/retournez-sur-azeroth-dans-world-of-warcraft-forever",
+        "title": "Retournez sur Azeroth dans World of Warcraft: Forever",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-29",
+        "accessedAt": "2026-10-30"
+      },
+      {
+        "key": "bz-24315643-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24315643/return-to-azeroth-in-world-of-warcraft-forever",
+        "title": "Return to Azeroth in World of Warcraft: Forever",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-29",
+        "accessedAt": "2026-10-30"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-10-30T14:42:23.158Z",
+    "version": 5,
+    "gameVersion": "World of Warcraft: Forever — annonces, état documentaire 2026-10-30",
+    "relations": [
+      "forever-news-launch"
+    ],
+    "history": [
+      {
+        "actor": "AI-documentary-draft",
+        "note": "Brouillon de veille hebdomadaire : synthèse originale d'une source officielle Blizzard ; à relire et valider par Mathieu avant toute publication.",
+        "at": "2026-10-30",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T14:42:22.598Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T14:42:22.978Z",
+        "actor": "Mathieu",
+        "note": "submit: Veille du 2026-10-30 : sources Blizzard officielles relues",
+        "version": 2
+      },
+      {
+        "at": "2026-10-30T14:42:23.068Z",
+        "actor": "Mathieu",
+        "note": "approve: Publication approuvée par Mathieu le 2026-10-30 (faits, droits, FR/EN)",
+        "version": 3
+      },
+      {
+        "at": "2026-10-30T14:42:23.158Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication validée par Mathieu le 2026-10-30",
+        "version": 4
+      },
+      {
+        "at": "2026-11-28T21:28:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t434u) : corps d’article extrait de la fiche courte déjà en ligne (paquet v43e). Pas une nouvelle publication ni un déploiement.",
+        "version": 5
+      }
+    ],
+    "importMeta": {
+      "fingerprint": "4096f5ab5ed26b0f885a6ffb6f5e2cc6ec8b61deb5660bb8cc3bee3905086955",
+      "importedAt": "2026-10-30T14:42:22.598Z",
+      "sourceStatus": "draft"
+    },
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-10-30T14:42:23.068Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "0bd0f5a76518d0582656e97a85e5d71bd6e02593451224d5ea96ff1ca9181593"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "news",
+      "slug": {
+        "fr": "guide-du-retour-sur-azeroth",
+        "en": "returning-players-guide"
+      },
+      "lead": {
+        "fr": "Article officiel pour les anciens joueurs : WoW Forever se situe dans la « première année » du jeu original et présente neuf nouveaux donjons à cinq, de nouvelles combinaisons race-classe, le système d'héritage, la progression JcJ revue et le champ de bataille des îles Sombrelance.",
+        "en": "Official article for returning players: WoW Forever is set in original WoW's \"Year 1\" and features nine new five-player dungeons, new race and class combinations, the Legacy System, updated PvP progression and the Darkspear Islands battleground.",
+        "src": [
+          "bz-24315643-fr",
+          "bz-24315643-en"
+        ]
+      }
+    }
+  },
+  {
+    "id": "forever-news-starter-guide",
+    "title": {
+      "fr": "Guide de démarrage pour les nouveaux joueurs",
+      "en": "New player's starter guide"
+    },
+    "category": "news",
+    "subcategory": "annonces",
+    "description": {
+      "fr": "Blizzard détaille les premiers pas : compte Battle.net, jeu inclus avec un abonnement ou du temps de jeu, installation via l'application Battle.net, Windows ou Mac (manette en bêta), puis choix du préréglage d'expérience et de l'ensemble de règles (Normal, JcJ, JdR, JdR-JcJ ; Hardcore prévu plus tard).",
+      "en": "Blizzard walks through the first steps: a Battle.net account, game included with a subscription or Game Time, install through the Battle.net app, Windows or Mac (controller in beta), then the experience preset and Ruleset choice (Normal, PvP, RP, RP-PvP; Hardcore planned later)."
+    },
+    "sources": [
+      {
+        "key": "bz-24315280-fr",
+        "language": "en",
+        "url": "https://news.blizzard.com/fr-fr/article/24315280/guide-de-demarrage-pour-les-novices-bienvenue-dans-world-of-warcraft-forever",
+        "title": "Guide de démarrage pour les novices : bienvenue dans World of Warcraft: Forever",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-28",
+        "accessedAt": "2026-10-30"
+      },
+      {
+        "key": "bz-24315280-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24315280/new-players-starter-guide-welcome-to-world-of-warcraft-forever",
+        "title": "New Player’s Starter Guide: Welcome to World of Warcraft: Forever",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-28",
+        "accessedAt": "2026-10-30"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-10-30T14:42:23.444Z",
+    "version": 5,
+    "gameVersion": "World of Warcraft: Forever — annonces, état documentaire 2026-10-30",
+    "relations": [
+      "forever-news-launch"
+    ],
+    "history": [
+      {
+        "actor": "AI-documentary-draft",
+        "note": "Brouillon de veille hebdomadaire : synthèse originale d'une source officielle Blizzard ; à relire et valider par Mathieu avant toute publication.",
+        "at": "2026-10-30",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T14:42:22.598Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T14:42:23.253Z",
+        "actor": "Mathieu",
+        "note": "submit: Veille du 2026-10-30 : sources Blizzard officielles relues",
+        "version": 2
+      },
+      {
+        "at": "2026-10-30T14:42:23.349Z",
+        "actor": "Mathieu",
+        "note": "approve: Publication approuvée par Mathieu le 2026-10-30 (faits, droits, FR/EN)",
+        "version": 3
+      },
+      {
+        "at": "2026-10-30T14:42:23.444Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication validée par Mathieu le 2026-10-30",
+        "version": 4
+      },
+      {
+        "at": "2026-11-28T21:28:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t434u) : corps d’article extrait de la fiche courte déjà en ligne (paquet v43e). Pas une nouvelle publication ni un déploiement.",
+        "version": 5
+      }
+    ],
+    "importMeta": {
+      "fingerprint": "bec73bb77e16eb3ea4c5fec43ba451fd56d512576a57b7cd105385cdc0201188",
+      "importedAt": "2026-10-30T14:42:22.598Z",
+      "sourceStatus": "draft"
+    },
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-10-30T14:42:23.349Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "943e197eb43c6efb72f9c562939d2b6076d652cbf17f366b0b0bbe5065a6b693"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "news",
+      "slug": {
+        "fr": "guide-de-demarrage-pour-les-nouveaux-joueurs",
+        "en": "new-player-s-starter-guide"
+      },
+      "lead": {
+        "fr": "Blizzard détaille les premiers pas : compte Battle.net, jeu inclus avec un abonnement ou du temps de jeu, installation via l'application Battle.net, Windows ou Mac (manette en bêta), puis choix du préréglage d'expérience et de l'ensemble de règles (Normal, JcJ, JdR, JdR-JcJ ; Hardcore prévu plus tard).",
+        "en": "Blizzard walks through the first steps: a Battle.net account, game included with a subscription or Game Time, install through the Battle.net app, Windows or Mac (controller in beta), then the experience preset and Ruleset choice (Normal, PvP, RP, RP-PvP; Hardcore planned later).",
+        "src": [
+          "bz-24315280-fr",
+          "bz-24315280-en"
+        ]
+      }
+    }
+  },
+  {
+    "id": "forever-news-portal-room",
+    "title": {
+      "fr": "Le Discord officiel WoW Portal Room accueille les joueurs Forever",
+      "en": "Official WoW Portal Room Discord welcomes Forever players"
+    },
+    "category": "news",
+    "subcategory": "annonces",
+    "description": {
+      "fr": "Blizzard présente le WoW Portal Room, serveur Discord officiel de World of Warcraft, où des Ambassadeurs aident les joueurs de WoW Forever à trouver une communauté ou un groupe.",
+      "en": "Blizzard presents the WoW Portal Room, World of Warcraft's official Discord server, where Ambassadors help WoW Forever players find a community or group."
+    },
+    "sources": [
+      {
+        "key": "bz-24315203-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24315203/your-next-adventure-in-wow-forever-starts-in-the-wow-portal-room",
+        "title": "Your Next Adventure in WoW: Forever Starts in the WoW Portal Room",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-27",
+        "accessedAt": "2026-10-30"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-10-30T14:42:24.338Z",
+    "version": 5,
+    "gameVersion": "World of Warcraft: Forever — annonces, état documentaire 2026-10-30",
+    "relations": [
+      "forever-news-launch"
+    ],
+    "history": [
+      {
+        "actor": "AI-documentary-draft",
+        "note": "Brouillon de veille hebdomadaire : synthèse originale d'une source officielle Blizzard ; à relire et valider par Mathieu avant toute publication.",
+        "at": "2026-10-30",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T14:42:22.598Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T14:42:24.122Z",
+        "actor": "Mathieu",
+        "note": "submit: Veille du 2026-10-30 : sources Blizzard officielles relues",
+        "version": 2
+      },
+      {
+        "at": "2026-10-30T14:42:24.239Z",
+        "actor": "Mathieu",
+        "note": "approve: Publication approuvée par Mathieu le 2026-10-30 (faits, droits, FR/EN)",
+        "version": 3
+      },
+      {
+        "at": "2026-10-30T14:42:24.338Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication validée par Mathieu le 2026-10-30",
+        "version": 4
+      },
+      {
+        "at": "2026-11-28T21:28:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t434u) : corps d’article extrait de la fiche courte déjà en ligne (paquet v43e). Pas une nouvelle publication ni un déploiement.",
+        "version": 5
+      }
+    ],
+    "importMeta": {
+      "fingerprint": "002d37df811151968d8eabc788a5389b94e2e0aeac70f38418a92e77911bbc76",
+      "importedAt": "2026-10-30T14:42:22.598Z",
+      "sourceStatus": "draft"
+    },
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-10-30T14:42:24.239Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "495e1f9d9406736ae5877ba2889b665ffc7a613082736f04543d0ef180b6b0e3"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "news",
+      "slug": {
+        "fr": "le-discord-officiel-wow-portal-room-accueille-les-joueurs-forever",
+        "en": "official-wow-portal-room-discord-welcomes-forever-players"
+      },
+      "lead": {
+        "fr": "Blizzard présente le WoW Portal Room, serveur Discord officiel de World of Warcraft, où des Ambassadeurs aident les joueurs de WoW Forever à trouver une communauté ou un groupe.",
+        "en": "Blizzard presents the WoW Portal Room, World of Warcraft's official Discord server, where Ambassadors help WoW Forever players find a community or group.",
+        "src": [
+          "bz-24315203-en"
+        ]
+      }
+    }
+  },
+  {
+    "id": "forever-raid-onyxias-lair",
+    "title": {
+      "fr": "Repaire d’Onyxia",
+      "en": "Onyxia’s Lair"
+    },
+    "category": "instances",
+    "subcategory": "raid-annonce",
+    "description": {
+      "fr": "Raid de niveau 60 pour 40 joueurs, dans le marécage d’Âprefange, ouvert le 9 décembre 2026. Combat en trois phases avec de fortes attaques de feu : prévoir de la résistance au feu. Chaque membre doit avoir l’amulette drakefeu dans son inventaire (inutile de l’équiper). Réinitialisation hebdomadaire prévue.",
+      "en": "Level-60 raid for 40 players in Dustwallow Marsh, opening December 9, 2026. Three-phase fight with heavy fire attacks: bring fire resistance. Every member must carry the Drakefire Amulet in their bags (no need to equip it). Weekly reset planned."
+    },
+    "sources": [
+      {
+        "key": "bz-24303009-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24303009/apercu-des-raids-de-world-of-warcraft-forever-emplacements-taille-des-raids-et-harmonisation",
+        "title": "Aperçu des raids de World of Warcraft: Forever – Emplacements, taille des raids et harmonisation",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-20",
+        "accessedAt": "2026-10-24"
+      },
+      {
+        "key": "bz-24303009-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24303009/world-of-warcraft-forever-raid-overviewlocations-raid-sizes-and-attunement",
+        "title": "World of Warcraft: Forever Raid Overview—Locations, Raid Sizes, and Attunement",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-20",
+        "accessedAt": "2026-10-24"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-10-30T21:32:30.633Z",
+    "version": 5,
+    "gameVersion": "World of Warcraft: Forever — annonces, état documentaire 2026-10-30",
+    "relations": [
+      "article-forever-raids",
+      "forever-creature-onyxia",
+      "forever-questline-onyxia-attunement"
+    ],
+    "history": [
+      {
+        "actor": "AI-documentary-draft",
+        "note": "Brouillon v10 (contenu-v10) : synthèse originale de sources officielles Blizzard uniquement ; à relire et valider par Mathieu avant toute publication.",
+        "at": "2026-10-30",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T21:19:10.684Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T21:32:30.431Z",
+        "actor": "Mathieu",
+        "note": "submit: submit: Décision de Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-30 à 22 h 30 (option 2, message t229u) : publier les brouillons contenu-v10 et corriger les pages signalées, sources Blizzard officielles relues",
+        "version": 2
+      },
+      {
+        "at": "2026-10-30T21:32:30.528Z",
+        "actor": "Mathieu",
+        "note": "approve: Publication approuvée par Mathieu le 2026-10-30 (faits, droits, FR/EN) — Décision de Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-30 à 22 h 30 (option 2, message t229u) : publier les brouillons contenu-v10 et corriger les pages signalées, sources Blizzard officielles relues",
+        "version": 3
+      },
+      {
+        "at": "2026-10-30T21:32:30.633Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication validée par Mathieu le 2026-10-30 (option 2)",
+        "version": 4
+      },
+      {
+        "at": "2026-11-28T21:28:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t434u) : corps d’article extrait de la fiche courte déjà en ligne (paquet v43e). Pas une nouvelle publication ni un déploiement.",
+        "version": 5
+      }
+    ],
+    "importMeta": {
+      "fingerprint": "07cd87a1addc674bc8016179ce4d3ca35f8a6edcac498a259af1c74bf048d22b",
+      "importedAt": "2026-10-30T21:19:10.684Z",
+      "sourceStatus": "draft"
+    },
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-10-30T21:32:30.528Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "193940acc8fecce9cebe096fd600e09e6ebbed5c5a783ad0017980968d95cfba"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "instances",
+      "slug": {
+        "fr": "repaire-d-onyxia",
+        "en": "onyxia-s-lair"
+      },
+      "lead": {
+        "fr": "Raid de niveau 60 pour 40 joueurs, dans le marécage d’Âprefange, ouvert le 9 décembre 2026. Combat en trois phases avec de fortes attaques de feu : prévoir de la résistance au feu. Chaque membre doit avoir l’amulette drakefeu dans son inventaire (inutile de l’équiper). Réinitialisation hebdomadaire prévue.",
+        "en": "Level-60 raid for 40 players in Dustwallow Marsh, opening December 9, 2026. Three-phase fight with heavy fire attacks: bring fire resistance. Every member must carry the Drakefire Amulet in their bags (no need to equip it). Weekly reset planned.",
+        "src": [
+          "bz-24303009-fr",
+          "bz-24303009-en"
+        ]
+      }
+    }
+  },
+  {
+    "id": "forever-questline-dalaran-attunement",
+    "title": {
+      "fr": "Harmonisation de la cité de Dalaran",
+      "en": "City of Dalaran attunement"
+    },
+    "category": "quests",
+    "subcategory": "suite-de-quetes",
+    "description": {
+      "fr": "Suite de quêtes requise pour le donjon de Dalaran. Alliance : « Une requête alarmante », auprès de l’émissaire Jacques à Austrivage. Horde : « Clé de la ville » et « L’invasion de la prison », auprès du magus Wordeen Toisevide à Moulin-de-Tarren.",
+      "en": "Questline required for the City of Dalaran dungeon. Alliance: “An Alarming Request” from Emissary Jacques in Southshore. Horde: “Key to the City” and “Prison Break-In” from Magus Wordeen Voidglare in Tarren Mill."
+    },
+    "sources": [
+      {
+        "key": "bz-24301455-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24301455/decouvrez-les-nouveaux-donjons-de-world-of-warcraft-forever",
+        "title": "Découvrez les nouveaux donjons de World of Warcraft: Forever",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-20",
+        "accessedAt": "2026-10-24"
+      },
+      {
+        "key": "bz-24301455-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24301455/explore-the-new-dungeons-of-world-of-warcraft-forever",
+        "title": "Explore the New Dungeons of World of Warcraft: Forever",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-20",
+        "accessedAt": "2026-10-24"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-10-30T21:32:26.691Z",
+    "version": 5,
+    "gameVersion": "World of Warcraft: Forever — annonces, état documentaire 2026-10-30",
+    "relations": [
+      "forever-dungeon-city-of-dalaran"
+    ],
+    "history": [
+      {
+        "actor": "AI-documentary-draft",
+        "note": "Brouillon v10 (contenu-v10) : synthèse originale de sources officielles Blizzard uniquement ; à relire et valider par Mathieu avant toute publication.",
+        "at": "2026-10-30",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T21:19:10.684Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T21:32:26.458Z",
+        "actor": "Mathieu",
+        "note": "submit: submit: Décision de Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-30 à 22 h 30 (option 2, message t229u) : publier les brouillons contenu-v10 et corriger les pages signalées, sources Blizzard officielles relues",
+        "version": 2
+      },
+      {
+        "at": "2026-10-30T21:32:26.575Z",
+        "actor": "Mathieu",
+        "note": "approve: Publication approuvée par Mathieu le 2026-10-30 (faits, droits, FR/EN) — Décision de Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-30 à 22 h 30 (option 2, message t229u) : publier les brouillons contenu-v10 et corriger les pages signalées, sources Blizzard officielles relues",
+        "version": 3
+      },
+      {
+        "at": "2026-10-30T21:32:26.691Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication validée par Mathieu le 2026-10-30 (option 2)",
+        "version": 4
+      },
+      {
+        "at": "2026-11-28T21:28:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t434u) : corps d’article extrait de la fiche courte déjà en ligne (paquet v43e). Pas une nouvelle publication ni un déploiement.",
+        "version": 5
+      }
+    ],
+    "importMeta": {
+      "fingerprint": "5596b27c3b0d19ec6a04486648d10cfddd0b511fcdc7ebbe6057ca77fbb88558",
+      "importedAt": "2026-10-30T21:19:10.684Z",
+      "sourceStatus": "draft"
+    },
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-10-30T21:32:26.575Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "34af7d3fb934fb495f89da9b27a6902556027362582a0dfdb01f2cebf9d44f21"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "quests",
+      "slug": {
+        "fr": "harmonisation-de-la-cite-de-dalaran",
+        "en": "city-of-dalaran-attunement"
+      },
+      "lead": {
+        "fr": "Suite de quêtes requise pour le donjon de Dalaran. Alliance : « Une requête alarmante », auprès de l’émissaire Jacques à Austrivage. Horde : « Clé de la ville » et « L’invasion de la prison », auprès du magus Wordeen Toisevide à Moulin-de-Tarren.",
+        "en": "Questline required for the City of Dalaran dungeon. Alliance: “An Alarming Request” from Emissary Jacques in Southshore. Horde: “Key to the City” and “Prison Break-In” from Magus Wordeen Voidglare in Tarren Mill.",
+        "src": [
+          "bz-24301455-fr",
+          "bz-24301455-en"
+        ]
+      }
+    }
+  },
+  {
+    "id": "forever-questline-onyxia-attunement",
+    "title": {
+      "fr": "Harmonisation du repaire d’Onyxia (amulette drakefeu)",
+      "en": "Onyxia’s Lair attunement (Drakefire Amulet)"
+    },
+    "category": "quests",
+    "subcategory": "suite-de-quetes",
+    "description": {
+      "fr": "Suite de quêtes propre à chaque faction pour obtenir l’amulette drakefeu. Alliance : départ avec « La menace des draconiens » (steppes Ardentes), passage par les profondeurs de Rochenoire et Hurlevent. Horde : départ avec « Sang et tonnerre » (Kargath, terres Ingrates), jusqu’à Rexxar en Désolace. Les deux finissent face au général Drakkisath au sommet du pic Rochenoire.",
+      "en": "Faction-specific questline to earn the Drakefire Amulet. Alliance: starts with “Dragonkin Menace” (Burning Steppes), through Blackrock Depths and Stormwind. Horde: starts with “Blood and Thunder” (Kargath, Badlands), up to Rexxar in Desolace. Both end against General Drakkisath in Upper Blackrock Spire."
+    },
+    "sources": [
+      {
+        "key": "bz-24303009-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24303009/apercu-des-raids-de-world-of-warcraft-forever-emplacements-taille-des-raids-et-harmonisation",
+        "title": "Aperçu des raids de World of Warcraft: Forever – Emplacements, taille des raids et harmonisation",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-20",
+        "accessedAt": "2026-10-24"
+      },
+      {
+        "key": "bz-24303009-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24303009/world-of-warcraft-forever-raid-overviewlocations-raid-sizes-and-attunement",
+        "title": "World of Warcraft: Forever Raid Overview—Locations, Raid Sizes, and Attunement",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-20",
+        "accessedAt": "2026-10-24"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-10-30T21:32:27.021Z",
+    "version": 5,
+    "gameVersion": "World of Warcraft: Forever — annonces, état documentaire 2026-10-30",
+    "relations": [
+      "forever-raid-onyxias-lair"
+    ],
+    "history": [
+      {
+        "actor": "AI-documentary-draft",
+        "note": "Brouillon v10 (contenu-v10) : synthèse originale de sources officielles Blizzard uniquement ; à relire et valider par Mathieu avant toute publication.",
+        "at": "2026-10-30",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T21:19:10.684Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T21:32:26.804Z",
+        "actor": "Mathieu",
+        "note": "submit: submit: Décision de Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-30 à 22 h 30 (option 2, message t229u) : publier les brouillons contenu-v10 et corriger les pages signalées, sources Blizzard officielles relues",
+        "version": 2
+      },
+      {
+        "at": "2026-10-30T21:32:26.912Z",
+        "actor": "Mathieu",
+        "note": "approve: Publication approuvée par Mathieu le 2026-10-30 (faits, droits, FR/EN) — Décision de Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-30 à 22 h 30 (option 2, message t229u) : publier les brouillons contenu-v10 et corriger les pages signalées, sources Blizzard officielles relues",
+        "version": 3
+      },
+      {
+        "at": "2026-10-30T21:32:27.021Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication validée par Mathieu le 2026-10-30 (option 2)",
+        "version": 4
+      },
+      {
+        "at": "2026-11-28T21:28:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t434u) : corps d’article extrait de la fiche courte déjà en ligne (paquet v43e). Pas une nouvelle publication ni un déploiement.",
+        "version": 5
+      }
+    ],
+    "importMeta": {
+      "fingerprint": "818a8075d8c30dda353f07ff60a3184f68c297b97636464da9376d77b75dc244",
+      "importedAt": "2026-10-30T21:19:10.684Z",
+      "sourceStatus": "draft"
+    },
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-10-30T21:32:26.912Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "d99feecec4cb9ffd540eb29ab5e2482198976d71323e8d57390843638133dd38"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "quests",
+      "slug": {
+        "fr": "harmonisation-du-repaire-d-onyxia-amulette-drakefeu",
+        "en": "onyxia-s-lair-attunement-drakefire-amulet"
+      },
+      "lead": {
+        "fr": "Suite de quêtes propre à chaque faction pour obtenir l’amulette drakefeu. Alliance : départ avec « La menace des draconiens » (steppes Ardentes), passage par les profondeurs de Rochenoire et Hurlevent. Horde : départ avec « Sang et tonnerre » (Kargath, terres Ingrates), jusqu’à Rexxar en Désolace. Les deux finissent face au général Drakkisath au sommet du pic Rochenoire.",
+        "en": "Faction-specific questline to earn the Drakefire Amulet. Alliance: starts with “Dragonkin Menace” (Burning Steppes), through Blackrock Depths and Stormwind. Horde: starts with “Blood and Thunder” (Kargath, Badlands), up to Rexxar in Desolace. Both end against General Drakkisath in Upper Blackrock Spire.",
+        "src": [
+          "bz-24303009-fr",
+          "bz-24303009-en"
+        ]
+      }
+    }
+  },
+  {
+    "id": "forever-pvp-gear-rank-rewards",
+    "title": {
+      "fr": "Équipement JcJ et récompenses de rang",
+      "en": "PvP gear and rank rewards"
+    },
+    "category": "pvp",
+    "subcategory": "equipement",
+    "description": {
+      "fr": "L’honneur achète deux ensembles JcJ : un rare et un épique. La pièce épique s’obtient en améliorant la pièce rare avec un sceau enhardi, vendu à partir de certains rangs. Récompenses par rang : 1 tabard, 2 bijou JcJ, 3 capes, 4 collier, 5 potions de combat, 6 tabard, 7 étendard de bataille, 8 à 10 et 12 à 13 jetons d’amélioration épiques, 11 montures, 14 armes épiques.",
+      "en": "Honor buys two PvP sets: one rare and one epic. Epic pieces come from upgrading the rare piece with an Emboldened Seal, sold from certain ranks. Rewards by rank: 1 tabard, 2 PvP trinket, 3 cloaks, 4 necklace, 5 combat potions, 6 tabard, 7 battle standard, 8–10 and 12–13 epic upgrade tokens, 11 mounts, 14 epic weapons."
+    },
+    "sources": [
+      {
+        "key": "bz-24303316-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24303316/fonctionnement-de-la-progression-jcj-dans-world-of-warcraft-forever",
+        "title": "Fonctionnement de la progression JcJ dans World of Warcraft: Forever",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-07",
+        "accessedAt": "2026-10-24"
+      },
+      {
+        "key": "bz-24303316-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24303316/how-pvp-progression-in-world-of-warcraft-forever-works",
+        "title": "How PvP Progression in World of Warcraft: Forever Works",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-07",
+        "accessedAt": "2026-10-24"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-10-30T21:32:25.976Z",
+    "version": 5,
+    "gameVersion": "World of Warcraft: Forever — annonces, état documentaire 2026-10-30",
+    "relations": [
+      "article-forever-pvp",
+      "forever-pvp-honor",
+      "forever-pvp-rank-points"
+    ],
+    "history": [
+      {
+        "actor": "AI-documentary-draft",
+        "note": "Brouillon v10 (contenu-v10) : synthèse originale de sources officielles Blizzard uniquement ; à relire et valider par Mathieu avant toute publication.",
+        "at": "2026-10-30",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T21:19:10.684Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T21:32:25.763Z",
+        "actor": "Mathieu",
+        "note": "submit: submit: Décision de Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-30 à 22 h 30 (option 2, message t229u) : publier les brouillons contenu-v10 et corriger les pages signalées, sources Blizzard officielles relues",
+        "version": 2
+      },
+      {
+        "at": "2026-10-30T21:32:25.864Z",
+        "actor": "Mathieu",
+        "note": "approve: Publication approuvée par Mathieu le 2026-10-30 (faits, droits, FR/EN) — Décision de Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-30 à 22 h 30 (option 2, message t229u) : publier les brouillons contenu-v10 et corriger les pages signalées, sources Blizzard officielles relues",
+        "version": 3
+      },
+      {
+        "at": "2026-10-30T21:32:25.976Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication validée par Mathieu le 2026-10-30 (option 2)",
+        "version": 4
+      },
+      {
+        "at": "2026-11-28T21:28:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t434u) : corps d’article extrait de la fiche courte déjà en ligne (paquet v43e). Pas une nouvelle publication ni un déploiement.",
+        "version": 5
+      }
+    ],
+    "importMeta": {
+      "fingerprint": "081b603cbe4e3a7715cd053b4cc84a8cc3cc8afafb253d8a77287613b3c105d8",
+      "importedAt": "2026-10-30T21:19:10.684Z",
+      "sourceStatus": "draft"
+    },
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-10-30T21:32:25.864Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "d7ea056a67ab37fe23f8b2596542b44363ccb3d6c74ee50213c9b0c38e1cce8a"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "pvp",
+      "slug": {
+        "fr": "equipement-jcj-et-recompenses-de-rang",
+        "en": "pvp-gear-and-rank-rewards"
+      },
+      "lead": {
+        "fr": "L’honneur achète deux ensembles JcJ : un rare et un épique. La pièce épique s’obtient en améliorant la pièce rare avec un sceau enhardi, vendu à partir de certains rangs. Récompenses par rang : 1 tabard, 2 bijou JcJ, 3 capes, 4 collier, 5 potions de combat, 6 tabard, 7 étendard de bataille, 8 à 10 et 12 à 13 jetons d’amélioration épiques, 11 montures, 14 armes épiques.",
+        "en": "Honor buys two PvP sets: one rare and one epic. Epic pieces come from upgrading the rare piece with an Emboldened Seal, sold from certain ranks. Rewards by rank: 1 tabard, 2 PvP trinket, 3 cloaks, 4 necklace, 5 combat potions, 6 tabard, 7 battle standard, 8–10 and 12–13 epic upgrade tokens, 11 mounts, 14 epic weapons.",
+        "src": [
+          "bz-24303316-fr",
+          "bz-24303316-en"
+        ]
+      }
+    }
+  },
+  {
+    "id": "forever-pvp-seasons",
+    "title": {
+      "fr": "Saisons JcJ et tâches hebdomadaires",
+      "en": "PvP seasons and weekly tasks"
+    },
+    "category": "pvp",
+    "subcategory": "progression",
+    "description": {
+      "fr": "Chaque saison JcJ permet de monter en rang et de gagner de l’honneur. Elle comprend un parcours de tâches hebdomadaires qui donnent honneur et points de rang ; trois tâches par saison donnent aussi un point d’héritage. Liées au système d’héritage, ces tâches restent faisables lors des saisons suivantes.",
+      "en": "Each PvP season lets players climb ranks and earn Honor. It includes a journey of weekly tasks granting Honor and Rank Points; three tasks per season also grant a Legacy Point. Because they are tied to the Legacy System, these tasks remain available in later seasons."
+    },
+    "sources": [
+      {
+        "key": "bz-24303316-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24303316/fonctionnement-de-la-progression-jcj-dans-world-of-warcraft-forever",
+        "title": "Fonctionnement de la progression JcJ dans World of Warcraft: Forever",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-07",
+        "accessedAt": "2026-10-24"
+      },
+      {
+        "key": "bz-24303316-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24303316/how-pvp-progression-in-world-of-warcraft-forever-works",
+        "title": "How PvP Progression in World of Warcraft: Forever Works",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-07",
+        "accessedAt": "2026-10-24"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-10-30T21:32:26.341Z",
+    "version": 5,
+    "gameVersion": "World of Warcraft: Forever — annonces, état documentaire 2026-10-30",
+    "relations": [
+      "article-forever-pvp",
+      "forever-glossary-legacy-points"
+    ],
+    "history": [
+      {
+        "actor": "AI-documentary-draft",
+        "note": "Brouillon v10 (contenu-v10) : synthèse originale de sources officielles Blizzard uniquement ; à relire et valider par Mathieu avant toute publication.",
+        "at": "2026-10-30",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T21:19:10.684Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T21:32:26.083Z",
+        "actor": "Mathieu",
+        "note": "submit: submit: Décision de Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-30 à 22 h 30 (option 2, message t229u) : publier les brouillons contenu-v10 et corriger les pages signalées, sources Blizzard officielles relues",
+        "version": 2
+      },
+      {
+        "at": "2026-10-30T21:32:26.199Z",
+        "actor": "Mathieu",
+        "note": "approve: Publication approuvée par Mathieu le 2026-10-30 (faits, droits, FR/EN) — Décision de Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-30 à 22 h 30 (option 2, message t229u) : publier les brouillons contenu-v10 et corriger les pages signalées, sources Blizzard officielles relues",
+        "version": 3
+      },
+      {
+        "at": "2026-10-30T21:32:26.341Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication validée par Mathieu le 2026-10-30 (option 2)",
+        "version": 4
+      },
+      {
+        "at": "2026-11-28T21:28:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t434u) : corps d’article extrait de la fiche courte déjà en ligne (paquet v43e). Pas une nouvelle publication ni un déploiement.",
+        "version": 5
+      }
+    ],
+    "importMeta": {
+      "fingerprint": "773fa5509ba2666cb6493e9188fa043a94af2c90fe7b4216c191ab7f91836dbb",
+      "importedAt": "2026-10-30T21:19:10.684Z",
+      "sourceStatus": "draft"
+    },
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-10-30T21:32:26.199Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "30dc3838e5e8564e3d3947e77a86306a4d5dc49395876de4254044d8a87bb7c9"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "pvp",
+      "slug": {
+        "fr": "saisons-jcj-et-taches-hebdomadaires",
+        "en": "pvp-seasons-and-weekly-tasks"
+      },
+      "lead": {
+        "fr": "Chaque saison JcJ permet de monter en rang et de gagner de l’honneur. Elle comprend un parcours de tâches hebdomadaires qui donnent honneur et points de rang ; trois tâches par saison donnent aussi un point d’héritage. Liées au système d’héritage, ces tâches restent faisables lors des saisons suivantes.",
+        "en": "Each PvP season lets players climb ranks and earn Honor. It includes a journey of weekly tasks granting Honor and Rank Points; three tasks per season also grant a Legacy Point. Because they are tied to the Legacy System, these tasks remain available in later seasons.",
+        "src": [
+          "bz-24303316-fr",
+          "bz-24303316-en"
+        ]
+      }
+    }
+  },
+  {
+    "id": "forever-guide-experience-preset",
+    "title": {
+      "fr": "Choisir son préréglage : Classique ou Amélioré",
+      "en": "Choosing a preset: Classic or Enhanced"
+    },
+    "category": "guides",
+    "subcategory": "premiers-pas",
+    "description": {
+      "fr": "À la première connexion, avant l’ensemble de règles, on choisit un préréglage d’expérience. Classique : modèles en définition standard, sans points d’intérêt de quête, sans sac unique ni transmogrification, interface classique. Amélioré : haute définition, aides activées, interface centralisée. Blizzard conseille Amélioré en cas de doute ; tout se règle ensuite dans les options.",
+      "en": "At first login, before the Ruleset, you pick an experience preset. Classic: standard-definition models, no quest points of interest, no one-bag or transmog, classic UI. Enhanced: high definition, helpers on, centralized UI. Blizzard suggests Enhanced if unsure; everything can be changed later in the options."
+    },
+    "sources": [
+      {
+        "key": "bz-24315820-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24315820/world-of-warcraft-forever-sort-partout-dans-le-monde-le-5-novembre",
+        "title": "World of Warcraft: Forever sort partout dans le monde le 5 novembre !",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-29",
+        "accessedAt": "2026-10-30"
+      },
+      {
+        "key": "bz-24315820-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24315820/world-of-warcraft-forever-goes-live-globally-november-4",
+        "title": "World of Warcraft: Forever Goes Live Globally November 4!",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-29",
+        "accessedAt": "2026-10-30"
+      },
+      {
+        "key": "bz-24315643-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24315643/retournez-sur-azeroth-dans-world-of-warcraft-forever",
+        "title": "Retournez sur Azeroth dans World of Warcraft: Forever",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-29",
+        "accessedAt": "2026-10-30"
+      },
+      {
+        "key": "bz-24315643-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24315643/return-to-azeroth-in-world-of-warcraft-forever",
+        "title": "Return to Azeroth in World of Warcraft: Forever",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-29",
+        "accessedAt": "2026-10-30"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-10-30T21:32:24.679Z",
+    "version": 5,
+    "gameVersion": "World of Warcraft: Forever — annonces, état documentaire 2026-10-30",
+    "relations": [
+      "forever-news-golive-nov4",
+      "article-forever-rulesets"
+    ],
+    "history": [
+      {
+        "actor": "AI-documentary-draft",
+        "note": "Brouillon v10 (contenu-v10) : synthèse originale de sources officielles Blizzard uniquement ; à relire et valider par Mathieu avant toute publication.",
+        "at": "2026-10-30",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T21:19:10.684Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T21:32:24.478Z",
+        "actor": "Mathieu",
+        "note": "submit: submit: Décision de Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-30 à 22 h 30 (option 2, message t229u) : publier les brouillons contenu-v10 et corriger les pages signalées, sources Blizzard officielles relues",
+        "version": 2
+      },
+      {
+        "at": "2026-10-30T21:32:24.574Z",
+        "actor": "Mathieu",
+        "note": "approve: Publication approuvée par Mathieu le 2026-10-30 (faits, droits, FR/EN) — Décision de Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-30 à 22 h 30 (option 2, message t229u) : publier les brouillons contenu-v10 et corriger les pages signalées, sources Blizzard officielles relues",
+        "version": 3
+      },
+      {
+        "at": "2026-10-30T21:32:24.679Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication validée par Mathieu le 2026-10-30 (option 2)",
+        "version": 4
+      },
+      {
+        "at": "2026-11-28T21:28:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t434u) : corps d’article extrait de la fiche courte déjà en ligne (paquet v43e). Pas une nouvelle publication ni un déploiement.",
+        "version": 5
+      }
+    ],
+    "importMeta": {
+      "fingerprint": "d168aed714cab6db97e9088e0b103d0f0bbf6525b6a061906a0e8dc7a77607a0",
+      "importedAt": "2026-10-30T21:19:10.684Z",
+      "sourceStatus": "draft"
+    },
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-10-30T21:32:24.574Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "0d939fe6b5ecd596ffa3b726d6f55743f4014918ef8504391a61a34e2b23d399"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "guides",
+      "slug": {
+        "fr": "choisir-son-prereglage-classique-ou-ameliore",
+        "en": "choosing-a-preset-classic-or-enhanced"
+      },
+      "lead": {
+        "fr": "À la première connexion, avant l’ensemble de règles, on choisit un préréglage d’expérience. Classique : modèles en définition standard, sans points d’intérêt de quête, sans sac unique ni transmogrification, interface classique. Amélioré : haute définition, aides activées, interface centralisée. Blizzard conseille Amélioré en cas de doute ; tout se règle ensuite dans les options.",
+        "en": "At first login, before the Ruleset, you pick an experience preset. Classic: standard-definition models, no quest points of interest, no one-bag or transmog, classic UI. Enhanced: high definition, helpers on, centralized UI. Blizzard suggests Enhanced if unsure; everything can be changed later in the options.",
+        "src": [
+          "bz-24315820-fr",
+          "bz-24315820-en",
+          "bz-24315643-fr",
+          "bz-24315643-en"
+        ]
+      }
+    }
+  },
+  {
+    "id": "forever-guide-install-account",
+    "title": {
+      "fr": "Installer le jeu et récupérer son compte",
+      "en": "Installing the game and recovering your account"
+    },
+    "category": "guides",
+    "subcategory": "premiers-pas",
+    "description": {
+      "fr": "Mettre à jour système et pilotes graphiques, installer l’application Battle.net, choisir WoW: Forever puis la version de jeu et le compte, et lancer l’installation. Un abonnement ou du temps de jeu est nécessaire. En cas de compte perdu ou piraté, l’assistance Blizzard propose une récupération (« Je n’arrive pas à me connecter »), la sécurisation et un authentificateur, puis un maître de jeu si besoin.",
+      "en": "Update your OS and graphics drivers, install the Battle.net app, pick WoW: Forever, then the game version and account, and install. A subscription or Game Time is required. For a lost or hacked account, Blizzard Support offers recovery (“Can’t Log In?”), securing the account and an authenticator, then a Game Master if needed."
+    },
+    "sources": [
+      {
+        "key": "bz-24315643-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24315643/retournez-sur-azeroth-dans-world-of-warcraft-forever",
+        "title": "Retournez sur Azeroth dans World of Warcraft: Forever",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-29",
+        "accessedAt": "2026-10-30"
+      },
+      {
+        "key": "bz-24315643-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24315643/return-to-azeroth-in-world-of-warcraft-forever",
+        "title": "Return to Azeroth in World of Warcraft: Forever",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-29",
+        "accessedAt": "2026-10-30"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-10-30T21:32:24.979Z",
+    "version": 5,
+    "gameVersion": "World of Warcraft: Forever — annonces, état documentaire 2026-10-30",
+    "relations": [
+      "forever-news-return-guide",
+      "forever-news-starter-guide"
+    ],
+    "history": [
+      {
+        "actor": "AI-documentary-draft",
+        "note": "Brouillon v10 (contenu-v10) : synthèse originale de sources officielles Blizzard uniquement ; à relire et valider par Mathieu avant toute publication.",
+        "at": "2026-10-30",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T21:19:10.684Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T21:32:24.780Z",
+        "actor": "Mathieu",
+        "note": "submit: submit: Décision de Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-30 à 22 h 30 (option 2, message t229u) : publier les brouillons contenu-v10 et corriger les pages signalées, sources Blizzard officielles relues",
+        "version": 2
+      },
+      {
+        "at": "2026-10-30T21:32:24.881Z",
+        "actor": "Mathieu",
+        "note": "approve: Publication approuvée par Mathieu le 2026-10-30 (faits, droits, FR/EN) — Décision de Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-30 à 22 h 30 (option 2, message t229u) : publier les brouillons contenu-v10 et corriger les pages signalées, sources Blizzard officielles relues",
+        "version": 3
+      },
+      {
+        "at": "2026-10-30T21:32:24.979Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication validée par Mathieu le 2026-10-30 (option 2)",
+        "version": 4
+      },
+      {
+        "at": "2026-11-28T21:28:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t434u) : corps d’article extrait de la fiche courte déjà en ligne (paquet v43e). Pas une nouvelle publication ni un déploiement.",
+        "version": 5
+      }
+    ],
+    "importMeta": {
+      "fingerprint": "28883dc8c7880ab2abcc65c1ea73a0dfcff5b12407ac3dccc0732452f06ab9c8",
+      "importedAt": "2026-10-30T21:19:10.684Z",
+      "sourceStatus": "draft"
+    },
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-10-30T21:32:24.881Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "495435029c0e6558b4193b5a432aa416c768fd8beebb539bad6d01c6905391eb"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "guides",
+      "slug": {
+        "fr": "installer-le-jeu-et-recuperer-son-compte",
+        "en": "installing-the-game-and-recovering-your-account"
+      },
+      "lead": {
+        "fr": "Mettre à jour système et pilotes graphiques, installer l’application Battle.net, choisir WoW: Forever puis la version de jeu et le compte, et lancer l’installation. Un abonnement ou du temps de jeu est nécessaire. En cas de compte perdu ou piraté, l’assistance Blizzard propose une récupération (« Je n’arrive pas à me connecter »), la sécurisation et un authentificateur, puis un maître de jeu si besoin.",
+        "en": "Update your OS and graphics drivers, install the Battle.net app, pick WoW: Forever, then the game version and account, and install. A subscription or Game Time is required. For a lost or hacked account, Blizzard Support offers recovery (“Can’t Log In?”), securing the account and an authenticator, then a Game Master if needed.",
+        "src": [
+          "bz-24315643-fr",
+          "bz-24315643-en"
+        ]
+      }
+    }
+  },
+  {
+    "id": "forever-news-racials-final-pass",
+    "title": {
+      "fr": "Traits raciaux : dernière passe avant le lancement (26–27 octobre)",
+      "en": "Racial traits: final pass before launch (October 26–27)"
+    },
+    "category": "news",
+    "subcategory": "notes-de-developpement",
+    "description": {
+      "fr": "Blizzard privilégie l’identité de chaque race. Principaux changements : humains Ruthless +1 % critique, Human Spirit +10 % esprit ; nains Artisan’s Precision +1 % toucher ; taurens Plainsrunning jusqu’à 60 % de vitesse à pied ; orcs Command (familiers +5 %), Blood Fury 2 min ; trolls Berserking 15 s ; morts-vivants Touch of the Grave 15 s ; Éolides Wind-Blessed 2 % de hâte. Les spécialisations d’armes ne reviennent pas.",
+      "en": "Blizzard prioritises each race’s identity. Main changes: humans Ruthless +1% crit, Human Spirit +10% Spirit; dwarves Artisan’s Precision +1% hit; tauren Plainsrunning up to 60% run speed; orcs Command (pets +5%), Blood Fury 2 min; trolls Berserking 15 s; undead Touch of the Grave 15 s; Skyborne Wind-Blessed 2% haste. Weapon specialisations do not return."
+    },
+    "sources": [
+      {
+        "key": "bz-us-2360696",
+        "language": "en",
+        "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-beta-development-notes-%E2%80%93-updated-october-26/2360696",
+        "title": "WoW Forever Beta Development Notes – Updated October 26 (Kaivax, forum officiel)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-26",
+        "accessedAt": "2026-10-30"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-10-30T21:32:25.647Z",
+    "version": 5,
+    "gameVersion": "World of Warcraft: Forever — annonces, état documentaire 2026-10-30",
+    "relations": [
+      "article-forever-races-classes"
+    ],
+    "history": [
+      {
+        "actor": "AI-documentary-draft",
+        "note": "Brouillon v10 (contenu-v10) : synthèse originale de sources officielles Blizzard uniquement ; à relire et valider par Mathieu avant toute publication.",
+        "at": "2026-10-30",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T21:19:10.684Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T21:32:25.406Z",
+        "actor": "Mathieu",
+        "note": "submit: submit: Décision de Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-30 à 22 h 30 (option 2, message t229u) : publier les brouillons contenu-v10 et corriger les pages signalées, sources Blizzard officielles relues",
+        "version": 2
+      },
+      {
+        "at": "2026-10-30T21:32:25.531Z",
+        "actor": "Mathieu",
+        "note": "approve: Publication approuvée par Mathieu le 2026-10-30 (faits, droits, FR/EN) — Décision de Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-30 à 22 h 30 (option 2, message t229u) : publier les brouillons contenu-v10 et corriger les pages signalées, sources Blizzard officielles relues",
+        "version": 3
+      },
+      {
+        "at": "2026-10-30T21:32:25.647Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication validée par Mathieu le 2026-10-30 (option 2)",
+        "version": 4
+      },
+      {
+        "at": "2026-11-28T21:28:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t434u) : corps d’article extrait de la fiche courte déjà en ligne (paquet v43e). Pas une nouvelle publication ni un déploiement.",
+        "version": 5
+      }
+    ],
+    "importMeta": {
+      "fingerprint": "bf5dc5fdfba37803f45412b402f0f96a58776e113ef6d2afbce086d96688939a",
+      "importedAt": "2026-10-30T21:19:10.684Z",
+      "sourceStatus": "draft"
+    },
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-10-30T21:32:25.531Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "edcfedd41ff1635db04065023eecde15abebdae5a476a87abef32a8a308183ad"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "news",
+      "slug": {
+        "fr": "traits-raciaux-derniere-passe-avant-le-lancement-26-27-octobre",
+        "en": "racial-traits-final-pass-before-launch-october-26-27"
+      },
+      "lead": {
+        "fr": "Blizzard privilégie l’identité de chaque race. Principaux changements : humains Ruthless +1 % critique, Human Spirit +10 % esprit ; nains Artisan’s Precision +1 % toucher ; taurens Plainsrunning jusqu’à 60 % de vitesse à pied ; orcs Command (familiers +5 %), Blood Fury 2 min ; trolls Berserking 15 s ; morts-vivants Touch of the Grave 15 s ; Éolides Wind-Blessed 2 % de hâte. Les spécialisations d’armes ne reviennent pas.",
+        "en": "Blizzard prioritises each race’s identity. Main changes: humans Ruthless +1% crit, Human Spirit +10% Spirit; dwarves Artisan’s Precision +1% hit; tauren Plainsrunning up to 60% run speed; orcs Command (pets +5%), Blood Fury 2 min; trolls Berserking 15 s; undead Touch of the Grave 15 s; Skyborne Wind-Blessed 2% haste. Weapon specialisations do not return.",
+        "src": [
+          "bz-us-2360696"
+        ]
+      }
+    }
+  }
+]
