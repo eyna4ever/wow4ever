@@ -4,17 +4,29 @@ Journal unique de progression Wowkipedia (protocole V44). Point d’entrée des 
 
 ## Version actuelle
 
-Production : **V45** depuis le 28/11/2026 (release `20261128T221056`, déployée après le « Déploie directement » de Mathieu, t439u ; branche `search/v45-mm3` `29fecb1`). Sauvegarde `/root/wow4ever-v45-backup-20261128T221056` ; retour arrière `bash /root/wow4ever-rollback-v45.sh` (-> v43e). Précédent : v43e (release `20261128T203241`, sauvegarde `/root/wow4ever-v43e-backup-20261128T203241`). `main` inchangé (`3efde03`).
+Production : **V46** depuis le 29/11/2026 à 00:21 (Europe/Paris), release `20261128T232110` (déployée après le Oui t442u ; branche `crafting/v46-mm2` `2b977a3`). Sauvegarde `/root/wow4ever-v46-backup-20261128T232110` ; retour arrière `bash /root/wow4ever-rollback-v46.sh` (-> V45, release réelle `20261128T221856`). Le nom `20261128T221056` écrit auparavant pour la release V45 était faux : corrigé partout. `main` inchangé (`3efde03`).
+
+Précédent : **V45** depuis le 28/11/2026 (release `20261128T221856`, déployée après le « Déploie directement » de Mathieu, t439u ; branche `search/v45-mm3` `29fecb1`). Sauvegarde `/root/wow4ever-v45-backup-20261128T221856` ; retour arrière `bash /root/wow4ever-rollback-v45.sh` (-> v43e). Précédent : v43e (release `20261128T203241`, sauvegarde `/root/wow4ever-v43e-backup-20261128T203241`). `main` inchangé (`3efde03`).
 
 « V44 » = consolidation du pipeline sur `pipeline/lots-v40-v43e` (`3c89933`), tag `stable-v44-pipeline`, non déployée.
 
 « V45 — Smart Search » : MM1 sur `search/v45-mm1` (`c7da3ca`) ; MM2 sur `search/v45-mm2` (`83a7917`) ; MM3 sur `search/v45-mm3` (`bba2d54`, paquet de déploiement `29fecb1`). **Déployée en production (V45).** Aucune PR.
 
-« V46 — Crafting Intelligence » : MM1 sur `crafting/v46-mm1` (`06bfee5`, basée sur `search/v45-mm3` `29fecb1`) : jeu de données. MM2 sur `crafting/v46-mm2` (`aa9756f`) : calculateur et filtres. **Paquet de déploiement V46 prêt** (t442u, Oui de Mathieu) — serveur non touché, `send.py` non lancé ; voir « Paquet de déploiement V46 ».
+« V46 — Crafting Intelligence » : MM1 sur `crafting/v46-mm1` (`06bfee5`, basée sur `search/v45-mm3` `29fecb1`) : jeu de données. MM2 sur `crafting/v46-mm2` (`aa9756f`) : calculateur et filtres. **V46 en production (MM1–MM2)** depuis le 29/11 00:21 ; voir « Paquet de déploiement V46 ». MM3 sur `crafting/v46-mm3` (basée sur `crafting/v46-mm2` `2b977a3`) : origines de recettes issues du client — **non déployée**, aucune PR.
 
 ## Dernière étape validée
 
-V46, paquet de déploiement (Oui t442u, 28/11/2026, Europe/Paris) : paquet prêt, **serveur non touché**, `send.py` non lancé. Base = v45 en ligne (release `20261128T221056`, wiki `03a167c0…`). Contenu uniquement V46 MM1–MM2 appliqué sur le wiki v45 (les pages et index du dépôt, en retard sur les correctifs du 25 novembre et le passe de célébration, n'ont pas été recopiés). 37 fichiers dans l'archive : `wk-header.js` (crochet calculateur), 4 fichiers ajoutés (`crafting-data.json`, `craft-core.mjs`, `wk-crafting.mjs`, `wk-crafting.css`), 24 pages de recettes (`wk-header.js?v=46mm2`), 2 pages d'ensemble + `search-index` + `search-detail` (paragraphe calculateur seulement), `community/app.py` (liste blanche +4 noms), 2 tests. `v2.css`, `ui-core.mjs`, pages Discord, correctifs du 25 novembre, passe de célébration, CSP, Caddyfile, chemins, Raveforge : inchangés. 477 pages, empreinte wiki v46 `72dfaf7b9109f2cc2f7cb89927e14aad5274e8da3baf8b9a63c092b9503ca0f9`. Retour arrière : `bash /root/wow4ever-rollback-v46.sh` -> release v45 `20261128T221056`. Sauvegarde prévue : `/root/wow4ever-v46-backup-<ts>`.
+V46 MM3 (Oui t443u, 28–29/11/2026, Europe/Paris) : origines de recettes tirées des fichiers du client Forever (1.60.1.70862 ; copies locales du CDN officiel via `tact.py`), sans rien inventer, **sans déploiement ni serveur**. Branche `crafting/v46-mm3` (de `crafting/v46-mm2` `2b977a3`). Nouveau `outils/v46/extract_client_origins.py` (`--check`) -> `pipeline/data/professions/client-origins-v46.json` ; `build_professions.py` l'applique ; `build_craft_runtime.py` régénère `wiki/crafting-data.json`.
+- **Ce que le client contient** : quel objet « Recette/Patron/Plans/Formule/Schéma » enseigne chaque recette (nom FR/EN, qualité, lié, prix d'achat, réputation exigée) et les recettes apprises automatiquement (SkillLineAbility.AcquireMethod = 1). Rattaché à 2150 des 2153 recettes (champ `client`, statut `game-data`, sans « à confirmer »).
+- **Ce que le client ne contient PAS** : le formateur, le vendeur, le monstre ou la quête qui donne l'objet, ni les lieux, ni les prix des formateurs (tables serveur absentes ; `Trainer` / `TrainerSpell` ne sont pas dans la liste de fichiers du client). Donc **aucun** nouveau vendeur, butin, quête ni « découverte » (le client ne distingue pas la découverte) : « non indiqué ».
+- **Résultat sur les 1329 origines « inconnu »** : 1313 -> nouveau type `recipe-item` (« Objet recette », texte « « Recette : … » — où l'obtenir : non indiqué », prix d'achat et réputation du client) ; 1 -> apprise automatiquement avec le métier (formateur, comme les 30 autres) ; 15 restent inconnues (surtout les fontes du minage : aucun objet ni apprentissage automatique dans le client). Totaux : formateur 514, réputation 174, quête 80, butin 55, vendeur 2, objet recette 1313, inconnu 15 (somme 2153). La réputation de l'Harnais de l'ours de guerre (Les Grumegueules, Amical) est portée par un de ses deux objets recette, listé comme tel.
+- **Cartes de matériaux (252 écarts)** : réconciliés exactement (252/252, 0 inexpliqué). Le nombre des fiches compte les sorts du client ; les recettes publiées n'en comptent que 2153. Écart = sorts du client derrière les recettes publiées (59 recettes publiées en regroupent 2 ou plus) + 284 recettes présentes dans le client mais absentes des tableaux publiés (+ 2 variantes homonymes). Ces 284 sont listées dans `clientOnlyRecipes` (non ajoutées à `recipes`, pages inchangées) ; détail dans `materials[].cardCountReconciliation`.
+- **Interface** : nouveau chip d'origine « Objet recette » / « Recipe item » (`wk-crafting.mjs`), `wk-header.js` -> `wk-crafting.mjs?v=46mm3`, données `crafting-data.json?v=46mm3` (corrige un éventuel cache). Les pages HTML des recettes (publiées) affichent toujours « inconnu » pour ces recettes : non régénérées (hors périmètre pipeline).
+- **Tests** : V46 MM1 7/7 (comparaison aux pages : une origine « inconnu » publiée peut passer à `client-*`), V46 MM2 12/12, nouveau MM3 7/7, V45 MM1 52, MM2 46, MM3 sans échec, fumée Chrome mobile 412×915 avec CSP de production : OK (chip « Objet recette » FR/EN).
+- Mesuré, non intégré (consigne : hors client = « non indiqué ») : la base tierce déjà dans le dépôt (501 fiches PNJ, quêtes) ne couvrirait que 33 des 1329 objets recette (23 vendus, 9 butin, 1 récompense de quête).
+
+Étape précédente (paquet de déploiement V46) :
+V46, paquet de déploiement (Oui t442u, 28/11/2026, Europe/Paris) : paquet prêt, **serveur non touché**, `send.py` non lancé. Base = v45 en ligne (release `20261128T221856`, wiki `03a167c0…`). Contenu uniquement V46 MM1–MM2 appliqué sur le wiki v45 (les pages et index du dépôt, en retard sur les correctifs du 25 novembre et le passe de célébration, n'ont pas été recopiés). 37 fichiers dans l'archive : `wk-header.js` (crochet calculateur), 4 fichiers ajoutés (`crafting-data.json`, `craft-core.mjs`, `wk-crafting.mjs`, `wk-crafting.css`), 24 pages de recettes (`wk-header.js?v=46mm2`), 2 pages d'ensemble + `search-index` + `search-detail` (paragraphe calculateur seulement), `community/app.py` (liste blanche +4 noms), 2 tests. `v2.css`, `ui-core.mjs`, pages Discord, correctifs du 25 novembre, passe de célébration, CSP, Caddyfile, chemins, Raveforge : inchangés. 477 pages, empreinte wiki v46 `72dfaf7b9109f2cc2f7cb89927e14aad5274e8da3baf8b9a63c092b9503ca0f9`. Retour arrière : `bash /root/wow4ever-rollback-v46.sh` -> release v45 `20261128T221856`. Sauvegarde prévue : `/root/wow4ever-v46-backup-<ts>`.
 
 ## Paquet de déploiement V46 (t442u, préparé le 28/11/2026, serveur non touché)
 
@@ -96,6 +108,7 @@ Note : les pages HTML contiennent `modulepreload ui-core.mjs?v=42c` (non modifi�
 
 ## Fichiers concernés
 
+- V46 MM3 : `outils/v46/extract_client_origins.py` (nouveau), `pipeline/data/professions/client-origins-v46.json` (nouveau), `outils/v46/build_professions.py`, `outils/v46/build_craft_runtime.py`, `outils/v46/browser46.py`, `pipeline/data/professions/professions-v46.json`, `wiki/crafting-data.json`, `wiki/wk-crafting.mjs`, `wiki/wk-header.js`, `tests/v46-crafting/test_origins_mm3.py` (nouveau), `test_professions_mm1.py`, `craft-mm2.test.mjs`. Le nom périmé `20261128T221056` ne subsiste que dans le script d'essais à blanc hors dépôt (`v46-test/outils/essais46.sh`, fausse racine) : sans effet sur le serveur.
 - `wiki/ui-core.mjs` (`searchPrepared` filtre `category` + `counts`, `searchDetails` filtre `category`, `attachRelations`, `relatedSuggestions`) et `wiki/wk-header.js` (puces catégorie, fiches liées, `search-relations.json`).
 - `wiki/search-relations.json` : relations publiées uniquement.
 - `wiki/v2.css` : puces `.wk-related` / `.wk-related-chip` (même style que `.wk-dfilter`).
@@ -111,6 +124,7 @@ MM3 : 22/22 contrôles (filtre catégorie pages et détail, comptes, suggestions
 
 ## Blocages
 
+- V46 MM3 : le client ne contient pas les tables serveur (formateur, vendeur, butin, quête) : l'origine des 1313 objets recette reste « non indiquée » ; 15 recettes sans aucune donnée client. Pas de classement « découverte » possible.
 - Pas de filtre classe, spécialisation, métier ou niveau : ces champs n’existent pas dans les données.
 - V46 : les seuils de progression des métiers et l’objet fabriqué ne sont pas dans le dépôt (DB2 client hors dépôt) ; pas de recommandation classe/spécialisation possible sans nouvelle source. Non fait : test navigateur de V45 sur Android réel.
 - Termes de 3 lettres ou moins non corrigés (sauf abréviations exactes de la liste).
@@ -121,5 +135,5 @@ MM3 : 22/22 contrôles (filtre catégorie pages et détail, comptes, suggestions
 
 ## Prochaine mission prioritaire
 
-Lancer le déploiement V46 (Mathieu a dit Oui t442u) : exécuter `send.py` (ou équivalent) quand il le demandera explicitement, puis vérifier les URL ci-dessous. Ou, sur accord, V46 MM3 (données client manquantes). Pas d'essai Android réel dans ce paquet.
+V46 est en ligne. Sur accord explicite de Mathieu : (1) déployer MM3 (`crafting/v46-mm3`) comme V46 (paquet à construire depuis le wiki en ligne, bump `46mm3`) ; (2) décider si les pages de recettes publiées doivent refléter « objet recette » (régénération des entrées) ; (3) décider si l'on ajoute les 284 recettes du client absentes des tableaux ; (4) trouver une source légale des PNJ (formateur/vendeur/butin/quête) si on veut aller plus loin. Pas d'essai Android réel.
 

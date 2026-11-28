@@ -43,6 +43,11 @@ with sync_playwright() as p:
         pg.locator('button[data-key="s:1-75"]').click(); pg.locator('button[data-key="k:trainer"]').click(); pg.wait_for_timeout(200)
         r['filtered'] = pg.locator('.wk-craft-status').inner_text(); r['skill_inputs'] = [pg.locator('#wk-craft-min').input_value(), pg.locator('#wk-craft-max').input_value()]
         pg.locator('button[data-key="k:trainer"]').click(); pg.locator('button[data-key="s:all"]').click()
+        # MM3 : origine « objet recette » (client) : filtre, libellé, texte d'origine avec « où l'obtenir : non indiqué »
+        pg.locator('button[data-key="k:recipe-item"]').click(); pg.wait_for_timeout(250)
+        r['recipe_item_status'] = pg.locator('.wk-craft-status').inner_text(); r['recipe_item_card'] = pg.locator('.wk-craft-card').first.inner_text()
+        check(('Objet recette' if lang == 'fr' else 'Recipe item') in r['recipe_item_card'] and ('non indiqué' if lang == 'fr' else 'not stated') in r['recipe_item_card'], f'{lang}: carte objet recette')
+        pg.locator('button[data-key="k:recipe-item"]').click()
         # alternative « A ou B » (travail du cuir)
         pg.locator('button[data-key="p:leatherworking"]').click(); q.fill(alt['e'] if lang == 'en' else alt['f']); pg.wait_for_timeout(400)
         pg.locator('.wk-craft-card', has_text=(alt['e'] if lang == 'en' else alt['f'])).first.locator('button[data-key^="add:"]').click(); pg.wait_for_timeout(200)

@@ -140,6 +140,6 @@ test('CSP : aucun script ni style en ligne, aucune API dangereuse, requêtes de 
   const ui = read('wiki/wk-crafting.mjs'), css = read('wiki/wk-crafting.css'), coreSrc = read('wiki/craft-core.mjs');
   for (const src of [ui, coreSrc]) { assert.doesNotMatch(src, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\(|new Function|setAttribute\(['"]style|\.style\.|<script|https?:\/\//); }
   assert.doesNotMatch(css, /@import|url\(|https?:\/\//);
-  assert.equal([...ui.matchAll(/fetch\(/g)].length, 1); assert.ok(ui.includes("fetch(new URL('crafting-data.json', import.meta.url))"));
+  assert.equal([...ui.matchAll(/fetch\(/g)].length, 1); assert.ok(ui.includes("fetch(new URL('crafting-data.json?v=46mm3', import.meta.url))"));
   assert.match(ui, /ui-core|craft-core/);
 });

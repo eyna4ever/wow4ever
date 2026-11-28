@@ -9,7 +9,7 @@ const lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
 const T = {
   fr: {title: 'Calculateur de composants et filtres', note: 'Recettes, compétences et composants : fichiers du jeu (client 1.60.1.70862). Ce n’est pas une publication officielle de Blizzard. « Non indiqué » signifie que la donnée est absente : rien n’est deviné.',
     search: 'Rechercher une recette (français ou anglais)', prof: 'Métier', allProf: 'Tous les métiers', skill: 'Compétence', skillMin: 'De', skillMax: 'À', allSkill: 'Toutes', origin: 'Origine de la recette',
-    kinds: {trainer: 'Formateur', reputation: 'Réputation', quest: 'Quête', drop: 'Butin', vendor: 'Vendeur', unknown: 'Non indiqué'},
+    kinds: {trainer: 'Formateur', reputation: 'Réputation', quest: 'Quête', drop: 'Butin', vendor: 'Vendeur', 'recipe-item': 'Objet recette', unknown: 'Non indiqué'},
     loading: 'Chargement des recettes…', error: 'Données indisponibles.', count: (n, m) => `${n} recette${n > 1 ? 's' : ''}${m < n ? `, ${m} affichée${m > 1 ? 's' : ''}` : ''}`, none: 'Aucune recette ne correspond à ces filtres.',
     more: 'Afficher plus', add: 'Ajouter au calcul', added: 'Ajouté au calcul', inList: 'Voir dans la liste du métier', skillOf: n => (n == null ? 'Compétence non indiquée' : `Compétence ${n}`), source: 'Origine', notStated: 'non indiqué',
     comps: 'Composants', compsNone: 'composants non indiqués', or: ' ou ', calc: 'Mon calcul', calcEmpty: 'Aucune recette ajoutée. Ajoutez des recettes depuis la liste ci-dessous pour obtenir le total des composants.',
@@ -17,7 +17,7 @@ const T = {
     unknown: 'Composants non indiqués pour : ', copy: 'Copier la liste', copied: 'Liste copiée', clear: 'Vider le calcul', cleared: 'Calcul vidé'},
   en: {title: 'Component calculator and filters', note: 'Recipes, skills and components: game files (client 1.60.1.70862). This is not an official Blizzard publication. “Not stated” means the data is absent: nothing is guessed.',
     search: 'Search a recipe (French or English)', prof: 'Profession', allProf: 'All professions', skill: 'Skill', skillMin: 'From', skillMax: 'To', allSkill: 'All', origin: 'Recipe origin',
-    kinds: {trainer: 'Trainer', reputation: 'Reputation', quest: 'Quest', drop: 'Drop', vendor: 'Vendor', unknown: 'Not stated'},
+    kinds: {trainer: 'Trainer', reputation: 'Reputation', quest: 'Quest', drop: 'Drop', vendor: 'Vendor', 'recipe-item': 'Recipe item', unknown: 'Not stated'},
     loading: 'Loading recipes…', error: 'Data unavailable.', count: (n, m) => `${n} recipe${n > 1 ? 's' : ''}${m < n ? `, ${m} shown` : ''}`, none: 'No recipe matches these filters.',
     more: 'Show more', add: 'Add to calculation', added: 'Added to calculation', inList: 'See in the profession list', skillOf: n => (n == null ? 'Skill not stated' : `Skill ${n}`), source: 'Origin', notStated: 'not stated',
     comps: 'Components', compsNone: 'components not stated', or: ' or ', calc: 'My calculation', calcEmpty: 'No recipe added yet. Add recipes from the list below to get the total components.',
@@ -44,7 +44,7 @@ async function start() {
   const anchor = article.querySelector('#lire-cette-liste') ?? article.querySelector('#en-bref');
   if (anchor) anchor.after(panel); else article.prepend(panel);
   const css = h('link', {rel: 'stylesheet', href: new URL('wk-crafting.css?v=46mm2', import.meta.url).href}); document.head.append(css);
-  try { data = await (await fetch(new URL('crafting-data.json', import.meta.url))).json(); } catch { panel.querySelector('.wk-craft-note').textContent = T.error; return; }
+  try { data = await (await fetch(new URL('crafting-data.json?v=46mm3', import.meta.url))).json(); } catch { panel.querySelector('.wk-craft-note').textContent = T.error; return; }
   const own = data.professions.findIndex(p => path.endsWith(`/${p.u[lang]}`));
   if (own < 0) { panel.remove(); return; }
   const P = prepareCraft(data), ownId = data.professions[own].id;

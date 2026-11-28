@@ -457,4 +457,4 @@ if (document.body?.classList.contains('v39')) {
 }
 
 // v46 mm2 (t441u): component calculator + recipe filters on the profession recipe pages. No HTML change: the page path decides; the module checks it again against crafting-data.json.
-if (/\/(fr\/metiers\/recettes-(?!et-plans-avances)|en\/professions\/[a-z-]+-recipes\/)/.test(location.pathname) && document.querySelector('article.v2-article')) import('./wk-crafting.mjs?v=46mm2');
+if (/\/(fr\/metiers\/recettes-(?!et-plans-avances)|en\/professions\/[a-z-]+-recipes\/)/.test(location.pathname) && document.querySelector('article.v2-article')) import('./wk-crafting.mjs?v=46mm3');

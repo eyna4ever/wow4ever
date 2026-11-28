@@ -16,6 +16,7 @@ BY = {e['id']: e for e in RT}
 MATS = json.loads((ROOT / 'pipeline/data/lots/v42-research/materials.json').read_text('utf-8'))
 NPCS = json.loads((ROOT / 'pipeline/data/lots/v42-research/npc-data.json').read_text('utf-8'))['npcs']
 WIKI = ROOT / 'wiki'
+CLIENT = json.loads((ROOT / 'pipeline/data/professions/client-origins-v46.json').read_text('utf-8'))   # V46 MM3 : extrait du client par extract_client_origins.py
 
 # Identifiants stables : clé = fin du slug de l'entrée « forever-professions-recipes-<clé> » ; skillLine = identifiant du métier dans le client
 # (outils/v42/data42.py, PROF). `kind` vient du tableau « Métiers de WoW: Forever » de la fiche forever-professions-overview.
@@ -31,6 +32,46 @@ LINK = re.compile(r'\[([^\]]+)\]\(([^)]+)\)')
 ROW = re.compile(r'<tr id="(r-[^"]+)"><th scope="row">(.*?)</th>', re.S)
 PLAIN = lambda s: LINK.sub(r'\1', s)   # les cellules du tableau portent parfois des liens Markdown automatiques : le nom est le texte du lien
 T = lambda s: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', s))).strip()
+
+
+def money(c, lang):
+    g, s_, k = c // 10000, c // 100 % 100, c % 100
+    u = ('po', 'pa', 'pc') if lang == 'fr' else ('g', 's', 'c')
+    return ' '.join(f'{v} {n}' if lang == 'fr' else f'{v}{n}' for v, n in ((g, u[0]), (s_, u[1]), (k, u[2])) if v) or ('0 pc' if lang == 'fr' else '0c')
+
+
+def item_text(i, lang):
+    """Texte d'un objet recette : nom, réputation exigée et prix d'achat, tels que le client les donne."""
+    det = []
+    if 'reputation' in i: det.append(f"{'réputation' if lang == 'fr' else 'reputation'} {i['reputation']['faction'][lang]} ({i['reputation']['standing'][lang]})")
+    if i['buyPrice']: det.append(f"{'prix d’achat' if lang == 'fr' else 'purchase price'} {money(i['buyPrice'], lang)}")
+    return f"« {i['name'][lang].replace(chr(160), ' ')} »" + (f" ({', '.join(det)})" if det else '')
+
+
+def apply_client_origins(recipes):
+    """V46 MM3 : rattache à chaque recette ce que le client dit de son origine (statut game-data, sans « à confirmer »). Le client ne dit PAS
+    où s'obtient l'objet recette (formateur, vendeur, butin, quête : tables serveur) : ce champ reste « non indiqué »."""
+    for r in recipes:
+        c = CLIENT['recipes'].get(r['id'])
+        if not c: continue
+        items = [{'itemId': i['itemId'], 'name': {'fr': i['fr'], 'en': i['en']}, 'quality': i['quality'], 'bindOnPickup': i['bind'] == 1, 'buyPrice': i['buy'], 'requiredSkill': i['skill'],
+                  **({'reputation': {'faction': {'fr': i['rep']['fr'], 'en': i['rep']['en']}, 'standing': {'fr': i['rep']['rankFr'], 'en': i['rep']['rankEn']}}} if i.get('rep') else {})}
+                 for i in c['items']]
+        r['client'] = {'spellIds': c['spellIds'], 'autoLearn': c['autoLearn'], 'learnedFromItems': items, 'status': 'game-data'}
+        a = r['acquisition']
+        if a['kind'] != 'unknown': continue
+        reps = {json.dumps(i['reputation'], sort_keys=True) for i in items if 'reputation' in i}
+        if items and len(reps) == 1 and all('reputation' in i for i in items):
+            rp = items[0]['reputation']
+            a.update(kind='reputation', source={l: f"{rp['faction'][l]} ({rp['standing'][l]})" for l in ('fr', 'en')}, reputation=rp, origin='client-recipe-item')
+        elif items:
+            a.update(kind='recipe-item', origin='client-recipe-item', itemSource=None,
+                     source={l: ' ; '.join(dict.fromkeys(item_text(i, l) for i in items)) + (' — où l’obtenir : non indiqué' if l == 'fr' else ' — where to get it: not stated') for l in ('fr', 'en')})
+        elif c['autoLearn']:
+            a.update(kind='trainer', autoLearned=True, origin='client-auto-learn', source={'fr': 'appris automatiquement avec le métier', 'en': 'learned automatically with the profession'})
+        else:
+            continue
+        r['status'] = 'game-data'
 
 
 def entry_path(eid, lang):
@@ -193,6 +234,12 @@ def build():
             for rid in t['recipeIds']: rid_trainers[rid].append(tr['id'])
     for r in recipes:
         r['acquisition']['trainerIds'] = sorted(rid_trainers.get(r['id'], []))
+    apply_client_origins(recipes)
+    recon = {m['itemId']: m for m in CLIENT['materialCountReconciliation']['materials']}
+    for m in materials:
+        x = recon.get(m['itemId'])
+        if x: m['cardCountReconciliation'] = {'cardCount': x['cardCount'], 'publishedRecipes': x['publishedRecipes'], 'clientSpellsOfPublishedRecipes': x['clientSpellsOfPublishedRecipes'],
+                                              'clientOnlyRecipes': x['clientOnlyRecipes'], 'sameNameVariants': x['sameNameVariants'], 'unexplained': x['unexplained'], 'status': 'game-data'}
     # couverture
     cov = []
     for p in profs:
@@ -206,24 +253,31 @@ def build():
                     'trainerNpcsWithCoord': sum(t['coord'] is not None for t in tr)})
     tot = {'recipes': len(recipes), 'withSkill': sum(c['withSkill'] for c in cov), 'withReagents': sum(c['withReagents'] for c in cov),
            'materials': len(materials), 'materialsWithSource': sum(m['hasSource'] for m in materials), 'materialsWhereCardRecipeCountDiffers': sum(MATS[str(m['itemId'])]['nrec'] != sum(m['usedBy'].values()) for m in materials), 'materialsWithoutReadableName': sum(not m['nameKnown'] for m in materials), 'materialsNotUsedAsReagent': sum(not m['usedBy'] for m in materials), 'unlinkedMaterialIds': unlinked,
+           'materialsCardCountReconciled': sum(1 for m in materials if m.get('cardCountReconciliation', {}).get('unexplained') == 0),
+           'recipesWithClientRecipeItem': sum(bool(r.get('client', {}).get('learnedFromItems')) for r in recipes), 'recipesJoinedToClientSpell': sum('client' in r for r in recipes),
+           'clientOnlyRecipes': len(CLIENT['clientOnlyRecipes']),
            'trainerNpcs': len(trainers), 'recipesWithTrainerNpc': sum(c['withTrainerNpc'] for c in cov),
            'acquisition': dict(sorted(sum((Counter(c['acquisition']) for c in cov), Counter()).items()))}
     return {
         'v': 1, 'game': 'WoW Forever', 'gameVersion': '1.60.1.70862',
-        'note': ('V46 MM1 (t440u). Jeu unique normalisé à partir de données déjà dans le dépôt ; aucune valeur inventée. null / listes vides = lacune réelle (voir coverage). '
+        'note': ('V46 MM1 (t440u) + MM3 (t444u : origines issues du client). Jeu unique normalisé à partir de données déjà dans le dépôt ; aucune valeur inventée. null / listes vides = lacune réelle (voir coverage). '
                  'Recettes, compétences et composants : fichiers du client (statut game-data). Obtention « unknown » : le client ne la donne pas. Maîtres de métier et lieux des matériaux : '
                  'base Forever non officielle, statut to-confirm. Pas de classe, spécialisation ni niveau de personnage : ces champs n’existent dans aucune source.'),
         'sources': {'recipes': 'pipeline/data/entries-runtime-v43e.json (tableaux « Recette ») + wiki/ (ancres, composants)',
                     'materials': 'pipeline/data/lots/v42-research/materials.json + cartes wiki/fr|en/metiers/materiaux-*',
                     'trainers': 'pipeline/data/lots/v42-research/npc-data.json (501 PNJ de recherche, sous-ensemble)',
-                    'kinds': 'forever-professions-overview (tableau Métiers de WoW: Forever)'},
-        'professions': profs, 'recipes': recipes, 'materials': materials, 'trainers': trainers, 'coverage': {'perProfession': cov, 'total': tot},
+                    'kinds': 'forever-professions-overview (tableau Métiers de WoW: Forever)',
+                    'clientOrigins': 'pipeline/data/professions/client-origins-v46.json (V46 MM3 ; client 1.60.1.70862 : SkillLineAbility, Item/ItemSparse « Recette », Faction ; outils/v46/extract_client_origins.py)'},
+        'professions': profs, 'recipes': recipes, 'clientOnlyRecipes': [dict(x, status='game-data') for x in CLIENT['clientOnlyRecipes']], 'materials': materials, 'trainers': trainers, 'coverage': {'perProfession': cov, 'total': tot},
         'gaps': {'classSpecRecommendation': 'aucun champ classe/spécialisation/niveau de personnage dans les recettes ni les composants',
                  'levelingGuide': 'seuils de progression (orange/jaune/vert/gris) non repris : absents des tableaux publiés (client SkillLineAbility, hors dépôt)',
                  'trainerLocations': 'maîtres de métier nommés pour une minorité de recettes seulement (sous-ensemble de PNJ de recherche) ; « maître de métier (non nommé) » ailleurs',
                  'resourceLocations': 'lieux de cueillette, gisements et dépeçage : « non indiqué » dans les sources ; seules les sources d’obtention (vendeur, butin, quête) existent, sans carte ni zone structurée',
                  'output': 'objet fabriqué par recette non repris : absent des tableaux publiés',
-                 'reagentCardCounts': 'le nombre de recettes d’une fiche matériau (v42-research) diffère du nombre de recettes publiées qui l’utilisent pour certains matériaux : usedBy = recettes publiées uniquement ; écart non réconcilié',
+                 'reagentCardCounts': 'V46 MM3 : réconcilié. Le nombre de recettes d’une fiche matériau (v42-research) compte les sorts du client ; usedBy ne compte que les recettes publiées. Pour les 252 matériaux concernés, l’écart est expliqué exactement par les sorts du client derrière les recettes publiées (59 recettes publiées regroupent 2 sorts ou plus) + les recettes du client absentes des tableaux publiés (clientOnlyRecipes) : voir materials[].cardCountReconciliation',
+                 'clientOnlyRecipes': 'recettes présentes dans les fichiers du client (SkillLineAbility + composants) mais absentes des tableaux publiés : listées dans clientOnlyRecipes, NON ajoutées à recipes (pages inchangées)',
+                 'recipeItemSource': 'le client dit quel objet « Recette » enseigne la recette (kind recipe-item) mais pas où s’obtient cet objet (formateur, vendeur, butin, quête : tables serveur absentes du client) : « non indiqué »',
+                 'discovery': 'le client ne distingue pas les recettes à découverte : aucune recette n’est classée « discovery »',
                  'reagentSlotsWithAlternatives': "un composant peut avoir des alternatives (« A ou B ») : champ « or » sur l'emplacement ; le calculateur doit en tenir compte"},
     }
 

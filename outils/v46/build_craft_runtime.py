@@ -7,7 +7,7 @@ Schéma (v1) :
   professions : [{id, f, e, u:{fr,en}}]       u = adresse de la page de recettes, relative à la racine du wiki
   materials   : {itemId: {f, e, p}}           f/e = nom FR/EN (null si illisible dans le client), p = index dans `matPages`
   matPages    : [{fr, en}]                    pages de matériaux (ancre #mat-<itemId>)
-  kinds       : ['unknown','trainer','reputation','quest','drop','vendor']
+  kinds       : ['unknown','trainer','reputation','quest','drop','vendor','recipe-item']   (MM3 : recipe-item = objet « Recette » du client ; où l'obtenir : non indiqué)
   recipes     : [{i, p, f, e, s, k, sf?, se?, af, ae, r}]
      p index de métier, s compétence (null = non indiquée), k index de `kinds`, sf/se origine en clair (absent si inconnue),
      af/ae ancres des pages FR/EN, r = null (composants non indiqués) ou liste d'emplacements ; un emplacement est une liste
@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / 'pipeline/data/professions/professions-v46.json'
 OUT = ROOT / 'wiki/crafting-data.json'
-KINDS = ['unknown', 'trainer', 'reputation', 'quest', 'drop', 'vendor']
+KINDS = ['unknown', 'trainer', 'reputation', 'quest', 'drop', 'vendor', 'recipe-item']
 LINK = re.compile(r'\[([^\]]+)\]\([^)]+\)')
 plain = lambda s: LINK.sub(r'\1', s).strip()
 
