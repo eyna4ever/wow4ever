@@ -1,0 +1,231 @@
+[
+  {
+    "id": "article-blackmaw-hold-abuse-actions",
+    "title": {
+      "fr": "Forever : Blizzard retire l’or et suspend des comptes après l’abus de butin au Repaire des Noiregueules",
+      "en": "Forever: Blizzard removes gold and suspends accounts after the Blackmaw Hold loot abuse"
+    },
+    "category": "news",
+    "subcategory": "annonces",
+    "description": {
+      "fr": "Le 17 novembre, Blizzard a expliqué sur les forums officiels de World of Warcraft: Forever comment il traite l’abus d’un bug de butin dans le donjon Repaire des Noiregueules (Blackmaw Hold) : retrait de l’or obtenu de façon abusive et suspensions de compte pour les cas les plus graves.",
+      "en": "On November 17, Blizzard explained on the official World of Warcraft: Forever forums how it is handling the abuse of a loot bug in the Blackmaw Hold dungeon: removal of gold earned through the exploit and account suspensions for the most serious cases."
+    },
+    "sources": [
+      {
+        "key": "bz-us-2419757",
+        "language": "en",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2419757",
+        "title": "Actions For Blackmaw Hold Abuse - November 17",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-17",
+        "accessedAt": "2026-11-18"
+      },
+      {
+        "key": "bz-eu-643759",
+        "language": "en",
+        "url": "https://eu.forums.blizzard.com/en/wow/t/643759",
+        "title": "Actions For Blackmaw Hold Abuse - 17 November",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-17",
+        "accessedAt": "2026-11-18"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-11-28T21:05:00.000Z",
+    "version": 1,
+    "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+    "relations": [
+      "forever-dungeon-blackmaw-hold"
+    ],
+    "history": [
+      {
+        "at": "2026-11-28T21:05:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t433u) : mises à jour d’articles v43c–v43e déjà publiées en ligne. Pas une nouvelle publication ni un déploiement. Nouvelle fiche déjà en ligne (v43c, t422u).",
+        "version": 1
+      }
+    ],
+    "article": {
+      "format": 1,
+      "illustration": "news",
+      "slug": {
+        "fr": "sanctions-abus-blackmaw-hold",
+        "en": "blackmaw-hold-abuse-actions"
+      },
+      "lead": {
+        "fr": "Le 17 novembre, Blizzard a expliqué sur les forums officiels de World of Warcraft: Forever comment il traite l’abus d’un bug de butin dans le donjon Repaire des Noiregueules (Blackmaw Hold) : retrait de l’or obtenu de façon abusive et suspensions de compte pour les cas les plus graves.",
+        "en": "On November 17, Blizzard explained on the official World of Warcraft: Forever forums how it is handling the abuse of a loot bug in the Blackmaw Hold dungeon: removal of gold earned through the exploit and account suspensions for the most serious cases.",
+        "src": [
+          "bz-us-2419757",
+          "bz-eu-643759"
+        ]
+      },
+      "keyPoints": [
+        {
+          "fr": "Le week-end précédent, un grand groupe d’ennemis non élites du Repaire des Noiregueules donnait par erreur le butin complet attendu d’un ennemi élite.",
+          "en": "Over the previous weekend, a large group of non-elite enemies in Blackmaw Hold was wrongly dropping the full loot expected from an elite.",
+          "src": [
+            "bz-us-2419757",
+            "bz-eu-643759"
+          ]
+        },
+        {
+          "fr": "Le bug a été corrigé par un correctif tôt le 16 novembre, selon le message publié le 17.",
+          "en": "The bug was hotfixed early on November 16, according to the post published on the 17th.",
+          "src": [
+            "bz-us-2419757",
+            "bz-eu-643759"
+          ]
+        },
+        {
+          "fr": "Les joueurs qui ont simplement fait le donjon quelques fois et en ont profité sans le vouloir n’ont rien fait de mal et ne risquent rien.",
+          "en": "Players who just ran the dungeon a few times and benefited without meaning to did nothing wrong and are not at risk.",
+          "src": [
+            "bz-us-2419757",
+            "bz-eu-643759"
+          ]
+        },
+        {
+          "fr": "Quelques centaines de joueurs dans le monde ont farmé exclusivement ce groupe en sachant que c’était involontaire : leurs comptes ont été bloqués côté économie, l’or concerné est retiré et les abus importants sont suspendus.",
+          "en": "A couple hundred players worldwide farmed that group exclusively knowing it was unintended: their accounts were economy-locked, the gold involved is being removed and significant abusers are suspended.",
+          "src": [
+            "bz-us-2419757",
+            "bz-eu-643759"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "les-details",
+          "title": {
+            "fr": "Les détails",
+            "en": "The details"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Blizzard rappelle qu’il surveille l’économie du jeu à mesure que les joueurs atteignent le contenu de haut niveau. Trouver de bons endroits pour farmer fait partie du jeu depuis 2004, mais quand un seul lieu rapporte au point d’éclipser toutes les autres sources, l’équipe l’ajuste en général pour le ramener au niveau des autres.",
+              "en": "Blizzard says it is monitoring the game economy as players reach higher-level content. Finding efficient farming spots has been part of the game since 2004, but when a single location becomes so lucrative that it overshadows every other source, the team generally adjusts it to bring it in line.",
+              "src": [
+                "bz-us-2419757",
+                "bz-eu-643759"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Le 16 novembre, un verrou économique a été posé sur les comptes concernés pour limiter l’impact pendant l’enquête sur l’ampleur des gains, y compris l’or obtenu en revendant les objets du bug à des marchands. Le 17, Blizzard indiquait être en train de retirer cet or et d’appliquer des suspensions de compte aux abus importants.",
+              "en": "On November 16, an economy lock was placed on the accounts involved to limit the impact while the extent of the gains was investigated, including gold earned by selling the bugged drops to vendors. On the 17th, Blizzard said it was removing that gold and applying account suspensions to significant abusers.",
+              "src": [
+                "bz-us-2419757",
+                "bz-eu-643759"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Le message ne donne ni la durée des suspensions, ni les montants retirés, ni les noms des comptes visés.",
+              "en": "The post gives no suspension length, no amounts removed and no account names.",
+              "src": [
+                "bz-us-2419757",
+                "bz-eu-643759"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "consequences-pour-les-joueurs",
+          "title": {
+            "fr": "Conséquences pour les joueurs",
+            "en": "What it means for players"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Un joueur qui a fait le Repaire des Noiregueules normalement n’a rien à craindre pour son compte. En revanche, Blizzard redit qu’il faut éviter d’abuser de mécaniques clairement involontaires et qu’il continuera de sanctionner les abus intentionnels.",
+              "en": "A player who ran Blackmaw Hold normally has nothing to fear for their account. However, Blizzard repeats that players should not abuse clearly unintended mechanics and that it will keep acting against intentional abuse.",
+              "src": [
+                "bz-us-2419757",
+                "bz-eu-643759"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "l-analyse-wow4ever",
+          "title": {
+            "fr": "L’analyse WoW4ever",
+            "en": "The WoW4ever analysis"
+          },
+          "blocks": [
+            {
+              "type": "analysis",
+              "fr": "Avis · IA Analyse de la rédaction IA WoW4ever",
+              "en": "Opinion · AI WoW4ever AI editorial analysis",
+              "label": {
+                "fr": "L’analyse WoW4ever",
+                "en": "The WoW4ever analysis"
+              }
+            },
+            {
+              "type": "analysis",
+              "fr": "Analyse de la rédaction IA WoW4ever : la ligne tracée par Blizzard est claire sur le principe, entre profit accidentel et farm délibéré, ce qui devrait rassurer la majorité des joueurs. Le flou reste sur l’échelle des sanctions : sans durée ni critère chiffré publiés, le débat sur leur sévérité risque de continuer. Le retrait de l’or vise surtout à protéger l’économie d’un jeu encore jeune, où une masse d’or soudaine peut vite peser sur les prix.",
+              "en": "WoW4ever AI editorial analysis: Blizzard draws a clear line in principle between accidental gains and deliberate farming, which should reassure most players. The scale of the penalties is still vague: with no published length or numeric criteria, the debate about how harsh they are is likely to go on. Removing the gold mainly protects the economy of a young game, where a sudden flood of gold can quickly push prices up.",
+              "label": {
+                "fr": "L’analyse WoW4ever",
+                "en": "The WoW4ever analysis"
+              }
+            },
+            {
+              "type": "analysis",
+              "fr": "Point de vue de la rédaction, rédigé par l’IA de WoW4ever et relu avant publication. Ce n’est pas une information officielle : les faits sont dans les autres parties, avec leurs sources.",
+              "en": "Editorial opinion written by the WoW4ever AI and reviewed before publication. This is not official information: the facts are in the other parts, with their sources.",
+              "label": {
+                "fr": "L’analyse WoW4ever",
+                "en": "The WoW4ever analysis"
+              }
+            }
+          ]
+        }
+      ],
+      "dates": [
+        {
+          "fr": "correctif du bug et verrou économique sur les comptes concernés.",
+          "en": "bug hotfixed and economy lock placed on the accounts involved.",
+          "src": [
+            "bz-us-2419757",
+            "bz-eu-643759"
+          ],
+          "date": "2026-11-16"
+        },
+        {
+          "fr": "annonce du retrait de l’or obtenu de façon abusive et des suspensions.",
+          "en": "removal of exploited gold and suspensions announced.",
+          "src": [
+            "bz-us-2419757",
+            "bz-eu-643759"
+          ],
+          "date": "2026-11-17"
+        }
+      ],
+      "confirmed": [
+        {
+          "fr": "Blizzard continuera d’agir contre les abus intentionnels.",
+          "en": "Blizzard will keep acting against intentional abuse.",
+          "src": [
+            "bz-us-2419757",
+            "bz-eu-643759"
+          ]
+        }
+      ],
+      "pending": [
+        {
+          "fr": "La durée des suspensions et le nombre exact de comptes sanctionnés.",
+          "en": "The length of the suspensions and the exact number of accounts penalized."
+        }
+      ]
+    }
+  }
+]

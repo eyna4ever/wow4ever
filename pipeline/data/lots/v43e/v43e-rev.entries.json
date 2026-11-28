@@ -1,0 +1,2795 @@
+[
+  {
+    "id": "forever-news-hotfixes-nov5-6",
+    "title": {
+      "fr": "Correctifs Forever du 5 au 25 novembre : XP en donjon, classes, objets et quêtes",
+      "en": "Forever hotfixes, November 5–25: dungeon XP, classes, items and quests"
+    },
+    "description": {
+      "fr": "Blizzard tient une page cumulative de correctifs Forever, désormais titrée « WoW: Forever Hotfixes - November 25, 2026 ». Elle couvre les lots des 5, 6, 8, 9, 10, 11, 13, 16, 17, 19, 20, 23 et 25 novembre. La page française de l’article 24315281 porte encore un titre plus ancien (« 13 novembre » au 20 novembre) et les noms de sorts, PNJ, objets et quêtes sont repris tels quels en anglais. Le 12 novembre à 00:48 UTC, Kaivax a reporté au 17 novembre les changements de l’hôtel des ventes du 10 novembre. Le 13 novembre, l’XP en donjon s’arrête pour tout le groupe dès qu’un ennemi est « gris » pour au moins un membre ; les formations perdues le 9 novembre sont remboursées en or. L’équilibrage de classes du 10 novembre reste détaillé dans l’article dédié.",
+      "en": "Blizzard keeps a cumulative Forever hotfix page, now titled “WoW: Forever Hotfixes - November 25, 2026”. It covers the November 5, 6, 8, 9, 10, 11, 13, 16, 17, 19, 20, 23 and 25 batches. The French page of article 24315281 still carries an older title (“November 13” as of November 20), so spell, NPC, item and quest names are kept in English. On November 12 at 00:48 UTC, Kaivax postponed the November 10 Auction House changes to November 17. On November 13, dungeon enemies grant no XP to the whole party once they are “grey” to at least one member; training lost on November 9 is refunded in gold. November 10 class tuning remains in the dedicated article."
+    },
+    "category": "news",
+    "subcategory": "annonces",
+    "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+    "tags": [
+      {
+        "fr": "Correctifs",
+        "en": "Hotfixes"
+      },
+      {
+        "fr": "Lancement",
+        "en": "Launch"
+      },
+      {
+        "fr": "JcJ",
+        "en": "PvP"
+      },
+      {
+        "fr": "Classes",
+        "en": "Classes"
+      },
+      {
+        "fr": "Métiers",
+        "en": "Professions"
+      }
+    ],
+    "eventDate": "2026-11-11",
+    "sources": [
+      {
+        "key": "bz-hotfixes-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-13-2026",
+        "title": "WoW: Forever Hotfixes - November 13, 2026",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-14",
+        "accessedAt": "2026-11-14"
+      },
+      {
+        "key": "bz-hotfixes-forum-us",
+        "language": "en",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040",
+        "title": "WoW: Forever Hotfixes - November 11, 2026 (Kaivax, including Auction House postponement)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-12",
+        "accessedAt": "2026-11-12"
+      },
+      {
+        "key": "bz-gold-us",
+        "language": "en",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2405161",
+        "title": "Gold at 60 for quests (Kaivax)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-10",
+        "accessedAt": "2026-11-12"
+      },
+      {
+        "key": "bz-gold-eu",
+        "language": "en",
+        "url": "https://eu.forums.blizzard.com/en/wow/t/640380",
+        "title": "Gold at 60 for quests (EU relay)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-10",
+        "accessedAt": "2026-11-12"
+      },
+      {
+        "key": "bz-xp-us",
+        "language": "en",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2406555",
+        "title": "The majority WANTS increased dungeon XP (Kaivax, 40% to 60% of Classic Era)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-10",
+        "accessedAt": "2026-11-12"
+      },
+      {
+        "key": "bz-xp-eu",
+        "language": "en",
+        "url": "https://eu.forums.blizzard.com/en/wow/t/640969",
+        "title": "The majority WANTS increased dungeon XP (EU relay)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-10",
+        "accessedAt": "2026-11-12"
+      },
+      {
+        "key": "bz-totem-us",
+        "language": "en",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2409772",
+        "title": "Bugged/missing shaman totems since Monday's server chaos (Kaivax)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-11",
+        "accessedAt": "2026-11-12"
+      },
+      {
+        "key": "bz-dungeonxp-us",
+        "language": "en",
+        "url": "https://us.forums.blizzard.com/en/wow/t/dungeon-enemy-xp-increased-november-8/2406595",
+        "title": "Dungeon Enemy XP Increased - November 8",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-08",
+        "accessedAt": "2026-11-12"
+      },
+      {
+        "key": "bz-dungeonxp-eu",
+        "language": "en",
+        "url": "https://eu.forums.blizzard.com/en/wow/t/dungeon-enemy-xp-increased-8-november/640598",
+        "title": "Dungeon Enemy XP Increased - 8 November",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-08",
+        "accessedAt": "2026-11-12"
+      },
+      {
+        "key": "bz-kaivax-1113",
+        "language": "en",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040/10",
+        "title": "WoW: Forever Hotfixes - November 13, 2026 (Kaivax, message 10)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-14",
+        "accessedAt": "2026-11-14"
+      },
+      {
+        "key": "bz-refund-eu",
+        "language": "en",
+        "url": "https://eu.forums.blizzard.com/en/wow/t/642655",
+        "title": "Lost Training Purchase Refunds - 13 November (Kaivax)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-14",
+        "accessedAt": "2026-11-14"
+      },
+      {
+        "key": "bz-kaivax-1114-us",
+        "language": "en",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2416343",
+        "title": "Player-Level Dungeon XP Adjustment - November 14 (Kaivax, forum officiel US)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-15",
+        "accessedAt": "2026-11-15"
+      },
+      {
+        "key": "bz-kaivax-1114-eu",
+        "language": "en",
+        "url": "https://eu.forums.blizzard.com/en/wow/t/642962",
+        "title": "Player-Level Dungeon XP Adjustment - 15 November (Kaivax, forum officiel EU)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-15",
+        "accessedAt": "2026-11-15"
+      },
+      {
+        "key": "bz-24315281-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24315281",
+        "title": "WoW: Forever Hotfixes - November 16, 2026",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-17",
+        "accessedAt": "2026-11-17"
+      },
+      {
+        "key": "bz-us-2403040-11",
+        "language": "en",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040/11",
+        "title": "WoW: Forever Hotfixes - November 16, 2026 (Kaivax, official US forum, post 11)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-17",
+        "accessedAt": "2026-11-17"
+      },
+      {
+        "key": "bz-eu-639885-10",
+        "language": "en",
+        "url": "https://eu.forums.blizzard.com/en/wow/t/639885/10",
+        "title": "WoW: Forever Hotfixes - November 16, 2026 (Kaivax, official EU forum, post 10)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-17",
+        "accessedAt": "2026-11-17"
+      },
+      {
+        "key": "bz-24315281-en-20261121",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24315281",
+        "title": "WoW: Forever Hotfixes - November 20, 2026",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-21",
+        "accessedAt": "2026-11-21"
+      },
+      {
+        "key": "bz-us-2403040-12",
+        "language": "en",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040/12",
+        "title": "WoW: Forever Hotfixes - November 17, 2026 (Kaivax, official US forum, post 12)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-18",
+        "accessedAt": "2026-11-18"
+      },
+      {
+        "key": "bz-eu-639885-11",
+        "language": "en",
+        "url": "https://eu.forums.blizzard.com/en/wow/t/639885/11",
+        "title": "WoW: Forever Hotfixes - November 17, 2026 (Kaivax, official EU forum, post 11)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-18",
+        "accessedAt": "2026-11-18"
+      },
+      {
+        "key": "bz-us-2403040-13",
+        "language": "en",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040/13",
+        "title": "WoW: Forever Hotfixes - November 19, 2026 (Kaivax, official US forum, post 13)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-20",
+        "accessedAt": "2026-11-20"
+      },
+      {
+        "key": "bz-eu-639885-12",
+        "language": "en",
+        "url": "https://eu.forums.blizzard.com/en/wow/t/639885/12",
+        "title": "WoW: Forever Hotfixes - November 19, 2026 (Kaivax, official EU forum, post 12)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-20",
+        "accessedAt": "2026-11-20"
+      },
+      {
+        "key": "bz-us-2403040-14",
+        "language": "en",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040/14",
+        "title": "WoW: Forever Hotfixes - November 20, 2026 (Kaivax, official US forum, post 14)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-21",
+        "accessedAt": "2026-11-21"
+      },
+      {
+        "key": "bz-eu-639885-13",
+        "language": "en",
+        "url": "https://eu.forums.blizzard.com/en/wow/t/639885/13",
+        "title": "WoW: Forever Hotfixes - November 20, 2026 (Kaivax, official EU forum, post 13)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-21",
+        "accessedAt": "2026-11-21"
+      },
+      {
+        "key": "bz-24315281-en-20261124",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24315281",
+        "title": "WoW: Forever Hotfixes - November 23, 2026",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-24",
+        "accessedAt": "2026-11-24"
+      },
+      {
+        "key": "bz-us-2403040-15",
+        "language": "en",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040/15",
+        "title": "WoW: Forever Hotfixes - November 23, 2026 (Kaivax, official US forum, post 15)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-24",
+        "accessedAt": "2026-11-24"
+      },
+      {
+        "key": "bz-eu-639885-14",
+        "language": "en",
+        "url": "https://eu.forums.blizzard.com/en/wow/t/639885/14",
+        "title": "WoW: Forever Hotfixes - November 23, 2026 (Kaivax, official EU forum, post 14)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-24",
+        "accessedAt": "2026-11-24"
+      },
+      {
+        "key": "bz-us-2426335-4",
+        "language": "en",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2426335/4",
+        "title": "Lockbox exploit and economy hold heuristic (Kaivax, official US forum, post 4)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-23",
+        "accessedAt": "2026-11-24"
+      },
+      {
+        "key": "bz-eu-645296-2",
+        "language": "en",
+        "url": "https://eu.forums.blizzard.com/en/wow/t/645296/2",
+        "title": "Lockbox exploit and economy hold heuristic (Kaivax, official EU forum, post 2)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-23",
+        "accessedAt": "2026-11-24"
+      },
+      {
+        "key": "bz-us-2424420-2",
+        "language": "en",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2424420/2",
+        "title": "Epic Mount Riding Skill (Kaivax, official US forum, post 2)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-23",
+        "accessedAt": "2026-11-24"
+      },
+      {
+        "key": "bz-eu-642667-11",
+        "language": "en",
+        "url": "https://eu.forums.blizzard.com/en/wow/t/642667/11",
+        "title": "Epic Mount Riding Skill (Kaivax, official EU forum, post 11)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-23",
+        "accessedAt": "2026-11-24"
+      },
+      {
+        "key": "bz-24315281-en-20261125",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24315281",
+        "title": "WoW: Forever Hotfixes - November 25, 2026",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-25",
+        "accessedAt": "2026-11-26"
+      },
+      {
+        "key": "bz-us-2403040-16",
+        "language": "en",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040/16",
+        "title": "WoW: Forever Hotfixes - November 25, 2026 (Kaivax, official US forum, post 16)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-26",
+        "accessedAt": "2026-11-26"
+      },
+      {
+        "key": "bz-eu-639885-15",
+        "language": "en",
+        "url": "https://eu.forums.blizzard.com/en/wow/t/639885/15",
+        "title": "WoW: Forever Hotfixes - November 25, 2026 (Kaivax, official EU forum, post 15)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-26",
+        "accessedAt": "2026-11-26"
+      },
+      {
+        "key": "bz-us-2429074",
+        "language": "en",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2429074",
+        "title": "Alterac Valley Adjustments - November 25 (Kaivax, official US forum, posts 1 and 567)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-25",
+        "accessedAt": "2026-11-26"
+      },
+      {
+        "key": "bz-eu-645966",
+        "language": "en",
+        "url": "https://eu.forums.blizzard.com/en/wow/t/645966",
+        "title": "Alterac Valley Adjustments - November 25 (Kaivax, official EU forum)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-25",
+        "accessedAt": "2026-11-26"
+      },
+      {
+        "key": "bz-us-2429007",
+        "language": "en",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2429007",
+        "title": "Balance Druid Adjustments - November 25 (Kaivax, official US forum)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-25",
+        "accessedAt": "2026-11-26"
+      },
+      {
+        "key": "bz-eu-645939",
+        "language": "en",
+        "url": "https://eu.forums.blizzard.com/en/wow/t/645939",
+        "title": "Balance Druid Adjustments - November 25 (Kaivax, official EU forum)",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-25",
+        "accessedAt": "2026-11-26"
+      }
+    ],
+    "relations": [
+      "forever-news-class-tuning-nov10"
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "article": {
+      "format": 2,
+      "illustration": "news",
+      "slug": {
+        "fr": "correctifs-forever-5-et-6-novembre",
+        "en": "forever-hotfixes-november-5-6"
+      },
+      "lead": {
+        "fr": "Blizzard tient une page cumulative de correctifs Forever, désormais titrée « WoW: Forever Hotfixes - November 25, 2026 ». Elle couvre les lots des 5, 6, 8, 9, 10, 11, 13, 16, 17, 19, 20, 23 et 25 novembre. La page française de l’article 24315281 porte encore un titre plus ancien (« 13 novembre » au 20 novembre) et les noms de sorts, PNJ, objets et quêtes sont repris tels quels en anglais. Le 12 novembre à 00:48 UTC, Kaivax a reporté au 17 novembre les changements de l’hôtel des ventes du 10 novembre. Le 13 novembre, l’XP en donjon s’arrête pour tout le groupe dès qu’un ennemi est « gris » pour au moins un membre ; les formations perdues le 9 novembre sont remboursées en or. L’équilibrage de classes du 10 novembre reste détaillé dans l’article dédié.",
+        "en": "Blizzard keeps a cumulative Forever hotfix page, now titled “WoW: Forever Hotfixes - November 25, 2026”. It covers the November 5, 6, 8, 9, 10, 11, 13, 16, 17, 19, 20, 23 and 25 batches. The French page of article 24315281 still carries an older title (“November 13” as of November 20), so spell, NPC, item and quest names are kept in English. On November 12 at 00:48 UTC, Kaivax postponed the November 10 Auction House changes to November 17. On November 13, dungeon enemies grant no XP to the whole party once they are “grey” to at least one member; training lost on November 9 is refunded in gold. November 10 class tuning remains in the dedicated article.",
+        "src": [
+          "bz-hotfixes-en",
+          "bz-hotfixes-forum-us",
+          "bz-kaivax-1113",
+          "bz-refund-eu",
+          "bz-24315281-en",
+          "bz-24315281-en-20261121",
+          "bz-24315281-en-20261124",
+          "bz-24315281-en-20261125"
+        ]
+      },
+      "keyPoints": [
+        {
+          "fr": "25 novembre : à Alterac, les récompenses passent du général vers les objectifs et les créatures ennemies sont renforcées ; talents du druide Équilibre refondus, avec réinitialisation si 3 points ou plus dans Improved Starfire ; la compétence de monte des paladins et démonistes est rétablie ; Avatar of Hakkar et Blackfathom Deeps corrigés.",
+          "en": "November 25: in Alterac Valley, rewards move from the General to the objectives and enemy creatures are stronger; Balance Druid talents reworked, with a reset if 3 or more points in Improved Starfire; the Paladin and Warlock riding skill is restored; Avatar of Hakkar and Blackfathom Deeps fixed.",
+          "src": [
+            "bz-24315281-en-20261125"
+          ]
+        },
+        {
+          "fr": "23 novembre : les buffs mondiaux ne tombent plus en changeant de zone ; ceux de la Foire de Sombrelune et Fengus’ Ferocity sont divisés par deux ; Mortal Strike n’est plus utilisable sans le talent ; correctifs d’Uldaman, de nourritures, d’ingénierie et de quêtes.",
+          "en": "November 23: world buffs no longer fall off when changing areas; Darkmoon Faire and Fengus’ Ferocity buffs are halved; Mortal Strike can no longer be used without the talent; fixes for Uldaman, foods, engineering and quests.",
+          "src": [
+            "bz-24315281-en-20261124"
+          ]
+        },
+        {
+          "fr": "Problèmes en cours : changement temporaire des coffres verrouillés le 22 novembre, un vrai correctif est en préparation. Le problème de compétence de monte des paladins et démonistes, signalé le 23 novembre, est résolu depuis le lot du 25 novembre.",
+          "en": "Known issues in progress: a temporary lockbox behaviour change on November 22, with a proper fix in the works. The Paladin and Warlock riding skill problem, reported on November 23, has been resolved since the November 25 batch.",
+          "src": [
+            "bz-us-2426335-4",
+            "bz-24315281-en-20261125"
+          ]
+        },
+        {
+          "fr": "20 novembre : chaque joueur ne peut plus réinitialiser et entrer dans un donjon que 5 fois par heure (contre 10) ; bonus de la Stormshroud Armor réduit, bug de Demonic Aegis corrigé, forge de Summit of Eternity de nouveau utilisable.",
+          "en": "November 20: players can now reset and enter each dungeon at most 5 times per hour (was 10); Stormshroud Armor bonus lowered, Demonic Aegis bug fixed, Summit of Eternity forge usable again.",
+          "src": [
+            "bz-24315281-en-20261121"
+          ]
+        },
+        {
+          "fr": "19 novembre : le Seed Hybridizer est réactivé, avec des valeurs ajustées et un risque d’échec ; corrections pour le paladin Vindicte, des donjons, des quêtes, la réduction de monte des Skyborne et la Cultivation des Taurens.",
+          "en": "November 19: the Seed Hybridizer is re-enabled, with adjusted values and a chance to fail; fixes for Retribution Paladin, dungeons, quests, the Skyborne riding discount and Tauren Cultivation.",
+          "src": [
+            "bz-24315281-en-20261121"
+          ]
+        },
+        {
+          "fr": "17 novembre : la vie et les dégâts des ennemis de Upper Blackrock Spire sont corrigés à la hausse ; le Soulforge Armor des tanks paladins donne de la puissance des sorts au lieu de la Force ; corrections de JcJ, de métiers et de quêtes.",
+          "en": "November 17: Upper Blackrock Spire enemy health and damage are raised back; the Paladin tanks’ Soulforge Armor now gives Spell Power instead of Strength; PvP, profession and quest fixes.",
+          "src": [
+            "bz-24315281-en-20261121"
+          ]
+        },
+        {
+          "fr": "16 novembre : correctifs de classes (dont Windfury Totem), de donjons, d’objets, de JcJ et de quêtes ; avec la maintenance hebdomadaire, les soins de Vampiric Embrace passent de 20 % à 10 % des dégâts d’Ombre du prêtre, sans changement en solo selon Blizzard.",
+          "en": "November 16: class (including Windfury Totem), dungeon, item, PvP and quest fixes; with weekly maintenance, Vampiric Embrace healing drops from 20% to 10% of the priest’s Shadow damage, with no change to solo play according to Blizzard.",
+          "src": [
+            "bz-24315281-en"
+          ]
+        },
+        {
+          "fr": "14 novembre : l’XP en donjon n’est plus annulée que si un membre dépasse les ennemis de plus de 12 niveaux.",
+          "en": "November 14: dungeon XP is nullified only when a member is more than 12 levels above the enemies.",
+          "src": [
+            "bz-kaivax-1114-us"
+          ]
+        },
+        {
+          "fr": "Le 13 novembre, les ennemis de donjon ne rapportent plus aucune XP à tout le groupe dès qu’ils sont insignifiants (« gris ») pour au moins un membre ; correctifs de classes, d’objets et de quêtes. Les formations achetées puis perdues lors de l’incident serveur du 9 novembre (22 h 17–23 h 17 CET) sont remboursées en or par courrier en jeu.",
+          "en": "On November 13, dungeon enemies stop giving any XP to the whole party as soon as they are trivial (“grey”) to at least one member; class, item and quest fixes also landed. Training bought and lost during the November 9 server incident (22:17–23:17 CET) is refunded in gold by in-game mail.",
+          "src": [
+            "bz-hotfixes-en",
+            "bz-kaivax-1113",
+            "bz-refund-eu"
+          ]
+        },
+        {
+          "fr": "Le 11 novembre : correctifs de classes (détaillés dans l’article d’équilibrage), service de restauration d’objets désactivé le temps d’enquêter sur un bug critique, dégâts réduits à Riverglades, sacs de couture agrandis, plusieurs quêtes et le montage à Shen'dralas.",
+          "en": "November 11: class fixes (detailed in the class-tuning article), Item Restoration disabled while a critical bug is investigated, reduced damage in Riverglades, larger tailoring bags, several quests, and mounting in Shen'dralas.",
+          "src": [
+            "bz-hotfixes-en"
+          ]
+        },
+        {
+          "fr": "Le 10 novembre : la plupart des quêtes de niveau 48 et plus donnent désormais aussi de l’or ; ajustements de métiers ; totems de chaman perdus lors du plantage du 9 novembre restitués. Les changements de l’hôtel des ventes de ce lot ont été temporairement retirés et reportés au 17 novembre.",
+          "en": "November 10: most quests level 48 and above now also reward gold; profession adjustments; shaman totems lost in the November 9 crash restored. Auction House changes from this batch were temporarily removed and postponed to November 17.",
+          "src": [
+            "bz-hotfixes-en",
+            "bz-hotfixes-forum-us",
+            "bz-gold-us",
+            "bz-totem-us"
+          ]
+        },
+        {
+          "fr": "Le 9 novembre, l’XP des ennemis en donjon a été augmentée de 50 % sur la page officielle ; Kaivax précise que le correctif du 8 novembre a fait passer cette XP de 40 % à 60 % des valeurs de Classic Era, un niveau que l’équipe juge satisfaisant pour l’instant.",
+          "en": "On November 9 the official page lists a 50% increase to dungeon kill XP; Kaivax says the November 8 hotfix took that XP from 40% to 60% of Classic Era values, which the team currently considers satisfactory.",
+          "src": [
+            "bz-hotfixes-en",
+            "bz-xp-us",
+            "bz-dungeonxp-us"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "details-nov25",
+          "title": {
+            "fr": "25 novembre 2026",
+            "en": "November 25, 2026"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Lot publié sur la page officielle, désormais titrée « WoW: Forever Hotfixes - November 25, 2026 », et relayé par Kaivax sur les forums officiels US et EU le 26 novembre vers 00:25 heure de Paris. Les annonces « Alterac Valley Adjustments » et « Balance Druid Adjustments » du 25 novembre sont intégrées à ce même lot. Les noms de sorts, PNJ, objets et quêtes sont repris en anglais.",
+              "en": "Batch published on the official page, now titled “WoW: Forever Hotfixes - November 25, 2026”, and relayed by Kaivax on the official US and EU forums on November 26 at about 00:25 Paris time. The “Alterac Valley Adjustments” and “Balance Druid Adjustments” announcements of November 25 are part of this same batch. Spell, NPC, item and quest names are kept in English.",
+              "src": [
+                "bz-24315281-en-20261125",
+                "bz-us-2403040-16",
+                "bz-eu-639885-15"
+              ]
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "fr": "Alterac : Blizzard constate que beaucoup de parties se terminaient sans prise d’objectifs et veut les remettre au centre. La réputation et l’honneur pour la mort du général adverse baissent fortement ; la réputation des tours, cimetières et mines augmente, leur honneur un peu. La réputation pour les PNJ ennemis et, nettement, pour les lieutenants augmente. Le bonus de « partie longue » se déclenche dès 20 minutes (contre 60 auparavant). Les créatures ennemies ont plus de vie et de dégâts ; les Warmasters et Marshals restent dans leur salle et détectent de plus loin ; les généraux et les Warmasters/Marshals reçoivent un bonus de 4 cumuls pendant 20 minutes, un cumul étant retiré à chaque objectif pris ; les généraux frappent plus fort et détectent mieux le camouflage. Les objets de quête d’Alterac non ramassés ne sont plus envoyés par courrier. Intention annoncée : un honneur à peu près stable et plus de réputation par partie.",
+                  "en": "Alterac Valley: Blizzard saw many matches ending without objectives being captured and wants to refocus them. Reputation and Honor for killing the enemy General are significantly reduced; reputation from Towers, Graveyards and Mines is increased, their Honor slightly. Reputation from enemy NPCs and, significantly, from Lieutenants is increased. The “long match” bonus now starts at 20 minutes (was 60). Enemy creatures have more health and damage; Warmasters/Marshals leash to their rooms and aggro from further away; Generals and Warmasters/Marshals get a 4-stack buff for 20 minutes, one stack removed per objective taken; Generals deal more damage and detect stealth better. Unlooted Alterac quest items are no longer mailed. Stated intent: roughly stable Honor, more reputation per match.",
+                  "src": [
+                    "bz-24315281-en-20261125",
+                    "bz-us-2429074",
+                    "bz-eu-645966"
+                  ]
+                },
+                {
+                  "fr": "Druide : Hurricane porte son dernier coup. Équilibre : Improved Wrath devient Starlight Wrath (réduit aussi l’incantation de Starfire de 0,1 à 0,5 s) ; Improved Moonfire devient Moon and Stars (50/100 % de chances que Starfire ne soit pas ralenti par les dégâts) ; Improved Starfire passe à 2 points (8/15 %) et les druides ayant 3 points ou plus voient leurs talents réinitialisés ; Eclipse augmente en permanence le critique de Wrath de 7/13/20 % ; Moonfury est remplacé par Dreamstate (20 à 100 % du bénéfice d’Innervate lancé sur un allié) ; Moonkin Form augmente de 10 % les dégâts Arcane et Nature ; Genesis s’applique de nouveau à Hurricane et Tranquility.",
+                  "en": "Druid: Hurricane lands its final hit. Balance: Improved Wrath becomes Starlight Wrath (also cuts Starfire cast time by 0.1 to 0.5 s); Improved Moonfire becomes Moon and Stars (50/100% chance for Starfire not to lose cast time from damage); Improved Starfire drops to 2 points (8/15%) and Druids with 3 or more points get their talents reset; Eclipse always raises Wrath’s critical strike chance by 7/13/20%; Moonfury is replaced by Dreamstate (20 to 100% of Innervate’s benefit when cast on an ally); Moonkin Form raises Arcane and Nature damage by 10%; Genesis applies to Hurricane and Tranquility again.",
+                  "src": [
+                    "bz-24315281-en-20261125",
+                    "bz-us-2429007",
+                    "bz-eu-645939"
+                  ]
+                },
+                {
+                  "fr": "Autres classes : chasseur, les familiers ont de nouveau du critique en mêlée et les Summoned Hawks (Maîtrise des bêtes) sont corrigés ; paladin, les Jugements se rafraîchissent et Exorcism peut critiquer, Oath of Light dure 60 minutes ; voleur, poisons et Blinding Powder temporairement liés quand ramassés, Poised corrigé ; chaman, Chain Lightning consomme Clearcasting avec Maelstrom Weapon ; démoniste, critique des familiers corrigé ; guerrier Armes, Weaponmaster se réapplique en champ de bataille.",
+                  "en": "Other classes: Hunter, pets can crit on melee again and Beast Mastery Summoned Hawks are fixed; Paladin, Judgements refresh and Exorcism can crit, Oath of Light lasts 60 minutes; Rogue, poisons and Blinding Powder are temporarily bind-on-pickup, Poised fixed; Shaman, Chain Lightning consumes Clearcasting alongside Maelstrom Weapon; Warlock, pet crit fixed; Arms Warrior, Weaponmaster reapplies in battlegrounds.",
+                  "src": [
+                    "bz-24315281-en-20261125"
+                  ]
+                },
+                {
+                  "fr": "Donjons : Blackfathom Deeps, l’Altar of the Deeps redevient utilisable après 3 s ; Temple of Atal’Hakkar, l’Avatar of Hakkar apparaît normalement.",
+                  "en": "Dungeons: Blackfathom Deeps, the Altar of the Deeps is usable again after 3 s; Temple of Atal’Hakkar, the Avatar of Hakkar spawns properly.",
+                  "src": [
+                    "bz-24315281-en-20261125"
+                  ]
+                },
+                {
+                  "fr": "Monte (clôt l’encadré « Problèmes en cours » du 23 novembre) : paladins et démonistes reçoivent la compétence Journeyman Riding en terminant leur quête de monture de classe ; ceux qui l’ont déjà terminée peuvent l’apprendre gratuitement auprès de Danitha Morr, Lord Grayson Shadowbreaker, Zevrost ou Ursula Deline.",
+                  "en": "Riding (closes the November 23 “Known issues in progress” box): Paladins and Warlocks get Journeyman Riding when completing their class mount quest; those who already completed it can learn it for free from Danitha Morr, Lord Grayson Shadowbreaker, Zevrost or Ursula Deline.",
+                  "src": [
+                    "bz-24315281-en-20261125"
+                  ]
+                },
+                {
+                  "fr": "Objets, Héritage, métiers, quêtes, réputations : Blackblade of Shahram, Libram of Law, Night Watchman’s Torch et d’autres objets corrigés ; les succès d’Héritage JcJ et « Lord Valthalak Laid to Rest » donnent bien leur crédit ; l’enchantement Revelation ne se déclenche plus par cible touchée ; les Encrypted Twilight Texts tombent de nouveau en Silithus (la version répétable reste volontairement indisponible) ; certaines races ne peuvent plus passer en guerre avec le Kirin Tor ou le clan Wildhammer.",
+                  "en": "Items, Legacy, professions, quests, reputations: Blackblade of Shahram, Libram of Law, Night Watchman’s Torch and other items fixed; PvP Legacy achievements and “Lord Valthalak Laid to Rest” grant credit; the Revelation enchant no longer rolls per target hit; Encrypted Twilight Texts drop again in Silithus (the repeatable version stays intentionally unavailable); some races can no longer go to war with the Kirin Tor or the Wildhammer Clan.",
+                  "src": [
+                    "bz-24315281-en-20261125"
+                  ]
+                },
+                {
+                  "fr": "Conséquences pour les joueurs : à Alterac, prendre les objectifs rapporte désormais davantage que foncer sur le général ; les druides Équilibre avec 3 points ou plus dans Improved Starfire doivent redistribuer leurs talents ; paladins et démonistes concernés récupèrent leur compétence de monte.",
+                  "en": "What it means for players: in Alterac Valley, taking objectives now pays more than rushing the General; Balance Druids with 3+ points in Improved Starfire must re-spend their talents; affected Paladins and Warlocks get their riding skill back.",
+                  "src": [
+                    "bz-24315281-en-20261125",
+                    "bz-us-2429074",
+                    "bz-eu-645966",
+                    "bz-us-2429007",
+                    "bz-eu-645939"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "details-nov23",
+          "title": {
+            "fr": "23 novembre 2026",
+            "en": "November 23, 2026"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Lot publié sur la page officielle, désormais titrée « WoW: Forever Hotfixes - November 23, 2026 », et relayé par Kaivax sur les forums officiels US et EU le 24 novembre à 03:06 heure de Paris. Les noms de sorts, PNJ, objets et quêtes sont repris en anglais.",
+              "en": "Batch published on the official page, now titled “WoW: Forever Hotfixes - November 23, 2026”, and relayed by Kaivax on the official US and EU forums on November 24 at 03:06 Paris time. Spell, NPC, item and quest names are kept in English.",
+              "src": [
+                "bz-24315281-en-20261124",
+                "bz-us-2403040-15",
+                "bz-eu-639885-14"
+              ]
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "fr": "Classes : Druide : l’ensemble 4 pièces Feralheart rend correctement 4 points d’énergie par seconde pendant 5 secondes. Prêtre : Mind Vision ne déclenche plus d’effets ; Ombre : Dark Inspiration accorde le bon bonus d’Esprit quand elle est activée par Mind Flay, et Chastise est utilisable en Shadowform. Démoniste Destruction : Intensity fonctionne sur Incinerate. Guerrier : Mortal Strike reste dans le grimoire mais n’est plus utilisable sans le point de talent correspondant.",
+                  "en": "Classes: Druid: the 4-piece Feralheart set now correctly grants 4 Energy every second for 5 seconds. Priest: Mind Vision no longer procs effects; Shadow: Dark Inspiration grants the correct Spirit bonus when activated by Mind Flay, and Chastise is usable in Shadowform. Destruction Warlock: Intensity now works on Incinerate. Warrior: Mortal Strike stays in the spellbook but can no longer be used without the talent point.",
+                  "src": [
+                    "bz-24315281-en-20261124"
+                  ]
+                },
+                {
+                  "fr": "Donjons : Uldaman, l’Obsidian Sentinel donne son butin normalement.",
+                  "en": "Dungeons: Uldaman, the Obsidian Sentinel drops loot as intended.",
+                  "src": [
+                    "bz-24315281-en-20261124"
+                  ]
+                },
+                {
+                  "fr": "Objets : la Filcher’s Cowl n’a plus de niveau requis.",
+                  "en": "Items: the Filcher’s Cowl no longer has a level requirement.",
+                  "src": [
+                    "bz-24315281-en-20261124"
+                  ]
+                },
+                {
+                  "fr": "Métiers : Cuisine, les plats à base de palourdes (Boiled Clams, Clam Chowder, Goblin Deviled Clams, Giant Clam Scorcho, Undermine Clam Chowder, Clam Linguine) donnent le bon bonus « Bien nourri » et sont classés en « Stamina Food » ; Murloc Fin Soup passe au palier de nourriture supérieur. Ingénierie : les Renewal Gift gobelin et gnome ne s’affichent plus en points d’interrogation inutilisables, et « The Mortar: Reloaded » s’apprend avec « Goblin Mortar ». Travail du cuir : Pattern: Centaur Hoofwarmers est de nouveau apprenable.",
+                  "en": "Professions: Cooking, clam dishes (Boiled Clams, Clam Chowder, Goblin Deviled Clams, Giant Clam Scorcho, Undermine Clam Chowder, Clam Linguine) give the correct Well Fed bonus and are listed under “Stamina Food”; Murloc Fin Soup moves up to the next food tier. Engineering: Goblin and Gnome Engineer’s Renewal Gift no longer show as unusable question marks, and “The Mortar: Reloaded” is learned with “Goblin Mortar”. Leatherworking: Pattern: Centaur Hoofwarmers is learnable again.",
+                  "src": [
+                    "bz-24315281-en-20261124"
+                  ]
+                },
+                {
+                  "fr": "Quêtes : Riverglades, Dunston Willis court de nouveau en fin d’escorte (« Dunston Checks Out ») ; Wetlands, « For Further Study » a des récompenses et « Uncovering the Past » / « Gleaning Our Future » donnent de la réputation Ironforge.",
+                  "en": "Quests: Riverglades, Dunston Willis runs again near the end of the escort (“Dunston Checks Out”); Wetlands, “For Further Study” now has rewards and “Uncovering the Past” / “Gleaning Our Future” reward Ironforge reputation.",
+                  "src": [
+                    "bz-24315281-en-20261124"
+                  ]
+                },
+                {
+                  "fr": "Races : la Wisp Form ne peut plus s’appliquer à un joueur vivant.",
+                  "en": "Races: Wisp Form can no longer be applied to living players.",
+                  "src": [
+                    "bz-24315281-en-20261124"
+                  ]
+                },
+                {
+                  "fr": "Sorts : quelques sorts déclenchaient trop d’effets d’arme (corrigé) ; les buffs mondiaux ne tombent plus en changeant de zone (ils tombent toujours en entrant dans un raid) ; Fengus’ Ferocity et les buffs de la Foire de Sombrelune donnaient deux fois trop de puissance (corrigé).",
+                  "en": "Spells: a few spells caused more weapon procs than intended (fixed); World Buffs no longer fall off when changing areas (they still fall off on entering raids); Fengus’ Ferocity and Darkmoon Faire buffs granted twice the intended power (fixed).",
+                  "src": [
+                    "bz-24315281-en-20261124"
+                  ]
+                },
+                {
+                  "fr": "Conséquences pour les joueurs : les buffs mondiaux restent actifs entre zones ; les guerriers sans talent ne peuvent plus utiliser Mortal Strike ; les buffs de Sombrelune et de Fengus pèsent deux fois moins ; paladins et démonistes concernés attendent le correctif de monte.",
+                  "en": "What it means for players: world buffs persist across zones; untalented warriors can no longer use Mortal Strike; Darkmoon and Fengus buffs are halved; affected Paladins and Warlocks wait for the riding fix.",
+                  "src": [
+                    "bz-24315281-en-20261124",
+                    "bz-us-2424420-2"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "problemes-en-cours",
+          "title": {
+            "fr": "Problèmes en cours",
+            "en": "Known issues in progress"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "fr": "Les coffres verrouillés (lockboxes) ont reçu un changement de comportement temporaire le 22 novembre à 9 h 55 PST (18 h 55 heure de Paris) ; Blizzard prépare un vrai correctif qui rétablira la possibilité de regarder et de piller partiellement un coffre, sans délai annoncé.",
+                  "en": "Lockboxes received a temporary behaviour change on November 22 at 9:55 a.m. PST; Blizzard is working on a proper fix that restores peeking and partial looting, with no timeline yet.",
+                  "src": [
+                    "bz-us-2426335-4",
+                    "bz-eu-645296-2"
+                  ]
+                },
+                {
+                  "fr": "Résolu le 25 novembre : la compétence de monte n’était pas accordée après les chaînes de quêtes de monture de classe des paladins et démonistes. Le lot du 25 novembre donne la compétence Journeyman Riding en terminant la quête de monture de classe ; ceux qui l’avaient déjà terminée peuvent l’apprendre gratuitement auprès de Danitha Morr, Lord Grayson Shadowbreaker, Zevrost ou Ursula Deline.",
+                  "en": "Resolved on November 25: the riding skill was not granted after the Paladin and Warlock class mount quest chains. The November 25 batch grants Journeyman Riding on completing the class mount quest; those who had already completed it can learn it for free from Danitha Morr, Lord Grayson Shadowbreaker, Zevrost or Ursula Deline.",
+                  "src": [
+                    "bz-us-2424420-2",
+                    "bz-eu-642667-11",
+                    "bz-24315281-en-20261125"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "details-nov20",
+          "title": {
+            "fr": "20 novembre 2026",
+            "en": "November 20, 2026"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Lot publié sur la page officielle, désormais titrée « WoW: Forever Hotfixes - November 20, 2026 », et relayé par Kaivax sur les forums officiels US et EU le 21 novembre à 01:18 heure de Paris. Les noms de sorts, PNJ, objets et quêtes sont repris en anglais.",
+              "en": "Batch published on the official page, now titled “WoW: Forever Hotfixes - November 20, 2026”, and relayed by Kaivax on the official US and EU forums on November 21 at 01:18 Paris time.",
+              "src": [
+                "bz-24315281-en-20261121",
+                "bz-us-2403040-14",
+                "bz-eu-639885-13"
+              ]
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "fr": "Classes : Voleur Combat : Blade Flurry fait bien toucher une cible supplémentaire aux dégâts de Shank.",
+                  "en": "Classes: Combat Rogue: Blade Flurry now correctly makes Shank’s damage hit an additional target.",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                },
+                {
+                  "fr": "Classes : Démoniste Démonologie : correction d’un bug qui permettait de conserver les effets du talent Demonic Aegis dans Demon Armor ou Demon Skin après l’avoir désappris ; Demonic Aegis et Demon Skin sont retirés quand les talents sont réinitialisés.",
+                  "en": "Classes: Demonology Warlock: fixed a bug that let Demonic Aegis effects be snapshotted into Demon Armor or Demon Skin and kept after untalenting; Demonic Aegis and Demon Skin are removed when talents are unlearned.",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                },
+                {
+                  "fr": "Donjons : chaque joueur peut désormais réinitialiser et entrer dans un donjon au maximum 5 fois par heure (contre 10 auparavant). Blackrock Spire : un pilier de pierre ne piège plus les aventuriers.",
+                  "en": "Dungeons: players can now reset and enter each dungeon at most 5 times per hour (was 10). Blackrock Spire: a stone pillar no longer traps adventurers.",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                },
+                {
+                  "fr": "Ennemis et PNJ : Orgrimmar, Mayhoa Skyhoof n’a plus les yeux brillants.",
+                  "en": "Enemies and NPCs: Orgrimmar, Mayhoa Skyhoof no longer has glowing eyes.",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                },
+                {
+                  "fr": "Objets : bonus 3 pièces de la Stormshroud Armor ramené à 3 % de chances (contre 4 %) en mêlée de rendre 18 points d’énergie (contre 30).",
+                  "en": "Items: Stormshroud Armor 3-piece bonus lowered to a 3% chance (was 4%) on melee attack to restore 18 energy (was 30).",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                },
+                {
+                  "fr": "Métiers : la forge et l’enclume de Toron Rockhoof à Summit of Eternity sont de nouveau utilisables pour la forge et la fonte.",
+                  "en": "Professions: Toron Rockhoof’s forge and anvil in Summit of Eternity are usable again for blacksmithing and smelting.",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                },
+                {
+                  "fr": "Quêtes : The Hinterlands, Witch Doctor Ti’ik laisse plusieurs exemplaires de sa tête pour un groupe ayant la quête ; Feralas, la Perfect Yeti Hide ne tombe plus pendant que sa quête est en cours ; Tanaris, Gor’marok réapparaît plus vite (« The Dunemaul Compound ») ; Riverglades, Dunston Willis ne s’enfuit plus en cours de « Dunston Checks Out ».",
+                  "en": "Quests: The Hinterlands, Witch Doctor Ti’ik drops multiple copies of his head for a group on the quest; Feralas, Perfect Yeti Hide no longer drops while its quest is active; Tanaris, Gor’marok respawns faster (“The Dunemaul Compound”); Riverglades, Dunston Willis no longer runs off during “Dunston Checks Out”.",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                },
+                {
+                  "fr": "Interface : correction d’un problème qui affichait moins de groupes que prévu dans la recherche de groupe.",
+                  "en": "User Interface: fixed an issue that showed fewer groups than intended in group finder.",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                },
+                {
+                  "fr": "Conséquences pour les joueurs : le farm de donjons en boucle est freiné (5 entrées par heure) ; les porteurs de Stormshroud Armor perdent de l’énergie ; l’astuce Demonic Aegis ne fonctionne plus.",
+                  "en": "What it means for players: repeated dungeon farming is slowed (5 entries per hour); Stormshroud Armor wearers lose energy; the Demonic Aegis trick no longer works.",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "details-nov19",
+          "title": {
+            "fr": "19 novembre 2026",
+            "en": "November 19, 2026"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Lot publié sur la page officielle, alors titrée « WoW: Forever Hotfixes - November 19, 2026 », et relayé par Kaivax sur les forums officiels US et EU le 20 novembre à 05:00 heure de Paris. Les noms de sorts, PNJ, objets et quêtes sont repris en anglais.",
+              "en": "Batch published on the official page, then titled “WoW: Forever Hotfixes - November 19, 2026”, and relayed by Kaivax on the official US and EU forums on November 20 at 05:00 Paris time.",
+              "src": [
+                "bz-24315281-en-20261121",
+                "bz-us-2403040-13",
+                "bz-eu-639885-12"
+              ]
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "fr": "Camping : le Seed Hybridizer est de nouveau activé ; l’hybridation de graines a des valeurs ajustées et peut désormais échouer ; les Scarce Herb Seeds ne peuvent plus y être utilisées.",
+                  "en": "Camping: the Seed Hybridizer has been re-enabled; Seed Hybridization has adjusted values and can now fail; Scarce Herb Seeds can no longer be used in it.",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                },
+                {
+                  "fr": "Classes : Paladin Vindicte : Two-Handed Weapon Specialization augmente bien tous les dégâts du Sacré infligés avec une arme à deux mains équipée.",
+                  "en": "Classes: Retribution Paladin: Two-Handed Weapon Specialization now correctly increases all Holy damage dealt while a two-handed weapon is equipped.",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                },
+                {
+                  "fr": "Donjons : City of Dalaran : Shade of the Archmage ne disparaît plus dès l’entrée en combat ; The Shaper’s Terrace : le Poison Shock de Vitrix inflige moins de dégâts.",
+                  "en": "Dungeons: City of Dalaran: Shade of the Archmage no longer despawns on entering combat; The Shaper’s Terrace: Vitrix’s Poison Shock deals less damage.",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                },
+                {
+                  "fr": "Ennemis : Shimmering Flats, un Silithid Hive Drone coincé sous le monde près de Rustmaul Dig Site est corrigé ; Riverglades, Mosh’gra peut de nouveau donner son butin rare.",
+                  "en": "Enemies: Shimmering Flats, a Silithid Hive Drone stuck under the world near Rustmaul Dig Site is fixed; Riverglades, Mosh’gra can drop rare loot again.",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                },
+                {
+                  "fr": "Objets : les Motes of Unstable Magic deviennent liées ; la Squall-breaker’s Potion peut être détruite.",
+                  "en": "Items: Motes of Unstable Magic are now soulbound; Squall-breaker’s Potion can now be deleted.",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                },
+                {
+                  "fr": "Quêtes : corrections à Booty Bay (Rix Xizzix après « Rift Away »), dans les Alterac Mountains (nouvel Ensorcelled Parchment pour « Stormpike’s Deciphering ») et pour « Hunting for Ectoplasm » (bon type de créature).",
+                  "en": "Quests: fixes in Booty Bay (Rix Xizzix after “Rift Away”), Alterac Mountains (new Ensorcelled Parchment for “Stormpike’s Deciphering”) and for “Hunting for Ectoplasm” (correct creature type).",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                },
+                {
+                  "fr": "Races : les Skyborne obtiennent bien la réduction de 10 % au rang Honoré sur les compétences de monte Apprenti et Compagnon vendues par Genn Fairweather sur Zephras Isle ; Tauren : Cultivation réussit plus souvent sur les herbes maîtrisées et fonctionne avec le Purple Lotus.",
+                  "en": "Races: Skyborne now correctly receive the Honored 10% discount on Apprentice and Journeyman Riding sold by Genn Fairweather on Zephras Isle; Tauren: Cultivation succeeds more reliably on herbs you have the skill for and works on Purple Lotus.",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                },
+                {
+                  "fr": "Conséquences pour les joueurs : l’hybridation de graines revient mais devient moins sûre ; les Skyborne au rang Honoré paient enfin moins cher leur monte ; les Motes of Unstable Magic ne s’échangent plus.",
+                  "en": "What it means for players: seed hybridization is back but riskier; Honored Skyborne finally pay less for riding; Motes of Unstable Magic can no longer be traded.",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "details-nov17",
+          "title": {
+            "fr": "17 novembre 2026",
+            "en": "November 17, 2026"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Lot publié sur la page officielle, alors titrée « WoW: Forever Hotfixes - November 17, 2026 », et relayé par Kaivax sur les forums officiels US et EU le 18 novembre à 04:24 heure de Paris. Les noms de sorts, PNJ, objets et quêtes sont repris en anglais.",
+              "en": "Batch published on the official page, then titled “WoW: Forever Hotfixes - November 17, 2026”, and relayed by Kaivax on the official US and EU forums on November 18 at 04:24 Paris time.",
+              "src": [
+                "bz-24315281-en-20261121",
+                "bz-us-2403040-12",
+                "bz-eu-639885-11"
+              ]
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "fr": "Camping : impossible désormais de dormir à dos de monture sur le Cozy Sleeping Bag ; il peut être posé à certains endroits comme les pièges de chasseur et affiche une aura de repos dans sa zone d’effet.",
+                  "en": "Camping: mounted players can no longer sleep on the Cozy Sleeping Bag; it can be placed in specific spots such as hunter traps and shows a Resting aura within its area of effect.",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                },
+                {
+                  "fr": "Classes : Might of Stormwind et Warchief’s Blessing s’annulent bien à la mort et ne s’appliquent plus aux non-joueurs ; Chaman : Flurry ne perd plus de charges à tort quand les attaques du totem Windfury touchent.",
+                  "en": "Classes: Might of Stormwind and Warchief’s Blessing now correctly cancel on death and no longer apply to non-players; Shaman: Flurry no longer wrongly loses stacks when Windfury totem attacks land.",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                },
+                {
+                  "fr": "Donjons : la vie et les dégâts des ennemis de Upper Blackrock Spire étaient nettement trop bas ; c’est corrigé, et Blizzard précise que le donjon demande de nouveau un groupe complet et appliqué.",
+                  "en": "Dungeons: enemy health and damage in Upper Blackrock Spire were significantly too low; this is fixed, and Blizzard says the dungeon again needs a full group of diligent players.",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                },
+                {
+                  "fr": "Ennemis : corrections de créatures coincées dans la roche à Thousand Needles (Pesterhide Snarler, Needles Cougar, Gravelsnout Digger/Surveyor).",
+                  "en": "Enemies: fixes for creatures stuck in rocks in Thousand Needles (Pesterhide Snarler, Needles Cougar, Gravelsnout Digger/Surveyor).",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                },
+                {
+                  "fr": "Objets : les prêtres Ombre peuvent tenir Night Watchman’s Torch ; Escape Plan a des valeurs de portée et de dégâts correctes ; Whiteout Staff et Crackling Staff ont désormais les mêmes caractéristiques (25 Endurance, 25 Intelligence, 74 puissance des sorts). Paladin : Soulforge Armor (set de donjon amélioré pour tanks) donne de la puissance des sorts au lieu de la Force, Blizzard voulant que les tanks paladins misent davantage sur la puissance des sorts.",
+                  "en": "Items: Shadow priests can hold Night Watchman’s Torch; Escape Plan has correct range and damage; Whiteout Staff and Crackling Staff now share the same stats (25 Stamina, 25 Intellect, 74 Spell Power). Paladin: Soulforge Armor (upgraded tank dungeon set) now has Spell Power instead of Strength, as Blizzard leans into Paladin tanks favoring Spell Power.",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                },
+                {
+                  "fr": "Legacy : la Reagent Economy ne doit plus cesser de fonctionner au hasard.",
+                  "en": "Legacy: the Reagent Economy should no longer randomly stop working.",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                },
+                {
+                  "fr": "JcJ : plus de monture dans les salles de départ du Goulet des Chanteguerres ; les quêtes de la bataille d’Alterac exigent le niveau 58.",
+                  "en": "PvP: no more mounting in the Warsong Gulch starting rooms; the Battle for Alterac Valley quests require level 58.",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                },
+                {
+                  "fr": "Métiers : correction de certaines conversions de Waylaid Crate ; Forge : la quête « The Old Ways » donne la recette Orcish War Leggings via un objet (remplacement auprès de Sumi), Bronze Mace devient liée quand équipée ; Herboristerie : Cultivation fonctionne sur Mageroyal ; Dépeçage : quelques créatures non dépeçables ne le sont plus.",
+                  "en": "Professions: fix for some Waylaid Crate conversions; Blacksmithing: “The Old Ways” grants the Orcish War Leggings recipe via an item (replacement from Sumi), Bronze Mace is now bind-on-equip; Herbalism: Cultivation works on Mageroyal; Skinning: a few normally unskinnable creatures can no longer be skinned.",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                },
+                {
+                  "fr": "Quêtes : corrections pour « The Manor, Ravenholdt » (lettre de Mathias Shaw), « Blisters on the Land », « Step One: Rock », « A New Ore Sample », « Agamaggan’s Blood » (plus une quête de donjon) et plusieurs quêtes Shen’dralas (« Powering the Pylons », « Heart of Crystal », « Going Home ») ; Spectral Iron Ore apparaît plus souvent et se détecte.",
+                  "en": "Quests: fixes for “The Manor, Ravenholdt” (Mathias Shaw’s letter), “Blisters on the Land”, “Step One: Rock”, “A New Ore Sample”, “Agamaggan’s Blood” (no longer a dungeon quest) and several Shen’dralas quests (“Powering the Pylons”, “Heart of Crystal”, “Going Home”); Spectral Iron Ore spawns more and can be tracked.",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                },
+                {
+                  "fr": "Interface : la liste d’ignorés persiste après déconnexion.",
+                  "en": "UI: ignore lists now persist after logging out.",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                },
+                {
+                  "fr": "Conséquences pour les joueurs : les groupes qui enchaînaient Upper Blackrock Spire facilement doivent s’attendre à un donjon nettement plus dur ; les tanks paladins équipés du Soulforge Armor gagnent de la puissance des sorts.",
+                  "en": "What it means for players: groups used to clearing Upper Blackrock Spire easily should expect a much harder dungeon; Paladin tanks wearing Soulforge Armor gain Spell Power.",
+                  "src": [
+                    "bz-24315281-en-20261121"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "details-nov16",
+          "title": {
+            "fr": "16 novembre 2026",
+            "en": "November 16, 2026"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Lot publié sur la page officielle, désormais titrée « WoW: Forever Hotfixes - November 16, 2026 », et relayé par Kaivax sur les forums officiels US et EU le 17 novembre à 03:17 heure de Paris. Les noms de sorts, PNJ, objets et quêtes sont repris en anglais.",
+              "en": "Batch published on the official page, now titled “WoW: Forever Hotfixes - November 16, 2026”, and relayed by Kaivax on the official US and EU forums on November 17 at 03:17 Paris time.",
+              "src": [
+                "bz-24315281-en",
+                "bz-us-2403040-11",
+                "bz-eu-639885-10"
+              ]
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "fr": "Camping : le Fishing Rack fournit désormais des appâts à tout le monde ; les Bloated Fish pêchés grâce à lui tombent plus souvent et leur butin est ajusté.",
+                  "en": "Camping: the Fishing Rack now gives lures to everyone; Bloated Fish caught through it drop more often and have adjusted loot.",
+                  "src": [
+                    "bz-24315281-en"
+                  ]
+                },
+                {
+                  "fr": "Druide : les rangs de Wild Growth repartent bien en temps de recharge ; Équilibre : le talent Genesis augmente bien les dégâts du saignement de Pounce.",
+                  "en": "Druid: Wild Growth ranks now correctly go on cooldown; Balance: Genesis now increases Pounce’s bleed damage.",
+                  "src": [
+                    "bz-24315281-en"
+                  ]
+                },
+                {
+                  "fr": "Prêtre : Dark Inspiration ne se cumule plus avec plusieurs prêtres Ombre dans le groupe. Avec la maintenance hebdomadaire, les soins de Vampiric Embrace passent de 20 % à 10 % des dégâts d’Ombre du prêtre, qui reçoit en échange 100 % de soins en plus de cet effet ; Blizzard précise que rien ne change en solo.",
+                  "en": "Priest: Dark Inspiration no longer stacks with several Shadow priests in the party. With weekly maintenance, Vampiric Embrace healing drops from 20% to 10% of the priest’s Shadow damage, and the priest receives 100% more healing from the effect; Blizzard says solo play is unchanged.",
+                  "src": [
+                    "bz-24315281-en"
+                  ]
+                },
+                {
+                  "fr": "Voleur : les rangs de poison ne dépassent plus le rang maximum ; Shank ne retire plus à tort les points de combo posés sur d’autres cibles.",
+                  "en": "Rogue: poison ranks can no longer exceed the maximum rank; Shank no longer wrongly removes combo points held on other targets.",
+                  "src": [
+                    "bz-24315281-en"
+                  ]
+                },
+                {
+                  "fr": "Chaman : plusieurs corrections de Windfury Totem (armure ignorée et absence de temps de recharge interne, rage non générée, déclenchements en trop) ; Amélioration : Maelstrom Weapon ne profite plus à deux sorts, Thundering Strikes n’exige plus d’arme équipée.",
+                  "en": "Shaman: several Windfury Totem fixes (ignored armor and no internal cooldown, no Rage generated, extra procs); Enhancement: Maelstrom Weapon no longer benefits two casts, Thundering Strikes no longer needs a weapon equipped.",
+                  "src": [
+                    "bz-24315281-en"
+                  ]
+                },
+                {
+                  "fr": "Guerrier : le Revered Champion propose de nouveau Legacy of Valor aux guerriers éligibles ; Fureur : Cleave et Heroic Strike déclenchent bien Unbridled Wrath et Reckless Swings et ne consomment plus Flurry.",
+                  "en": "Warrior: the Revered Champion offers Legacy of Valor to eligible warriors again; Fury: Cleave and Heroic Strike now trigger Unbridled Wrath and Reckless Swings and no longer consume Flurry.",
+                  "src": [
+                    "bz-24315281-en"
+                  ]
+                },
+                {
+                  "fr": "Donjons : dans The Drowned City, Captain Dreadrise n’est plus insensible aux étourdissements, son Abyssal Bubble ne bloque/esquive/pare plus et le rare « Pyromancer » Braxton réagit au combat ; Temple englouti : correction des statues de serpent d’Atal’alarion activées dans le mauvais ordre.",
+                  "en": "Dungeons: in The Drowned City, Captain Dreadrise is no longer stun-immune, his Abyssal Bubble can no longer block/dodge/parry and the rare “Pyromancer” Braxton now reacts to combat; Sunken Temple: fix for Atal’alarion serpent statues activated in the wrong order.",
+                  "src": [
+                    "bz-24315281-en"
+                  ]
+                },
+                {
+                  "fr": "Objets : Formula: Enchant Boots - Speed (réputation) devient liée quand ramassée ; Outrider’s Gloves fonctionnent ; la Violet Tragan ne brise plus les contrôles.",
+                  "en": "Items: Formula: Enchant Boots - Speed (reputation) is now bind-on-pickup; Outrider’s Gloves work; the Violet Tragan no longer breaks crowd control.",
+                  "src": [
+                    "bz-24315281-en"
+                  ]
+                },
+                {
+                  "fr": "JcJ : mourir dans la mine d’or du Bassin Arathi ne renvoie plus vers un cimetière des Riverglades.",
+                  "en": "PvP: dying in the Arathi Basin Gold Mine no longer sends you to a Riverglades graveyard.",
+                  "src": [
+                    "bz-24315281-en"
+                  ]
+                },
+                {
+                  "fr": "Quêtes : « Blood Red Bandanas » tombent plus souvent ; corrections pour « The Talisman of Kazdor », « No Soldier Left Behind » (crédit pour tout le groupe), « Screecher Spirits » (Vale Screamers déplacés sur la côte de l’Île de Dread) et « The Return of the King? » (Theramore) ; « Water Pouch Bounty » ne donne plus d’XP.",
+                  "en": "Quests: “Blood Red Bandanas” drop more often; fixes for “The Talisman of Kazdor”, “No Soldier Left Behind” (credit for the whole party), “Screecher Spirits” (Vale Screamers moved to the Isle of Dread coast) and “The Return of the King?” (Theramore); “Water Pouch Bounty” no longer grants XP.",
+                  "src": [
+                    "bz-24315281-en"
+                  ]
+                },
+                {
+                  "fr": "Conséquences pour les joueurs : les prêtres Ombre en groupe soignent moins leurs alliés via Vampiric Embrace mais se soignent davantage eux-mêmes ; les groupes chaman/guerrier perdent les attaques Windfury qui ignoraient l’armure.",
+                  "en": "Consequences for players: Shadow priests in groups heal allies less through Vampiric Embrace but heal themselves more; shaman/warrior groups lose the Windfury attacks that ignored armor.",
+                  "src": [
+                    "bz-24315281-en"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "details-nov14",
+          "title": {
+            "fr": "14 novembre : XP en donjon assouplie",
+            "en": "November 14: dungeon XP rule relaxed"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Kaivax (forums officiels US et EU, message publié le 15 novembre à 02:18 heure de Paris) : la règle du 13 novembre « manquait sa cible » dans certains donjons à cause de l’écart de niveau des ennemis. Avec des correctifs désormais en ligne, l’annulation de l’XP ne s’applique plus que si le joueur de haut niveau dépasse de plus de 12 niveaux celui des ennemis. Les instances déjà en cours au moment du déploiement ne sont pas concernées.",
+              "en": "Kaivax (official US and EU forums, posted November 15 at 02:18 Paris time): the November 13 rule “missed the mark” in some dungeons because of the enemies’ level range. With hotfixes now live, XP nullification only applies when the high-level player is more than 12 levels above the enemies. Instances already underway when it was deployed are not affected.",
+              "src": [
+                "bz-kaivax-1114-us",
+                "bz-kaivax-1114-eu"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "details-nov13",
+          "title": {
+            "fr": "13 novembre 2026",
+            "en": "November 13, 2026"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Tuer un ennemi en donjon ne donne plus aucune expérience à aucun membre du groupe si son niveau est insignifiant pour au moins un des membres. Les ennemis non-boss de The Drowned City réapparaissent après 2 heures (au lieu d’1 heure) ; Sneed (The Deadmines) est correctement éjecté ; Balnazzar (Stratholme) compte pour le défi d’héritage Master Spelunker.",
+              "en": "Killing dungeon enemies now awards zero experience to all party members if the enemy is trivial to one or more of them. Non-boss enemies in The Drowned City respawn after 2 hours (was 1); Sneed (The Deadmines) ejects properly; Balnazzar (Stratholme) counts toward the Master Spelunker legacy challenge.",
+              "src": [
+                "bz-hotfixes-en",
+                "bz-kaivax-1113"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Classes : rendements décroissants rétablis pour les étourdissements entre joueurs et créatures. Druide Restauration : Wild Growth ne peut plus être lancé en mouvement, coefficient de soin porté à 6,6 % (au lieu de 3,3 %). Paladin : Judgement of Command déclenche les effets « au toucher » et compte comme une attaque de mêlée (les autres jugements restent des attaques à distance). Chaman : Windfury Totem se déclenche avec toutes les techniques de mêlée, sauf les frappes de main gauche. Corrections aussi pour mage (Frost Nova), prêtre (perk The Quick and the Dead), démoniste (Siphon Life rang 1) et guerrier (Berserker Rage contre Sap).",
+              "en": "Classes: diminishing returns restored for stuns between players and creatures. Restoration Druid: Wild Growth can no longer be cast while moving, healing coefficient raised to 6.6% (was 3.3%). Paladin: Judgement of Command triggers on-hit effects and counts as a melee attack (other judgements stay ranged). Shaman: Windfury Totem procs from all melee abilities except off-hand strikes. Fixes also for Mage (Frost Nova), Priest (The Quick and the Dead perk), Warlock (Siphon Life Rank 1) and Warrior (Berserker Rage vs Sap).",
+              "src": [
+                "bz-hotfixes-en"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Objets : statistiques corrigées sur une dizaine d’objets ; Channeler's Ring donne de la puissance des sorts (au lieu d’Esprit) et Blessed Band of Light perd son toucher. Les porteurs de Blessed Band of Light peuvent l’échanger, sans retour possible, contre un Channeler's Ring chez Pix Xizzix jusqu’à l’ouverture des raids.",
+              "en": "Items: stats corrected on about ten items; Channeler's Ring now has spell power (was Spirit) and Blessed Band of Light loses its hit. Blessed Band of Light owners may swap it, irreversibly, for a Channeler's Ring at Pix Xizzix until raids open.",
+              "src": [
+                "bz-hotfixes-en"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Quêtes et monde : une quinzaine de quêtes corrigées (objets de quête partagés en groupe, rives Claires / Riverglades, Feralas, mont Hyjal) ; apparitions ajustées (Mulgore moins dense au départ, Strangleronce et Terres ingrates plus fournies) ; plus de gagnants par ensemble de règles au concours de pêche hebdomadaire de Strangleronce. Interface : les barres d’action ne se réinitialisent plus à la déconnexion pour les personnages ayant des talents secondaires.",
+              "en": "Quests and world: around fifteen quest fixes (party-shared quest items, Riverglades, Feralas, Mount Hyjal); spawn tweaks (quieter Mulgore start, busier Stranglethorn and Badlands); many more winners per ruleset in the weekly Stranglethorn fishing tournament. User interface: action bars no longer reset on logout for characters with Secondary Talents.",
+              "src": [
+                "bz-hotfixes-en"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Remboursement : les formations achetées puis perdues lors de l’incident serveur du 9 novembre entre 22 h 17 et 23 h 17 CET sont remboursées en or par courrier en jeu (annonce du 14 novembre, 01:36 UTC).",
+              "en": "Refund: training bought and lost during the November 9 server incident (22:17–23:17 CET) is refunded in gold by in-game mail (announced November 14, 01:36 UTC).",
+              "src": [
+                "bz-refund-eu"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Conséquence pour les joueurs : grouper avec un personnage nettement plus haut niveau en donjon peut désormais priver tout le groupe d’XP sur les ennemis devenus gris pour lui. Blizzard indique continuer à travailler sur les performances du concours de pêche, avec d’autres correctifs dans les semaines à venir.",
+              "en": "Player impact: grouping in a dungeon with a much higher-level character can now cost the whole party XP on enemies grey to that character. Blizzard says it keeps working on fishing tournament performance, with more fixes in the coming weeks.",
+              "src": [
+                "bz-hotfixes-en"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "details-nov11",
+          "title": {
+            "fr": "11 novembre 2026",
+            "en": "November 11, 2026"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Le lot du 11 novembre figure sur la page officielle actualisée le 12 novembre à 00:46 UTC, et dans un message de Kaivax à 00:48 UTC. Les correctifs de classes de ce jour (druide Feral, chasseur, paladin, prêtre et chaman) sont présentés dans l’article d’équilibrage du 10 novembre, pour n’avoir qu’une liste.",
+              "en": "The November 11 batch is on the official page updated on November 12 at 00:46 UTC, and in a Kaivax post at 00:48 UTC. That day’s class hotfixes (Feral Druid, Hunter, Paladin, Priest and Shaman) are presented in the November 10 class-tuning article, so the list appears only once.",
+              "src": [
+                "bz-hotfixes-en",
+                "bz-hotfixes-forum-us"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Le service de restauration d’objets (Item Restoration) a été désactivé le temps que Blizzard enquête et corrige un bug critique. À Riverglades, les dégâts du « Smash » des Twilight Enforcer ont été nettement réduits, ceux d’Executioner Morg aussi, et le « Mark of Flames » du Twilight Forgemaster n’augmente plus les dégâts que de 50 (contre 1 000). Bloody Claws of Attack donnent bien +1 en compétence d’arme de poing ; Earthen Silk Slippers ne procurent plus plus de dégâts des sorts que prévu.",
+              "en": "The Item Restoration service has been disabled while Blizzard investigates and addresses a critical bug. In Riverglades, damage from the Twilight Enforcer’s Smash was significantly reduced, Executioner Morg’s damage was lowered, and the Twilight Forgemaster’s Mark of Flames now increases damage dealt by 50 (was 1,000). Bloody Claws of Attack correctly add +1 Fist/Unarmed Weapon skill; Earthen Silk Slippers no longer give more spell damage than intended.",
+              "src": [
+                "bz-hotfixes-en"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "En couture, plusieurs sacs qui étaient plus petits que prévu voient leur taille et leurs composants ajustés : Red Mageweave Bag passe à 14 emplacements et demande 5 bolts of mageweave (contre 4) ; Green Silk Pack et Black Silk Pack passent à 12 emplacements (5 et 6 bolts of silk, contre 4 et 5) ; Green Woolen Bag et Red Woolen Bag passent à 10 emplacements et demandent 5 bolts of wool (contre 4).",
+              "en": "In Tailoring, several bags that were unintentionally smaller than intended had their slot size and materials adjusted: Red Mageweave Bag is now 14 slots and requires 5 bolts of mageweave (was 4); Green Silk Pack and Black Silk Pack are now 12 slots (5 and 6 bolts of silk, was 4 and 5); Green Woolen Bag and Red Woolen Bag are now 10 slots and require 5 bolts of wool (was 4).",
+              "src": [
+                "bz-hotfixes-en"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Côté quêtes : interaction rétablie avec le Command Tent pour « Scarlet Diversions » (Western Plaguelands) ; le Witherbark Mallet fonctionne de nouveau pour « The Giant in the Den » (Arathi Highlands) ; la Cage Door de « Freedom for All Creatures » (Feralas) se réinitialise à nouveau. Un bug empêchait de monter dans des zones nommées de Shen'dralas : il est corrigé.",
+              "en": "Quests: players can again interact with the Command Tent on “Scarlet Diversions” (Western Plaguelands); the Witherbark Mallet works again for “The Giant in the Den” (Arathi Highlands); the Cage Door for “Freedom for All Creatures” (Feralas) resets again. A bug that prevented mounting in named areas of Shen'dralas has been fixed.",
+              "src": [
+                "bz-hotfixes-en"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "details-nov10",
+          "title": {
+            "fr": "10 novembre 2026",
+            "en": "November 10, 2026"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "La plupart des quêtes de niveau 48 et plus donnent désormais aussi de l’or, y compris certaines qui n’en donnaient jamais. Sont exclues les quêtes qui donnent déjà des objets de valeur, les quêtes répétables et les quêtes très courtes. Forever n’a pas la conversion d’XP en or pour les quêtes rendues au niveau 60, ajoutée au jeu d’origine peu avant The Burning Crusade : Blizzard indique ne pas vouloir pousser les joueurs à garder leurs quêtes jusqu’au niveau 60, et reconnaît que seules environ 25 % des quêtes d’origine donnaient de l’or, d’où une baisse de revenus plus forte que prévu.",
+              "en": "Most quests level 48 and above now also reward gold, including some that never did. Quests that already give valuable items, repeatable quests and very short quests are excluded. Forever does not have the XP-to-gold conversion for quests turned in at level 60, added to the original game shortly before The Burning Crusade: Blizzard says it does not want players to hoard quests until 60, and acknowledges that only about 25% of original quests gave gold, so income dropped more than intended.",
+              "src": [
+                "bz-hotfixes-en",
+                "bz-gold-us"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Les changements de l’hôtel des ventes qui figuraient dans ce lot (dépôt minimum ramené à 1 cuivre contre 1 argent, courrier affiché à tort comme venant de l’hôtel des ventes de Hurlevent, certains courriers livrés en 2 minutes au lieu de 60) ont été temporairement retirés. Le 12 novembre à 00:48 UTC, Kaivax indique qu’ils entreront en vigueur lors de la maintenance hebdomadaire prévue le 17 novembre, et qu’ils réapparaîtront ensuite dans la liste des correctifs. Ils ne figurent plus sur la page officielle actualisée à 00:46 UTC le même jour.",
+              "en": "Auction House changes that were part of this batch (minimum deposit lowered to 1 copper from 1 silver, mail wrongly shown as from the Stormwind Auction House, and some mail arriving in 2 minutes instead of 60) have been temporarily removed. On November 12 at 00:48 UTC, Kaivax said they will go live with scheduled weekly maintenance on November 17 and will appear again in the hotfixes update thereafter. They are no longer on the official page updated at 00:46 UTC the same day.",
+              "src": [
+                "bz-hotfixes-forum-us",
+                "bz-hotfixes-en"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Toutes les montures des vendeurs raciaux deviennent liées quand elles sont ramassées. Le prix de revente de certaines pièces d’armure artisanales liées (travail du cuir, couture, forge) est réduit : Blizzard précise qu’il s’agit d’objets destinés à n’être fabriqués qu’une fois pour soi. Ajustements d’alchimie, forge, cuisine, enchantement, ingénierie et pêche ; Swiftstrike Shot et Swiftfeather Arrow ne sont plus liées quand ramassées (disponibles seulement à l’ouverture des raids). Blizzard reconnaît d’autres problèmes encore ouverts avec le Fishing Rack, au-delà d’une correction déjà appliquée sur certaines erreurs « There is no loot ».",
+              "en": "All racial vendor mounts are now Bind-on-Pickup. The vendor price was lowered for some bound crafted armor from Leatherworking, Tailoring and Blacksmithing: Blizzard says these were meant to be crafted only once for the player. Changes to Alchemy, Blacksmithing, Cooking, Enchanting, Engineering and Fishing; Swiftstrike Shot and Swiftfeather Arrow are no longer Bind-on-Pickup (only available once raids unlock). Blizzard acknowledges other open Fishing Rack issues, beyond a fix already applied to some “There is no loot” errors.",
+              "src": [
+                "bz-hotfixes-en"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Une dizaine de quêtes sont corrigées, dont la série « Call of Water », plus de créatures pour plusieurs objectifs, et des cimetières de résurrection. Les trolls Shatterspear ne donnent plus d’XP. Les chamans qui ont perdu un totem lors du plantage serveur du 9 novembre le retrouvent dans leur sac : Kaivax demande de prévoir de la place et de se reconnecter.",
+              "en": "About ten quests were fixed, including the “Call of Water” chain, with more creatures for several objectives and graveyard corrections. Shatterspear Trolls no longer grant XP. Shamans who lost a totem in the November 9 server crash should find it restored to their bags: Kaivax asks them to make bag space and relog.",
+              "src": [
+                "bz-hotfixes-en",
+                "bz-totem-us"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "details-nov9",
+          "title": {
+            "fr": "9 novembre 2026",
+            "en": "November 9, 2026"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "La page officielle intègre dans ce lot l’augmentation de 50 % de l’expérience des ennemis en donjon, déjà déployée le 8 novembre. Kaivax précise le 10 novembre que ce correctif a fait passer l’XP des ennemis de donjon de 40 % à 60 % des valeurs de Classic Era, et que l’équipe juge le résultat satisfaisant pour l’instant (aucune nouvelle hausse n’est annoncée).",
+              "en": "The official page includes in this batch the 50% increase to dungeon kill experience, already deployed on November 8. On November 10 Kaivax said that hotfix took dungeon kill XP from 40% to 60% of Classic Era values, and that the team currently considers the result satisfactory (no further increase was announced).",
+              "src": [
+                "bz-hotfixes-en",
+                "bz-xp-us",
+                "bz-dungeonxp-us"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Nombreux correctifs de classes : druide (Feral Charge, Natural Instinct, Pounce), chasseur (familles de familiers, aggro à longue distance en ciblant), mage (Arcane Concentration, ticks au sol de Flamestrike et Clearcasting), paladin (Consecration), prêtre (Shadowform et Fear Ward, Power Infusion sur les alliés), chaman (dégâts de Lightning Overload), démoniste et guerrier. Terminer « Summon Felsteed » accorde bien la compétence de monte ; ceux qui l’avaient terminée avant le correctif l’obtiennent en invoquant une fois le Felsteed. Incinerate n’est plus accessible hors Destruction.",
+              "en": "Many class fixes: Druid (Feral Charge, Natural Instinct, Pounce), Hunter (pet families, long-range aggro when targeting), Mage (Arcane Concentration, Flamestrike ground ticks and Clearcasting), Paladin (Consecration), Priest (Shadowform with Fear Ward, Power Infusion on allies), Shaman (Lightning Overload damage), Warlock and Warrior. Completing “Summon Felsteed” correctly grants the riding skill; players who finished it earlier get it by summoning the Felsteed once. Incinerate is no longer available outside Destruction.",
+              "src": [
+                "bz-hotfixes-en"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Dans The Drowned City, les créatures infligeaient environ 30 % de dégâts de trop. À Deathless Marrow, la vie des créatures baisse de 25 % et plusieurs capacités sont affaiblies. Corrections de butin (Alcaz Prison, Shaper's Terrace) et de blocages (Blackfathom Deeps, Blackrock Depths). Il n’est plus possible de monter dans Stratholme. La Bourse de poussière pourpre accorde bien l’heure supplémentaire d’aura Camp Benefits ; Waylaid Crates et Craftsman's Writs tombent de nouveau en donjon. Un mur invisible a été retiré du toit de la base de l’Alliance au Goulet des Chanteguerres. La population a été réduite dans plusieurs zones encombrées, avec un changement plus fort sur les règles JcJ ; Blizzard indique qu’elle continuera de surveiller et d’ajuster.",
+              "en": "In The Drowned City, creatures dealt about 30% more damage than intended. In Deathless Marrow, creature health is down 25% and several abilities were weakened. Loot fixes (Alcaz Prison, Shaper's Terrace) and blocker fixes (Blackfathom Deeps, Blackrock Depths). Mounting inside Stratholme is no longer possible. The Pouch of Violet Dust now grants the extra hour of Camp Benefits; Waylaid Crates and Craftsman's Writs drop in dungeons again. An invisible wall was removed from the Alliance base roof in Warsong Gulch. Player population was lowered in several congested zones, with a bigger change on the PvP ruleset; Blizzard says it will keep monitoring and adjusting.",
+              "src": [
+                "bz-hotfixes-en"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "details-nov8",
+          "title": {
+            "fr": "8 novembre 2026 : XP des ennemis en donjon",
+            "en": "November 8, 2026: dungeon enemy XP"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Vers 20:05 heure de Paris (11:05 PST), Blizzard a déployé un correctif qui augmente de 50 % l’expérience gagnée en tuant des ennemis dans les donjons. Ce déploiement a d’abord été annoncé sur les forums officiels, puis repris sur la page cumulative au lot du 9 novembre. Le 10 novembre, Kaivax a précisé que l’XP des ennemis de donjon est passée de 40 % à 60 % des valeurs de Classic Era, un réglage que l’équipe juge satisfaisant pour l’instant.",
+              "en": "At about 20:05 Paris time (11:05 PST), Blizzard deployed a hotfix that increased dungeon kill experience by 50%. That deployment was first announced on the official forums, then listed on the cumulative page in the November 9 batch. On November 10, Kaivax said dungeon kill XP went from 40% to 60% of Classic Era values, a setting the team currently considers satisfactory.",
+              "src": [
+                "bz-dungeonxp-us",
+                "bz-dungeonxp-eu",
+                "bz-hotfixes-en",
+                "bz-xp-us"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Le message officiel du 8 novembre ne mentionnait aucun changement de l’XP des quêtes ni des récompenses de fin de donjon. L’or supplémentaire pour la plupart des quêtes de niveau 48 et plus appartient au lot du 10 novembre, décrit plus haut.",
+              "en": "The official November 8 post did not mention any change to quest XP or dungeon completion rewards. The extra gold for most quests level 48 and above belongs to the November 10 batch, described above.",
+              "src": [
+                "bz-dungeonxp-us",
+                "bz-dungeonxp-eu",
+                "bz-hotfixes-en"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "details-1",
+          "title": {
+            "fr": "Classes : des corrections ciblées",
+            "en": "Classes: targeted fixes"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Le lot du 6 novembre corrige Bloom, qui soigne désormais sa cible, et plusieurs infobulles du druide : Bear Form, Ravage et Swiftmend. Blizzard précise que Ravage ne change pas de dégâts ; seule la valeur affichée était erronée.",
+              "en": "The November 6 batch fixes Bloom so it heals its target, plus Druid tooltips for Bear Form, Ravage and Swiftmend. Blizzard explicitly says Ravage damage did not change; only the displayed value was wrong.",
+              "src": [
+                "bz-hotfixes-en"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Le marcheur du Vide gagne environ 40 points de santé de base à tous les niveaux. Soul Siphon ne permet plus à Wrack d’augmenter ses propres dégâts. Chez le mage, Study remplace correctement Research après la quête concernée ; la durée d’Arcane Blast est corrigée à 18 secondes.",
+              "en": "Voidwalker base health increases by about 40 at all levels. Soul Siphon no longer allows Wrack to increase its own damage. Mages should have Study rather than Research after the relevant quest; Arcane Blast’s duration is corrected to 18 seconds.",
+              "src": [
+                "bz-hotfixes-en"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "details-2",
+          "title": {
+            "fr": "Donjons, quêtes et métiers",
+            "en": "Dungeons, quests and professions"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "L’esprit de Zaetar doit apparaître après Princesse Theradras à Maraudon. Certains désengagements intempestifs de créatures à Blackmaw Hold et The Drowned City sont corrigés, ainsi que le portail d’instance de cette dernière.",
+              "en": "Zaetar’s Spirit should appear after Princess Theradras in Maraudon. Erroneous creature disengagements in Blackmaw Hold and The Drowned City are fixed, as is The Drowned City’s instance portal.",
+              "src": [
+                "bz-hotfixes-en"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Pour les métiers, Tanning Rack demande désormais 125 en compétence, contre 140 ; ses seuils de progression baissent de 15 points. Les quêtes reçoivent aussi des corrections : objets de quête partagés en groupe à Riverglades, Horn of Awakening fourni pour réveiller Kerlonian et « Unending Torment » accessible à la Horde dès le niveau 15, contre 16.",
+              "en": "For professions, Tanning Rack now requires 125 skill rather than 140; its skill-up thresholds are lowered by 15. Quest fixes include shared quest-item drops for parties in Riverglades, a supplied Horn of Awakening to wake Kerlonian, and Horde access to “Unending Torment” at level 15 instead of 16.",
+              "src": [
+                "bz-hotfixes-en"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "details-3",
+          "title": {
+            "fr": "Le lot du 5 novembre et les conséquences",
+            "en": "The November 5 batch and player impact"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Plainsrunning ne peut plus cumuler de charges, y compris pendant la préparation d’un champ de bataille ; les charges sont annulées lorsqu’un joueur porte un drapeau. Les vendeurs de fournitures de métier de Zéphras proposent les sacs d’apprenti manquants. Mild Spices se revend aux marchands pour 1 cuivre, contre 2 auparavant : il ne s’agit pas d’une baisse du prix d’achat.",
+              "en": "Plainsrunning can no longer stack, including during battleground preparation; stacks are cancelled while carrying a flag. Zephras tradeskill supply vendors sell the missing apprentice bags. Mild Spices now sells to vendors for 1 copper rather than 2; this is not a reduction in its purchase price.",
+              "src": [
+                "bz-hotfixes-en"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Les corrections de PNJ concernent notamment la réapparition de Yarrog Baneshadow et de certains murlocs, pas leur vitesse de déplacement. Cette sélection ne remplace pas la liste officielle complète. Les noms anglais sont conservés lorsque leur traduction Forever n’est pas confirmée.",
+              "en": "NPC fixes include the respawn timing of Yarrog Baneshadow and some murlocs, not their movement speed. This selection does not replace the full official list. English names are retained where their Forever translations are not confirmed.",
+              "src": [
+                "bz-hotfixes-en"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "analyse",
+          "title": {
+            "fr": "Analyse de la rédaction IA WoW4ever",
+            "en": "WoW4ever AI editorial analysis"
+          },
+          "blocks": [
+            {
+              "type": "analysis",
+              "fr": "Avis · IA Analyse de la rédaction IA WoW4ever",
+              "en": "Opinion · AI WoW4ever AI editorial analysis",
+              "label": {
+                "fr": "Analyse de la rédaction IA WoW4ever",
+                "en": "WoW4ever AI editorial analysis"
+              }
+            },
+            {
+              "type": "analysis",
+              "fr": "Le plus utile reste de distinguer corrections de fonctionnement, corrections d’affichage et changements de puissance : une infobulle corrigée n’est pas nécessairement un renforcement. Le lot du 11 novembre mêle des correctifs de quêtes et de dégâts à Riverglades, un changement concret sur la taille des sacs, et la désactivation temporaire du service de restauration d’objets, qui peut empêcher de récupérer un objet le temps de l’enquête. Le report de l’hôtel des ventes au 17 novembre montre que des mesures déjà listées peuvent être retirées après coup : la page officielle et le message de Kaivax du 12 novembre font foi, plutôt qu’une liste antérieure. L’équilibrage de classes du 10 novembre, désormais chiffré, est traité dans l’article dédié La règle d’XP en donjon du 13 novembre vise clairement les « portages » par un personnage de haut niveau ; elle pèse aussi sur les groupes d’amis aux niveaux écartés, ce qui explique les réactions vives sur les forums. Reste à voir si Blizzard nuancera ce seuil. Ce lot ressemble surtout à un nettoyage de bugs de talents et de quêtes ; le seul vrai réglage d’équilibre vise le prêtre Ombre en groupe, sans toucher au jeu en solo. Le rétablissement de la difficulté de Upper Blackrock Spire est le changement le plus visible du lot du 17 novembre ; le reste confirme une direction assumée pour les tanks paladins, orientés puissance des sorts. Le lot du 19 novembre est plus léger ; le retour encadré du Seed Hybridizer, avec un risque d’échec, suggère une volonté de limiter les abus économiques plutôt que de retirer la fonction. La limite de réinitialisation réduite de moitié le 20 novembre vise visiblement le farm intensif d’instances ; c’est un levier économique de plus après l’affaire du Repaire des Noiregueules (Blackmaw Hold), au prix d’un peu de souplesse pour les groupes qui recommencent souvent. Garder les buffs mondiaux entre zones tout en divisant par deux ceux de Sombrelune et de Fengus rééquilibre leur poids plutôt que de les supprimer ; on peut y voir une volonté de garder ces bonus attractifs sans qu’ils deviennent obligatoires. Réorienter les récompenses d’Alterac vers les objectifs plutôt que vers le seul général pourrait allonger les parties mais leur redonner un sens ; reste à voir si les joueurs adopteront ce rythme ou chercheront une nouvelle voie rapide.",
+              "en": "The useful distinction remains between functionality fixes, tooltip corrections and power changes: a corrected tooltip is not necessarily a buff. The November 11 batch mixes quest and Riverglades damage fixes, a concrete change to bag size, and the temporary disabling of Item Restoration, which can block item recovery while the bug is investigated. The Auction House postponement to November 17 shows that measures already listed can be withdrawn afterwards: the official page and Kaivax’s November 12 post are the record, not an earlier list. November 10 class tuning, now with official numbers, is covered in the dedicated article The November 13 dungeon XP rule clearly targets high-level “boosting”; it also affects friends with wide level gaps, which explains the strong forum reactions. Whether Blizzard softens the threshold remains to be seen. This batch mostly cleans up talent and quest bugs; the only real balance change targets the Shadow priest in groups, leaving solo play untouched. Restoring Upper Blackrock Spire’s difficulty is the most visible change in the November 17 batch; the rest confirms a deliberate direction for Paladin tanks, built around Spell Power. The November 19 batch is lighter; bringing back the Seed Hybridizer with a failure chance suggests a wish to curb economic abuse rather than remove the feature. Halving the reset limit on November 20 clearly targets intensive instance farming; it is one more economic lever after the Blackmaw Hold affair, at some cost in flexibility for groups that restart often. Keeping world buffs across zones while halving the Darkmoon and Fengus buffs rebalances their weight rather than removing them; it can be read as a wish to keep these bonuses attractive without making them mandatory. Steering Alterac Valley rewards toward objectives rather than the General alone may lengthen matches but give them more meaning; it remains to be seen whether players embrace that pace or look for a new shortcut.",
+              "label": {
+                "fr": "Analyse de la rédaction IA WoW4ever",
+                "en": "WoW4ever AI editorial analysis"
+              }
+            },
+            {
+              "type": "analysis",
+              "fr": "Point de vue de la rédaction, rédigé par l’IA de WoW4ever et relu avant publication. Ce n’est pas une information officielle : les faits sont dans les autres parties, avec leurs sources.",
+              "en": "Editorial opinion written by the WoW4ever AI and reviewed before publication. This is not official information: the facts are in the other parts, with their sources.",
+              "label": {
+                "fr": "Analyse de la rédaction IA WoW4ever",
+                "en": "WoW4ever AI editorial analysis"
+              }
+            }
+          ]
+        }
+      ],
+      "dates": [
+        {
+          "fr": "Premier lot listé.",
+          "en": "First listed batch.",
+          "src": [
+            "bz-hotfixes-en"
+          ],
+          "date": "2026-11-05"
+        },
+        {
+          "fr": "Second lot listé.",
+          "en": "Second listed batch.",
+          "src": [
+            "bz-hotfixes-en"
+          ],
+          "date": "2026-11-06"
+        },
+        {
+          "fr": "Correctif XP donjons déployé vers 20:05 heure de Paris.",
+          "en": "Dungeon kill-experience hotfix deployed at about 11:05 PST.",
+          "src": [
+            "bz-dungeonxp-us",
+            "bz-dungeonxp-eu"
+          ],
+          "date": "2026-11-08"
+        },
+        {
+          "fr": "Lot du 9 novembre, dont le +50 % d’XP en donjon repris sur la page officielle.",
+          "en": "November 9 batch, including the +50% dungeon kill XP now on the official page.",
+          "src": [
+            "bz-hotfixes-en"
+          ],
+          "date": "2026-11-09"
+        },
+        {
+          "fr": "Lot du 10 novembre (or des quêtes, métiers, totems) ; page alors titrée November 10, publiée le 11 novembre 03:25 UTC.",
+          "en": "November 10 batch (quest gold, professions, totems); page then titled November 10, published November 11 at 03:25 UTC.",
+          "src": [
+            "bz-hotfixes-en"
+          ],
+          "date": "2026-11-10"
+        },
+        {
+          "fr": "Lot de correctifs du 11 novembre (classes, restauration d’objets, Riverglades, couture, quêtes).",
+          "en": "November 11 hotfix batch (classes, Item Restoration, Riverglades, tailoring, quests).",
+          "src": [
+            "bz-hotfixes-en"
+          ],
+          "date": "2026-11-11"
+        },
+        {
+          "fr": "Page officielle actualisée à 00:46 UTC, titrée November 11 ; Kaivax reporte l’hôtel des ventes au 17 novembre (00:48 UTC).",
+          "en": "Official page updated at 00:46 UTC, titled November 11; Kaivax postpones Auction House changes to November 17 (00:48 UTC).",
+          "src": [
+            "bz-hotfixes-en",
+            "bz-hotfixes-forum-us"
+          ],
+          "date": "2026-11-12"
+        },
+        {
+          "fr": "Lot officiel (XP en donjon, classes, objets, quêtes, interface) ; remboursement des formations annoncé le 14 novembre à 01:36 UTC.",
+          "en": "Official batch (dungeon XP, classes, items, quests, UI); training refund announced on November 14 at 01:36 UTC.",
+          "src": [
+            "bz-hotfixes-en",
+            "bz-kaivax-1113",
+            "bz-refund-eu"
+          ],
+          "date": "2026-11-13"
+        },
+        {
+          "fr": "Lot du 16 novembre (camping, classes, donjons, objets, JcJ, quêtes), publié le 17 novembre à 03:17 heure de Paris ; le changement de Vampiric Embrace accompagne la maintenance hebdomadaire.",
+          "en": "November 16 batch (camping, classes, dungeons, items, PvP, quests), published on November 17 at 03:17 Paris time; the Vampiric Embrace change comes with weekly maintenance.",
+          "src": [
+            "bz-24315281-en",
+            "bz-us-2403040-11",
+            "bz-eu-639885-10"
+          ],
+          "date": "2026-11-16"
+        },
+        {
+          "fr": "Lot du 17 novembre (Upper Blackrock Spire, tanks paladins, JcJ, métiers, quêtes, interface), publié le 18 novembre à 04:24 heure de Paris.",
+          "en": "November 17 batch (Upper Blackrock Spire, Paladin tanks, PvP, professions, quests, UI), published on November 18 at 04:24 Paris time.",
+          "src": [
+            "bz-24315281-en-20261121",
+            "bz-us-2403040-12",
+            "bz-eu-639885-11"
+          ],
+          "date": "2026-11-17"
+        },
+        {
+          "fr": "Lot du 19 novembre (Seed Hybridizer, Vindicte, donjons, objets, quêtes, Skyborne, Cultivation), publié le 20 novembre à 05:00 heure de Paris.",
+          "en": "November 19 batch (Seed Hybridizer, Retribution, dungeons, items, quests, Skyborne, Cultivation), published on November 20 at 05:00 Paris time.",
+          "src": [
+            "bz-24315281-en-20261121",
+            "bz-us-2403040-13",
+            "bz-eu-639885-12"
+          ],
+          "date": "2026-11-19"
+        },
+        {
+          "fr": "Lot du 20 novembre (Blade Flurry, Demonic Aegis, limite de 5 donjons par heure, Stormshroud Armor, forge de Summit of Eternity, quêtes, recherche de groupe), publié le 21 novembre à 01:18 heure de Paris.",
+          "en": "November 20 batch (Blade Flurry, Demonic Aegis, 5 dungeons per hour limit, Stormshroud Armor, Summit of Eternity forge, quests, group finder), published on November 21 at 01:18 Paris time.",
+          "src": [
+            "bz-24315281-en-20261121",
+            "bz-us-2403040-14",
+            "bz-eu-639885-13"
+          ],
+          "date": "2026-11-20"
+        },
+        {
+          "fr": "Changement temporaire du comportement des coffres verrouillés (lockboxes) à 18 h 55 heure de Paris ; Kaivax l’explique le 23 novembre.",
+          "en": "Temporary lockbox behaviour change at 18:55 Paris time; Kaivax explains it on November 23.",
+          "src": [
+            "bz-us-2426335-4",
+            "bz-eu-645296-2"
+          ],
+          "date": "2026-11-22"
+        },
+        {
+          "fr": "Lot du 23 novembre (Feralheart, prêtre Ombre, Intensity, Mortal Strike, Uldaman, cuisine, ingénierie, quêtes Wetlands, buffs mondiaux, Sombrelune, Fengus), publié le 24 novembre à 03:06 heure de Paris.",
+          "en": "November 23 batch (Feralheart, Shadow Priest, Intensity, Mortal Strike, Uldaman, cooking, engineering, Wetlands quests, world buffs, Darkmoon, Fengus), published on November 24 at 03:06 Paris time.",
+          "src": [
+            "bz-24315281-en-20261124",
+            "bz-us-2403040-15",
+            "bz-eu-639885-14"
+          ],
+          "date": "2026-11-23"
+        },
+        {
+          "fr": "Kaivax annonce un bug de compétence de monte épique après les chaînes paladin et démoniste, avec un correctif « dans un jour ou deux ».",
+          "en": "Kaivax reports an epic riding skill bug after Paladin and Warlock quest chains, with a fix “in another day or two”.",
+          "src": [
+            "bz-us-2424420-2",
+            "bz-eu-642667-11"
+          ],
+          "date": "2026-11-23"
+        },
+        {
+          "fr": "Kaivax annonce les ajustements du druide Équilibre (19:32 heure de Paris) puis ceux d’Alterac (20:42 heure de Paris).",
+          "en": "Kaivax announces the Balance Druid adjustments (19:32 Paris time) and then the Alterac Valley adjustments (20:42 Paris time).",
+          "src": [
+            "bz-us-2429007",
+            "bz-us-2429074"
+          ],
+          "date": "2026-11-25"
+        },
+        {
+          "fr": "Lot du 25 novembre (Alterac, druide Équilibre, chasseur, paladin, voleur, Blackfathom Deeps, Atal’Hakkar, monte, objets, Héritage, quêtes), publié le 26 novembre vers 00:25 heure de Paris.",
+          "en": "November 25 batch (Alterac Valley, Balance Druid, Hunter, Paladin, Rogue, Blackfathom Deeps, Atal’Hakkar, riding, items, Legacy, quests), published on November 26 at about 00:25 Paris time.",
+          "src": [
+            "bz-24315281-en-20261125",
+            "bz-us-2403040-16",
+            "bz-eu-639885-15"
+          ],
+          "date": "2026-11-25"
+        },
+        {
+          "fr": "La compétence de monte des paladins et démonistes est corrigée : le problème signalé le 23 novembre est résolu.",
+          "en": "The Paladin and Warlock riding skill is fixed: the problem reported on November 23 is resolved.",
+          "src": [
+            "bz-24315281-en-20261125"
+          ],
+          "date": "2026-11-25"
+        }
+      ],
+      "confirmed": [
+        {
+          "fr": "La page officielle du 12 novembre (00:46 UTC) liste les lots jusqu’au 11 novembre et ne contient plus les changements de l’hôtel des ventes.",
+          "en": "The official page of November 12 (00:46 UTC) lists batches through November 11 and no longer contains the Auction House changes.",
+          "src": [
+            "bz-hotfixes-en"
+          ]
+        },
+        {
+          "fr": "Kaivax a annoncé le 12 novembre à 00:48 UTC le report de ces changements de l’hôtel des ventes à la maintenance du 17 novembre.",
+          "en": "Kaivax announced on November 12 at 00:48 UTC that those Auction House changes are postponed to November 17 maintenance.",
+          "src": [
+            "bz-hotfixes-forum-us"
+          ]
+        },
+        {
+          "fr": "Le 8–9 novembre, l’XP par ennemi tué en donjon a été augmentée de 50 % (de 40 % à 60 % des valeurs Classic Era, selon Kaivax).",
+          "en": "On November 8–9, dungeon kill experience was increased by 50% (from 40% to 60% of Classic Era values, according to Kaivax).",
+          "src": [
+            "bz-hotfixes-en",
+            "bz-xp-us",
+            "bz-dungeonxp-us"
+          ]
+        }
+      ],
+      "pending": [
+        {
+          "fr": "Entrée en vigueur effective des changements de l’hôtel des ventes lors de la maintenance du 17 novembre, et leur réapparition dans la liste officielle.",
+          "en": "Actual go-live of the Auction House changes at November 17 maintenance, and their return on the official list."
+        },
+        {
+          "fr": "Réactivation du service de restauration d’objets, une fois le bug critique corrigé.",
+          "en": "Re-enabling of Item Restoration once the critical bug is addressed."
+        },
+        {
+          "fr": "Page française de l’article 24315281 et traductions officielles des noms Forever : toujours titrée 9 novembre, consultée le 14 novembre 2026.",
+          "en": "French article 24315281 and official translations of Forever names: still titled November 9, checked on November 14, 2026."
+        },
+        {
+          "fr": "Autres correctifs annoncés sur les performances du concours de pêche hebdomadaire, dans les semaines à venir.",
+          "en": "Further fixes announced for weekly fishing-tournament performance, in the coming weeks."
+        }
+      ]
+    },
+    "version": 21,
+    "updatedAt": "2026-11-28T21:05:00.000Z",
+    "importMeta": {
+      "fingerprint": "d71aab942286d3e3b73984c04dccfe9b28765de6e752725f3f13fb5ae2966a04",
+      "importedAt": "2026-11-15T21:18:57.259Z",
+      "sourceStatus": "published"
+    },
+    "history": [
+      {
+        "at": "2026-11-07T19:07:22.139Z",
+        "actor": "Grok Bot",
+        "note": "Synthèse FR/EN des lots officiels 5/6 novembre ; autorisation de publication pt331u. Corrections de lecture : vitesse de réapparition (pas déplacement), Mild Spices prix de revente (pas achat).",
+        "version": 1
+      },
+      {
+        "at": "2026-11-07T19:07:22.330Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-11-07T19:07:28.674Z",
+        "actor": "Grok Bot",
+        "note": "submit: Publication expressément approuvée par Mathieu pt331u ; sources officielles relues.",
+        "version": 2
+      },
+      {
+        "at": "2026-11-07T19:07:28.831Z",
+        "actor": "Grok Bot pour Mathieu",
+        "note": "approve: Autorisation humaine pt331u après présentation des brouillons ; synthèse originale FR/EN et sources officielles vérifiées, nom FR Taldramir confirmé.",
+        "version": 3
+      },
+      {
+        "at": "2026-11-07T19:07:28.982Z",
+        "actor": "Grok Bot pour Mathieu",
+        "note": "publish: Publication documentaire locale uniquement, lot v31 approuvé pt331u ; aucun déploiement.",
+        "version": 4
+      },
+      {
+        "at": "2026-11-09T17:42:49.074Z",
+        "actor": "Grok Bot",
+        "note": "revise: pt334u : ajout correctif XP donjons 8 novembre (forums Kaivax US/EU) ; page news.blizzard 24315281 toujours sans ce lot.",
+        "version": 5
+      },
+      {
+        "at": "2026-11-09T17:42:49.339Z",
+        "actor": "Grok Bot",
+        "note": "submit: Sources forums US/EU relues 2026-11-09 ; Mathieu a approuvé la publication v31 incluant ce correctif (pt334u).",
+        "version": 6
+      },
+      {
+        "at": "2026-11-09T17:42:49.586Z",
+        "actor": "Grok Bot pour Mathieu",
+        "note": "approve: Autorisation pt334u ; +50% XP donjons déjà déployé le 8 nov, distinct de l’équilibrage annoncé pour le 10 ; news.blizzard non encore à jour.",
+        "version": 7
+      },
+      {
+        "at": "2026-11-09T17:42:49.818Z",
+        "actor": "Grok Bot pour Mathieu",
+        "note": "publish: Publication documentaire locale lot v31 ; aucun déploiement.",
+        "version": 8
+      },
+      {
+        "at": "2026-11-12T04:15:12.545Z",
+        "actor": "Mathieu",
+        "note": "revise: Validé par Mathieu (t347u, 2026-11-12 05:08 Europe/Paris) : « Vérifie s'il faut mettre à jour et publie » — brouillons de veille (factions JcJ ; MAJ correctifs 9 et 10 nov fusionnées ; MAJ équilibrage appliqué), après vérification des sources officielles depuis le 11/11 18:30 Paris (lot du 11 nov et report de l'hôtel des ventes au 17 nov).",
+        "version": 9
+      },
+      {
+        "at": "2026-11-12T04:15:13.692Z",
+        "actor": "Mathieu",
+        "note": "submit: Validé par Mathieu (t347u, 2026-11-12 05:08 Europe/Paris) : « Vérifie s'il faut mettre à jour et publie » — brouillons de veille (factions JcJ ; MAJ correctifs 9 et 10 nov fusionnées ; MAJ équilibrage appliqué), après vérification des sources officielles depuis le 11/11 18:30 Paris (lot du 11 nov et report de l'hôtel des ventes au 17 nov).",
+        "version": 10
+      },
+      {
+        "at": "2026-11-12T04:15:13.897Z",
+        "actor": "Mathieu",
+        "note": "approve: Validé par Mathieu (t347u, 2026-11-12 05:08 Europe/Paris) : « Vérifie s'il faut mettre à jour et publie » — brouillons de veille (factions JcJ ; MAJ correctifs 9 et 10 nov fusionnées ; MAJ équilibrage appliqué), après vérification des sources officielles depuis le 11/11 18:30 Paris (lot du 11 nov et report de l'hôtel des ventes au 17 nov).",
+        "version": 11
+      },
+      {
+        "at": "2026-11-12T04:15:14.113Z",
+        "actor": "Mathieu",
+        "note": "publish: Validé par Mathieu (t347u, 2026-11-12 05:08 Europe/Paris) : « Vérifie s'il faut mettre à jour et publie » — brouillons de veille (factions JcJ ; MAJ correctifs 9 et 10 nov fusionnées ; MAJ équilibrage appliqué), après vérification des sources officielles depuis le 11/11 18:30 Paris (lot du 11 nov et report de l'hôtel des ventes au 17 nov).",
+        "version": 12
+      },
+      {
+        "at": "2026-11-14T19:50:37.517Z",
+        "actor": "Mathieu",
+        "note": "revise: t361u : mise à jour des fiches d’actualité officielles (équilibrage chaman du 12 novembre, correctifs du 13 novembre et remboursement, épisode 7 du podcast, nouvelle « Le prix de l’honneur »). Aucune rumeur non officielle.",
+        "version": 13
+      },
+      {
+        "at": "2026-11-14T19:50:38.772Z",
+        "actor": "Mathieu",
+        "note": "submit: t361u : relire les mises à jour d’actualité officielles des 13–14 novembre.",
+        "version": 14
+      },
+      {
+        "at": "2026-11-14T19:50:38.920Z",
+        "actor": "Mathieu",
+        "note": "approve: t361u Oui (14 novembre 2026) : validation humaine, identité, droits et traductions.",
+        "version": 15
+      },
+      {
+        "at": "2026-11-14T19:50:39.075Z",
+        "actor": "Mathieu",
+        "note": "publish: t361u Oui (14 novembre 2026) : republication des fiches d’actualité révisées, d’un seul tenant.",
+        "version": 16
+      },
+      {
+        "at": "2026-11-15T21:18:57.259Z",
+        "actor": "Mathieu",
+        "note": "revise: t391u Oui de Mathieu (15/11/2026 22:14 Europe/Paris) : révision t388u (quêtes de l’index bêta à confirmer, correctif du 14/11).",
+        "version": 17
+      },
+      {
+        "at": "2026-11-15T21:19:28.059Z",
+        "actor": "Mathieu",
+        "note": "submit: t391u Oui de Mathieu (15/11/2026 22:14 Europe/Paris) : submit t388u",
+        "version": 18
+      },
+      {
+        "at": "2026-11-15T21:19:28.244Z",
+        "actor": "Mathieu",
+        "note": "approve: t391u Oui de Mathieu (15/11/2026 22:14 Europe/Paris) : approve t388u",
+        "version": 19
+      },
+      {
+        "at": "2026-11-15T21:19:28.433Z",
+        "actor": "Mathieu",
+        "note": "publish: t391u Oui de Mathieu (15/11/2026 22:14 Europe/Paris) : publish t388u",
+        "version": 20
+      },
+      {
+        "at": "2026-11-28T21:05:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t433u) : mises à jour d’articles v43c–v43e déjà publiées en ligne. Pas une nouvelle publication ni un déploiement.",
+        "version": 21
+      }
+    ],
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-11-15T21:19:28.244Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "bbc8015ce3147e63a24335b7276c40c0bdba9adce6f01e93759a05d19f97569f"
+    }
+  },
+  {
+    "id": "forever-news-access",
+    "title": {
+      "fr": "Abonnement et accès au jeu",
+      "en": "Subscription and game access"
+    },
+    "category": "news",
+    "subcategory": "acces",
+    "description": {
+      "fr": "L’annonce inclut l’accès au lancement dans l’abonnement World of Warcraft ou le temps de jeu. Les éditions optionnelles proposent des avantages distincts ; leurs conditions doivent être consultées séparément.",
+      "en": "The announcement includes launch access with a World of Warcraft subscription or Game Time. Optional editions offer separate benefits whose conditions must be checked individually."
+    },
+    "sources": [
+      {
+        "key": "bz-24301145-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24301145/world-of-warcraft-at-blizzcon-2026-news-round-up",
+        "title": "World of Warcraft at BlizzCon 2026 News Round-Up",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "accessedAt": "2026-10-19"
+      },
+      {
+        "key": "bz-24315646-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24315646",
+        "title": "Get More from World of Warcraft with the WoW Celebration Pass",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-25",
+        "accessedAt": "2026-11-26"
+      },
+      {
+        "key": "bz-24315646-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24315646",
+        "title": "Profitez encore plus de World of Warcraft grâce au passe de célébration World of Warcraft",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-25",
+        "accessedAt": "2026-11-26"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-11-28T21:05:00.000Z",
+    "version": 9,
+    "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+    "relations": [
+      "forever-news-launch"
+    ],
+    "importMeta": {
+      "fingerprint": "ed9794d08ae997098031d6de98dee0ba3c517c444431bf1f87b8653360a56f13",
+      "importedAt": "2026-11-04T17:27:00.037Z",
+      "sourceStatus": "draft"
+    },
+    "history": [
+      {
+        "actor": "AI-documentary-draft",
+        "note": "Synthèse originale de sources officielles consultées ; brouillon à relire. Périmètre du wiki, droits et traductions non confirmés par un humain.",
+        "at": "2026-10-19",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:12.021Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-24T21:30:25.557Z",
+        "actor": "Mathieu",
+        "note": "submit: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 2
+      },
+      {
+        "at": "2026-10-24T21:30:25.624Z",
+        "actor": "Mathieu",
+        "note": "approve: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 3
+      },
+      {
+        "at": "2026-10-24T21:30:25.678Z",
+        "actor": "Mathieu",
+        "note": "publish: Validé par Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-24, sur la base de la page de relecture du 2026-10-24 (sources revérifiées le 2026-10-24)",
+        "version": 4
+      },
+      {
+        "at": "2026-11-04T17:27:00.037Z",
+        "actor": "Mathieu",
+        "note": "revise: v28 — audit du 04/11/2026 (sources officielles Blizzard datées) — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 5
+      },
+      {
+        "at": "2026-11-04T17:27:00.208Z",
+        "actor": "Mathieu",
+        "note": "submit: submit v28: « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 6
+      },
+      {
+        "at": "2026-11-04T17:27:00.369Z",
+        "actor": "Mathieu",
+        "note": "approve: v28 approuvé par Mathieu (sources officielles Blizzard datées, droits, FR/EN) — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 7
+      },
+      {
+        "at": "2026-11-04T17:27:00.519Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication v28 validée par Mathieu — « Oui » de Mathieu le 04/11/2026 18:20 Europe/Paris (t316u)",
+        "version": 8
+      },
+      {
+        "at": "2026-11-28T21:05:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t433u) : mises à jour d’articles v43c–v43e déjà publiées en ligne. Pas une nouvelle publication ni un déploiement.",
+        "version": 9
+      }
+    ],
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-11-04T17:27:00.369Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "a9ce4d0006036c730651a70a03e16ec21e73f66560a9753212ca266a053950db"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "news",
+      "slug": {
+        "fr": "abonnement-et-acces-au-jeu",
+        "en": "subscription-and-game-access"
+      },
+      "lead": {
+        "fr": "L’annonce inclut l’accès au lancement dans l’abonnement World of Warcraft ou le temps de jeu. Les éditions optionnelles proposent des avantages distincts ; leurs conditions doivent être consultées séparément.",
+        "en": "The announcement includes launch access with a World of Warcraft subscription or Game Time. Optional editions offer separate benefits whose conditions must be checked individually.",
+        "src": [
+          "bz-24301145-en"
+        ]
+      },
+      "sections": [
+        {
+          "id": "passe-celebration",
+          "title": {
+            "fr": "Passe de célébration WoW",
+            "en": "WoW Celebration Pass"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Pour remercier les joueurs du lancement de World of Warcraft: Forever, Blizzard propose le « passe de célébration WoW » : 365 jours de temps de jeu à un tarif spécial, pour une durée limitée.",
+              "en": "To thank players for the launch of World of Warcraft: Forever, Blizzard offers the “WoW Celebration Pass”: 365 days of game time at a special price, for a limited time.",
+              "src": [
+                "bz-24315646-en",
+                "bz-24315646-fr"
+              ]
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "fr": "Les joueurs déjà abonnés peuvent ajouter ces 365 jours à leur temps de jeu ou à leur formule d’abonnement en cours.",
+                  "en": "Existing players can add the 365 days to their current game time or subscription plan.",
+                  "src": [
+                    "bz-24315646-en",
+                    "bz-24315646-fr"
+                  ]
+                },
+                {
+                  "fr": "L’offre donne accès à World of Warcraft: Forever, à WoW Classic et à la version moderne de WoW (contenu antérieur à l’extension Midnight).",
+                  "en": "The offer gives access to World of Warcraft: Forever, WoW Classic and modern WoW (content prior to the Midnight expansion).",
+                  "src": [
+                    "bz-24315646-en",
+                    "bz-24315646-fr"
+                  ]
+                },
+                {
+                  "fr": "Le prix et la date de fin de l’offre ne sont pas indiqués dans l’annonce consultée.",
+                  "en": "The price and the end date of the offer are not stated in the announcement consulted.",
+                  "src": [
+                    "bz-24315646-en",
+                    "bz-24315646-fr"
+                  ]
+                },
+                {
+                  "fr": "Conséquences pour les joueurs : une option de plus pour jouer à Forever pendant un an ; vérifier le prix et la date de fin sur la boutique officielle avant d’acheter.",
+                  "en": "What it means for players: one more way to play Forever for a full year; check the price and end date in the official shop before buying.",
+                  "src": [
+                    "bz-24315646-en",
+                    "bz-24315646-fr"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "analyse",
+          "title": {
+            "fr": "Analyse de la rédaction IA WoW4ever",
+            "en": "WoW4ever AI editorial analysis"
+          },
+          "blocks": [
+            {
+              "type": "analysis",
+              "fr": "Avis · IA Analyse de la rédaction IA WoW4ever",
+              "en": "Opinion · AI WoW4ever AI editorial analysis",
+              "label": {
+                "fr": "Analyse de la rédaction IA WoW4ever",
+                "en": "WoW4ever AI editorial analysis"
+              }
+            },
+            {
+              "type": "analysis",
+              "fr": "Un engagement d’un an proposé moins d’un mois après le lancement peut séduire les joueurs déjà convaincus ; les autres préféreront sans doute attendre de voir comment Forever évolue avant de s’engager.",
+              "en": "A one-year commitment offered less than a month after launch may appeal to players already won over; others will likely prefer to see how Forever evolves before committing.",
+              "label": {
+                "fr": "Analyse de la rédaction IA WoW4ever",
+                "en": "WoW4ever AI editorial analysis"
+              }
+            },
+            {
+              "type": "analysis",
+              "fr": "Point de vue de la rédaction, rédigé par l’IA de WoW4ever et relu avant publication. Ce n’est pas une information officielle : les faits sont dans les autres parties, avec leurs sources.",
+              "en": "Editorial opinion written by the WoW4ever AI and reviewed before publication. This is not official information: the facts are in the other parts, with their sources.",
+              "label": {
+                "fr": "Analyse de la rédaction IA WoW4ever",
+                "en": "WoW4ever AI editorial analysis"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "forever-news-podcast-series",
+    "title": {
+      "fr": "Le podcast officiel WoW: Forever",
+      "en": "The official WoW: Forever podcast"
+    },
+    "category": "news",
+    "subcategory": "communaute",
+    "description": {
+      "fr": "Podcast officiel animé par Countdown To Classic avec des développeurs et des créateurs invités. Épisode 1 (24 sept.) : la bêta, avec Xaryu. Épisode 2 (1er oct.) : les classes, avec Sodapoppin. Épisode 3 (8 oct.) : donjons et quêtes, avec Hammerdance. Épisode 4 (15 oct.) : le JcJ. Épisode 5 (22 oct.) : fin de la bêta. Épisode 6 (29 oct.) : la technique, avec l’invité Shobek et, pour l’équipe de développement, Josh « Aggrend » Greenfield (concepteur de jeu senior), Ana Resendez (responsable ingénierie logicielle) et Frank Williams (ingénieur logiciel principal), à quelques jours du lancement du 4 novembre (5 novembre à 0 h, heure de Paris) Épisode 7 (12 nov.) : l’histoire de l’univers de Forever, avec les invités PlatinumWoW et Nobbel et, pour Blizzard, Josh « Aggrend » Greenfield (concepteur de jeu senior) et Sean Copeland (historien en chef de l’univers), animé par Countdown To Classic. Épisode 8 (19 nov.) : le point sur les classes, avec Aidan Moon (concepteur de jeu senior) et Kris Zierhut (concepteur de jeu principal), animé par Countdown To Classic, pour une discussion consacrée à la conception des classes.",
+      "en": "Official podcast hosted by Countdown To Classic with developers and guest creators. Episode 1 (Sep 24): the beta, with Xaryu. Episode 2 (Oct 1): classes, with Sodapoppin. Episode 3 (Oct 8): dungeons and questing, with Hammerdance. Episode 4 (Oct 15): PvP. Episode 5 (Oct 22): end of beta. Episode 6 (Oct 29): tech, with special guest Shobek and, from the development team, Senior Game Designer Josh “Aggrend” Greenfield, Lead Software Engineer Ana Resendez and Principal Software Engineer Frank Williams, a few days before the November 4 launch (3:00 p.m. PST) Episode 7 (Nov 12): the lore and story of Forever, with guests PlatinumWoW and Nobbel and, from Blizzard, Josh “Aggrend” Greenfield (Senior Game Designer) and Sean Copeland (Lore Historian Lead), hosted by Countdown To Classic. Episode 8 (Nov 19): catching up on classes, with Senior Game Designer Aidan Moon and Principal Game Designer Kris Zierhut, hosted by Countdown To Classic, in a conversation about class design."
+    },
+    "sources": [
+      {
+        "key": "bz-pod1-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24304076/watch-the-world-of-warcraft-forever-podcast-ep-1",
+        "title": "Watch the World of Warcraft: Forever Podcast, Ep. 1",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-09-24",
+        "accessedAt": "2026-10-30"
+      },
+      {
+        "key": "bz-pod1-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24304076/regardez-le-1er-episode-du-podcast-de-world-of-warcraft-forever",
+        "title": "Regardez le 1er épisode du podcast de World of Warcraft: Forever",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-09-24",
+        "accessedAt": "2026-10-30"
+      },
+      {
+        "key": "bz-pod2-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24298592/watch-now-wow-forever-podcast-ep-2-speedrunning-classes",
+        "title": "Watch Now! WoW: Forever Podcast Ep.2, Speedrunning Classes",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-01",
+        "accessedAt": "2026-10-30"
+      },
+      {
+        "key": "bz-pod2-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24298592/regardez-des-maintenant-deuxieme-episode-du-podcast-wow-forever-le-speedrun-des-classes",
+        "title": "Regardez dès maintenant ! Deuxième épisode du podcast WoW: Forever, le speedrun des classes",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-01",
+        "accessedAt": "2026-10-30"
+      },
+      {
+        "key": "bz-pod3-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24310653/check-out-episode-3-of-the-wow-forever-podcast",
+        "title": "Check Out Episode 3 of the WoW: Forever Podcast",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-08",
+        "accessedAt": "2026-10-30"
+      },
+      {
+        "key": "bz-pod3-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24310653/ecoutez-le-3e-episode-du-podcast-wow-forever",
+        "title": "Écoutez le 3e épisode du podcast WoW: Forever",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-08",
+        "accessedAt": "2026-10-30"
+      },
+      {
+        "key": "bz-pod4-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24304079/explore-pvp-in-episode-4-of-the-wow-forever-podcast",
+        "title": "Explore PvP in Episode 4 of the WoW: Forever Podcast",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-15",
+        "accessedAt": "2026-10-24"
+      },
+      {
+        "key": "bz-pod4-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24304079/decouvrez-un-apercu-du-jcj-dans-le-4e-episode-du-podcast-de-wow-forever",
+        "title": "Découvrez un aperçu du JcJ dans le 4e épisode du podcast de WoW: Forever",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-15",
+        "accessedAt": "2026-10-24"
+      },
+      {
+        "key": "bz-pod5-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24302577/dive-into-the-end-of-beta-special",
+        "title": "Dive into the End of Beta Special!",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-22",
+        "accessedAt": "2026-10-24"
+      },
+      {
+        "key": "bz-pod5-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24302577/un-nouvel-episode-sur-la-fin-de-la-beta-est-arrive",
+        "title": "Un nouvel épisode sur la fin de la bêta est arrivé !",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-22",
+        "accessedAt": "2026-10-24"
+      },
+      {
+        "key": "bz-pod6-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24315819/watch-the-wow-forever-podcast-all-about-tech",
+        "title": "Watch the WoW: Forever Podcast: All About Tech",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-29",
+        "accessedAt": "2026-11-01"
+      },
+      {
+        "key": "bz-pod6-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24315819/decouvrez-le-podcast-wow-forever-tout-sur-la-technologie",
+        "title": "Découvrez le podcast WoW: Forever : tout sur la technologie",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-10-29",
+        "accessedAt": "2026-11-01"
+      },
+      {
+        "key": "bz-podcast-ep7-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24316981",
+        "title": "Watch the WoW: Forever Podcast – The Lore Episode",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-12",
+        "accessedAt": "2026-11-14"
+      },
+      {
+        "key": "bz-podcast-ep7-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24316981",
+        "title": "Découvrez le podcast WoW: Forever – L'histoire de l'univers",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-12",
+        "accessedAt": "2026-11-14"
+      },
+      {
+        "key": "bz-24317086-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24317086",
+        "title": "Watch the WoW: Forever Podcast – Catching up on Classes",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-19",
+        "accessedAt": "2026-11-20"
+      },
+      {
+        "key": "bz-24317086-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24317086",
+        "title": "Découvrez le podcast WoW: Forever – Le point sur les classes",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale, réutilisation à vérifier lors de la revue humaine.",
+        "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+        "publishedAt": "2026-11-19",
+        "accessedAt": "2026-11-20"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-11-28T21:05:00.000Z",
+    "version": 13,
+    "gameVersion": "World of Warcraft: Forever — annonces officielles, état documentaire 2026-11-28",
+    "relations": [
+      "forever-news-launch",
+      "forever-news-portal-room"
+    ],
+    "history": [
+      {
+        "actor": "AI-documentary-draft",
+        "note": "Brouillon v10 (contenu-v10) : synthèse originale de sources officielles Blizzard uniquement ; à relire et valider par Mathieu avant toute publication.",
+        "at": "2026-10-30",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T21:19:10.684Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T21:32:25.073Z",
+        "actor": "Mathieu",
+        "note": "submit: submit: Décision de Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-30 à 22 h 30 (option 2, message t229u) : publier les brouillons contenu-v10 et corriger les pages signalées, sources Blizzard officielles relues",
+        "version": 2
+      },
+      {
+        "at": "2026-10-30T21:32:25.183Z",
+        "actor": "Mathieu",
+        "note": "approve: Publication approuvée par Mathieu le 2026-10-30 (faits, droits, FR/EN) — Décision de Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-30 à 22 h 30 (option 2, message t229u) : publier les brouillons contenu-v10 et corriger les pages signalées, sources Blizzard officielles relues",
+        "version": 3
+      },
+      {
+        "at": "2026-10-30T21:32:25.295Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication validée par Mathieu le 2026-10-30 (option 2)",
+        "version": 4
+      },
+      {
+        "at": "2026-11-01T03:39:32.772Z",
+        "actor": "Grok Bot (fusion v15 pour Mathieu)",
+        "note": "revise: Correction v15 : fusion des doublons — faits et sources officielles réunis (news.blizzard.com FR + EN, relus le 01/11/2026). Mathieu, Oui explicite dans le chat Grok Bot le 2026-11-01 04:39 Europe/Paris : fusion v15 des doublons lancement et podcast",
+        "version": 5
+      },
+      {
+        "at": "2026-11-01T03:39:33.447Z",
+        "actor": "Mathieu",
+        "note": "submit: submit: Mathieu, Oui explicite dans le chat Grok Bot le 2026-11-01 04:39 Europe/Paris : fusion v15 des doublons lancement et podcast",
+        "version": 6
+      },
+      {
+        "at": "2026-11-01T03:39:33.548Z",
+        "actor": "Mathieu",
+        "note": "approve: Fusion v15 approuvée par Mathieu (faits, droits, FR/EN) — Mathieu, Oui explicite dans le chat Grok Bot le 2026-11-01 04:39 Europe/Paris : fusion v15 des doublons lancement et podcast",
+        "version": 7
+      },
+      {
+        "at": "2026-11-01T03:39:33.648Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication de la fusion v15 validée par Mathieu",
+        "version": 8
+      },
+      {
+        "at": "2026-11-14T19:50:37.789Z",
+        "actor": "Mathieu",
+        "note": "revise: t361u : mise à jour des fiches d’actualité officielles (équilibrage chaman du 12 novembre, correctifs du 13 novembre et remboursement, épisode 7 du podcast, nouvelle « Le prix de l’honneur »). Aucune rumeur non officielle.",
+        "version": 9
+      },
+      {
+        "at": "2026-11-14T19:50:39.229Z",
+        "actor": "Mathieu",
+        "note": "submit: t361u : relire les mises à jour d’actualité officielles des 13–14 novembre.",
+        "version": 10
+      },
+      {
+        "at": "2026-11-14T19:50:39.407Z",
+        "actor": "Mathieu",
+        "note": "approve: t361u Oui (14 novembre 2026) : validation humaine, identité, droits et traductions.",
+        "version": 11
+      },
+      {
+        "at": "2026-11-14T19:50:39.557Z",
+        "actor": "Mathieu",
+        "note": "publish: t361u Oui (14 novembre 2026) : republication des fiches d’actualité révisées, d’un seul tenant.",
+        "version": 12
+      },
+      {
+        "at": "2026-11-28T21:05:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t433u) : mises à jour d’articles v43c–v43e déjà publiées en ligne. Pas une nouvelle publication ni un déploiement.",
+        "version": 13
+      }
+    ],
+    "importMeta": {
+      "fingerprint": "f9d771f8f7a4d571dbdba980b2829d201d7dc54e5a0c5040ca92840573023c34",
+      "importedAt": "2026-11-14T19:50:37.789Z",
+      "sourceStatus": "draft"
+    },
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-11-14T19:50:39.407Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "6bd1e8527393d353876eae99176fd18c114ce771679b09e38166501a34633f72"
+    },
+    "article": {
+      "format": 1,
+      "illustration": "news",
+      "slug": {
+        "fr": "le-podcast-officiel-wow-forever",
+        "en": "the-official-wow-forever-podcast"
+      },
+      "lead": {
+        "fr": "Podcast officiel animé par Countdown To Classic avec des développeurs et des créateurs invités. Épisode 1 (24 sept.) : la bêta, avec Xaryu. Épisode 2 (1er oct.) : les classes, avec Sodapoppin. Épisode 3 (8 oct.) : donjons et quêtes, avec Hammerdance. Épisode 4 (15 oct.) : le JcJ. Épisode 5 (22 oct.) : fin de la bêta. Épisode 6 (29 oct.) : la technique, avec l’invité Shobek et, pour l’équipe de développement, Josh « Aggrend » Greenfield (concepteur de jeu senior), Ana Resendez (responsable ingénierie logicielle) et Frank Williams (ingénieur logiciel principal), à quelques jours du lancement du 4 novembre (5 novembre à 0 h, heure de Paris) Épisode 7 (12 nov.) : l’histoire de l’univers de Forever, avec les invités PlatinumWoW et Nobbel et, pour Blizzard, Josh « Aggrend » Greenfield (concepteur de jeu senior) et Sean Copeland (historien en chef de l’univers), animé par Countdown To Classic. Épisode 8 (19 nov.) : le point sur les classes, avec Aidan Moon (concepteur de jeu senior) et Kris Zierhut (concepteur de jeu principal), animé par Countdown To Classic, pour une discussion consacrée à la conception des classes.",
+        "en": "Official podcast hosted by Countdown To Classic with developers and guest creators. Episode 1 (Sep 24): the beta, with Xaryu. Episode 2 (Oct 1): classes, with Sodapoppin. Episode 3 (Oct 8): dungeons and questing, with Hammerdance. Episode 4 (Oct 15): PvP. Episode 5 (Oct 22): end of beta. Episode 6 (Oct 29): tech, with special guest Shobek and, from the development team, Senior Game Designer Josh “Aggrend” Greenfield, Lead Software Engineer Ana Resendez and Principal Software Engineer Frank Williams, a few days before the November 4 launch (3:00 p.m. PST) Episode 7 (Nov 12): the lore and story of Forever, with guests PlatinumWoW and Nobbel and, from Blizzard, Josh “Aggrend” Greenfield (Senior Game Designer) and Sean Copeland (Lore Historian Lead), hosted by Countdown To Classic. Episode 8 (Nov 19): catching up on classes, with Senior Game Designer Aidan Moon and Principal Game Designer Kris Zierhut, hosted by Countdown To Classic, in a conversation about class design.",
+        "src": [
+          "bz-pod1-en",
+          "bz-pod1-fr",
+          "bz-pod2-en",
+          "bz-pod2-fr",
+          "bz-pod3-en",
+          "bz-pod3-fr",
+          "bz-pod4-en",
+          "bz-pod4-fr",
+          "bz-pod5-en",
+          "bz-pod5-fr",
+          "bz-pod6-en",
+          "bz-pod6-fr",
+          "bz-podcast-ep7-en",
+          "bz-podcast-ep7-fr",
+          "bz-24317086-en",
+          "bz-24317086-fr"
+        ]
+      },
+      "sections": []
+    }
+  },
+  {
+    "id": "forever-dungeon-blackmaw-hold",
+    "title": {
+      "fr": "Repaire des Noiregueules",
+      "en": "Blackmaw Hold"
+    },
+    "category": "instances",
+    "subcategory": "donjon-annonce",
+    "description": {
+      "fr": "Donjon à cinq, niveaux 55 à 60, en Azshara. Derrière une porte longtemps scellée s’étend une grande cité furbolg dont le clan lutte contre une corruption. Aventure de niveau maximum à plusieurs itinéraires et boss ; c’est aussi l’une des entrées des profondeurs des Saisons.",
+      "en": "Five-player dungeon, levels 55–60, in Azshara. Behind a long-sealed gate lies a great furbolg city whose clan is fighting a spreading corruption. A max-level adventure with multiple routes and bosses; it is also one of the entrances to the Barrow Deeps."
+    },
+    "sources": [
+      {
+        "key": "bz-dungeons-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24301455/decouvrez-les-nouveaux-donjons-de-world-of-warcraft-forever",
+        "title": "Découvrez les nouveaux donjons de World of Warcraft: Forever",
+        "publishedAt": "2026-10-20",
+        "accessedAt": "2026-11-09",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces et notes officielles, état documentaire 2026-11-09"
+      },
+      {
+        "key": "bz-dungeons-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24301455/explore-the-new-dungeons-of-world-of-warcraft-forever",
+        "title": "Explore the New Dungeons of World of Warcraft: Forever",
+        "publishedAt": "2026-10-20",
+        "accessedAt": "2026-11-09",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces et notes officielles, état documentaire 2026-11-09"
+      },
+      {
+        "key": "bz-whatsnext-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24303862/recapitulatif-de-la-conference-lavenir-de-world-of-warcraft-forever",
+        "title": "Récapitulatif de la conférence L’avenir de World of Warcraft: Forever",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-09",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces et notes officielles, état documentaire 2026-11-09"
+      },
+      {
+        "key": "bz-whatsnext-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24303862/world-of-warcraft-forever-whats-next-panel-recap",
+        "title": "World of Warcraft: Forever What’s Next Panel Recap",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-09",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces et notes officielles, état documentaire 2026-11-09"
+      },
+      {
+        "key": "bz-raids-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24303009/apercu-des-raids-de-world-of-warcraft-forever-emplacements-taille-des-raids-et-harmonisation",
+        "title": "Aperçu des raids de World of Warcraft: Forever – Emplacements, taille des raids et harmonisation",
+        "publishedAt": "2026-10-20",
+        "accessedAt": "2026-11-09",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces et notes officielles, état documentaire 2026-11-09"
+      },
+      {
+        "key": "bz-raids-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24303009/world-of-warcraft-forever-raid-overviewlocations-raid-sizes-and-attunement",
+        "title": "World of Warcraft: Forever Raid Overview—Locations, Raid Sizes, and Attunement",
+        "publishedAt": "2026-10-20",
+        "accessedAt": "2026-11-09",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces et notes officielles, état documentaire 2026-11-09"
+      },
+      {
+        "key": "bz-hotfixes-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-6-2026",
+        "title": "WoW: Forever Hotfixes - November 6, 2026 (correctifs des 5 et 6 novembre)",
+        "publishedAt": "2026-11-06",
+        "accessedAt": "2026-11-09",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces et notes officielles, état documentaire 2026-11-09"
+      },
+      {
+        "key": "bz-hotfixes-eu",
+        "language": "en",
+        "url": "https://eu.forums.blizzard.com/en/wow/t/639885",
+        "title": "WoW: Forever Hotfixes - November 6, 2026 — forum officiel EU (Kaivax)",
+        "publishedAt": "2026-11-06",
+        "accessedAt": "2026-11-09",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces et notes officielles, état documentaire 2026-11-09"
+      },
+      {
+        "key": "bz-dive-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24303313/recapitulatif-de-la-presentation-au-cur-de-world-of-warcraft-forever",
+        "title": "Récapitulatif de la présentation « Au cœur de World of Warcraft: Forever »",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-09",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces et notes officielles, état documentaire 2026-11-09"
+      },
+      {
+        "key": "bz-dive-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24303313/world-of-warcraft-forever-deep-dive-panel-recap",
+        "title": "World of Warcraft: Forever Deep Dive Panel Recap",
+        "publishedAt": "2026-09-13",
+        "accessedAt": "2026-11-09",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces et notes officielles, état documentaire 2026-11-09"
+      },
+      {
+        "key": "bz-camp-fr",
+        "language": "fr",
+        "url": "https://news.blizzard.com/fr-fr/article/24301516/retrouvez-vous-autour-dun-feu-de-camp-dans-world-of-warcraft-forever",
+        "title": "Retrouvez-vous autour d’un feu de camp dans World of Warcraft: Forever",
+        "publishedAt": "2026-10-21",
+        "accessedAt": "2026-11-09",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces et notes officielles, état documentaire 2026-11-09"
+      },
+      {
+        "key": "bz-camp-en",
+        "language": "en",
+        "url": "https://news.blizzard.com/en-us/article/24301516/gather-around-the-campfire-in-world-of-warcraft-forever",
+        "title": "Gather Around the Campfire in World of Warcraft: Forever",
+        "publishedAt": "2026-10-21",
+        "accessedAt": "2026-11-09",
+        "license": "Droits réservés Blizzard ; référence et synthèse originale (courtes citations), mention © Blizzard Entertainment conservée ; site non commercial.",
+        "gameVersion": "World of Warcraft: Forever — annonces et notes officielles, état documentaire 2026-11-09"
+      }
+    ],
+    "status": "published",
+    "identityConfirmed": true,
+    "updatedAt": "2026-11-28T21:05:00.000Z",
+    "version": 9,
+    "gameVersion": "World of Warcraft: Forever — annonces et notes officielles, état documentaire 2026-11-09",
+    "relations": [
+      "article-forever-raids",
+      "forever-raid-barrow-deeps",
+      "forever-news-hotfixes-nov5-6",
+      "forever-items-loot-appearances",
+      "forever-exploration-named-places",
+      "article-blackmaw-hold-abuse-actions"
+    ],
+    "history": [
+      {
+        "actor": "AI-documentary-draft",
+        "note": "Brouillon v10 (contenu-v10) : synthèse originale de sources officielles Blizzard uniquement ; à relire et valider par Mathieu avant toute publication.",
+        "at": "2026-10-30",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T21:19:10.684Z",
+        "actor": "local-import",
+        "note": "Imported to draft; external approval is not trusted.",
+        "version": 1
+      },
+      {
+        "at": "2026-10-30T21:32:21.912Z",
+        "actor": "Mathieu",
+        "note": "submit: submit: Décision de Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-30 à 22 h 30 (option 2, message t229u) : publier les brouillons contenu-v10 et corriger les pages signalées, sources Blizzard officielles relues",
+        "version": 2
+      },
+      {
+        "at": "2026-10-30T21:32:22.008Z",
+        "actor": "Mathieu",
+        "note": "approve: Publication approuvée par Mathieu le 2026-10-30 (faits, droits, FR/EN) — Décision de Mathieu (propriétaire) dans le chat Grok Bot le 2026-10-30 à 22 h 30 (option 2, message t229u) : publier les brouillons contenu-v10 et corriger les pages signalées, sources Blizzard officielles relues",
+        "version": 3
+      },
+      {
+        "at": "2026-10-30T21:32:22.106Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication validée par Mathieu le 2026-10-30 (option 2)",
+        "version": 4
+      },
+      {
+        "at": "2026-11-09T21:29:42.810Z",
+        "actor": "Mathieu",
+        "note": "revise: Lot 2 « monde » v33 : fiche donjon réécrite en article (accès, histoire, correctifs officiels, butin) d’après les sources officielles Blizzard citées, URL inchangée — validation et publication autorisées par Mathieu (t341u, 2026-11-09) ; sans notes de bêta ; réputations de champ de bataille reportées à l’étape 05 ; noms Eternadex/Wowhead retirés des avertissements ; noms anglais conservés sans traduction FR officielle.",
+        "version": 5
+      },
+      {
+        "at": "2026-11-09T21:29:49.037Z",
+        "actor": "Mathieu",
+        "note": "submit: Soumission lot 2 « monde » v33 — validation et publication autorisées par Mathieu (t341u, 2026-11-09) ; sans notes de bêta ; réputations de champ de bataille reportées à l’étape 05 ; noms Eternadex/Wowhead retirés des avertissements ; noms anglais conservés sans traduction FR officielle.",
+        "version": 6
+      },
+      {
+        "at": "2026-11-09T21:29:49.273Z",
+        "actor": "Mathieu",
+        "note": "approve: Publication approuvée par Mathieu (faits, droits, FR/EN) — validation et publication autorisées par Mathieu (t341u, 2026-11-09) : « 1 oui 2 oui 3 plus besoin des notes betas 4 oui 5 oui 6 on la deplace 7 oui on retire » ; sans notes de bêta ; réputations de champ de bataille reportées à l’étape 05 ; noms Eternadex/Wowhead retirés des avertissements ; noms anglais conservés sans traduction FR officielle ; sous-catégories reputations, lieux-et-acces, notes-officielles, itemisation validées.",
+        "version": 7
+      },
+      {
+        "at": "2026-11-09T21:29:49.565Z",
+        "actor": "Mathieu",
+        "note": "publish: Publication validée par Mathieu — validation et publication autorisées par Mathieu (t341u, 2026-11-09) « Prépare le 33 et publie directement ».",
+        "version": 8
+      },
+      {
+        "at": "2026-11-28T21:05:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t433u) : mises à jour d’articles v43c–v43e déjà publiées en ligne. Pas une nouvelle publication ni un déploiement. Relation ajoutée vers l’actualité Blackmaw déjà en ligne.",
+        "version": 9
+      }
+    ],
+    "verification": "officiel confirmé",
+    "article": {
+      "format": 1,
+      "slug": {
+        "fr": "repaire-des-noiregueules",
+        "en": "blackmaw-hold"
+      },
+      "illustration": "instances",
+      "lead": {
+        "fr": "Donjon à cinq, niveaux 55 à 60, en Azshara. Derrière une porte longtemps scellée s’étend une grande cité furbolg dont le clan lutte contre une corruption. Aventure de niveau maximum à plusieurs itinéraires et boss ; c’est aussi l’une des entrées des profondeurs des Saisons.",
+        "en": "Five-player dungeon, levels 55–60, in Azshara. Behind a long-sealed gate lies a great furbolg city whose clan is fighting a spreading corruption. A max-level adventure with multiple routes and bosses; it is also one of the entrances to the Barrow Deeps.",
+        "src": [
+          "bz-dungeons"
+        ]
+      },
+      "keyPoints": [
+        {
+          "fr": "Niveaux 55 à 60 — Azshara, derrière une porte longtemps scellée.",
+          "en": "Levels 55–60 — Azshara, behind a long-sealed gate.",
+          "src": [
+            "bz-dungeons"
+          ]
+        },
+        {
+          "fr": "Blizzard ne publie pas de note d’accès propre à une faction.",
+          "en": "Blizzard publishes no faction-specific access note.",
+          "src": [
+            "bz-dungeons"
+          ]
+        },
+        {
+          "fr": "Une des entrées du raid des profondeurs des Saisons est reliée au repaire des Noiregueules.",
+          "en": "One of the Barrow Deeps raid entrances connects through Blackmaw Hold.",
+          "src": [
+            "bz-raids"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "acces",
+          "title": {
+            "fr": "Accès, niveaux et emplacement",
+            "en": "Access, levels and location"
+          },
+          "blocks": [
+            {
+              "type": "table",
+              "caption": {
+                "fr": "Fiche d’accès (source : Blizzard, 20/10/2026)",
+                "en": "Access sheet (source: Blizzard, 2026-10-20)"
+              },
+              "head": [
+                {
+                  "fr": "Niveaux",
+                  "en": "Levels"
+                },
+                {
+                  "fr": "Emplacement",
+                  "en": "Location"
+                },
+                {
+                  "fr": "Accès",
+                  "en": "Access"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "fr": "55 à 60",
+                    "en": "55–60"
+                  },
+                  {
+                    "fr": "Azshara, derrière une porte longtemps scellée",
+                    "en": "Azshara, behind a long-sealed gate"
+                  },
+                  {
+                    "fr": "Blizzard ne publie pas de note d’accès propre à une faction.",
+                    "en": "Blizzard publishes no faction-specific access note."
+                  }
+                ]
+              ],
+              "src": [
+                "bz-dungeons"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Donjon à cinq joueurs, l’un des neuf nouveaux donjons de WoW: Forever (niveaux 13 à 60, royaumes de l’Est et Kalimdor).",
+              "en": "Five-player dungeon, one of the nine new WoW: Forever dungeons (levels 13–60, Eastern Kingdoms and Kalimdor).",
+              "src": [
+                "bz-dungeons"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "histoire",
+          "title": {
+            "fr": "Ce que Blizzard en dit",
+            "en": "What Blizzard says"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Une grande cité furbolg se cache derrière une porte scellée en Azshara. Le clan des Noiregueules y lutte contre une corruption qui gagne ses bosquets et ses tunnels : une aventure de niveau maximum à plusieurs itinéraires et plusieurs boss, dont les profondeurs mèneraient encore plus bas sous Azeroth.",
+              "en": "A great furbolg city lies behind a sealed gate in Azshara. The Blackmaw clan is fighting a corruption spreading through its groves and tunnels: a max-level adventure with several routes and bosses, whose depths may lead even farther below Azeroth.",
+              "src": [
+                "bz-dungeons"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "profondeurs",
+          "title": {
+            "fr": "Lien avec les profondeurs des Saisons",
+            "en": "Link to the Barrow Deeps"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "L’aperçu des raids indique que le raid des profondeurs des Saisons (10 joueurs, niveau 60, à partir du 9 décembre 2026) a plusieurs entrées, reliées au mont Hyjal, au Berceau-de-l’Hiver et au repaire des Noiregueules.",
+              "en": "The raid overview says the Barrow Deeps raid (10 players, level 60, from 9 December 2026) has several entrances, connected through Mount Hyjal, Winterspring and Blackmaw Hold.",
+              "src": [
+                "bz-raids"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "correctifs",
+          "title": {
+            "fr": "Correctifs officiels",
+            "en": "Official hotfixes"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "fr": "6 novembre 2026 : certaines créatures du repaire ne se désengagent plus à tort du combat.",
+                  "en": "6 November 2026: some creatures inside no longer erroneously disengage.",
+                  "src": [
+                    "bz-hotfixes"
+                  ]
+                }
+              ],
+              "src": [
+                "bz-hotfixes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "butin",
+          "title": {
+            "fr": "Butin : ce qui est confirmé",
+            "en": "Loot: what is confirmed"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "fr": "Blizzard indique que tout le butin des donjons a été réexaminé et que des centaines de nouveaux objets ont été ajoutés ; les objets uniques des boss de donjon sont désormais de qualité bleue (rare) et les bonus d’ensemble ont été améliorés. Quand un objet inhabituel ou rare lié quand ramassé tombe en donjon, son apparence est accordée à tous les membres éligibles du groupe.",
+              "en": "Blizzard says every dungeon drop has been re-examined and hundreds of new drops added; unique dungeon boss items are now blue (Rare) quality and set bonuses have been improved. When a bind-on-pickup Uncommon or Rare item drops in a dungeon, its appearance is granted to every eligible looter.",
+              "src": [
+                "bz-dive"
+              ]
+            },
+            {
+              "type": "p",
+              "fr": "Les plans avancés d’objets de campement proviennent de certains boss de donjon, sans que Blizzard précise lesquels.",
+              "en": "Advanced camp feature blueprints drop from specific dungeon bosses; Blizzard does not say which ones.",
+              "src": [
+                "bz-camp"
+              ]
+            }
+          ]
+        }
+      ],
+      "confirmed": [
+        {
+          "fr": "Niveaux 55 à 60, emplacement et accès d’après l’article officiel du 20 octobre 2026.",
+          "en": "Levels 55–60, location and access per the official 20 October 2026 article.",
+          "src": [
+            "bz-dungeons"
+          ]
+        },
+        {
+          "fr": "Entrée du raid des profondeurs des Saisons reliée au repaire.",
+          "en": "Barrow Deeps raid entrance connected through the hold.",
+          "src": [
+            "bz-raids"
+          ]
+        },
+        {
+          "fr": "Objets uniques des boss de donjon de qualité bleue ; apparence partagée pour les objets liés quand ramassés inhabituels ou rares.",
+          "en": "Unique dungeon boss items are blue quality; shared appearance for bind-on-pickup Uncommon or Rare drops.",
+          "src": [
+            "bz-dive"
+          ]
+        }
+      ],
+      "pending": [
+        {
+          "fr": "Liste des boss, table de butin et taux d’obtention : non publiés par Blizzard ; ce wiki ne reprend pas de bases tierces ni de données extraites du client.",
+          "en": "Boss list, loot table and drop rates: not published by Blizzard; this wiki does not reuse third-party databases or client-extracted data."
+        },
+        {
+          "fr": "Emplacement exact du passage vers le raid : non publié.",
+          "en": "Exact location of the passage to the raid: not published."
+        }
+      ],
+      "dates": [
+        {
+          "date": "2026-10-20",
+          "fr": "Article officiel de présentation des neuf donjons.",
+          "en": "Official article presenting the nine dungeons.",
+          "src": [
+            "bz-dungeons"
+          ]
+        },
+        {
+          "date": "2026-11-06",
+          "fr": "Correctif : désengagement des créatures.",
+          "en": "Hotfix: creature disengage.",
+          "src": [
+            "bz-hotfixes"
+          ]
+        }
+      ]
+    },
+    "importMeta": {
+      "fingerprint": "501d4cfe3ac35f9af3f4a1ecd0569425660ebab4710ccc9ddaa993f60f18baaa",
+      "importedAt": "2026-11-09T21:29:42.810Z",
+      "sourceStatus": "published"
+    },
+    "review": {
+      "approved": true,
+      "reviewer": "Mathieu",
+      "at": "2026-11-09T21:29:49.273Z",
+      "rightsConfirmed": true,
+      "translationsConfirmed": true,
+      "contentDigest": "b0f7f4f262193d48217fc1e3ee2098a15f3128414b3e86e9ea1afbea62668ba1"
+    }
+  }
+]

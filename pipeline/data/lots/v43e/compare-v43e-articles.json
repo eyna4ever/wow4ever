@@ -1,0 +1,105 @@
+{
+  "runtime": "/workspace/wow4ever-sync-v43d/pipeline/data/entries-runtime-v43e.json",
+  "wiki": "/workspace/wowkipedia-v21-elite/v43e-test/tree/wiki",
+  "runtime_entries": 223,
+  "covers_ids": true,
+  "pages": {
+    "forever-news-hotfixes-nov5-6": {
+      "id": "forever-news-hotfixes-nov5-6",
+      "status": "published",
+      "fr": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Correctifs Forever du 5 au 25 novembre : XP en donjon, classes, objets et quêtes",
+        "entry_lead": "Blizzard tient une page cumulative de correctifs Forever, désormais titrée « WoW: Forever Hotfixes - November 25, 2026 ». Elle couvre les lots des 5, 6, 8, 9, 10, 11, 13, 16, 17, 19, 20, 23 et 25 novembre. La page française de l’article 24315281 porte encore un titre plus ancien (« 13 novembre » au 20 novembre) et les noms de sorts, PNJ, objets et quêtes sont repris tels quels en anglais. Le 12 novembre à 00:48 UTC, Kaivax a reporté au 17 novembre les changements de l’hôtel des ventes du 10 novembre. Le 13 novembre, l’XP en donjon s’arrête pour tout le groupe dès qu’un ennemi est « gris » pour au moins un membre ; les formations perdues le 9 novembre sont remboursées en or. L’équilibrage de classes du 10 novembre reste détaillé dans l’article dédié.",
+        "html_lead": "Blizzard tient une page cumulative de correctifs Forever, désormais titrée « WoW: Forever Hotfixes - November 25, 2026 ». Elle couvre les lots des 5, 6, 8, 9, 10, 11, 13, 16, 17, 19, 20, 23 et 25 novembre. La page française de l’article 24315281 porte encore un titre plus ancien (« 13 novembre » au 20 novembre) et les noms de sorts, PNJ, objets et quêtes sont repris tels quels en anglais. Le 12 novembre à 00:48 UTC, Kaivax a reporté au 17 novembre les changements de l’hôtel des ventes du 10 novembre. Le 13 novembre, l’XP en donjon s’arrête pour tout le groupe dès qu’un ennemi est « gris » pour au moins un membre ; les formations perdues le 9 novembre sont remboursées en or. L’équilibrage de classes du 10 novembre reste détaillé dans l’article dédié.",
+        "phrases": 149,
+        "missing_in_html": []
+      },
+      "en": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Forever hotfixes, November 5–25: dungeon XP, classes, items and quests",
+        "entry_lead": "Blizzard keeps a cumulative Forever hotfix page, now titled “WoW: Forever Hotfixes - November 25, 2026”. It covers the November 5, 6, 8, 9, 10, 11, 13, 16, 17, 19, 20, 23 and 25 batches. The French page of article 24315281 still carries an older title (“November 13” as of November 20), so spell, NPC, item and quest names are kept in English. On November 12 at 00:48 UTC, Kaivax postponed the November 10 Auction House changes to November 17. On November 13, dungeon enemies grant no XP to the whole party once they are “grey” to at least one member; training lost on November 9 is refunded in gold. November 10 class tuning remains in the dedicated article.",
+        "html_lead": "Blizzard keeps a cumulative Forever hotfix page, now titled “WoW: Forever Hotfixes - November 25, 2026”. It covers the November 5, 6, 8, 9, 10, 11, 13, 16, 17, 19, 20, 23 and 25 batches. The French page of article 24315281 still carries an older title (“November 13” as of November 20), so spell, NPC, item and quest names are kept in English. On November 12 at 00:48 UTC, Kaivax postponed the November 10 Auction House changes to November 17. On November 13, dungeon enemies grant no XP to the whole party once they are “grey” to at least one member; training lost on November 9 is refunded in gold. November 10 class tuning remains in the dedicated article.",
+        "phrases": 149,
+        "missing_in_html": []
+      }
+    },
+    "forever-news-access": {
+      "id": "forever-news-access",
+      "status": "published",
+      "fr": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Abonnement et accès au jeu",
+        "entry_lead": "L’annonce inclut l’accès au lancement dans l’abonnement World of Warcraft ou le temps de jeu. Les éditions optionnelles proposent des avantages distincts ; leurs conditions doivent être consultées séparément.",
+        "html_lead": "L’annonce inclut l’accès au lancement dans l’abonnement World of Warcraft ou le temps de jeu. Les éditions optionnelles proposent des avantages distincts ; leurs conditions doivent être consultées séparément.",
+        "phrases": 14,
+        "missing_in_html": []
+      },
+      "en": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Subscription and game access",
+        "entry_lead": "The announcement includes launch access with a World of Warcraft subscription or Game Time. Optional editions offer separate benefits whose conditions must be checked individually.",
+        "html_lead": "The announcement includes launch access with a World of Warcraft subscription or Game Time. Optional editions offer separate benefits whose conditions must be checked individually.",
+        "phrases": 14,
+        "missing_in_html": []
+      }
+    },
+    "forever-news-podcast-series": {
+      "id": "forever-news-podcast-series",
+      "status": "published",
+      "fr": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Le podcast officiel WoW: Forever",
+        "entry_lead": "Podcast officiel animé par Countdown To Classic avec des développeurs et des créateurs invités. Épisode 1 (24 sept.) : la bêta, avec Xaryu. Épisode 2 (1er oct.) : les classes, avec Sodapoppin. Épisode 3 (8 oct.) : donjons et quêtes, avec Hammerdance. Épisode 4 (15 oct.) : le JcJ. Épisode 5 (22 oct.) : fin de la bêta. Épisode 6 (29 oct.) : la technique, avec l’invité Shobek et, pour l’équipe de développement, Josh « Aggrend » Greenfield (concepteur de jeu senior), Ana Resendez (responsable ingénierie logicielle) et Frank Williams (ingénieur logiciel principal), à quelques jours du lancement du 4 novembre (5 novembre à 0 h, heure de Paris) Épisode 7 (12 nov.) : l’histoire de l’univers de Forever, avec les invités PlatinumWoW et Nobbel et, pour Blizzard, Josh « Aggrend » Greenfield (concepteur de jeu senior) et Sean Copeland (historien en chef de l’univers), animé par Countdown To Classic. Épisode 8 (19 nov.) : le point sur les classes, avec Aidan Moon (concepteur de jeu senior) et Kris Zierhut (concepteur de jeu principal), animé par Countdown To Classic, pour une discussion consacrée à la conception des classes.",
+        "html_lead": "Podcast officiel animé par Countdown To Classic avec des développeurs et des créateurs invités. Épisode 1 (24 sept.) : la bêta, avec Xaryu. Épisode 2 (1er oct.) : les classes, avec Sodapoppin. Épisode 3 (8 oct.) : donjons et quêtes, avec Hammerdance. Épisode 4 (15 oct.) : le JcJ. Épisode 5 (22 oct.) : fin de la bêta. Épisode 6 (29 oct.) : la technique, avec l’invité Shobek et, pour l’équipe de développement, Josh « Aggrend » Greenfield (concepteur de jeu senior), Ana Resendez (responsable ingénierie logicielle) et Frank Williams (ingénieur logiciel principal), à quelques jours du lancement du 4 novembre (5 novembre à 0 h, heure de Paris) Épisode 7 (12 nov.) : l’histoire de l’univers de Forever, avec les invités PlatinumWoW et Nobbel et, pour Blizzard, Josh « Aggrend » Greenfield (concepteur de jeu senior) et Sean Copeland (historien en chef de l’univers), animé par Countdown To Classic. Épisode 8 (19 nov.) : le point sur les classes, avec Aidan Moon (concepteur de jeu senior) et Kris Zierhut (concepteur de jeu principal), animé par Countdown To Classic, pour une discussion consacrée à la conception des classes.",
+        "phrases": 1,
+        "missing_in_html": []
+      },
+      "en": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "The official WoW: Forever podcast",
+        "entry_lead": "Official podcast hosted by Countdown To Classic with developers and guest creators. Episode 1 (Sep 24): the beta, with Xaryu. Episode 2 (Oct 1): classes, with Sodapoppin. Episode 3 (Oct 8): dungeons and questing, with Hammerdance. Episode 4 (Oct 15): PvP. Episode 5 (Oct 22): end of beta. Episode 6 (Oct 29): tech, with special guest Shobek and, from the development team, Senior Game Designer Josh “Aggrend” Greenfield, Lead Software Engineer Ana Resendez and Principal Software Engineer Frank Williams, a few days before the November 4 launch (3:00 p.m. PST) Episode 7 (Nov 12): the lore and story of Forever, with guests PlatinumWoW and Nobbel and, from Blizzard, Josh “Aggrend” Greenfield (Senior Game Designer) and Sean Copeland (Lore Historian Lead), hosted by Countdown To Classic. Episode 8 (Nov 19): catching up on classes, with Senior Game Designer Aidan Moon and Principal Game Designer Kris Zierhut, hosted by Countdown To Classic, in a conversation about class design.",
+        "html_lead": "Official podcast hosted by Countdown To Classic with developers and guest creators. Episode 1 (Sep 24): the beta, with Xaryu. Episode 2 (Oct 1): classes, with Sodapoppin. Episode 3 (Oct 8): dungeons and questing, with Hammerdance. Episode 4 (Oct 15): PvP. Episode 5 (Oct 22): end of beta. Episode 6 (Oct 29): tech, with special guest Shobek and, from the development team, Senior Game Designer Josh “Aggrend” Greenfield, Lead Software Engineer Ana Resendez and Principal Software Engineer Frank Williams, a few days before the November 4 launch (3:00 p.m. PST) Episode 7 (Nov 12): the lore and story of Forever, with guests PlatinumWoW and Nobbel and, from Blizzard, Josh “Aggrend” Greenfield (Senior Game Designer) and Sean Copeland (Lore Historian Lead), hosted by Countdown To Classic. Episode 8 (Nov 19): catching up on classes, with Senior Game Designer Aidan Moon and Principal Game Designer Kris Zierhut, hosted by Countdown To Classic, in a conversation about class design.",
+        "phrases": 1,
+        "missing_in_html": []
+      }
+    },
+    "article-blackmaw-hold-abuse-actions": {
+      "id": "article-blackmaw-hold-abuse-actions",
+      "status": "published",
+      "fr": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Forever : Blizzard retire l’or et suspend des comptes après l’abus de butin au Repaire des Noiregueules",
+        "entry_lead": "Le 17 novembre, Blizzard a expliqué sur les forums officiels de World of Warcraft: Forever comment il traite l’abus d’un bug de butin dans le donjon Repaire des Noiregueules (Blackmaw Hold) : retrait de l’or obtenu de façon abusive et suspensions de compte pour les cas les plus graves.",
+        "html_lead": "Le 17 novembre, Blizzard a expliqué sur les forums officiels de World of Warcraft: Forever comment il traite l’abus d’un bug de butin dans le donjon Repaire des Noiregueules (Blackmaw Hold) : retrait de l’or obtenu de façon abusive et suspensions de compte pour les cas les plus graves.",
+        "phrases": 22,
+        "missing_in_html": []
+      },
+      "en": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Forever: Blizzard removes gold and suspends accounts after the Blackmaw Hold loot abuse",
+        "entry_lead": "On November 17, Blizzard explained on the official World of Warcraft: Forever forums how it is handling the abuse of a loot bug in the Blackmaw Hold dungeon: removal of gold earned through the exploit and account suspensions for the most serious cases.",
+        "html_lead": "On November 17, Blizzard explained on the official World of Warcraft: Forever forums how it is handling the abuse of a loot bug in the Blackmaw Hold dungeon: removal of gold earned through the exploit and account suspensions for the most serious cases.",
+        "phrases": 22,
+        "missing_in_html": []
+      }
+    }
+  },
+  "gaps": [],
+  "checks": {
+    "hotfix_title_fr_25": true,
+    "hotfix_has_nov25_section": true,
+    "hotfix_has_issues_box": true,
+    "access_has_celebration_pass": true,
+    "podcast_mentions_episode_8": true,
+    "blackmaw_present": true
+  }
+}
