@@ -10195,7 +10195,7 @@
     "status": "published",
     "identityConfirmed": true,
     "updatedAt": "2026-11-14T19:48:52.171Z",
-    "version": 24,
+    "version": 25,
     "gameVersion": "World of Warcraft: Forever — annonces et notes officielles, état documentaire 2026-11-12",
     "relations": [
       "forever-professions-camping",
@@ -10214,7 +10214,9 @@
       "forever-professions-recipes-mining",
       "forever-professions-recipes-herbalism",
       "forever-professions-recipes-skinning",
-      "forever-professions-recipes-fishing"
+      "forever-professions-recipes-fishing",
+      "forever-bestiary-classic-dungeons",
+      "forever-dungeon-ruins-of-lordaeron"
     ],
     "article": {
       "format": 1,
@@ -14004,6 +14006,12 @@
         "actor": "Mathieu",
         "note": "publish: t361u Oui (14 novembre 2026) : republication des fiches liées, d’un seul tenant.",
         "version": 24
+      },
+      {
+        "at": "2026-11-28T21:32:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t435u) : relations v40-cross-links déjà présentes dans le paquet v43e. Pas une nouvelle publication ni un déploiement.",
+        "version": 25
       }
     ],
     "importMeta": {
@@ -26289,7 +26297,7 @@
     "status": "published",
     "identityConfirmed": true,
     "updatedAt": "2026-11-28T21:00:00.000Z",
-    "version": 20,
+    "version": 21,
     "gameVersion": "World of Warcraft: Forever — annonces officielles et base de données Forever non officielle (à confirmer), état documentaire 2026-11-17",
     "relations": [
       "article-forever-raids",
@@ -26297,7 +26305,8 @@
       "forever-items-loot-appearances",
       "forever-exploration-named-places",
       "forever-bestiary-bosses",
-      "forever-quests-by-zone"
+      "forever-quests-by-zone",
+      "forever-professions-blueprints"
     ],
     "article": {
       "format": 1,
@@ -27232,6 +27241,12 @@
         "actor": "Koa",
         "note": "Réintégration pipeline (t432u) : lot v42 déjà publié en ligne (t408u). Pas une nouvelle publication ni un déploiement.",
         "version": 20
+      },
+      {
+        "at": "2026-11-28T21:32:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t435u) : relations v40-cross-links déjà présentes dans le paquet v43e. Pas une nouvelle publication ni un déploiement.",
+        "version": 21
       }
     ],
     "sources": [
@@ -45675,7 +45690,7 @@
     "status": "published",
     "identityConfirmed": true,
     "updatedAt": "2026-11-28T21:00:00.000Z",
-    "version": 13,
+    "version": 14,
     "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
     "relations": [
       "forever-professions-blueprints",
@@ -45692,7 +45707,9 @@
       "forever-professions-recipes-herbalism",
       "forever-professions-recipes-skinning",
       "forever-professions-recipes-fishing",
-      "forever-professions-materials"
+      "forever-professions-materials",
+      "forever-dungeon-ruins-of-lordaeron",
+      "forever-professions-fish"
     ],
     "article": {
       "format": 1,
@@ -50843,6 +50860,12 @@
         "actor": "Koa",
         "note": "Réintégration pipeline (t432u) : lot v42 déjà publié en ligne (t408u). Pas une nouvelle publication ni un déploiement.",
         "version": 13
+      },
+      {
+        "at": "2026-11-28T21:32:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t435u) : relations v40-cross-links déjà présentes dans le paquet v43e. Pas une nouvelle publication ni un déploiement.",
+        "version": 14
       }
     ],
     "importMeta": {
@@ -50962,7 +50985,7 @@
     "status": "published",
     "identityConfirmed": true,
     "updatedAt": "2026-11-28T21:00:00.000Z",
-    "version": 13,
+    "version": 14,
     "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
     "relations": [
       "forever-professions-blueprints",
@@ -50979,7 +51002,8 @@
       "forever-professions-recipes-herbalism",
       "forever-professions-recipes-skinning",
       "forever-professions-recipes-fishing",
-      "forever-professions-materials"
+      "forever-professions-materials",
+      "forever-bestiary-classic-dungeons"
     ],
     "article": {
       "format": 1,
@@ -62398,6 +62422,12 @@
         "actor": "Koa",
         "note": "Réintégration pipeline (t432u) : lot v42 déjà publié en ligne (t408u). Pas une nouvelle publication ni un déploiement.",
         "version": 13
+      },
+      {
+        "at": "2026-11-28T21:32:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t435u) : relations v40-cross-links déjà présentes dans le paquet v43e. Pas une nouvelle publication ni un déploiement.",
+        "version": 14
       }
     ],
     "importMeta": {
@@ -62517,7 +62547,7 @@
     "status": "published",
     "identityConfirmed": true,
     "updatedAt": "2026-11-28T21:00:00.000Z",
-    "version": 13,
+    "version": 14,
     "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
     "relations": [
       "forever-professions-blueprints",
@@ -62534,7 +62564,9 @@
       "forever-professions-recipes-herbalism",
       "forever-professions-recipes-skinning",
       "forever-professions-recipes-fishing",
-      "forever-professions-materials"
+      "forever-professions-materials",
+      "forever-bestiary-classic-dungeons",
+      "forever-dungeon-ruins-of-lordaeron"
     ],
     "article": {
       "format": 1,
@@ -68833,6 +68865,12 @@
         "actor": "Koa",
         "note": "Réintégration pipeline (t432u) : lot v42 déjà publié en ligne (t408u). Pas une nouvelle publication ni un déploiement.",
         "version": 13
+      },
+      {
+        "at": "2026-11-28T21:32:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t435u) : relations v40-cross-links déjà présentes dans le paquet v43e. Pas une nouvelle publication ni un déploiement.",
+        "version": 14
       }
     ],
     "importMeta": {
@@ -68952,7 +68990,7 @@
     "status": "published",
     "identityConfirmed": true,
     "updatedAt": "2026-11-28T21:00:00.000Z",
-    "version": 13,
+    "version": 14,
     "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
     "relations": [
       "forever-professions-blueprints",
@@ -68969,7 +69007,8 @@
       "forever-professions-recipes-herbalism",
       "forever-professions-recipes-skinning",
       "forever-professions-recipes-fishing",
-      "forever-professions-materials"
+      "forever-professions-materials",
+      "forever-bestiary-classic-dungeons"
     ],
     "article": {
       "format": 1,
@@ -75734,6 +75773,12 @@
         "actor": "Koa",
         "note": "Réintégration pipeline (t432u) : lot v42 déjà publié en ligne (t408u). Pas une nouvelle publication ni un déploiement.",
         "version": 13
+      },
+      {
+        "at": "2026-11-28T21:32:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t435u) : relations v40-cross-links déjà présentes dans le paquet v43e. Pas une nouvelle publication ni un déploiement.",
+        "version": 14
       }
     ],
     "importMeta": {
@@ -75853,7 +75898,7 @@
     "status": "published",
     "identityConfirmed": true,
     "updatedAt": "2026-11-28T21:00:00.000Z",
-    "version": 13,
+    "version": 14,
     "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
     "relations": [
       "forever-professions-blueprints",
@@ -75870,7 +75915,8 @@
       "forever-professions-recipes-herbalism",
       "forever-professions-recipes-skinning",
       "forever-professions-recipes-fishing",
-      "forever-professions-materials"
+      "forever-professions-materials",
+      "forever-bestiary-classic-dungeons"
     ],
     "article": {
       "format": 1,
@@ -89575,6 +89621,12 @@
         "actor": "Koa",
         "note": "Réintégration pipeline (t432u) : lot v42 déjà publié en ligne (t408u). Pas une nouvelle publication ni un déploiement.",
         "version": 13
+      },
+      {
+        "at": "2026-11-28T21:32:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t435u) : relations v40-cross-links déjà présentes dans le paquet v43e. Pas une nouvelle publication ni un déploiement.",
+        "version": 14
       }
     ],
     "importMeta": {
@@ -89694,7 +89746,7 @@
     "status": "published",
     "identityConfirmed": true,
     "updatedAt": "2026-11-28T21:00:00.000Z",
-    "version": 13,
+    "version": 14,
     "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
     "relations": [
       "forever-professions-blueprints",
@@ -89711,7 +89763,8 @@
       "forever-professions-recipes-herbalism",
       "forever-professions-recipes-skinning",
       "forever-professions-recipes-fishing",
-      "forever-professions-materials"
+      "forever-professions-materials",
+      "forever-bestiary-classic-dungeons"
     ],
     "article": {
       "format": 1,
@@ -100634,6 +100687,12 @@
         "actor": "Koa",
         "note": "Réintégration pipeline (t432u) : lot v42 déjà publié en ligne (t408u). Pas une nouvelle publication ni un déploiement.",
         "version": 13
+      },
+      {
+        "at": "2026-11-28T21:32:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t435u) : relations v40-cross-links déjà présentes dans le paquet v43e. Pas une nouvelle publication ni un déploiement.",
+        "version": 14
       }
     ],
     "importMeta": {
@@ -100753,7 +100812,7 @@
     "status": "published",
     "identityConfirmed": true,
     "updatedAt": "2026-11-28T21:00:00.000Z",
-    "version": 13,
+    "version": 14,
     "gameVersion": "World of Warcraft: Forever — annonces officielles et fichiers du jeu (client 1.60.1.70862), état documentaire 2026-11-17",
     "relations": [
       "forever-professions-blueprints",
@@ -100770,7 +100829,9 @@
       "forever-professions-recipes-herbalism",
       "forever-professions-recipes-skinning",
       "forever-professions-recipes-fishing",
-      "forever-professions-materials"
+      "forever-professions-materials",
+      "forever-bestiary-classic-dungeons",
+      "forever-professions-fish"
     ],
     "article": {
       "format": 1,
@@ -104463,6 +104524,12 @@
         "actor": "Koa",
         "note": "Réintégration pipeline (t432u) : lot v42 déjà publié en ligne (t408u). Pas une nouvelle publication ni un déploiement.",
         "version": 13
+      },
+      {
+        "at": "2026-11-28T21:32:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t435u) : relations v40-cross-links déjà présentes dans le paquet v43e. Pas une nouvelle publication ni un déploiement.",
+        "version": 14
       }
     ],
     "importMeta": {
@@ -113115,7 +113182,7 @@
     "status": "published",
     "updatedAt": "2026-11-28T21:00:00.000Z",
     "gameVersion": "World of Warcraft: Forever — annonces officielles et base de données Forever non officielle (à confirmer), état documentaire 2026-11-17",
-    "version": 12,
+    "version": 13,
     "identityConfirmed": true,
     "relations": [
       "forever-bestiary",
@@ -113127,7 +113194,10 @@
       "forever-creature-onyxia",
       "forever-creatures-official-notes",
       "article-forever-creatures",
-      "forever-professions-blueprints"
+      "forever-professions-blueprints",
+      "forever-dungeon-city-of-dalaran",
+      "forever-dungeon-excavation-site",
+      "forever-dungeon-hall-of-thanes"
     ],
     "article": {
       "format": 1,
@@ -116735,6 +116805,12 @@
         "actor": "Koa",
         "note": "Réintégration pipeline (t432u) : lot v42 déjà publié en ligne (t408u). Pas une nouvelle publication ni un déploiement.",
         "version": 12
+      },
+      {
+        "at": "2026-11-28T21:32:00.000Z",
+        "actor": "Koa",
+        "note": "Réintégration pipeline (t435u) : relations v40-cross-links déjà présentes dans le paquet v43e. Pas une nouvelle publication ni un déploiement.",
+        "version": 13
       }
     ],
     "sources": [

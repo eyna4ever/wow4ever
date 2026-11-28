@@ -16,3 +16,11 @@ Le 28/11/2026 (Europe/Paris) : extraction déterministe des corps d’article po
 - 24 révisions : `v43e-bodies.entries.json` (fiches courtes : chapô « En bref », slug, sources avec clés ; pas de sections détaillées — c’est le contenu live)
 - 2 brouillons laissés sans corps, volontairement : `forever-news-beta` (pas de page dédiée ; le bilan de bêta est déjà `article-forever-beta-recap`) et `forever-news-podcast-tech` (fusionnée dans `forever-news-podcast-series`, pages de renvoi seulement)
 - Comparaison à blanc : `compare-v43e-bodies.json`
+
+## Relations v40 (t435u)
+
+Le 28/11/2026 (Europe/Paris) : réintégration de `pipeline/data/lots/completion/v40-cross-links.json` comme `relations` d’entrées (`compile-runtime-v43e-cross-links.py`). Aucun lien inventé : uniquement les paires (source, cible) du lot, présentes dans le runtime et dans le HTML du paquet local v43e.
+
+- 43 paires dirigées uniques ; 27 déjà dans le runtime ; 16 ajoutées sur 10 fiches
+- Comparaison à blanc : `compare-v43e-cross-links.json` (43/43, 0 écart)
+- Détail des ajouts : `v43e-cross-links-relations.json`

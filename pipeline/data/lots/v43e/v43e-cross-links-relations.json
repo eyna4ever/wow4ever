@@ -1,0 +1,192 @@
+{
+  "added": [
+    {
+      "src": "forever-bestiary-bosses",
+      "to_id": "forever-dungeon-city-of-dalaran"
+    },
+    {
+      "src": "forever-bestiary-bosses",
+      "to_id": "forever-dungeon-excavation-site"
+    },
+    {
+      "src": "forever-bestiary-bosses",
+      "to_id": "forever-dungeon-hall-of-thanes"
+    },
+    {
+      "src": "forever-dungeon-ruins-of-lordaeron",
+      "to_id": "forever-professions-blueprints"
+    },
+    {
+      "src": "forever-professions-blueprints",
+      "to_id": "forever-bestiary-classic-dungeons"
+    },
+    {
+      "src": "forever-professions-blueprints",
+      "to_id": "forever-dungeon-ruins-of-lordaeron"
+    },
+    {
+      "src": "forever-professions-recipes-alchemy",
+      "to_id": "forever-dungeon-ruins-of-lordaeron"
+    },
+    {
+      "src": "forever-professions-recipes-alchemy",
+      "to_id": "forever-professions-fish"
+    },
+    {
+      "src": "forever-professions-recipes-blacksmithing",
+      "to_id": "forever-bestiary-classic-dungeons"
+    },
+    {
+      "src": "forever-professions-recipes-cooking",
+      "to_id": "forever-bestiary-classic-dungeons"
+    },
+    {
+      "src": "forever-professions-recipes-cooking",
+      "to_id": "forever-professions-fish"
+    },
+    {
+      "src": "forever-professions-recipes-enchanting",
+      "to_id": "forever-bestiary-classic-dungeons"
+    },
+    {
+      "src": "forever-professions-recipes-enchanting",
+      "to_id": "forever-dungeon-ruins-of-lordaeron"
+    },
+    {
+      "src": "forever-professions-recipes-engineering",
+      "to_id": "forever-bestiary-classic-dungeons"
+    },
+    {
+      "src": "forever-professions-recipes-leatherworking",
+      "to_id": "forever-bestiary-classic-dungeons"
+    },
+    {
+      "src": "forever-professions-recipes-tailoring",
+      "to_id": "forever-bestiary-classic-dungeons"
+    }
+  ],
+  "already": [
+    {
+      "src": "forever-bestiary-bosses",
+      "to_id": "forever-bestiary-classic-dungeons"
+    },
+    {
+      "src": "forever-bestiary-bosses",
+      "to_id": "forever-dungeon-ruins-of-lordaeron"
+    },
+    {
+      "src": "forever-bestiary-classic-dungeons",
+      "to_id": "forever-bestiary-bosses"
+    },
+    {
+      "src": "forever-bestiary-classic-dungeons",
+      "to_id": "forever-professions-blueprints"
+    },
+    {
+      "src": "forever-creature-onyxia",
+      "to_id": "forever-bestiary-bosses"
+    },
+    {
+      "src": "forever-creature-onyxia",
+      "to_id": "forever-raid-onyxias-lair"
+    },
+    {
+      "src": "forever-dungeon-city-of-dalaran",
+      "to_id": "forever-bestiary-bosses"
+    },
+    {
+      "src": "forever-dungeon-excavation-site",
+      "to_id": "forever-bestiary-bosses"
+    },
+    {
+      "src": "forever-dungeon-hall-of-thanes",
+      "to_id": "forever-bestiary-bosses"
+    },
+    {
+      "src": "forever-dungeon-ruins-of-lordaeron",
+      "to_id": "forever-bestiary-bosses"
+    },
+    {
+      "src": "forever-professions-blueprints",
+      "to_id": "forever-professions-recipes-alchemy"
+    },
+    {
+      "src": "forever-professions-blueprints",
+      "to_id": "forever-professions-recipes-blacksmithing"
+    },
+    {
+      "src": "forever-professions-blueprints",
+      "to_id": "forever-professions-recipes-cooking"
+    },
+    {
+      "src": "forever-professions-blueprints",
+      "to_id": "forever-professions-recipes-enchanting"
+    },
+    {
+      "src": "forever-professions-blueprints",
+      "to_id": "forever-professions-recipes-engineering"
+    },
+    {
+      "src": "forever-professions-blueprints",
+      "to_id": "forever-professions-recipes-leatherworking"
+    },
+    {
+      "src": "forever-professions-blueprints",
+      "to_id": "forever-professions-recipes-tailoring"
+    },
+    {
+      "src": "forever-professions-fish",
+      "to_id": "forever-professions-recipes-alchemy"
+    },
+    {
+      "src": "forever-professions-fish",
+      "to_id": "forever-professions-recipes-cooking"
+    },
+    {
+      "src": "forever-professions-recipes-alchemy",
+      "to_id": "forever-professions-blueprints"
+    },
+    {
+      "src": "forever-professions-recipes-blacksmithing",
+      "to_id": "forever-professions-blueprints"
+    },
+    {
+      "src": "forever-professions-recipes-cooking",
+      "to_id": "forever-professions-blueprints"
+    },
+    {
+      "src": "forever-professions-recipes-enchanting",
+      "to_id": "forever-professions-blueprints"
+    },
+    {
+      "src": "forever-professions-recipes-engineering",
+      "to_id": "forever-professions-blueprints"
+    },
+    {
+      "src": "forever-professions-recipes-leatherworking",
+      "to_id": "forever-professions-blueprints"
+    },
+    {
+      "src": "forever-professions-recipes-tailoring",
+      "to_id": "forever-professions-blueprints"
+    },
+    {
+      "src": "forever-raid-onyxias-lair",
+      "to_id": "forever-creature-onyxia"
+    }
+  ],
+  "skipped": [],
+  "revised": [
+    "forever-bestiary-bosses",
+    "forever-dungeon-ruins-of-lordaeron",
+    "forever-professions-blueprints",
+    "forever-professions-recipes-alchemy",
+    "forever-professions-recipes-blacksmithing",
+    "forever-professions-recipes-cooking",
+    "forever-professions-recipes-enchanting",
+    "forever-professions-recipes-engineering",
+    "forever-professions-recipes-leatherworking",
+    "forever-professions-recipes-tailoring"
+  ],
+  "pairs": 43
+}
