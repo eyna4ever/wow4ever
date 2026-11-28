@@ -43080,17 +43080,22 @@
         {
           "id": "calculateur",
           "title": {
-            "fr": "Pourquoi pas de calculateur de matériaux ?",
-            "en": "Why no material calculator?"
+            "fr": "Calculateur de composants",
+            "en": "Component calculator"
           },
           "blocks": [
             {
               "type": "p",
-              "fr": "Blizzard n’a publié ni la liste des recettes ni les quantités de composants de Forever. Un calculateur fondé sur des données extraites du client ou d’une base tierce serait « à confirmer » et pourrait induire en erreur : il n’est donc pas proposé tant qu’aucune source officielle ne détaille les recettes.",
-              "en": "Blizzard has published neither the recipe list nor the material quantities for Forever. A calculator built on client-extracted or third-party data would be “unconfirmed” and could mislead, so none is offered until an official source details recipes.",
+              "fr": "Blizzard n’a publié ni la liste complète des recettes ni les quantités de composants de Forever.",
+              "en": "Blizzard has published neither the complete recipe list nor the material quantities for Forever.",
               "src": [
                 "bz-camp"
               ]
+            },
+            {
+              "type": "p",
+              "fr": "Les pages de recettes de chaque métier proposent un calculateur de composants fondé sur les fichiers du jeu (client 1.60.1.70862) : les quantités viennent de ces fichiers, pas d’une publication officielle de Blizzard. L’origine d’une recette reste « non indiqué » quand elle n’est pas connue.",
+              "en": "The recipe pages of each profession offer a component calculator built on the game files (client 1.60.1.70862): the quantities come from those files, not from an official Blizzard publication. A recipe’s origin stays “not stated” when it is not known."
             }
           ]
         }

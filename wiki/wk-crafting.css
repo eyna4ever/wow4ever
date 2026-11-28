@@ -1,0 +1,42 @@
+/* V46 MM2 (t441u) : calculateur de composants et filtres de recettes. Même langage que la recherche V45 (puces .wk-dfilter, or et parchemin).
+   Fichier chargé par wk-crafting.mjs sur les pages de recettes seulement ; toutes les règles sont limitées à .wk-craft. */
+.v2-article .wk-craft{--ink:#2a1c0e;--ink2:#5a4526;--edge:#8a6230;--gold-d:#b8860b;color:var(--ink)}
+.wk-craft *{box-sizing:border-box;min-width:0}
+.wk-craft h2,.wk-craft h3,.wk-craft h4{color:var(--ink)}
+.wk-craft h3,.wk-craft h4{margin:0 0 8px}
+.wk-craft h4{margin-top:14px;font-size:15px}
+.v2-article .wk-craft ul{list-style:none;margin:0;padding:0}
+.wk-craft a{color:#6a3d00;text-decoration:underline}
+.wk-craft-note{margin:0 0 12px;color:var(--ink2);font-size:14px;line-height:1.5}
+.wk-craft-filters label{display:block;margin:0 0 4px;font-size:14px;font-weight:600;color:var(--ink)}
+.wk-craft-input{display:block;width:100%;min-height:44px;padding:6px 12px;border:1px solid var(--edge);border-radius:8px;background:#fffaf0;color:var(--ink);font:inherit;font-size:16px}
+.wk-craft-input:focus-visible{outline:2px solid var(--gold-d);outline-offset:1px}
+.wk-craft-group{margin:12px 0 0;padding:0;border:0}
+.wk-craft-group legend{padding:0;margin:0 0 6px;font-size:13.5px;font-weight:700;letter-spacing:.03em;color:var(--ink)}
+.wk-craft-range{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:6px 8px;align-items:center;margin:0 0 8px}
+.wk-craft-range label{margin:0}
+.wk-craft .wk-dfilters{margin:0 0 8px}
+.wk-craft .wk-dfilter{color:var(--ink);border-color:var(--edge);background:#fbf3df}
+.wk-craft .wk-dfilter:hover,.wk-craft .wk-dfilter:focus-visible{border-color:#6a3d00;background:#f3e3b8}
+.wk-craft .wk-dfilter[aria-pressed="true"]{border-color:#6a3d00;background:#f2b84b88;color:#2a1c0e;font-weight:700}
+.wk-craft .wk-dmore{color:var(--ink);border-color:var(--edge);background:#fbf3df}
+.wk-craft-status{margin:12px 0 8px;font-size:14px;color:var(--ink2)}
+.wk-craft-basket{margin:12px 0 16px;padding:12px;border:1px solid var(--edge);border-left:4px solid var(--gold-d);border-radius:10px;background:#f2e4c2}
+.wk-craft-empty{margin:0;color:var(--ink2);font-size:14px}
+.wk-craft-entry{margin:0 0 10px;padding:8px 10px;border:1px solid var(--edge);border-radius:8px;background:#fbf3df}
+.wk-craft-name{margin:0 0 6px;overflow-wrap:anywhere}
+.wk-craft-qty,.wk-craft-pick,.wk-craft-tools,.wk-craft-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.wk-craft-pick{margin-top:6px}
+.wk-craft-qty .wk-craft-qty-in{width:80px;text-align:center}
+.wk-craft-qty .wk-dfilter{min-width:44px;min-height:44px}
+.wk-craft-totals li{margin:0 0 4px;overflow-wrap:anywhere}
+.wk-craft-pending{margin:10px 0 4px;font-size:14px;font-weight:600;color:#7a3d00}
+.wk-craft-tools{margin-top:12px}
+.wk-craft-list{margin:0 0 8px}
+.wk-craft-card{margin:0 0 10px;padding:10px 12px;border:1px solid #b8955a;border-radius:6px;background:linear-gradient(180deg,#fbf4e2,#f1e2c0)}
+.wk-craft-card .wk-craft-alt{font-size:13px;font-style:italic;color:var(--ink2)}
+.wk-craft-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.wk-craft-tags .v41-tag{margin:0;overflow-wrap:anywhere}
+.wk-craft-comps{margin:0 0 8px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.wk-craft a.wk-craft-link{display:inline-flex;align-items:center;min-height:36px;padding:0 4px}
+@media(min-width:700px){.wk-craft-input{max-width:420px}.wk-craft-range{max-width:420px}}
