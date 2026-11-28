@@ -4,7 +4,7 @@
  * home search. No inline script/style, no network request other than the same-origin search-index.json and, once the reader
  * types, search-detail-fr.json / search-detail-en.json (v42b: NPCs, items, quests, materials, recipes… with their exact anchor).
  */
-import {prepareSearch, searchPrepared, entryTitle, localized, normalizeQuery, detailSnippet, prepareDetails, searchDetails} from './ui-core.mjs?v=45mm2';  // v42c: versioned URL (no stale module after an update)
+import {prepareSearch, searchPrepared, entryTitle, localized, normalizeQuery, detailSnippet, prepareDetails, searchDetails, attachRelations, relatedSuggestions} from './ui-core.mjs?v=45mm3';  // v42c: versioned URL (no stale module after an update)
 
 const header = document.querySelector('[data-wk-header]');
 if (header && !header.dataset.wkReady) {
@@ -103,13 +103,30 @@ if (header && !header.dataset.wkReady) {
   const indexURL = new URL('search-index.json', import.meta.url);
   const detailURL = new URL(`search-detail-${lang}.json`, import.meta.url);  // v42b: detailed entries, loaded when the reader types
   let index = null, prepared = null, loading = null, lastFocus = null, timer = 0;
-  let details = null, detailLoading = null, dtype = -1, dlimit = 20, dquery = '';
+  let details = null, detailLoading = null, dtype = -1, dlimit = 20, dquery = '', pcat = '', pquery = '';
 
   const getJSON = url => fetch(url, {credentials: 'same-origin'})
     .then(response => response.ok ? response.json() : Promise.reject(new Error(String(response.status))));
-  const load = () => loading ??= getJSON(indexURL)
-    .then(data => { index = data; prepared = prepareSearch(data.entries); return data; }) // v17: normalized once
-    .catch(() => { index = {categories: [], entries: [], failed: true}; return index; });
+  const relURL = new URL('search-relations.json', import.meta.url);  // v45 mm3: published relations only
+  const stampPageCategories = () => {
+    if (!details || details.failed || !index || index.failed) return;
+    const cats = {};
+    for (const entry of index.entries ?? []) {
+      const path = localized(entry.url, lang);
+      if (path) cats[path] = entry.category;
+    }
+    for (const page of details.pages ?? []) page.category = cats[page.path] || '';
+  };
+  const load = () => loading ??= Promise.all([
+    getJSON(indexURL),
+    getJSON(relURL).catch(() => null),
+  ]).then(([data, rels]) => {
+    index = data;
+    attachRelations(data.entries, rels);
+    prepared = prepareSearch(data.entries); // v17: normalized once
+    stampPageCategories();
+    return data;
+  }).catch(() => { index = {categories: [], entries: [], failed: true}; return index; });
 
   // v17: matched terms in result titles wrapped in <mark> (DOM nodes and textContent only, no HTML parsing).
   const fold = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('en');
@@ -132,7 +149,7 @@ if (header && !header.dataset.wkReady) {
   const loadDetails = () => detailLoading ??= Promise.all([
     getJSON(detailURL),
     getJSON(synURL).catch(() => null),
-  ]).then(([data, synonyms]) => { details = prepareDetails(data, lang, synonyms) ?? {failed: true}; })
+  ]).then(([data, synonyms]) => { details = prepareDetails(data, lang, synonyms) ?? {failed: true}; stampPageCategories(); })
     .catch(() => { details = {failed: true}; });
   // v42b: results inside the pages (NPC, creature, quest, item, material, recipe, mount…), each linking to its anchor.
   const dbox = document.createElement('div');
@@ -147,7 +164,7 @@ if (header && !header.dataset.wkReady) {
     if (folded.length < 2) return;
     if (!details) { loadDetails().then(() => { if (normalizeQuery(input.value.slice(0, 120)) === folded) renderDetails(query); }); return; }
     if (details.failed) return;
-    const found = searchDetails(details, {query, type: dtype, limit: dlimit});
+    const found = searchDetails(details, {query, type: dtype, limit: dlimit, category: pcat});
     const pages = pageTotal ? plural(pageTotal, 'page', 'page') : t('aucune page', 'no page');
     if (found.total) {
       status.textContent = t(`${pages} · ${found.total} élément${found.total > 1 ? 's' : ''} dans les pages`, `${pages} · ${found.total} item${found.total > 1 ? 's' : ''} inside pages`);
@@ -185,19 +202,46 @@ if (header && !header.dataset.wkReady) {
       dbox.append(more);
     }
   };
+  const pbar = document.createElement('div');
+  pbar.className = 'wk-dfilters';
+  pbar.hidden = true;
+  pbar.setAttribute('role', 'group');
+  pbar.setAttribute('aria-label', t('Filtrer par catégorie', 'Filter by category'));
+  results?.before(pbar);
+
   const render = () => {
     if (!overlay || (overlay.hidden && !inline)) return;
     const query = input.value.slice(0, 120);
+    const foldedQuery = normalizeQuery(query);
+    if (foldedQuery !== pquery) { pquery = foldedQuery; pcat = ''; }
     results.replaceChildren();
+    pbar.replaceChildren();
+    pbar.hidden = true;
     allLink.parentElement.hidden = true;
-    if (!normalizeQuery(query)) { status.textContent = ''; dbox.replaceChildren(); dbox.hidden = true; return; }
+    if (!foldedQuery) { status.textContent = ''; dbox.replaceChildren(); dbox.hidden = true; return; }
     if (!index) { status.textContent = t('Chargement…', 'Loading…'); load().then(render); return; }
     if (index.failed) { status.textContent = t('Recherche indisponible pour le moment. Appuyez sur Entrée pour chercher dans le registre.', 'Search is unavailable right now. Press Enter to search the registry.'); return; }
-    const {total, results: found, terms, corrected = []} = searchPrepared(prepared, {query, lang, limit: 8});
+    const {total, results: found, terms, corrected = [], counts = {}} = searchPrepared(prepared, {query, lang, limit: 8, category: pcat});
     pageTotal = total;
     status.textContent = total ? t(`${total} résultat${total > 1 ? 's' : ''}`, `${total} result${total > 1 ? 's' : ''}`) : t('Aucun résultat publié pour cette recherche.', 'No published result for this search.');
     // v45: typo tolerance — say which word was used instead of the typed one.
     if (total && corrected.length) status.textContent += t(` · Résultats pour « ${corrected.map(pair => pair[1]).join(' ')} »`, ` · Results for “${corrected.map(pair => pair[1]).join(' ')}”`);
+    const catKeys = Object.keys(counts);
+    if (catKeys.length) {
+      pbar.hidden = false;
+      const unfilteredTotal = Object.values(counts).reduce((a, b) => a + b, 0);
+      const chip = (label, value, n) => {
+        const button = document.createElement('button'); button.type = 'button'; button.className = 'wk-dfilter';
+        button.setAttribute('aria-pressed', String(pcat === value)); button.textContent = `${label} (${n})`;
+        button.addEventListener('click', () => { pcat = pcat === value ? '' : value; dlimit = 20; render(); pbar.querySelector('[aria-pressed="true"]')?.focus(); });
+        pbar.append(button);
+      };
+      chip(t('Tous', 'All'), '', unfilteredTotal);
+      for (const id of catKeys.sort((a, b) => counts[b] - counts[a] || a.localeCompare(b))) {
+        chip(categoryName(id), id, counts[id]);
+      }
+    }
+    const shownIds = found.map(entry => entry.id);
     for (const entry of found) {
       const path = localized(entry.url, lang);
       if (!/^(fr|en)\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(path)) continue;
@@ -210,6 +254,25 @@ if (header && !header.dataset.wkReady) {
       const text = document.createElement('span'); text.className = 'wk-result-text'; text.textContent = localized(entry.description, lang);
       link.append(kind, title, text);
       item.append(link);
+      const related = relatedSuggestions(entry, index.entries, {limit: 3, exclude: shownIds});
+      if (related.length) {
+        const rel = document.createElement('div');
+        rel.className = 'wk-related';
+        const lab = document.createElement('span');
+        lab.className = 'wk-related-label';
+        lab.textContent = t('Fiches liées', 'Related entries');
+        rel.append(lab);
+        for (const other of related) {
+          const rpath = localized(other.url, lang);
+          if (!/^(fr|en)\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(rpath)) continue;
+          const a = document.createElement('a');
+          a.className = 'wk-related-chip';
+          a.href = new URL(rpath + (preview ? 'index.html' : ''), indexURL).href;
+          a.textContent = entryTitle(other, lang);
+          rel.append(a);
+        }
+        item.append(rel);
+      }
       results.append(item);
     }
     if (total && !preview && !inline) {

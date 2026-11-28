@@ -169,9 +169,33 @@ function synonymPhrases(index, key) {
   return [...new Set(groups.flat())].filter(term => term !== key && (term.length >= 4 || key.length <= 3));
 }
 
-export function searchPrepared(prepared, {query = '', lang = 'fr', limit = 8} = {}) {
+export function attachRelations(entries, data) {
+  const map = data && typeof data === 'object' && data.relations && typeof data.relations === 'object' ? data.relations : data;
+  if (!map || typeof map !== 'object' || !Array.isArray(entries)) return entries;
+  for (const entry of entries) {
+    const list = map[entry.id];
+    if (Array.isArray(list) && list.length) entry.relations = list.filter(id => typeof id === 'string');
+  }
+  return entries;
+}
+
+/** Related pages in pipeline order, already published, never invented. */
+export function relatedSuggestions(entry, entries, {limit = 3, exclude = []} = {}) {
+  const byId = new Map((Array.isArray(entries) ? entries : []).map(item => [item.id, item]));
+  const skip = new Set(Array.isArray(exclude) ? exclude : []);
+  const out = [];
+  for (const id of entry?.relations ?? []) {
+    const item = byId.get(id);
+    if (!item || item.id === entry.id || skip.has(id) || !isDisplayableEntry(item)) continue;
+    out.push(item);
+    if (out.length >= Math.max(0, limit)) break;
+  }
+  return out;
+}
+
+export function searchPrepared(prepared, {query = '', lang = 'fr', limit = 8, category = ''} = {}) {
   const phrase = foldSearch(query), terms = phrase.split(' ').filter(Boolean);
-  if (!terms.length || !Array.isArray(prepared)) return {total: 0, results: []};
+  if (!terms.length || !Array.isArray(prepared)) return {total: 0, results: [], counts: {}};
   const language = normalizeLanguage(lang);
   const corrected = [];
   // each term -> itself, plus (when no page title starts with it) its closest index words, ranked below exact hits
@@ -206,8 +230,14 @@ export function searchPrepared(prepared, {query = '', lang = 'fr', limit = 8} = 
   }
   scored.sort((a, b) => b.score - a.score || a.item[language].title.length - b.item[language].title.length
     || entryTitle(a.item.entry, language).localeCompare(entryTitle(b.item.entry, language), language));
-  return {total: scored.length, results: scored.slice(0, Math.max(0, limit)).map(({item}) => item.entry),
-    terms: [...new Set(variants.flat().map(option => option.word))], corrected};
+  const counts = {};
+  for (const {item} of scored) {
+    const id = item.entry.category;
+    if (id) counts[id] = (counts[id] ?? 0) + 1;
+  }
+  const filtered = category ? scored.filter(({item}) => item.entry.category === category) : scored;
+  return {total: filtered.length, results: filtered.slice(0, Math.max(0, limit)).map(({item}) => item.entry),
+    terms: [...new Set(variants.flat().map(option => option.word))], corrected, counts};
 }
 
 export function searchSuggestions(entries, options = {}, limit = 5) {
@@ -362,7 +392,7 @@ function scoreDetailVariant(item, word) {
   return -1;
 }
 
-export function searchDetails(prepared, {query = '', type = -1, limit = 20} = {}) {
+export function searchDetails(prepared, {query = '', type = -1, limit = 20, category = ''} = {}) {
   const phrase = foldSearch(query), terms = phrase.split(' ').filter(Boolean);
   const empty = {total: 0, counts: {}, results: [], terms, corrected: []};
   if (!terms.length || !prepared) return empty;
@@ -403,6 +433,7 @@ export function searchDetails(prepared, {query = '', type = -1, limit = 20} = {}
       score += best;
     }
     if (!ok || (score === 0 && terms.length === 1 && !phraseExtras.length)) continue;
+    if (category && prepared.pages[item.page]?.category !== category) continue;
     counts[item.type] = (counts[item.type] ?? 0) + 1;
     if (type >= 0 && item.type !== type) continue;
     scored.push({score, item});
