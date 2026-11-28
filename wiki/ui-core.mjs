@@ -57,30 +57,119 @@ export function searchEntries(entries, {query = '', category = '', favoritesOnly
  * Same matching rule as searchEntries (every term must appear), ranked: title starts with a term >
  * title contains > description > article text only; then alphabetical. Pure function, no DOM.
  */
+/**
+ * v45 (t436u, micro-mission 1) — same API and same "every term must match" rule, with three additions, zero dependency:
+ *  1. folding for search only (œ→oe, æ→ae, ß→ss, apostrophes/hyphens/punctuation → space), so « coeur » finds « cœur »,
+ *     « shen dralas » finds « Shen’dralas » and « d hyjal » finds « Sommet d’Hyjal » (display text is never changed);
+ *  2. typo tolerance: a term that matches nothing exactly is replaced by the closest words of the index
+ *     (Damerau-Levenshtein ≤ 1 up to 7 letters, ≤ 2 from 8; also a one-typo prefix while typing); never under 4 letters;
+ *  3. relevance ranking: whole-title > title-prefix > title-word > title-part > description > subcategory/article text,
+ *     exact beats corrected, then shorter title, then alphabetical.
+ * `corrected` lists [typed, used] pairs so the UI can say « Résultats pour … ». Pure functions, no DOM.
+ */
+const SEARCH_FOLD = {'œ': 'oe', 'æ': 'ae', 'ß': 'ss', 'ø': 'o', 'ł': 'l', 'đ': 'd'};
+export function foldSearch(value) {
+  return normalizeQuery(value).replace(/[œæßøłđ]/gu, char => SEARCH_FOLD[char])
+    .replace(/[^\p{L}\p{N}+%]+/gu, ' ').replace(/\s+/gu, ' ').trim();
+}
 export function prepareSearch(entries) {
   return (Array.isArray(entries) ? entries : []).filter(isDisplayableEntry).map(entry => {
     const prepared = {entry};
     for (const lang of SUPPORTED_LANGUAGES) {
-      const title = normalizeQuery(entryTitle(entry, lang)), description = normalizeQuery(localized(entry.description, lang));
-      prepared[lang] = {title, description, all: `${title} ${description} ${normalizeQuery(entry.subcategory ?? '')} ${normalizeQuery(localized(entry.searchText, lang))}`};
+      const title = foldSearch(entryTitle(entry, lang)), description = foldSearch(localized(entry.description, lang));
+      prepared[lang] = {title, description, words: title.split(' '), compact: title.replaceAll(' ', ''),
+        all: `${title} ${description} ${foldSearch(entry.subcategory ?? '')} ${foldSearch(localized(entry.searchText, lang))}`};
     }
     return prepared;
   });
 }
+
+/** Optimal-string-alignment distance, abandoned as soon as it exceeds `max` (returns max + 1). */
+export function editDistance(a, b, max = 2) {
+  const la = a.length, lb = b.length;
+  if (Math.abs(la - lb) > max) return max + 1;
+  let prev2 = null, prev = Array.from({length: lb + 1}, (_, j) => j);
+  for (let i = 1; i <= la; i++) {
+    const row = [i];
+    let best = i;
+    for (let j = 1; j <= lb; j++) {
+      const cost = a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1;
+      let value = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + cost);
+      if (prev2 && i > 1 && j > 1 && a.charCodeAt(i - 1) === b.charCodeAt(j - 2) && a.charCodeAt(i - 2) === b.charCodeAt(j - 1)) value = Math.min(value, prev2[j - 2] + 1);
+      row.push(value);
+      if (value < best) best = value;
+    }
+    if (best > max) return max + 1;
+    prev2 = prev; prev = row;
+  }
+  return prev[lb];
+}
+
+const vocabularies = new WeakMap();
+function vocabulary(prepared, language) {
+  let byLanguage = vocabularies.get(prepared);
+  if (!byLanguage) { byLanguage = {}; vocabularies.set(prepared, byLanguage); }
+  if (byLanguage[language]) return byLanguage[language];
+  const counts = new Map();
+  for (const item of prepared) {
+    const text = item[language], seen = new Set();
+    for (const word of text.all.split(' ')) if (word.length >= 3 && !seen.has(word)) { seen.add(word); counts.set(word, (counts.get(word) ?? 0) + 1); }
+    for (const word of text.words) if (word.length >= 3 && counts.has(word)) counts.set(word, counts.get(word) + 3);  // title words first
+  }
+  return byLanguage[language] = [...counts].map(([word, count]) => ({word, count}));
+}
+/** Closest index words for a term that matches nothing exactly: best first, at most `limit`. */
+export function fuzzyWords(prepared, language, term, limit = 4) {
+  if (term.length < 4) return [];
+  const max = term.length >= 8 ? 2 : 1, found = [];
+  for (const {word, count} of vocabulary(prepared, language)) {
+    let distance = Math.abs(word.length - term.length) <= max ? editDistance(term, word, max) : max + 1;
+    // typing in progress: one typo in the beginning of a longer word (« chaseu » → « chasseur »)
+    if (distance > max && word.length > term.length) distance = Math.min(distance, editDistance(term, word.slice(0, term.length), 1) + 0.5);
+    if (distance <= max + 0.5) found.push({word, distance, count});
+  }
+  return found.sort((a, b) => a.distance - b.distance || b.count - a.count || a.word.localeCompare(b.word)).slice(0, limit).map(item => item.word);
+}
+
 export function searchPrepared(prepared, {query = '', lang = 'fr', limit = 8} = {}) {
-  const terms = normalizeQuery(query).split(' ').filter(Boolean);
+  const phrase = foldSearch(query), terms = phrase.split(' ').filter(Boolean);
   if (!terms.length || !Array.isArray(prepared)) return {total: 0, results: []};
   const language = normalizeLanguage(lang);
+  const corrected = [];
+  // each term -> itself, plus (when no page title starts with it) its closest index words, ranked below exact hits
+  const variants = terms.map(term => {
+    const exact = {word: term, fuzzy: false};
+    if (term.length < 4 || prepared.some(item => item[language].compact.startsWith(term) || item[language].words.some(word => word.startsWith(term)))) return [exact];
+    const close = fuzzyWords(prepared, language, term);
+    if (close.length) corrected.push([term, close[0]]);
+    return [exact, ...close.map(word => ({word, fuzzy: true}))];
+  });
+  const tier = (text, word) => text.words.includes(word) ? 12 : text.words.some(w => w.startsWith(word)) ? 9 : text.title.includes(word) || text.compact.includes(word) ? 6
+    : text.description.includes(word) ? 3 : text.all.includes(word) ? 1 : -1;
   const scored = [];
   for (const item of prepared) {
     const text = item[language];
-    if (!terms.every(term => text.all.includes(term))) continue;
-    let score = 0;
-    for (const term of terms) score += text.title.split(' ').some(word => word.startsWith(term)) ? 3 : text.title.includes(term) ? 2 : text.description.includes(term) ? 1 : 0;
+    let score = 0, ok = true;
+    for (const options of variants) {
+      let best = -1;
+      for (const {word, fuzzy} of options) {
+        const value = tier(text, word);
+        if (value >= 0) best = Math.max(best, fuzzy ? Math.max(1, value - 3) : value);
+      }
+      if (best < 0) { ok = false; break; }
+      score += best;
+    }
+    if (!ok) continue;
+    if (text.title === phrase) score += 40;
+    else if (text.title.startsWith(phrase)) score += 20;
+    else if (text.title.includes(phrase)) score += 10;
+    if (terms.every(term => text.title.includes(term))) score += 6;
     scored.push({score, item});
   }
-  scored.sort((a, b) => b.score - a.score || entryTitle(a.item.entry, language).localeCompare(entryTitle(b.item.entry, language), language));
-  return {total: scored.length, results: scored.slice(0, Math.max(0, limit)).map(({item}) => item.entry), terms};
+  scored.sort((a, b) => b.score - a.score || a.item[language].title.length - b.item[language].title.length
+    || entryTitle(a.item.entry, language).localeCompare(entryTitle(b.item.entry, language), language));
+  return {total: scored.length, results: scored.slice(0, Math.max(0, limit)).map(({item}) => item.entry),
+    terms: [...new Set(variants.flat().map(option => option.word))], corrected};
 }
 
 export function searchSuggestions(entries, options = {}, limit = 5) {

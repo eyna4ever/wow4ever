@@ -187,9 +187,11 @@ if (header && !header.dataset.wkReady) {
     if (!normalizeQuery(query)) { status.textContent = ''; dbox.replaceChildren(); dbox.hidden = true; return; }
     if (!index) { status.textContent = t('Chargement…', 'Loading…'); load().then(render); return; }
     if (index.failed) { status.textContent = t('Recherche indisponible pour le moment. Appuyez sur Entrée pour chercher dans le registre.', 'Search is unavailable right now. Press Enter to search the registry.'); return; }
-    const {total, results: found, terms} = searchPrepared(prepared, {query, lang, limit: 8});
+    const {total, results: found, terms, corrected = []} = searchPrepared(prepared, {query, lang, limit: 8});
     pageTotal = total;
     status.textContent = total ? t(`${total} résultat${total > 1 ? 's' : ''}`, `${total} result${total > 1 ? 's' : ''}`) : t('Aucun résultat publié pour cette recherche.', 'No published result for this search.');
+    // v45: typo tolerance — say which word was used instead of the typed one.
+    if (total && corrected.length) status.textContent += t(` · Résultats pour « ${corrected.map(pair => pair[1]).join(' ')} »`, ` · Results for “${corrected.map(pair => pair[1]).join(' ')}”`);
     for (const entry of found) {
       const path = localized(entry.url, lang);
       if (!/^(fr|en)\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(path)) continue;
