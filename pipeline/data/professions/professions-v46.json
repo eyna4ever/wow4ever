@@ -131140,8 +131140,7 @@
      "en": "learned automatically with the profession"
     },
     "zone": null,
-    "trainerIds": [],
-    "origin": "client-auto-learn"
+    "trainerIds": []
    },
    "reagents": [
     {
@@ -131185,7 +131184,7 @@
      "qty": 1
     }
    ],
-   "status": "game-data-acquisition-unconfirmed",
+   "status": "game-data",
    "anchor": {
     "fr": "r-fonte-de-l-etain",
     "en": "r-smelt-tin"
@@ -131225,7 +131224,7 @@
      "qty": 1
     }
    ],
-   "status": "game-data-acquisition-unconfirmed",
+   "status": "game-data",
    "anchor": {
     "fr": "r-fonte-du-bronze",
     "en": "r-smelt-bronze"
@@ -131261,7 +131260,7 @@
      "qty": 1
     }
    ],
-   "status": "game-data-acquisition-unconfirmed",
+   "status": "game-data",
    "anchor": {
     "fr": "r-fonte-de-l-argent",
     "en": "r-smelt-silver"
@@ -131297,7 +131296,7 @@
      "qty": 1
     }
    ],
-   "status": "game-data-acquisition-unconfirmed",
+   "status": "game-data",
    "anchor": {
     "fr": "r-fonte-du-fer",
     "en": "r-smelt-iron"
@@ -131337,7 +131336,7 @@
      "qty": 1
     }
    ],
-   "status": "game-data-acquisition-unconfirmed",
+   "status": "game-data",
    "anchor": {
     "fr": "r-fonte-de-l-acier",
     "en": "r-smelt-steel"
@@ -131373,7 +131372,7 @@
      "qty": 1
     }
    ],
-   "status": "game-data-acquisition-unconfirmed",
+   "status": "game-data",
    "anchor": {
     "fr": "r-fonte-de-l-or",
     "en": "r-smelt-gold"
@@ -131409,7 +131408,7 @@
      "qty": 1
     }
    ],
-   "status": "game-data-acquisition-unconfirmed",
+   "status": "game-data",
    "anchor": {
     "fr": "r-fonte-du-mithril",
     "en": "r-smelt-mithril"
@@ -131445,7 +131444,7 @@
      "qty": 8
     }
    ],
-   "status": "game-data-acquisition-unconfirmed",
+   "status": "game-data",
    "anchor": {
     "fr": "r-fonte-du-sombrefer",
     "en": "r-smelt-dark-iron"
@@ -131481,7 +131480,7 @@
      "qty": 1
     }
    ],
-   "status": "game-data-acquisition-unconfirmed",
+   "status": "game-data",
    "anchor": {
     "fr": "r-fonte-du-vrai-argent",
     "en": "r-smelt-truesilver"
@@ -131517,7 +131516,7 @@
      "qty": 1
     }
    ],
-   "status": "game-data-acquisition-unconfirmed",
+   "status": "game-data",
    "anchor": {
     "fr": "r-fonte-du-thorium",
     "en": "r-smelt-thorium"
@@ -131557,7 +131556,7 @@
      "qty": 1
     }
    ],
-   "status": "game-data-acquisition-unconfirmed",
+   "status": "game-data",
    "anchor": {
     "fr": "r-fonte-d-azerothium",
     "en": "r-smelt-azerothium"
@@ -131593,7 +131592,7 @@
      "qty": 1
     }
    ],
-   "status": "game-data-acquisition-unconfirmed",
+   "status": "game-data",
    "anchor": {
     "fr": "r-fonte-de-thorium-lourd",
     "en": "r-smelt-heavy-thorium"
@@ -131633,7 +131632,7 @@
      "qty": 1
     }
    ],
-   "status": "game-data-acquisition-unconfirmed",
+   "status": "game-data",
    "anchor": {
     "fr": "r-magnetite",
     "en": "r-lodestone"
@@ -131803,7 +131802,7 @@
      "qty": 3
     }
    ],
-   "status": "game-data-acquisition-unconfirmed",
+   "status": "game-data",
    "anchor": {
     "fr": "r-fonte-de-l-elementium",
     "en": "r-smelt-elementium"
@@ -131843,7 +131842,7 @@
      "qty": 2
     }
    ],
-   "status": "game-data-acquisition-unconfirmed",
+   "status": "game-data",
    "anchor": {
     "fr": "r-barre-de-thorium-impregnee-d-obsidienne",
     "en": "r-smelt-obsidian-infused-thorium-bar"

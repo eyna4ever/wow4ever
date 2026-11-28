@@ -16,6 +16,13 @@ Précédent : **V45** depuis le 28/11/2026 (release `20261128T221856`, déployé
 
 ## Dernière étape validée
 
+V46 MM4 (Oui t444u, 29/11/2026, Europe/Paris) : les 24 pages de recettes (FR/EN) affichent les origines MM3 issues du client (1.60.1.70862). Branche `crafting/v46-mm4` (de `crafting/v46-mm3` `8756e73`). **Non déployée**, aucune PR, serveur inchangé.
+- 1313 recettes : obtention « objet recette » / « recipe item », source = nom de l’objet, prix d’achat et réputation exigée si le client les donne, « où l’obtenir : non indiqué » (pas de table serveur dans le client). Statut « données du jeu », plus de « à confirmer ».
+- 1 recette (fonte du cuivre) : formateur, apprise automatiquement avec le métier. 15 (minage) restent « inconnu » / « non indiqué » (rien dans le client). Totaux inchangés : formateur 514, réputation 174, quête 80, butin 55, vendeur 2, objet recette 1313, inconnu 15. Les 284 `clientOnlyRecipes` ne sont pas ajoutées.
+- `outils/v46/apply_origins_mm4.py` met à jour les 24 HTML, les 12 entrées de `entries-runtime-v43e.json` (tableaux + textes de décompte, historique MM4) et `search-index.json` (la description et le texte de recherche indexent l’obtention). `search-detail-fr/en.json` inchangé (pas de texte d’origine). Empreinte `tests/wiki-baseline.json` recalculée. `wk-header.js` reste `?v=46mm3`.
+- Tests : V46 MM1 7/7, MM2 12/12, MM3 7/7, MM4 3/3 ; V45 MM1 52, MM2 46, MM3 sans échec ; fumée Chrome 412×915, CSP de production : OK. Captures : `/workspace/wowkipedia-v21-elite/v46-test/captures/mm4-fr-objet-recette-prix.png` et `mm4-en-recipe-item-price.png`.
+
+Étape précédente (V46 MM3) :
 V46 MM3 (Oui t443u, 28–29/11/2026, Europe/Paris) : origines de recettes tirées des fichiers du client Forever (1.60.1.70862 ; copies locales du CDN officiel via `tact.py`), sans rien inventer, **sans déploiement ni serveur**. Branche `crafting/v46-mm3` (de `crafting/v46-mm2` `2b977a3`). Nouveau `outils/v46/extract_client_origins.py` (`--check`) -> `pipeline/data/professions/client-origins-v46.json` ; `build_professions.py` l'applique ; `build_craft_runtime.py` régénère `wiki/crafting-data.json`.
 - **Ce que le client contient** : quel objet « Recette/Patron/Plans/Formule/Schéma » enseigne chaque recette (nom FR/EN, qualité, lié, prix d'achat, réputation exigée) et les recettes apprises automatiquement (SkillLineAbility.AcquireMethod = 1). Rattaché à 2150 des 2153 recettes (champ `client`, statut `game-data`, sans « à confirmer »).
 - **Ce que le client ne contient PAS** : le formateur, le vendeur, le monstre ou la quête qui donne l'objet, ni les lieux, ni les prix des formateurs (tables serveur absentes ; `Trainer` / `TrainerSpell` ne sont pas dans la liste de fichiers du client). Donc **aucun** nouveau vendeur, butin, quête ni « découverte » (le client ne distingue pas la découverte) : « non indiqué ».
@@ -108,6 +115,7 @@ Note : les pages HTML contiennent `modulepreload ui-core.mjs?v=42c` (non modifi�
 
 ## Fichiers concernés
 
+- V46 MM4 : 24 pages `wiki/fr/metiers/recettes-*/index.html` et `wiki/en/professions/*-recipes/index.html`, `outils/v46/apply_origins_mm4.py`, `outils/v46/shots_mm4.py`, `pipeline/data/entries-runtime-v43e.json` (12 entrées recettes), `wiki/search-index.json`, `tests/wiki-baseline.json`, `tests/test_community.py` (empreinte), `tests/v46-crafting/test_pages_mm4.py`, ajustements MM1/MM3 et `build_professions.py` (libellé « objet recette »).
 - V46 MM3 : `outils/v46/extract_client_origins.py` (nouveau), `pipeline/data/professions/client-origins-v46.json` (nouveau), `outils/v46/build_professions.py`, `outils/v46/build_craft_runtime.py`, `outils/v46/browser46.py`, `pipeline/data/professions/professions-v46.json`, `wiki/crafting-data.json`, `wiki/wk-crafting.mjs`, `wiki/wk-header.js`, `tests/v46-crafting/test_origins_mm3.py` (nouveau), `test_professions_mm1.py`, `craft-mm2.test.mjs`. Le nom périmé `20261128T221056` ne subsiste que dans le script d'essais à blanc hors dépôt (`v46-test/outils/essais46.sh`, fausse racine) : sans effet sur le serveur.
 - `wiki/ui-core.mjs` (`searchPrepared` filtre `category` + `counts`, `searchDetails` filtre `category`, `attachRelations`, `relatedSuggestions`) et `wiki/wk-header.js` (puces catégorie, fiches liées, `search-relations.json`).
 - `wiki/search-relations.json` : relations publiées uniquement.

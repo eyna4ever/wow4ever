@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 D = json.loads((ROOT / 'pipeline/data/professions/professions-v46.json').read_text('utf-8'))
 RT = {e['id']: e for e in json.loads((ROOT / 'pipeline/data/entries-runtime-v43e.json').read_text('utf-8'))}
 IDX = {e['id'] for e in json.loads((ROOT / 'wiki/search-index.json').read_text('utf-8'))['entries']}
-ACQ = {'unknown', 'trainer', 'reputation', 'quest', 'drop', 'vendor', 'recipe-item'}   # recipe-item : ajouté en MM3 (client)
+ACQ = {'unknown', 'trainer', 'reputation', 'quest', 'drop', 'vendor', 'recipe-item'}   # recipe-item : MM3 (client), affiché en MM4
 STATUS = {'game-data', 'game-data-acquisition-unconfirmed', 'to-confirm'}
 
 
@@ -25,8 +25,7 @@ class ProfessionsMM1(unittest.TestCase):
             mine = [r for r in D['recipes'] if r['profession'] == p['id']]
             self.assertEqual(len(mine), len(rows), p['id'])
             self.assertEqual(p['recipeCount'], len(rows))
-            # MM3 : une origine « inconnu » des pages publiées peut avoir été renseignée par le client (champ origin = client-*) ; toute autre origine reste identique aux pages
-            self.assertEqual(Counter(ACQ_FR[r[2]['fr']] for r in rows), Counter('unknown' if r['acquisition'].get('origin') else r['acquisition']['kind'] for r in mine), p['id'])
+            self.assertEqual(Counter(ACQ_FR[r[2]['fr']] for r in rows), Counter(r['acquisition']['kind'] for r in mine), p['id'])
         self.assertEqual(len(D['recipes']), 2153)
 
     def test_ids_and_names(self):
@@ -92,7 +91,7 @@ class ProfessionsMM1(unittest.TestCase):
             self.assertNotIn(name, text)
 
 
-ACQ_FR = {'inconnu': 'unknown', 'formateur': 'trainer', 'réputation': 'reputation', 'quête': 'quest', 'butin': 'drop', 'vendeur': 'vendor'}
+ACQ_FR = {'inconnu': 'unknown', 'formateur': 'trainer', 'réputation': 'reputation', 'quête': 'quest', 'butin': 'drop', 'vendeur': 'vendor', 'objet recette': 'recipe-item'}
 
 if __name__ == '__main__':
     unittest.main()

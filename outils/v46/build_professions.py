@@ -26,7 +26,7 @@ PROF = {'alchemy': (171, 'primary-crafting'), 'blacksmithing': (164, 'primary-cr
 TEACH_EN = {'alchemy': 'Alchemy', 'blacksmithing': 'Blacksmithing', 'enchanting': 'Enchanting', 'engineering': 'Engineering', 'leatherworking': 'Leatherworking',
             'tailoring': 'Tailoring', 'cooking': 'Cook|Cooking', 'first-aid': 'First Aid', 'fishing': 'Fishing', 'mining': 'Mining', 'herbalism': 'Herbalism', 'skinning': 'Skinning'}
 RANK = re.compile(r'^(Apprentice|Journeyman|Expert|Artisan|Master) (.+)$')
-ACQ = {'inconnu': 'unknown', 'formateur': 'trainer', 'réputation': 'reputation', 'quête': 'quest', 'butin': 'drop', 'vendeur': 'vendor'}
+ACQ = {'inconnu': 'unknown', 'formateur': 'trainer', 'réputation': 'reputation', 'quête': 'quest', 'butin': 'drop', 'vendeur': 'vendor', 'objet recette': 'recipe-item'}
 STATUS = {'données du jeu': 'game-data', 'données du jeu — obtention à confirmer': 'game-data-acquisition-unconfirmed', 'à confirmer': 'to-confirm'}
 LINK = re.compile(r'\[([^\]]+)\]\(([^)]+)\)')
 ROW = re.compile(r'<tr id="(r-[^"]+)"><th scope="row">(.*?)</th>', re.S)
@@ -59,7 +59,12 @@ def apply_client_origins(recipes):
                  for i in c['items']]
         r['client'] = {'spellIds': c['spellIds'], 'autoLearn': c['autoLearn'], 'learnedFromItems': items, 'status': 'game-data'}
         a = r['acquisition']
-        if a['kind'] != 'unknown': continue
+        if a['kind'] == 'recipe-item':
+            a.setdefault('origin', 'client-recipe-item'); a.setdefault('itemSource', None)
+            r['status'] = 'game-data'
+            continue
+        if a['kind'] != 'unknown':
+            continue
         reps = {json.dumps(i['reputation'], sort_keys=True) for i in items if 'reputation' in i}
         if items and len(reps) == 1 and all('reputation' in i for i in items):
             rp = items[0]['reputation']

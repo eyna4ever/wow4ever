@@ -18,8 +18,10 @@ class OriginsMM3(unittest.TestCase):
         self.assertEqual(sum(ac.values()), 2153)
         # parmi les 1329 origines « inconnu » de MM1 : 1313 objet recette, 1 apprise avec le métier ; 15 restent inconnues ; aucune n'est devenue vendeur / butin / quête
         up = [r for r in D['recipes'] if r['acquisition'].get('origin')]
-        self.assertEqual(Counter((r['acquisition']['origin'], r['acquisition']['kind']) for r in up), Counter({('client-recipe-item', 'recipe-item'): 1313, ('client-auto-learn', 'trainer'): 1}))
-        self.assertEqual(len(up) + ac['unknown'], 1329)
+        self.assertEqual(Counter((r['acquisition']['origin'], r['acquisition']['kind']) for r in up), Counter({('client-recipe-item', 'recipe-item'): 1313}))
+        # MM4 : le +1 « appris avec le métier » (minage : fonte du cuivre) est désormais un formateur dans les pages publiées ; 15 inconnus restent
+        self.assertEqual(ac['trainer'] + ac['recipe-item'] + ac['unknown'], 514+1313+15)
+        self.assertEqual(len(up) + ac['unknown'] + 1, 1329)
 
     def test_client_origin_rows_are_client_data_not_to_confirm(self):
         for r in D['recipes']:
