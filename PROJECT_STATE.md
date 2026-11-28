@@ -4,17 +4,45 @@ Journal unique de progression Wowkipedia (protocole V44). Point d’entrée des 
 
 ## Version actuelle
 
-Production : v43e au moment de la préparation (28/11/2026, release `20261128T203241`, sauvegarde `/root/wow4ever-v43e-backup-20261128T203241`, retour arrière `bash /root/wow4ever-rollback-v43e.sh` -> v43d). **V45 : paquet de déploiement prêt (Mathieu : « Déploie directement », t439u), NON lancé sur le serveur au moment de cette note** ; voir « Paquet de déploiement V45 ». Après lancement : retour arrière `bash /root/wow4ever-rollback-v45.sh` (-> v43e).
+Production : **V45** depuis le 28/11/2026 (release `20261128T221056`, déployée après le « Déploie directement » de Mathieu, t439u ; branche `search/v45-mm3` `29fecb1`). Sauvegarde `/root/wow4ever-v45-backup-20261128T221056` ; retour arrière `bash /root/wow4ever-rollback-v45.sh` (-> v43e). Précédent : v43e (release `20261128T203241`, sauvegarde `/root/wow4ever-v43e-backup-20261128T203241`). `main` inchangé (`3efde03`).
 
 « V44 » = consolidation du pipeline sur `pipeline/lots-v40-v43e` (`3c89933`), tag `stable-v44-pipeline`, non déployée.
 
-« V45 — Smart Search » : MM1 sur `search/v45-mm1` (`c7da3ca`) ; MM2 sur `search/v45-mm2` (`83a7917`) ; MM3 sur `search/v45-mm3` (cette branche). Non déployée, aucune PR.
+« V45 — Smart Search » : MM1 sur `search/v45-mm1` (`c7da3ca`) ; MM2 sur `search/v45-mm2` (`83a7917`) ; MM3 sur `search/v45-mm3` (`bba2d54`, paquet de déploiement `29fecb1`). **Déployée en production (V45).** Aucune PR.
+
+« V46 — Crafting Intelligence » : MM1 sur `crafting/v46-mm1` (cette branche, basée sur `search/v45-mm3` `29fecb1`). Données uniquement, aucune interface, non déployée, aucune PR.
 
 ## Dernière étape validée
 
+V46, micro-mission 1 (Oui t440u) : jeu de données métiers unique `pipeline/data/professions/professions-v46.json` (2,2 Mo), reconstruit de façon déterministe par `outils/v46/build_professions.py` (`--check` = reconstruction identique) à partir de l’entrée runtime v43e (V44), des pages publiées FR/EN, de `materials.json` et `npc-data.json` (lots v42). Aucune donnée inventée, aucune page ni index modifié. Contenu : 12 métiers (id, `skillLineId`, genre), 2153 recettes (id persistant `rcp:<métier>:<ancre EN>`, noms FR/EN, compétence, tranche, obtention typée, composants, statut), 589 matériaux (`mat:<itemId>`, sources d’obtention typées), 9 formateurs liés (`trn:<npc>:<métier>`, source tierce marquée à confirmer). Lire `coverage` et `gaps` dans le fichier.
+
+Particularités : un composant peut avoir des alternatives (« A ou B », 34 cas) : champ `or` sur l’emplacement, à gérer dans le futur calculateur ; 5 recettes sans composant donné par le client (feux de camp, bocal de pêche) : `reagents: null`, jamais une liste devinée ; 22 matériaux au nom illisible (`nameKnown: false`) ; 252 matériaux dont le nombre de recettes de la fiche (v42-research) diffère du nombre de recettes publiées (écart non réconcilié, `usedBy` = recettes publiées seulement).
+
+| Métier | Recettes | Compétence | Composants | Matériaux distincts | dont source (vendeur/butin/quête) | Obtention inconnue | Formateur nommé |
+|---|---|---|---|---|---|---|---|
+| alchemy | 179 | 179 | 179 | 84 | 35 | 121 | 0 |
+| blacksmithing | 420 | 420 | 420 | 119 | 64 | 225 | 0 |
+| enchanting | 223 | 223 | 223 | 103 | 44 | 145 | 0 |
+| engineering | 241 | 241 | 241 | 166 | 69 | 146 | 0 |
+| leatherworking | 508 | 508 | 508 | 159 | 80 | 323 | 64 |
+| tailoring | 401 | 401 | 401 | 114 | 71 | 248 | 24 |
+| cooking | 123 | 123 | 119 | 105 | 62 | 83 | 7 |
+| first-aid | 31 | 31 | 31 | 42 | 33 | 14 | 10 |
+| fishing | 3 | 1 | 2 | 5 | 3 | 2 | 0 |
+| mining | 18 | 15 | 18 | 27 | 10 | 18 | 0 |
+| herbalism | 3 | 1 | 3 | 8 | 6 | 2 | 1 |
+| skinning | 3 | 1 | 3 | 7 | 5 | 2 | 0 |
+| **Total** | 2153 | 2144 | 2148 | 589 (fiches) | 250 | 1329 | 106 |
+
+Fonctions V46 que ces données permettent : encyclopédie des métiers, recettes et composants, compétence requise, origine/obtention de la recette (formateur 513, réputation 174, quête 80, butin 55, vendeur 2, inconnue 1329), calculateur de composants (2148 recettes, avec alternatives), filtres FR/EN, navigation Android (aucune dépendance de données). Partiel : formateurs (9 PNJ, 106 recettes ; 4 avec coordonnées ; source tierce à confirmer), sources des matériaux (250/589 ; pas de zone ni de carte), lieux de cueillette/gisements/dépeçage (« non indiqué »). Non permis : recommandations par classe/spécialisation/niveau de personnage (aucun champ), guides de progression (seuils orange/jaune/vert/gris absents du dépôt : DB2 client hors dépôt), objet fabriqué par recette. Test ciblé : `tests/v46-crafting/test_professions_mm1.py` (7 contrôles ; `python3 -m unittest tests/v46-crafting/test_professions_mm1.py`).
+
+Alerte contenu : l’entrée `forever-professions-overview` (section « calculateur ») dit encore qu’aucun calculateur n’est proposé ; à reformuler au lancement du calculateur (non modifiée ici).
+
+Étape V45 précédente (pour mémoire, déployée) :
+
 V45, micro-mission 3 (Oui t438u) : filtres de recherche et suggestions de fiches liées, sans inventer de données. Filtre possible : `category` (12 valeurs déjà dans `index.categories`, présente sur les 221 fiches de l’index). Puces compactes `.wk-dfilter` (style journal de quête, utilisables sur Android) au-dessus des résultats de pages ; le même filtre restreint aussi les résultats détaillés via la catégorie de la page parente. Filtres impossibles (aucun champ structuré dans l’index, le runtime ou les lignes détaillées) : classe, spécialisation, métier, niveau. Les catégories `classes` et `professions` ne sont pas un filtre par classe ou métier nommé. Des mentions libres du type « niveau 50–52 » dans certaines lignes de détail n’ont pas été transformées en filtre. Suggestions : `wiki/search-relations.json` copié du runtime v43e (208 fiches, 974 liens publiés, ordre du pipeline conservé) ; 1 cible brouillon omise (`forever-news-launch` → `forever-news-beta`). Les fiches classe individuelles n’ont pas de `relations` sortantes : aucune n’a été inventée. L’en-tête affiche jusqu’à 3 puces « Fiches liées » sous un résultat, en excluant les fiches déjà listées. Index `search-index.json` / `search-detail-*.json` inchangés. Aucun déploiement, `main` et serveur inchangés.
 
-## Paquet de déploiement V45 (t439u, préparé le 28/11/2026, serveur non touché)
+## Paquet de déploiement V45 (t439u, préparé puis déployé le 28/11/2026)
 
 Base : v43e (wiki `835af0fd…`). Contenu : branche `search/v45-mm3` `bba2d54` seulement — `wiki/ui-core.mjs`, `wiki/wk-header.js`, `wiki/v2.css` modifiés ; `wiki/search-synonyms.json`, `wiki/search-relations.json` ajoutés ; `community/app.py` : seule modification, +2 noms dans la liste blanche des fichiers du wiki (le test « tout fichier du wiki est servi » l’exige ; en production Caddy sert déjà le wiki en statique). Aucune page HTML, aucun index de recherche, ni CSP, ni Caddyfile, ni chemin changé. Nouvelle empreinte wiki `03a167c0…` (1942 fichiers, 477 pages).
 
@@ -59,6 +87,7 @@ MM3 : 22/22 contrôles (filtre catégorie pages et détail, comptes, suggestions
 ## Blocages
 
 - Pas de filtre classe, spécialisation, métier ou niveau : ces champs n’existent pas dans les données.
+- V46 : les seuils de progression des métiers et l’objet fabriqué ne sont pas dans le dépôt (DB2 client hors dépôt) ; pas de recommandation classe/spécialisation possible sans nouvelle source. Non fait : test navigateur de V45 sur Android réel.
 - Termes de 3 lettres ou moins non corrigés (sauf abréviations exactes de la liste).
 - Test navigateur / Android réel non fait ; déploiement non autorisé.
 - 2 brouillons sans corps `article` (`forever-news-beta`, `forever-news-podcast-tech`) ; relations hors lot v40 non auditées.
@@ -67,4 +96,4 @@ MM3 : 22/22 contrôles (filtre catégorie pages et détail, comptes, suggestions
 
 ## Prochaine mission prioritaire
 
-Test navigateur / Android réel de la recherche V45 (MM1–MM3) avant tout déploiement. Ensuite, selon accord : peaufinage de l’autocomplétion, ou autre lot V45 restant.
+V46 MM2 (sur accord) : extraire les données client absentes (seuils de progression, objet fabriqué, identifiants de sorts) depuis les caches DB2 hors dépôt vers un fichier versionné et rapprocher les 252 écarts de comptage ; sinon, première interface lisant `professions-v46.json` (page métier avec filtres FR/EN et calculateur de composants, réutilisant le moteur de recherche V45). Aucun déploiement sans accord de Mathieu.
