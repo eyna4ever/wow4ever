@@ -10,9 +10,22 @@ Production : **V45** depuis le 28/11/2026 (release `20261128T221056`, déployée
 
 « V45 — Smart Search » : MM1 sur `search/v45-mm1` (`c7da3ca`) ; MM2 sur `search/v45-mm2` (`83a7917`) ; MM3 sur `search/v45-mm3` (`bba2d54`, paquet de déploiement `29fecb1`). **Déployée en production (V45).** Aucune PR.
 
-« V46 — Crafting Intelligence » : MM1 sur `crafting/v46-mm1` (`06bfee5`, basée sur `search/v45-mm3` `29fecb1`) : jeu de données. MM2 sur `crafting/v46-mm2` (cette branche) : calculateur et filtres sur les pages de recettes. Non déployées, aucune PR.
+« V46 — Crafting Intelligence » : MM1 sur `crafting/v46-mm1` (`06bfee5`, basée sur `search/v45-mm3` `29fecb1`) : jeu de données. MM2 sur `crafting/v46-mm2` (`aa9756f`) : calculateur et filtres. **Paquet de déploiement V46 prêt** (t442u, Oui de Mathieu) — serveur non touché, `send.py` non lancé ; voir « Paquet de déploiement V46 ».
 
 ## Dernière étape validée
+
+V46, paquet de déploiement (Oui t442u, 28/11/2026, Europe/Paris) : paquet prêt, **serveur non touché**, `send.py` non lancé. Base = v45 en ligne (release `20261128T221056`, wiki `03a167c0…`). Contenu uniquement V46 MM1–MM2 appliqué sur le wiki v45 (les pages et index du dépôt, en retard sur les correctifs du 25 novembre et le passe de célébration, n'ont pas été recopiés). 37 fichiers dans l'archive : `wk-header.js` (crochet calculateur), 4 fichiers ajoutés (`crafting-data.json`, `craft-core.mjs`, `wk-crafting.mjs`, `wk-crafting.css`), 24 pages de recettes (`wk-header.js?v=46mm2`), 2 pages d'ensemble + `search-index` + `search-detail` (paragraphe calculateur seulement), `community/app.py` (liste blanche +4 noms), 2 tests. `v2.css`, `ui-core.mjs`, pages Discord, correctifs du 25 novembre, passe de célébration, CSP, Caddyfile, chemins, Raveforge : inchangés. 477 pages, empreinte wiki v46 `72dfaf7b9109f2cc2f7cb89927e14aad5274e8da3baf8b9a63c092b9503ca0f9`. Retour arrière : `bash /root/wow4ever-rollback-v46.sh` -> release v45 `20261128T221056`. Sauvegarde prévue : `/root/wow4ever-v46-backup-<ts>`.
+
+## Paquet de déploiement V46 (t442u, préparé le 28/11/2026, serveur non touché)
+
+Assets sur la release GitHub `deploy-v5-20261030` (re-téléchargés, sha256 identiques) :
+- `wow4ever-wiki-v46.tar.gz` sha256 `8ec35c8ae8a68870b8ee62b03e01a8ca4d0f1a2790093a9cbbbcf41e452c4850`
+- `update-v46.sh` sha256 `2a312fb71012748155601759a5d46f3078a06f2293876239accd75e4e5e23096`
+- `w.sh` sha256 `ae3ccacdf410c19bdca3284700d17ce14c3216a214f3c5fa7f4256cb0a58bb2a` (ferme le port 8738, télécharge `update-v46.sh`, vérifie le sha, lance le script). `send.py` : `/workspace/wowkipedia-v21-elite/v46-test/nc/send.py` (1 h d'essais vers 178.104.54.20:8738) — **non lancé**.
+
+Fin attendue : `WOW4EVER_UPDATE_V46_DONE`. Essais à blanc (fausse racine) : succès, relance refusée, retour arrière manuel, échec simulé (auto-rollback vers v45), SHA faux, base v43e, release inattendue, wiki altéré, v46 déjà en ligne, non-root. Unittest de la release 52/52 (arbre complet). Suites V45 MM1 52, MM2 46, MM3 22 sans échec. V46 MM1 7/7, MM2 12/12. Fumée Chrome mobile 412×915, CSP de production : OK. Détail : `/workspace/wowkipedia-v21-elite/v46-test/`.
+
+Étape V46 MM2 précédente :
 
 V46, micro-mission 2 (Oui t441u) : calculateur de composants et filtres sur les 12 pages de recettes (FR/EN), sans régénérer le HTML des pages de recettes. `wk-header.js` charge `wk-crafting.mjs` selon le chemin de la page (hors « recettes et plans avancés ») ; le module insère une section `#calculateur` après « Comment lire cette liste » et un onglet « Calculateur ». Fichiers ajoutés : `wiki/crafting-data.json` (602 Ko, ~98 Ko compressé ; dérivé de `professions-v46.json` par `outils/v46/build_craft_runtime.py`, `--check`), `wiki/craft-core.mjs` (fonctions pures), `wiki/wk-crafting.mjs` (interface), `wiki/wk-crafting.css` (chargé par le module, rien dans `v2.css`).
 
@@ -108,4 +121,5 @@ MM3 : 22/22 contrôles (filtre catégorie pages et détail, comptes, suggestions
 
 ## Prochaine mission prioritaire
 
-V46 MM3 (sur accord) : extraire les données client absentes (seuils de progression, objet fabriqué, identifiants de sorts) depuis les caches DB2 hors dépôt vers un fichier versionné et rapprocher les 252 écarts de comptage ; sinon : paquet de déploiement V46 (MM1–MM2) sur le modèle V45, après test sur Android réel si Mathieu le souhaite. Aucun déploiement sans accord de Mathieu.
+Lancer le déploiement V46 (Mathieu a dit Oui t442u) : exécuter `send.py` (ou équivalent) quand il le demandera explicitement, puis vérifier les URL ci-dessous. Ou, sur accord, V46 MM3 (données client manquantes). Pas d'essai Android réel dans ce paquet.
+
