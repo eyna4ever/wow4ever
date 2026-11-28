@@ -1,0 +1,142 @@
+{
+  "runtime": "/workspace/wow4ever-sync-v43d/pipeline/data/entries-runtime-v41.json",
+  "wiki": "/workspace/wowkipedia-v21-elite/v43e-test/tree/wiki",
+  "runtime_entries": 212,
+  "covers_v41_ids": true,
+  "pages": {
+    "forever-items-collections": {
+      "id": "forever-items-collections",
+      "status": "published",
+      "fr": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Collections : montures, mascottes, jouets et héritage",
+        "entry_lead": "Tout ce qui se collectionne dans WoW Forever, au même endroit : 127 montures, 99 mascottes, 12 jouets et les récompenses d’héritage. Chaque élément a sa fiche avec l’image du jeu, son nom officiel en français et en anglais, et son moyen d’obtention quand il est connu.",
+        "html_lead": "Tout ce qui se collectionne dans WoW Forever, au même endroit : 127 montures, 99 mascottes, 12 jouets et les récompenses d’héritage. Chaque élément a sa fiche avec l’image du jeu, son nom officiel en français et en anglais, et son moyen d’obtention quand il est connu.",
+        "phrases": 55,
+        "missing_in_html": [
+          "Obtention indiquée pour 28 montures, 22 mascottes et 8 jouets ; les autres sont rangés par faction et niveau, sans rien inventer."
+        ]
+      },
+      "en": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Collections: mounts, pets, toys and Legacy",
+        "entry_lead": "Everything collectible in WoW Forever in one place: 127 mounts, 99 pets, 12 toys and the Legacy rewards. Each entry has its card with the game image, its official French and English name, and how to get it when known.",
+        "html_lead": "Everything collectible in WoW Forever in one place: 127 mounts, 99 pets, 12 toys and the Legacy rewards. Each entry has its card with the game image, its official French and English name, and how to get it when known.",
+        "phrases": 55,
+        "missing_in_html": [
+          "Acquisition given for 28 mounts, 22 pets and 8 toys; the others are sorted by faction and level, without inventing anything."
+        ]
+      }
+    },
+    "forever-items-mounts": {
+      "id": "forever-items-mounts",
+      "status": "published",
+      "fr": {
+        "title_match": true,
+        "lead_match": false,
+        "html_title": "Montures",
+        "entry_lead": "127 montures de WoW Forever, chacune avec son icône du jeu : nom officiel français et anglais, faction, niveau, prix inscrit dans les fichiers du jeu et effet. L’obtention est indiquée pour 28 d’entre elles (héritage, pack boutique, sort de classe, quête d’échange) ; pour les autres, les fichiers du jeu ne la donnent pas.",
+        "html_lead": "127 montures de WoW Forever, chacune avec son icône du jeu : nom officiel français et anglais, faction, niveau, prix inscrit dans les fichiers du jeu et effet. L’obtention est indiquée pour 32 d’entre elles (héritage, pack boutique, sort de classe, quête d’échange, vendeur à confirmer) ; pour les autres, les fichiers du jeu ne la donnent pas.",
+        "phrases": 68,
+        "missing_in_html": [
+          "127 montures de WoW Forever, chacune avec son icône du jeu : nom officiel français et anglais, faction, niveau, prix inscrit dans les fichiers du jeu et effet. L’obtention est indiquée pour 28 d’entre elles (héritage, pack boutique, sort de classe, quête d’échange) ; pour les autres, les fichiers du jeu ne la donnent pas."
+        ]
+      },
+      "en": {
+        "title_match": true,
+        "lead_match": false,
+        "html_title": "Mounts",
+        "entry_lead": "127 WoW Forever mounts, each with its game icon: official French and English name, faction, level, price recorded in the game files and effect. Acquisition is given for 28 of them (Legacy, shop pack, class spell, exchange quest); for the others, the game files do not give it.",
+        "html_lead": "127 WoW Forever mounts, each with its game icon: official French and English name, faction, level, price recorded in the game files and effect. Acquisition is given for 32 of them (Legacy, shop pack, class spell, exchange quest, vendor to be confirmed); for the others, the game files do not give it.",
+        "phrases": 68,
+        "missing_in_html": [
+          "127 WoW Forever mounts, each with its game icon: official French and English name, faction, level, price recorded in the game files and effect. Acquisition is given for 28 of them (Legacy, shop pack, class spell, exchange quest); for the others, the game files do not give it."
+        ]
+      }
+    },
+    "forever-items-pets": {
+      "id": "forever-items-pets",
+      "status": "published",
+      "fr": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Mascottes",
+        "entry_lead": "99 mascottes de WoW Forever avec l’icône du jeu, le nom officiel français et anglais, le prix inscrit dans les fichiers du jeu et l’obtention quand elle est connue (22). Deux obtentions sont officielles : Ourson spectral (héritage) et Azurbie (abonnement).",
+        "html_lead": "99 mascottes de WoW Forever avec l’icône du jeu, le nom officiel français et anglais, le prix inscrit dans les fichiers du jeu et l’obtention quand elle est connue (22). Deux obtentions sont officielles : Ourson spectral (héritage) et Azurbie (abonnement).",
+        "phrases": 43,
+        "missing_in_html": []
+      },
+      "en": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Companion pets",
+        "entry_lead": "99 WoW Forever companion pets with the game icon, official French and English name, price recorded in the game files and acquisition when known (22). Two acquisitions are official: Spectral Bear Cub (Legacy) and Azurky (subscription).",
+        "html_lead": "99 WoW Forever companion pets with the game icon, official French and English name, price recorded in the game files and acquisition when known (22). Two acquisitions are official: Spectral Bear Cub (Legacy) and Azurky (subscription).",
+        "phrases": 43,
+        "missing_in_html": []
+      }
+    },
+    "forever-items-toys": {
+      "id": "forever-items-toys",
+      "status": "published",
+      "fr": {
+        "title_match": true,
+        "lead_match": false,
+        "html_title": "Jouets",
+        "entry_lead": "12 jouets de WoW Forever (table des jouets des fichiers du jeu) avec l’icône du jeu, le nom officiel français et anglais et l’obtention quand elle est connue (8).",
+        "html_lead": "12 jouets de WoW Forever (table des jouets des fichiers du jeu) avec l’icône du jeu, le nom officiel français et anglais et l’obtention quand elle est connue (8). Données du jeu (client 1.60.1.70862)",
+        "phrases": 39,
+        "missing_in_html": []
+      },
+      "en": {
+        "title_match": true,
+        "lead_match": false,
+        "html_title": "Toys",
+        "entry_lead": "12 WoW Forever toys (toy table of the game files) with the game icon, official French and English name and acquisition when known (8).",
+        "html_lead": "12 WoW Forever toys (toy table of the game files) with the game icon, official French and English name and acquisition when known (8). Game data (client 1.60.1.70862)",
+        "phrases": 39,
+        "missing_in_html": []
+      }
+    },
+    "forever-legacy-rewards": {
+      "id": "forever-legacy-rewards",
+      "status": "published",
+      "fr": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Récompenses d’héritage : les 4 récompenses du lancement",
+        "entry_lead": "En plus des avantages par personnage, les points d’héritage s’accumulent sur tout le compte et débloquent des jouets et des objets ornementaux. Quatre récompenses sont annoncées au lancement.",
+        "html_lead": "En plus des avantages par personnage, les points d’héritage s’accumulent sur tout le compte et débloquent des jouets et des objets ornementaux. Quatre récompenses sont annoncées au lancement.",
+        "phrases": 40,
+        "missing_in_html": [
+          "Toutes les montures, mascottes et jouets, avec image du jeu et obtention : /fr/objets/collections/ (montures : /fr/objets/montures/, mascottes : /fr/objets/mascottes/, jouets : /fr/objets/jouets/)."
+        ]
+      },
+      "en": {
+        "title_match": true,
+        "lead_match": true,
+        "html_title": "Legacy Rewards: the 4 launch rewards",
+        "entry_lead": "Besides per-character perks, Legacy Points accumulate across the account and unlock toys and cosmetic items. Four rewards are announced at launch.",
+        "html_lead": "Besides per-character perks, Legacy Points accumulate across the account and unlock toys and cosmetic items. Four rewards are announced at launch.",
+        "phrases": 40,
+        "missing_in_html": [
+          "All mounts, pets and toys, with game image and acquisition: /en/items/collections/ (mounts: /en/items/mounts/, pets: /en/items/companion-pets/, toys: /en/items/toys/)."
+        ]
+      }
+    }
+  },
+  "gaps": [
+    "forever-items-collections fr: lot phrase absent from v43e page: Obtention indiquée pour 28 montures, 22 mascottes et 8 jouets ; les autres sont rangés par faction et niveau, sans rien inventer.",
+    "forever-items-collections en: lot phrase absent from v43e page: Acquisition given for 28 mounts, 22 pets and 8 toys; the others are sorted by faction and level, without inventing anything.",
+    "forever-items-mounts fr: lead mismatch",
+    "forever-items-mounts fr: lot phrase absent from v43e page: 127 montures de WoW Forever, chacune avec son icône du jeu : nom officiel français et anglais, faction, niveau, prix inscrit dans les fichiers du jeu et effet. ",
+    "forever-items-mounts en: lead mismatch",
+    "forever-items-mounts en: lot phrase absent from v43e page: 127 WoW Forever mounts, each with its game icon: official French and English name, faction, level, price recorded in the game files and effect. Acquisition is g",
+    "forever-items-toys fr: lead mismatch",
+    "forever-items-toys en: lead mismatch",
+    "forever-legacy-rewards fr: lot phrase absent from v43e page: Toutes les montures, mascottes et jouets, avec image du jeu et obtention : /fr/objets/collections/ (montures : /fr/objets/montures/, mascottes : /fr/objets/masc",
+    "forever-legacy-rewards en: lot phrase absent from v43e page: All mounts, pets and toys, with game image and acquisition: /en/items/collections/ (mounts: /en/items/mounts/, pets: /en/items/companion-pets/, toys: /en/items/"
+  ]
+}
