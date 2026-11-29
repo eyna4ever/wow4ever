@@ -870,7 +870,7 @@ def create_app(test_config=None):
         # Explicit allowlist over the separate wiki/ build: never expose source, SQLite, .env or deployment files.
         if '..' in Path(path).parts or '\\' in path:
             abort(404)
-        if re.fullmatch(r'assets/[a-z0-9-]+\.(?:avif|webp|jpg|svg|woff2)',path) or path in ('index.html','v2.css','site.css','wiki-theme.css','app.js','ui-core.mjs','wk-header.js','search-index.json','search-detail-fr.json','search-detail-en.json','theme.js','theme-wow.css','wk-map.css','wk-map.js'):
+        if re.fullmatch(r'assets/[a-z0-9-]+\.(?:avif|webp|jpg|svg|woff2)',path) or path in ('index.html','v2.css','site.css','wiki-theme.css','app.js','ui-core.mjs','wk-header.js','search-index.json','search-detail-fr.json','search-detail-en.json','search-synonyms.json','search-relations.json','crafting-data.json','craft-core.mjs','wk-crafting.mjs','wk-crafting.css','leveling-data.json','leveling-core.mjs','theme.js','theme-wow.css','wk-map.css','wk-map.js'):
             pass
         elif re.fullmatch(r'assets/carte/[0-9]{1,5}/(?:r[0-9]{1,2}-c[0-9]{1,2}\.webp|donnees\.json)',path):
             pass  # v43: carte interactive (images officielles du jeu + repères à confirmer)
