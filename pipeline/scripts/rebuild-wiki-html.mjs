@@ -18,9 +18,9 @@ const here = dirname(fileURLToPath(import.meta.url));
 const pipeline = resolve(here, '..');
 const repo = resolve(pipeline, '..');
 const wiki = resolve(repo, 'wiki');
-const mm02 = resolve('/tmp/wiki-mm02/wiki');
-const TOKEN = '491mm9b';
-const PREV = '491mm9';
+const mm02 = resolve(pipeline, 'data/internal/head-html');
+const TOKEN = '491e01';
+const PREV = '491mm9b';
 const SKIP = new Set([
   'fr/guides/atlas-mondial',
   'en/guides/world-atlas',
@@ -80,8 +80,11 @@ setV2Catalog(entries);
     }
     const published = {};
     for (const lang of ['fr', 'en']) {
-      const dest = resolve(wiki, entryPath(entry, lang), 'index.html');
-      if (existsSync(dest)) published[lang] = parsePublishedZone(await readFile(dest, 'utf8'));
+      const rel = entryPath(entry, lang).replace(/\/$/, '');
+      const dest = resolve(wiki, rel, 'index.html');
+      const snap = resolve(mm02, rel, 'index.html');
+      const pubSrc = existsSync(snap) ? snap : dest;
+      if (existsSync(pubSrc)) published[lang] = parsePublishedZone(await readFile(pubSrc, 'utf8'));
     }
     const continent = az?.continent || '';
     const bestiaryIds = {
@@ -225,12 +228,7 @@ for (const lang of ['fr', 'en']) {
     let html = renderEntry(entry, lang);
     const oldArticle = extractOuterArticle(old);
     if (oldArticle) html = html.replace(/<article class="v2-article"[\s\S]*?<\/article>/, oldArticle);
-    const oldTitle = extract(old, /<title>[^<]*<\/title>/);
-    const oldDesc = extract(old, /<meta name="description" content="[^"]*">/);
-    const oldH1 = extract(old, /<h1 id="page-title"[^>]*>[^<]*<\/h1>/);
-    if (oldTitle) html = html.replace(/<title>[^<]*<\/title>/, oldTitle);
-    if (oldDesc) html = html.replace(/<meta name="description" content="[^"]*">/, oldDesc);
-    if (oldH1) html = html.replace(/<h1 id="page-title"[^>]*>[^<]*<\/h1>/, oldH1);
+    // t475u: keep cleaned runtime title/description/h1 (do not paste stale meta).
     if (isLayoutEntry(entry)) html = applyPilotPostprocess(html, {validIds: validMatIds, previous: old});
     html = syncOutline(html);
     html = attachMapAssets(old, html);

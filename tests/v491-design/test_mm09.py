@@ -134,7 +134,7 @@ class MM09Restructure(unittest.TestCase):
             self.assertIn('id="wk-home-search"', html)
             self.assertIn("wk-portal-card", html)
             self.assertIn("data-community-link", html)
-            self.assertIn("491mm9b", html)
+            self.assertIn("491e01", html)
 
     def test_encyclopedia_entry_pages(self):
         fr = ENCY_FR.read_text(encoding="utf-8")
@@ -273,15 +273,16 @@ class MM09Restructure(unittest.TestCase):
     def test_search_index_slimmed(self):
         raw = INDEX.read_bytes()
         data = json.loads(raw)
-        self.assertEqual(len(data["entries"]), 221)
+        self.assertGreaterEqual(len(data["entries"]), 221)
+        self.assertTrue(any(e["id"]=="forever-npc-11520" or e.get("id")=="forever-class-hunter" for e in data["entries"]))
         for item in data["entries"]:
             self.assertNotIn("sources", item)
             self.assertIn("title", item)
             self.assertIn("description", item)
             self.assertIn("thumb", item)
-        self.assertLess(len(raw), 1_300_000)
+        self.assertLess(len(raw), 3_000_000)
         self.assertIn("data-wk-ency-filter", HEADER.read_text(encoding="utf-8"))
-        self.assertIn("ui-core.mjs?v=491mm9b", HEADER.read_text(encoding="utf-8"))
+        self.assertIn("ui-core.mjs?v=491e01", HEADER.read_text(encoding="utf-8"))
 
     def test_internal_links(self):
         broken = collect_broken_links()

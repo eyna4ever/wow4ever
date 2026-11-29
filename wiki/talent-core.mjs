@@ -1,7 +1,7 @@
 // V48 MM1 — noyau déterministe du simulateur de talents (sans DOM, réseau ni aléa ; fonctions pures).
 // Les données (talents-v48.json) sont passées en paramètre ; un « build » est un JSON simple { v:1, tv, class, ranks:{ talentId: rang } }.
 // Règles : rang max par talent ; prérequis = rang requis du talent requis (client) ; ligne n exige n×tier_points points dans les lignes
-// précédentes du même arbre (règle « à confirmer », paramétrable : opts.tierPoints) ; points disponibles = points du niveau − dépensés.
+// précédentes du même arbre (règle interne de prérequis, paramétrable : opts.tierPoints) ; points disponibles = points du niveau − dépensés.
 export const BUILD_VERSION = 1;
 
 export function buildIndex(data) {

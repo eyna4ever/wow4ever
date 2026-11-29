@@ -5,7 +5,7 @@ const T = {
   fr: { roles: { giver: 'Donne une quête', ender: 'Reçoit une quête', target: 'Cible de quête', dropper: 'Porte un objet de quête', holder: 'Contient un objet de quête' },
         kinds: { npc: 'PNJ', object: 'Objet du décor', creature: 'Créature', vendor: 'Vendeur', trainer: 'Maître', herb: 'Plante', ore: 'Gisement', instance: 'Entrée d’instance' },
         pos: 'position', given: 'Quêtes données', ended: 'Quêtes à rendre', here: n => n > 1 ? `${n} repères ici` : '1 repère', more: n => `+ ${n} autres repères proches`,
-        unconfirmed: 'Donnée communautaire, à confirmer en jeu.', close: 'Fermer', fail: 'La carte n’a pas pu être chargée. La liste des repères reste disponible ci-dessous.',
+        pinNote: '', close: 'Fermer', fail: 'La carte n’a pas pu être chargée. La liste des repères reste disponible ci-dessous.',
         empty: 'Aucune coordonnée documentée pour cette carte. Aucun repère n’est affiché.',
         quests: n => n > 1 ? `${n} quêtes` : `${n} quête`, marker: 'Repère',
         zoomIn: 'Zoom avant', zoomOut: 'Zoom arrière', zoomReset: 'Réinitialiser le zoom',
@@ -13,7 +13,7 @@ const T = {
   en: { roles: { giver: 'Gives a quest', ender: 'Takes a quest', target: 'Quest target', dropper: 'Carries a quest item', holder: 'Holds a quest item' },
         kinds: { npc: 'NPC', object: 'World object', creature: 'Creature', vendor: 'Vendor', trainer: 'Trainer', herb: 'Herb node', ore: 'Ore node', instance: 'Instance entrance' },
         pos: 'position', given: 'Quests given', ended: 'Quests to turn in', here: n => n > 1 ? `${n} markers here` : '1 marker', more: n => `+ ${n} more markers nearby`,
-        unconfirmed: 'Community data, to be confirmed in game.', close: 'Close', fail: 'The map could not be loaded. The list of markers is still available below.',
+        pinNote: '', close: 'Close', fail: 'The map could not be loaded. The list of markers is still available below.',
         empty: 'No documented coordinates for this map. No marker is shown.',
         quests: n => n > 1 ? `${n} quests` : `${n} quest`, marker: 'Marker',
         zoomIn: 'Zoom in', zoomOut: 'Zoom out', zoomReset: 'Reset zoom',
@@ -213,7 +213,7 @@ async function setup(box) {
     card.appendChild(entry(p, true));
     for (const [, x] of near.slice(0, MAX_LIST - 1)) card.appendChild(entry(x, false));
     if (near.length > MAX_LIST - 1) card.appendChild(el('p', {}, t.more(near.length - (MAX_LIST - 1))));
-    card.appendChild(el('p', { class: 'wk-map-credit' }, t.unconfirmed));
+    if (t.pinNote) card.appendChild(el('p', { class: 'wk-map-credit' }, t.pinNote));
     card.hidden = false;
     card.scrollTop = 0;
   }

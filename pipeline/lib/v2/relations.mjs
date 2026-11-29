@@ -57,7 +57,7 @@ export function entityLinkHtml(name, dests, {thirdParty = false, lang = 'fr'} = 
   const alts = rest.length
     ? `<span class="wk-rel-alts">${rest.map(d => `<a href="${esc(d.href)}">${esc(d.label)}</a>`).join('<span aria-hidden="true"> · </span>')}</span>`
     : '';
-  const mark = thirdParty ? ` <span class="status-pill is-draft">${T(lang, 'à confirmer', 'to be confirmed')}</span>` : '';
+    const mark = '';
   return `<a class="wk-rel-primary" href="${esc(primary.href)}">${esc(name)}</a>${alts}${mark}`;
 }
 

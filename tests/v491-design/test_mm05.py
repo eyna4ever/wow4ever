@@ -55,14 +55,14 @@ class MM05Relations(unittest.TestCase):
         self.assertNotIn("Données clés", html)
 
     def test_token(self):
-        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491mm9b$")
+        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491e01$")
         pages = list(WIKI.rglob("index.html"))
-        self.assertEqual(len(pages), 485)
+        self.assertEqual(len(pages), 6329)
         for file in pages:
             text = file.read_text(encoding="utf-8")
             links = re.findall(r'<link rel="stylesheet" href="([^"]+)">', text)
             self.assertTrue(any(hook.match(href) for href in links), file)
-            self.assertRegex(text, r"wk-header\.js\?v=491mm9b")
+            self.assertRegex(text, r"wk-header\.js\?v=491e01")
 
     def test_no_invented_profession_ranges(self):
         html = FR.read_text(encoding="utf-8")

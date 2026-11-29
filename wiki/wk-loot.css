@@ -1,0 +1,25 @@
+/* Loot tables (t476u). Rarity uses colour AND a text label (WCAG AA). Hidden when empty. */
+.wk-loot { margin: 1.2rem 0 1.6rem; overflow-x: auto; }
+.wk-loot[hidden] { display: none; }
+.wk-loot h2 { font-size: 1.15rem; margin: 0 0 0.6rem; }
+.wk-loot-tools { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin: 0 0 0.7rem; align-items: center; }
+.wk-loot-tools label { font-size: 0.9rem; }
+.wk-loot table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.wk-loot th, .wk-loot td { text-align: left; padding: 0.4rem 0.55rem; border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent); vertical-align: middle; }
+.wk-loot th { font-weight: 650; cursor: pointer; }
+.wk-loot th[aria-sort="ascending"]::after { content: " \25B2"; font-size: 0.7em; }
+.wk-loot th[aria-sort="descending"]::after { content: " \25BC"; font-size: 0.7em; }
+.wk-loot-rate { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wk-loot-origin { font-size: 0.78em; opacity: 0.78; margin-left: 0.25em; font-weight: 500; }
+.wk-loot-rarity { display: inline-flex; align-items: center; gap: 0.35em; font-weight: 600; }
+.wk-loot-rarity i { width: 0.65em; height: 0.65em; border-radius: 50%; display: inline-block; }
+.wk-loot-rarity[data-q="0"] i { background: #9d9d9d; }
+.wk-loot-rarity[data-q="1"] i { background: #ffffff; border: 1px solid #555; }
+.wk-loot-rarity[data-q="2"] i { background: #1eff00; }
+.wk-loot-rarity[data-q="3"] i { background: #0070dd; }
+.wk-loot-rarity[data-q="4"] i { background: #a335ee; }
+.wk-loot-rarity[data-q="5"] i { background: #ff8000; }
+@media (max-width: 640px) {
+  .wk-loot { font-size: 0.9rem; }
+  .wk-loot th, .wk-loot td { padding: 0.45rem 0.4rem; }
+}

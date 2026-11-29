@@ -1,6 +1,6 @@
 // V47 MM2 — générateur de guides de leveling (page « Générateur de leveling »). Vanilla, sans dépendance, sans réseau hors lecture de leveling-data.json (même origine).
 // Choix prédéfinis et cliquables ; guide produit par leveling-core.mjs (déterministe, sans IA) ; suivi de progression en localStorage seulement.
-// Rien n'est inventé : « non indiqué » là où aucune source n'existe ; les quêtes viennent d'une base tierce et restent « à confirmer ».
+// Rien n'est inventé : les champs sans source sont omis ; les quêtes d'une base tierce restent en métadonnées internes.
 import {options, validateProfile, recommend, name} from './leveling-core.mjs?v=47mm2';
 
 const ROOT = new URL('./', import.meta.url);
@@ -14,16 +14,16 @@ const T = {
     from: 'Niveau actuel', to: 'Niveau souhaité', exact: 'Niveau précis (1 à 60)', prim: 'Métiers principaux', sec: 'Métiers secondaires', orient: 'Orientation', mode: 'Progression',
     pve: 'PvE', pvp: 'PvP', solo: 'Solo', group: 'En groupe', resetProfile: 'Réinitialiser mes choix', resetProgress: 'Effacer mon suivi',
     summary: 'Ton parcours', levels: (a, b) => `niveaux ${a} → ${b}`, stageLevels: (a, b) => (a === b ? `Niveau ${a}` : `Niveaux ${a}–${b}`),
-    zone: 'Parcours par zones', official: (a, b) => `Fourchette officielle : ${a}–${b}`, toConfirm: 'Quêtes : à confirmer', notGiven: 'Non indiqué', noZone: 'Aucune zone avec des quêtes connues pour ces niveaux : non indiqué.',
+    zone: 'Parcours par zones', official: (a, b) => `Fourchette officielle : ${a}–${b}`, toConfirm: 'Quêtes', notGiven: '', noZone: 'Aucune zone avec des quêtes connues pour ces niveaux.',
     fitting: n => `${n} quête${n > 1 ? 's' : ''} adaptée${n > 1 ? 's' : ''}`, xp: n => `${n.toLocaleString('fr-FR')} XP au total`, showQuests: 'Voir les quêtes', more: 'Afficher plus de quêtes',
     questMeta: (l, m, xp) => `niv. ${l}${m > 0 ? ` (min. ${m})` : ''}${xp == null ? '' : ` · ${xp} XP`}`, stageDone: 'Étape terminée', questsEn: 'Titres des quêtes en anglais (non traduits dans les données).',
     done: (a, b) => `${a} / ${b} faites`, progress: 'Suivi de progression', progressNote: 'Coché = fait. Enregistré uniquement dans ce navigateur (aucun compte, aucun envoi).',
     dungeons: 'Donjons (5 joueurs)', dungeonsSolo: 'Les donjons sont des instances de 5 joueurs : choisis « En groupe » pour les afficher.', dungeonsNone: 'Aucun donjon avec niveaux publiés ne correspond à ces niveaux.',
-    dOfficial: 'Officiel', dConfirm: 'À confirmer', dBosses: 'niveaux des boss', dNoLevel: 'Niveau non indiqué (jamais proposés) : ',
+    dOfficial: 'Officiel', dConfirm: '', dBosses: 'niveaux des boss', dNoLevel: '',
     profs: 'Métiers choisis', recipes: 'Recettes et composants', calc: 'Calculateur de composants', kinds: {'primary-crafting': 'principal (fabrication)', 'primary-gathering': 'principal (récolte)', secondary: 'secondaire'},
     talentLink: 'Simulateur de talents', talentFor: c => `Simule les talents de ta classe (${c}).`,
-    spec2: 'Voie choisie', pvpRel: 'Pages JcJ du wiki', notGivenTitle: 'Non indiqué dans les données', notes: 'Remarques',
-    thirdParty: 'Les quêtes viennent d’une base de données tierce : elles restent « à confirmer ». Classes par race, voies de talents, niveaux des 9 nouveaux donjons : sources officielles Blizzard.',
+    spec2: 'Voie choisie', pvpRel: 'Pages JcJ du wiki', notGivenTitle: '', notes: 'Remarques',
+    thirdParty: 'Les quêtes listées ici proviennent d’une base de données tierce. Classes par race, voies de talents, niveaux des 9 nouveaux donjons : sources officielles Blizzard.',
     rule: 'Règle du guide (déterministe, sans IA) : à chaque niveau, la zone qui a le plus de quêtes adaptées à ta faction ; une quête convient si son niveau minimal est atteint et si son niveau est à 3 niveaux ou moins du tien.',
     yes: 'oui',
   },
@@ -33,16 +33,16 @@ const T = {
     from: 'Current level', to: 'Target level', exact: 'Exact level (1 to 60)', prim: 'Primary professions', sec: 'Secondary professions', orient: 'Focus', mode: 'Play style',
     pve: 'PvE', pvp: 'PvP', solo: 'Solo', group: 'In a group', resetProfile: 'Reset my choices', resetProgress: 'Clear my tracking',
     summary: 'Your route', levels: (a, b) => `levels ${a} → ${b}`, stageLevels: (a, b) => (a === b ? `Level ${a}` : `Levels ${a}–${b}`),
-    zone: 'Route by zone', official: (a, b) => `Official range: ${a}–${b}`, toConfirm: 'Quests: to be confirmed', notGiven: 'Not given', noZone: 'No zone with known quests for these levels: not given.',
+    zone: 'Route by zone', official: (a, b) => `Official range: ${a}–${b}`, toConfirm: 'Quests', notGiven: '', noZone: 'No zone with known quests for these levels.',
     fitting: n => `${n} fitting quest${n > 1 ? 's' : ''}`, xp: n => `${n.toLocaleString('en-US')} XP in total`, showQuests: 'Show quests', more: 'Show more quests',
     questMeta: (l, m, xp) => `lvl ${l}${m > 0 ? ` (min. ${m})` : ''}${xp == null ? '' : ` · ${xp} XP`}`, stageDone: 'Stage completed', questsEn: 'Quest titles are in English (not translated in the data).',
     done: (a, b) => `${a} / ${b} done`, progress: 'Progress tracking', progressNote: 'Ticked = done. Saved only in this browser (no account, nothing sent).',
     dungeons: 'Dungeons (5-player)', dungeonsSolo: 'Dungeons are 5-player instances: choose “In a group” to show them.', dungeonsNone: 'No dungeon with published levels matches these levels.',
-    dOfficial: 'Official', dConfirm: 'To be confirmed', dBosses: 'boss levels', dNoLevel: 'Level not given (never suggested): ',
+    dOfficial: 'Official', dConfirm: '', dBosses: 'boss levels', dNoLevel: '',
     profs: 'Chosen professions', recipes: 'Recipes and components', calc: 'Component calculator', kinds: {'primary-crafting': 'primary (crafting)', 'primary-gathering': 'primary (gathering)', secondary: 'secondary'},
     talentLink: 'Talent builder', talentFor: c => `Try the talents of your class (${c}).`,
-    spec2: 'Chosen path', pvpRel: 'PvP pages of the wiki', notGivenTitle: 'Not given in the data', notes: 'Notes',
-    thirdParty: 'Quests come from a third-party database: they stay “to be confirmed”. Classes per race, talent paths and the levels of the 9 new dungeons: official Blizzard sources.',
+    spec2: 'Chosen path', pvpRel: 'PvP pages of the wiki', notGivenTitle: '', notes: 'Notes',
+    thirdParty: 'Quests listed here come from a third-party database. Classes per race, talent paths and the levels of the 9 new dungeons: official Blizzard sources.',
     rule: 'Guide rule (deterministic, no AI): at each level, the zone with the most quests fitting your faction; a quest fits if its minimum level is reached and its level is within 3 levels of yours.',
     yes: 'yes',
   },
@@ -163,7 +163,7 @@ async function start() {
     rec.stages.forEach((s, i) => {
       const key = `${s.zoneId ?? 'none'}@${s.from}`, card = h('article', {class: 'wk-lvl-stage', 'data-stage': key});
       const title = h('h4', {}, h('span', {class: 'wk-lvl-lv', text: T.stageLevels(s.from, s.to)}), ' — ');
-      if (s.zone) title.append(h('a', {href: href(s.zone.u[lang === 'en' ? 'en' : 'fr']), text: name(s.zone, lang)})); else title.append(document.createTextNode(T.notGiven));
+      if (s.zone) title.append(h('a', {href: href(s.zone.u[lang === 'en' ? 'en' : 'fr']), text: name(s.zone, lang)}));
       card.append(title);
       if (!s.zone) { card.append(h('p', {class: 'wk-lvl-hint', text: T.noZone})); route.append(card); return; }
       const tags = h('div', {class: 'wk-lvl-tags'}, h('span', {class: 'v41-tag', text: T.toConfirm}));
@@ -187,11 +187,11 @@ async function start() {
       for (const d of rec.dungeons) {
         const boxId = `wk-d-${d.id}`;
         ul.append(h('li', {class: 'wk-lvl-dungeon'}, h('label', {class: 'wk-lvl-check', for: boxId}, h('input', {type: 'checkbox', id: boxId, 'data-d': d.id, checked: state.done.d.has(d.id)}),
-          h('span', {}, h('a', {href: href(d.u[lang === 'en' ? 'en' : 'fr']), text: name(d, lang)}), h('small', {class: 'wk-lvl-qmeta', text: ` ${d.levels[0] === d.levels[1] ? d.levels[0] : `${d.levels[0]}–${d.levels[1]}`} · ${d.status === 'official' ? T.dOfficial : T.dConfirm}${d.basis === 'bosses' ? ` · ${T.dBosses}` : ''}`})))));
+          h('span', {}, h('a', {href: href(d.u[lang === 'en' ? 'en' : 'fr']), text: name(d, lang)}), h('small', {class: 'wk-lvl-qmeta', text: ` ${d.levels[0] === d.levels[1] ? d.levels[0] : `${d.levels[0]}–${d.levels[1]}`}${d.status === 'official' && T.dOfficial ? ` · ${T.dOfficial}` : ''}${d.basis === 'bosses' ? ` · ${T.dBosses}` : ''}`})))));
       }
       dun.append(ul);
       const nolv = data.dungeons.filter(d => !d.levels).map(d => name(d, lang));
-      if (nolv.length) dun.append(h('p', {class: 'wk-lvl-note', text: T.dNoLevel + nolv.join(', ')}));
+      if (nolv.length) { /* omitted: no verified level */ }
     }
     guide.append(dun);
 
@@ -215,8 +215,7 @@ async function start() {
       h('a', {class: 'wk-lvl-tlink', 'data-wk-tal-link': cls.id, href: href(`${lang === 'en' ? 'en/guides/talent-builder' : 'fr/guides/simulateur-de-talents'}/?c=${encodeURIComponent(cls.id)}`), text: T.talentLink})));
 
     // ce que le guide ne peut pas dire
-    const gaps = Object.entries(rec.gaps).filter(([k, g]) => g.status === 'non-indique');
-    guide.append(h('section', {class: 'wk-lvl-card', 'aria-labelledby': 'wk-lvl-gaps'}, h('h3', {id: 'wk-lvl-gaps', text: T.notGivenTitle}), h('ul', {class: 'wk-lvl-list'}, ...gaps.map(([k, g]) => gapLine(k, g)))));
+    const gaps = [];
     current = {rec, quests};
     for (const [key, list] of quests) {
       const d = guide.querySelector(`details[data-stage="${CSS.escape(key)}"]`);

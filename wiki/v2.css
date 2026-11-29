@@ -986,235 +986,97 @@ body.v39{
   color:var(--q-ink);
 }
 /* Si la fiche n'a pas d'image, le titre porte le bas du cadre. */
-[data-theme=wow] body.v39 .v39-pagehead:last-of-type,
-[data-theme=wow] body.v39 .v39-pagehead:has(+ .v2-article),
-[data-theme=wow] body.v39 .v39-pagehead:has(+ .v39-tabs){border-radius:6px 6px 0 0}
-
-[data-theme=wow] body.v39 .article-section,
-[data-theme=wow] body.v39 .v2-article .article-section{
-  margin:0;
-  padding:16px 2px 18px;
-  border:0;
-  border-radius:0;
-  background:none;
-  box-shadow:none;
-  color:var(--q-ink);
-  border-bottom:1px solid #c4a05a44;
+[data-theme=wow] body.v39.v39-pagehead:last-of-type,
+[data-theme=wow] body.v39.v39-pagehead:has(+.v2-article),
+[data-theme=wow] body.v39.v39-pagehead:has(+.v39-tabs){border-radius:6px 6px 0 0} [data-theme=wow] body.v39.article-section,
+[data-theme=wow] body.v39.v2-article.article-section{ margin:0; padding:16px 2px 18px; border:0; border-radius:0; background:none; box-shadow:none; color:var(--q-ink); border-bottom:1px solid #c4a05a44;
 }
-[data-theme=wow] body.v39 .v2-article .article-section:last-of-type{border-bottom:0}
-
-/* Titres de section façon journal de quêtes (losange + filet or). */
-[data-theme=wow] body.v39 .article-section>h2,
-[data-theme=wow] body.v39 .v2-article h2{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin:0 0 12px;
-  padding:0 0 8px;
-  color:var(--q-title);
-  font-family:var(--q-serif);
-  font-size:clamp(17px,4.6vw,21px);
-  font-weight:700;
-  letter-spacing:.04em;
-  text-transform:none;
-  text-shadow:none;
-  background:none;
+[data-theme=wow] body.v39.v2-article.article-section:last-of-type{border-bottom:0} /* Titres de section façon journal de quêtes (losange + filet or). */
+[data-theme=wow] body.v39.article-section>h2,
+[data-theme=wow] body.v39.v2-article h2{ display:flex; align-items:center; gap:10px; margin:0 0 12px; padding:0 0 8px; color:var(--q-title); font-family:var(--q-serif); font-size:clamp(17px,4.6vw,21px); font-weight:700; letter-spacing:.04em; text-transform:none; text-shadow:none; background:none;
 }
-[data-theme=wow] body.v39 .article-section>h2::before,
-[data-theme=wow] body.v39 .v2-article h2::before{
-  content:"";
-  width:8px;
-  height:8px;
-  border:0;
-  border-radius:1px;
-  background:var(--q-gold);
-  box-shadow:0 0 0 1px #7a5a18;
-  transform:rotate(45deg);
-  flex:none;
+[data-theme=wow] body.v39.article-section>h2::before,
+[data-theme=wow] body.v39.v2-article h2::before{ content:""; width:8px; height:8px; border:0; border-radius:1px; background:var(--q-gold); box-shadow:0 0 0 1px #7a5a18; transform:rotate(45deg); flex:none;
 }
-[data-theme=wow] body.v39 .article-section>h2::after,
-[data-theme=wow] body.v39 .v2-article h2::after{
-  content:"";
-  flex:1 1 auto;
-  height:1px;
-  min-width:20px;
-  background:linear-gradient(90deg,var(--q-gold),transparent 96%);
+[data-theme=wow] body.v39.article-section>h2::after,
+[data-theme=wow] body.v39.v2-article h2::after{ content:""; flex:1 1 auto; height:1px; min-width:20px; background:linear-gradient(90deg,var(--q-gold),transparent 96%);
 }
-[data-theme=wow] body.v39 .v2-article .lead-box h2::before{display:block}
-[data-theme=wow] body.v39 .v2-article h3{
-  color:#5c320c;
-  font-family:var(--q-serif);
-  font-weight:700;
-  text-shadow:none;
+[data-theme=wow] body.v39.v2-article.lead-box h2::before{display:block}
+[data-theme=wow] body.v39.v2-article h3{ color:#5c320c; font-family:var(--q-serif); font-weight:700; text-shadow:none;
 }
-[data-theme=wow] body.v39 .v2-article p,
-[data-theme=wow] body.v39 .v2-article li{
-  color:var(--q-ink);
-  font-size:16.5px;
-  line-height:1.7;
+[data-theme=wow] body.v39.v2-article p,
+[data-theme=wow] body.v39.v2-article li{ color:var(--q-ink); font-size:16.5px; line-height:1.7;
 }
-[data-theme=wow] body.v39 .v2-article a,
-[data-theme=wow] body.v39 .v39-figure a,
-[data-theme=wow] body.v39 .v39-infobox a,
-[data-theme=wow] body.v39 .v39-toc a,
-[data-theme=wow] body.v39 .v39-related a,
-[data-theme=wow] body.v39 .cite a,
-[data-theme=wow] body.v39 .source-list a{
-  color:var(--q-link);
-  text-decoration:underline;
-  text-underline-offset:2px;
+[data-theme=wow] body.v39.v2-article a,
+[data-theme=wow] body.v39.v39-figure a,
+[data-theme=wow] body.v39.v39-infobox a,
+[data-theme=wow] body.v39.v39-toc a,
+[data-theme=wow] body.v39.v39-related a,
+[data-theme=wow] body.v39.cite a,
+[data-theme=wow] body.v39.source-list a{ color:var(--q-link); text-decoration:underline; text-underline-offset:2px;
 }
-[data-theme=wow] body.v39 .v2-article .lead-box{
-  margin:4px 0 0;
-  padding:4px 0 0;
-  border:0;
-  border-radius:0;
-  background:none;
+[data-theme=wow] body.v39.v2-article.lead-box{ margin:4px 0 0; padding:4px 0 0; border:0; border-radius:0; background:none;
+} /* Tableaux lisibles sur le parchemin. */
+[data-theme=wow] body.v39.table-wrap{ border:1px solid var(--q-frame); border-radius:4px; background:#f6edd6;
 }
-
-/* Tableaux lisibles sur le parchemin. */
-[data-theme=wow] body.v39 .table-wrap{
-  border:1px solid var(--q-frame);
-  border-radius:4px;
-  background:#f6edd6;
+[data-theme=wow] body.v39.v2-article table{color:var(--q-ink)}
+[data-theme=wow] body.v39.v2-article th,
+[data-theme=wow] body.v39.v2-article td{ border-top-color:#c4a05a66; color:var(--q-ink);
 }
-[data-theme=wow] body.v39 .v2-article table{color:var(--q-ink)}
-[data-theme=wow] body.v39 .v2-article th,
-[data-theme=wow] body.v39 .v2-article td{
-  border-top-color:#c4a05a66;
-  color:var(--q-ink);
+[data-theme=wow] body.v39.v2-article thead th{ background:#e6d4a8; color:var(--q-title);
 }
-[data-theme=wow] body.v39 .v2-article thead th{
-  background:#e6d4a8;
-  color:var(--q-title);
+[data-theme=wow] body.v39.v2-article caption{color:var(--q-ink2)} /* Confirmé /. */
+[data-theme=wow] body.v39.status-col{ background:#f6edd6; border:1px solid var(--q-frame); color:var(--q-ink);
 }
-[data-theme=wow] body.v39 .v2-article caption{color:var(--q-ink2)}
-
-/* Confirmé / à confirmer. */
-[data-theme=wow] body.v39 .status-col{
-  background:#f6edd6;
-  border:1px solid var(--q-frame);
-  color:var(--q-ink);
+[data-theme=wow] body.v39.status-col.is-confirmed{border-top:3px solid #2f7a4a}
+[data-theme=wow] body.v39.status-col.is-pending{border-top:3px solid var(--q-gold)}
+[data-theme=wow] body.v39.rights-note,
+[data-theme=wow] body.v39.article-version,
+[data-theme=wow] body.v39.v2-article time,
+[data-theme=wow] body.v39.v2-card-meta,
+[data-theme=wow] body.v39.v2-list-meta,
+[data-theme=wow] body.v39.v2-art-note{ color:var(--q-ink2)!important;
+} /* ---------- Encadré « En résumé » (colonne droite / mobile) ---------- */
+[data-theme=wow] body.v39.v39-infobox,
+[data-theme=wow] body.v39.v39-toc,
+[data-theme=wow] body.v39.v39-related{ padding:16px; border:1px solid var(--q-frame); border-radius:6px; background:var(--q-paper); box-shadow:var(--q-frame-shadow); color:var(--q-ink);
 }
-[data-theme=wow] body.v39 .status-col.is-confirmed{border-top:3px solid #2f7a4a}
-[data-theme=wow] body.v39 .status-col.is-pending{border-top:3px solid var(--q-gold)}
-[data-theme=wow] body.v39 .rights-note,
-[data-theme=wow] body.v39 .article-version,
-[data-theme=wow] body.v39 .v2-article time,
-[data-theme=wow] body.v39 .v2-card-meta,
-[data-theme=wow] body.v39 .v2-list-meta,
-[data-theme=wow] body.v39 .v2-art-note{
-  color:var(--q-ink2)!important;
+[data-theme=wow] body.v39.v39-box-title{ color:var(--q-title); font-family:var(--q-serif); letter-spacing:.04em;
 }
-
-/* ---------- Encadré « En résumé » (colonne droite / mobile) ---------- */
-[data-theme=wow] body.v39 .v39-infobox,
-[data-theme=wow] body.v39 .v39-toc,
-[data-theme=wow] body.v39 .v39-related{
-  padding:16px;
-  border:1px solid var(--q-frame);
-  border-radius:6px;
-  background:var(--q-paper);
-  box-shadow:var(--q-frame-shadow);
-  color:var(--q-ink);
+[data-theme=wow] body.v39.v39-infobox.v2-info dt{color:var(--q-ink2)}
+[data-theme=wow] body.v39.v39-infobox.v2-info dd{color:var(--q-ink)}
+[data-theme=wow] body.v39.v39-infobox.v2-info div{border-bottom-color:#c4a05a66}
+[data-theme=wow] body.v39.v39-infobox.v2-info-desc{color:var(--q-ink)}
+[data-theme=wow] body.v39.v39-infobox.v16-tag{ background:#f3e8cc; border-color:var(--q-frame); color:var(--q-ink);
+} /* Arbre des catégories: chrome sombre, pour contraster avec le parchemin. */
+[data-theme=wow] body.v39.v39-side{ background:linear-gradient(180deg,#1c1610,#14100c); border-color:var(--q-frame);
 }
-[data-theme=wow] body.v39 .v39-box-title{
-  color:var(--q-title);
-  font-family:var(--q-serif);
-  letter-spacing:.04em;
+[data-theme=wow] body.v39.v39-side-title{color:#d8c9a4}
+[data-theme=wow] body.v39.v39-side-toggle{ background:#1c1610; border-color:var(--q-frame); color:var(--q-gold2);
+} /* Pied de page, sans illustration. */
+[data-theme=wow] body.v39.v2-footer{ background:#0a0704; border-top:2px solid var(--q-frame);
+} /* ---------- Accueil: hero typographique, plus de carte en fond ---------- */
+[data-theme=wow] body.v39.is-home.v2-hero,
+[data-theme=wow] body.v39.v39-hero{ min-height:0; justify-content:center; background:var(--q-paper); border-bottom:0; border-image:none; margin:12px 14px 0; border:1px solid var(--q-frame); border-radius:6px; box-shadow:var(--q-frame-shadow);
 }
-[data-theme=wow] body.v39 .v39-infobox .v2-info dt{color:var(--q-ink2)}
-[data-theme=wow] body.v39 .v39-infobox .v2-info dd{color:var(--q-ink)}
-[data-theme=wow] body.v39 .v39-infobox .v2-info div{border-bottom-color:#c4a05a66}
-[data-theme=wow] body.v39 .v39-infobox .v2-info-desc{color:var(--q-ink)}
-[data-theme=wow] body.v39 .v39-infobox .v16-tag{
-  background:#f3e8cc;
-  border-color:var(--q-frame);
-  color:var(--q-ink);
+[data-theme=wow] body.v39.is-home.v2-hero-copy,
+[data-theme=wow] body.v39.v39-hero.v2-hero-copy{ padding:36px 18px 32px; margin:0 auto; width:min(720px,100%); text-align:center;
 }
-
-/* Arbre des catégories : chrome sombre, pour contraster avec le parchemin. */
-[data-theme=wow] body.v39 .v39-side{
-  background:linear-gradient(180deg,#1c1610,#14100c);
-  border-color:var(--q-frame);
+[data-theme=wow] body.v39.is-home.v2-hero-title,
+[data-theme=wow] body.v39.v39-hero.v2-hero-title{ color:var(--q-title); background:none; -webkit-background-clip:unset; background-clip:unset; -webkit-text-fill-color:unset; text-shadow:none; font-size:clamp(36px,8vw,64px);
 }
-[data-theme=wow] body.v39 .v39-side-title{color:#d8c9a4}
-[data-theme=wow] body.v39 .v39-side-toggle{
-  background:#1c1610;
-  border-color:var(--q-frame);
-  color:var(--q-gold2);
+[data-theme=wow] body.v39.is-home.v2-hero-kicker,
+[data-theme=wow] body.v39.is-home.v2-hero-k1,
+[data-theme=wow] body.v39.is-home.v2-hero-k2,
+[data-theme=wow] body.v39.is-home.v2-hero-text{ color:var(--q-ink2)!important; text-shadow:none;
 }
-
-/* Pied de page, sans illustration. */
-[data-theme=wow] body.v39 .v2-footer{
-  background:#0a0704;
-  border-top:2px solid var(--q-frame);
-}
-
-/* ---------- Accueil : hero typographique, plus de carte en fond ---------- */
-[data-theme=wow] body.v39.is-home .v2-hero,
-[data-theme=wow] body.v39 .v39-hero{
-  min-height:0;
-  justify-content:center;
-  background:var(--q-paper);
-  border-bottom:0;
-  border-image:none;
-  margin:12px 14px 0;
-  border:1px solid var(--q-frame);
-  border-radius:6px;
-  box-shadow:var(--q-frame-shadow);
-}
-[data-theme=wow] body.v39.is-home .v2-hero-copy,
-[data-theme=wow] body.v39 .v39-hero .v2-hero-copy{
-  padding:36px 18px 32px;
-  margin:0 auto;
-  width:min(720px,100%);
-  text-align:center;
-}
-[data-theme=wow] body.v39.is-home .v2-hero-title,
-[data-theme=wow] body.v39 .v39-hero .v2-hero-title{
-  color:var(--q-title);
-  background:none;
-  -webkit-background-clip:unset;
-  background-clip:unset;
-  -webkit-text-fill-color:unset;
-  text-shadow:none;
-  font-size:clamp(36px,8vw,64px);
-}
-[data-theme=wow] body.v39.is-home .v2-hero-kicker,
-[data-theme=wow] body.v39.is-home .v2-hero-k1,
-[data-theme=wow] body.v39.is-home .v2-hero-k2,
-[data-theme=wow] body.v39.is-home .v2-hero-text{
-  color:var(--q-ink2)!important;
-  text-shadow:none;
-}
-[data-theme=wow] body.v39 .v2-hero-spark{color:var(--q-gold);filter:none}
-@media(min-width:1101px){
-  [data-theme=wow] body.v39 .v39-hero{min-height:0}
-}
-
-/* Téléphone : respirer, garder le texte lisible (412 px). */
-@media(max-width:640px){
-  [data-theme=wow] body.v39 .v39-pagehead{padding:16px 14px 8px}
-  [data-theme=wow] body.v39 .v39-figure{padding:0 12px 10px}
-  [data-theme=wow] body.v39 .v2-article{padding:4px 12px 20px}
-  [data-theme=wow] body.v39 .v2-article p,
-  [data-theme=wow] body.v39 .v2-article li{font-size:16px;line-height:1.68}
-  [data-theme=wow] body.v39.is-home .v2-hero,
-  [data-theme=wow] body.v39 .v39-hero{margin:8px 0 0;border-radius:0;border-left:0;border-right:0}
-}
-
-/* Bureau : la colonne centrale forme une seule feuille. */
-@media(min-width:1221px){
-  [data-theme=wow] body.v39 .v39-main{gap:0}
-  [data-theme=wow] body.v39 .v2-crumbs,
-  [data-theme=wow] body.v39 .v39-side-toggle{margin-bottom:16px}
-  [data-theme=wow] body.v39 .v39-tabs{position:static;background:var(--q-paper)}
-}
-
-
-/* Téléphone / tablette : titre + image forment une feuille fermée ;
-   l'article est une seconde feuille, sous l'encadré « En résumé ». */
+[data-theme=wow] body.v39.v2-hero-spark{color:var(--q-gold);filter:none}
+@media(min-width:1101px){ [data-theme=wow] body.v39.v39-hero{min-height:0}
+} /* Téléphone: respirer, garder le texte lisible (412 px). */
+@media(max-width:640px){ [data-theme=wow] body.v39.v39-pagehead{padding:16px 14px 8px} [data-theme=wow] body.v39.v39-figure{padding:0 12px 10px} [data-theme=wow] body.v39.v2-article{padding:4px 12px 20px} [data-theme=wow] body.v39.v2-article p, [data-theme=wow] body.v39.v2-article li{font-size:16px;line-height:1.68} [data-theme=wow] body.v39.is-home.v2-hero, [data-theme=wow] body.v39.v39-hero{margin:8px 0 0;border-radius:0;border-left:0;border-right:0}
+} /* Bureau: la colonne centrale forme une seule feuille. */
+@media(min-width:1221px){ [data-theme=wow] body.v39.v39-main{gap:0} [data-theme=wow] body.v39.v2-crumbs, [data-theme=wow] body.v39.v39-side-toggle{margin-bottom:16px} [data-theme=wow] body.v39.v39-tabs{position:static;background:var(--q-paper)}
+} /* Téléphone / tablette: titre + image forment une feuille fermée; l'article est une seconde feuille, sous l'encadré « En résumé ». */
 @media(max-width:1220px){
   [data-theme=wow] body.v39 .v39-figure{
     border-bottom:1px solid var(--q-frame);

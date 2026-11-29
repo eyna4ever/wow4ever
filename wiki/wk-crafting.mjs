@@ -1,28 +1,28 @@
 // V46 MM2 — calculateur de composants et filtres de recettes sur les pages de recettes de chaque métier.
 // Vanilla, sans dépendance : lit crafting-data.json (même origine), réutilise le repli de texte et la tolérance aux fautes de la recherche V45.
-// Aucune donnée inventée : « non indiqué » partout où le client ne donne rien ; les alternatives « A ou B » sont laissées au choix du joueur.
+// Aucune donnée inventée : les champs absents du client sont omis ; les alternatives « A ou B » sont laissées au choix du joueur.
 import {prepareCraft, filterRecipes, computeBasket, sanitizeBasket, sortTotals, materialName, basketText, clampQty, SKILL_BRACKETS} from './craft-core.mjs?v=46mm2';
 
 const ROOT = new URL('./', import.meta.url);
 const STORE = 'wk-craft-v1', PAGE = 25;
 const lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
 const T = {
-  fr: {title: 'Calculateur de composants et filtres', note: 'Recettes, compétences et composants : fichiers du jeu (client 1.60.1.70862). Ce n’est pas une publication officielle de Blizzard. « Non indiqué » signifie que la donnée est absente : rien n’est deviné.',
+  fr: {title: 'Calculateur de composants et filtres', note: 'Recettes, compétences et composants : client Forever 1.60.1.70862. Ce n’est pas une publication officielle de Blizzard. Les champs absents du client sont omis.',
     search: 'Rechercher une recette (français ou anglais)', prof: 'Métier', allProf: 'Tous les métiers', skill: 'Compétence', skillMin: 'De', skillMax: 'À', allSkill: 'Toutes', origin: 'Origine de la recette',
-    kinds: {trainer: 'Formateur', reputation: 'Réputation', quest: 'Quête', drop: 'Butin', vendor: 'Vendeur', 'recipe-item': 'Objet recette', unknown: 'Non indiqué'},
+    kinds: {trainer: 'Formateur', reputation: 'Réputation', quest: 'Quête', drop: 'Butin', vendor: 'Vendeur', 'recipe-item': 'Objet recette', unknown: ''},
     loading: 'Chargement des recettes…', error: 'Données indisponibles.', count: (n, m) => `${n} recette${n > 1 ? 's' : ''}${m < n ? `, ${m} affichée${m > 1 ? 's' : ''}` : ''}`, none: 'Aucune recette ne correspond à ces filtres.',
-    more: 'Afficher plus', add: 'Ajouter au calcul', added: 'Ajouté au calcul', inList: 'Voir dans la liste du métier', skillOf: n => (n == null ? 'Compétence non indiquée' : `Compétence ${n}`), source: 'Origine', notStated: 'non indiqué',
-    comps: 'Composants', compsNone: 'composants non indiqués', or: ' ou ', calc: 'Mon calcul', calcEmpty: 'Aucune recette ajoutée. Ajoutez des recettes depuis la liste ci-dessous pour obtenir le total des composants.',
+    more: 'Afficher plus', add: 'Ajouter au calcul', added: 'Ajouté au calcul', inList: 'Voir dans la liste du métier', skillOf: n => (n == null ? '' : `Compétence ${n}`), source: 'Origine', notStated: '',
+    comps: 'Composants', compsNone: '', or: ' ou ', calc: 'Mon calcul', calcEmpty: 'Aucune recette ajoutée. Ajoutez des recettes depuis la liste ci-dessous pour obtenir le total des composants.',
     qty: 'Quantité', minus: 'Moins', plus: 'Plus', remove: 'Retirer', choose: 'Choix du composant', totals: 'Composants à rassembler', pending: 'À choisir : ces composants ne sont pas comptés tant que vous n’avez pas choisi.',
-    unknown: 'Composants non indiqués pour : ', copy: 'Copier la liste', copied: 'Liste copiée', clear: 'Vider le calcul', cleared: 'Calcul vidé'},
-  en: {title: 'Component calculator and filters', note: 'Recipes, skills and components: game files (client 1.60.1.70862). This is not an official Blizzard publication. “Not stated” means the data is absent: nothing is guessed.',
+    unknown: 'Sans composants dans le client : ', copy: 'Copier la liste', copied: 'Liste copiée', clear: 'Vider le calcul', cleared: 'Calcul vidé'},
+  en: {title: 'Component calculator and filters', note: 'Recipes, skills and components: Forever client 1.60.1.70862. This is not an official Blizzard publication. Fields absent from the client are omitted.',
     search: 'Search a recipe (French or English)', prof: 'Profession', allProf: 'All professions', skill: 'Skill', skillMin: 'From', skillMax: 'To', allSkill: 'All', origin: 'Recipe origin',
-    kinds: {trainer: 'Trainer', reputation: 'Reputation', quest: 'Quest', drop: 'Drop', vendor: 'Vendor', 'recipe-item': 'Recipe item', unknown: 'Not stated'},
+    kinds: {trainer: 'Trainer', reputation: 'Reputation', quest: 'Quest', drop: 'Drop', vendor: 'Vendor', 'recipe-item': 'Recipe item', unknown: ''},
     loading: 'Loading recipes…', error: 'Data unavailable.', count: (n, m) => `${n} recipe${n > 1 ? 's' : ''}${m < n ? `, ${m} shown` : ''}`, none: 'No recipe matches these filters.',
-    more: 'Show more', add: 'Add to calculation', added: 'Added to calculation', inList: 'See in the profession list', skillOf: n => (n == null ? 'Skill not stated' : `Skill ${n}`), source: 'Origin', notStated: 'not stated',
-    comps: 'Components', compsNone: 'components not stated', or: ' or ', calc: 'My calculation', calcEmpty: 'No recipe added yet. Add recipes from the list below to get the total components.',
+    more: 'Show more', add: 'Add to calculation', added: 'Added to calculation', inList: 'See in the profession list', skillOf: n => (n == null ? '' : `Skill ${n}`), source: 'Origin', notStated: '',
+    comps: 'Components', compsNone: '', or: ' or ', calc: 'My calculation', calcEmpty: 'No recipe added yet. Add recipes from the list below to get the total components.',
     qty: 'Quantity', minus: 'Less', plus: 'More', remove: 'Remove', choose: 'Component choice', totals: 'Components to gather', pending: 'To choose: these components are not counted until you choose.',
-    unknown: 'Components not stated for: ', copy: 'Copy the list', copied: 'List copied', clear: 'Clear the calculation', cleared: 'Calculation cleared'},
+    unknown: 'No components in the client for: ', copy: 'Copy the list', copied: 'List copied', clear: 'Clear the calculation', cleared: 'Calculation cleared'},
 }[lang];
 const PROF = {fr: {alchemy: 'Alchimie', blacksmithing: 'Forge', enchanting: 'Enchantement', engineering: 'Ingénierie', leatherworking: 'Travail du cuir', tailoring: 'Couture', cooking: 'Cuisine', 'first-aid': 'Secourisme', fishing: 'Pêche', mining: 'Minage', herbalism: 'Herboristerie', skinning: 'Dépeçage'},
   en: {alchemy: 'Alchemy', blacksmithing: 'Blacksmithing', enchanting: 'Enchanting', engineering: 'Engineering', leatherworking: 'Leatherworking', tailoring: 'Tailoring', cooking: 'Cooking', 'first-aid': 'First Aid', fishing: 'Fishing', mining: 'Mining', herbalism: 'Herbalism', skinning: 'Skinning'}}[lang];
@@ -91,9 +91,9 @@ async function start() {
       const here = data.professions[r.p].id === ownId;
       return h('li', {class: 'wk-craft-card'},
         h('p', {class: 'wk-craft-name'}, h('strong', {text: rName(r)}), ' ', h('span', {class: 'wk-craft-alt', lang: lang === 'en' ? 'fr' : 'en', text: rOther(r)})),
-        h('ul', {class: 'wk-craft-tags'}, h('li', {class: 'v41-tag', text: PROF[data.professions[r.p].id]}), h('li', {class: 'v41-tag', text: T.skillOf(r.s)}),
-          h('li', {class: 'v41-tag', text: `${T.source} : ${kind === 'unknown' ? T.notStated : `${T.kinds[kind]}${src ? ` — ${src}` : ''}`}`})),
-        h('p', {class: 'wk-craft-comps'}, h('b', {text: `${T.comps} : `}), reagentLine(r)),
+        h('ul', {class: 'wk-craft-tags'}, h('li', {class: 'v41-tag', text: PROF[data.professions[r.p].id]}), ...(T.skillOf(r.s) ? [h('li', {class: 'v41-tag', text: T.skillOf(r.s)})] : []),
+          ...((() => { const srcText = kind === 'unknown' ? T.notStated : `${T.kinds[kind] || ''}${src ? ` — ${src}` : ''}`; return srcText ? [h('li', {class: 'v41-tag', text: `${T.source} : ${srcText}`})] : []; })())),
+        ...(reagentLine(r) ? [h('p', {class: 'wk-craft-comps'}, h('b', {text: `${T.comps} : `}), reagentLine(r))] : []),
         h('div', {class: 'wk-craft-actions'}, chip(T.add, `add:${r.i}`, false, {'aria-label': `${T.add} : ${rName(r)}`, 'aria-pressed': null}),
           h('a', {class: 'wk-craft-link', href: here ? `#${lang === 'en' ? r.ae : r.af}` : pageHref(data.professions[r.p].u[lang], lang === 'en' ? r.ae : r.af), text: T.inList})));
     }));

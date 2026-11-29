@@ -1,0 +1,13 @@
+{
+  "stats": {
+    "atlas_official_kept": 50,
+    "atlas_estimated_unpublished": 4855,
+    "strings_rewritten": 485,
+    "pills_removed": 0,
+    "empty_rows_hidden": 0,
+    "files_rewritten": 485,
+    "phrase_subs": 17
+  },
+  "files_rewritten": 535,
+  "remaining": {}
+}

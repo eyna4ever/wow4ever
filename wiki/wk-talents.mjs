@@ -1,6 +1,6 @@
 // V48 MM2–MM3 — simulateur de talents (MM3 : comparateur de deux builds, césure des noms sans coupure au milieu d’un mot) (page « Simulateur de talents » / « Talent builder »). Vanilla, sans dépendance, sans réseau hors lecture de talents-data.json (même origine).
-// Données : fichiers du client Forever (talents-data.json) ; règles et validation : talent-core.mjs (déterministe). Rien n'est inventé : « non indiqué » là où le client ne dit rien ;
-// la règle « points requis par ligne » est affichée « à confirmer ». Configurations en localStorage seulement, partage par lien (?b=…&l=…).
+// Données : fichiers du client Forever (talents-data.json) ; règles et validation : talent-core.mjs (déterministe). Rien n'est inventé : les champs absents du client sont omis ;
+// la règle « points requis par ligne » est une hypothèse interne. Configurations en localStorage seulement, partage par lien (?b=…&l=…).
 import * as C from './talent-core.mjs?v=48mm3';
 
 const ROOT = new URL('./', import.meta.url);
@@ -10,24 +10,24 @@ const LEVELS = [10, 20, 30, 40, 50, 60];
 const T = {
   fr: {
     loading: 'Chargement des talents…', error: 'Données indisponibles.', pickClass: 'Choisis une classe pour afficher ses trois arbres.',
-    klass: 'Classe', level: 'Niveau', levelExact: 'Niveau exact (1–%max%)', levelNote: 'Niveau maximal %max% : à confirmer (déduit des donjons officiels).',
+    klass: 'Classe', level: 'Niveau', levelExact: 'Niveau exact (1–%max%)', levelNote: 'Niveau maximal %max% (déduit des donjons officiels).',
     points: (s, a, t) => `Points : ${s} dépensés · ${a} restants (sur ${t})`, over: 'Trop de points dépensés pour ce niveau : retire des points ou monte le niveau.',
-    row: (n, pts) => `Ligne ${n} · ${pts} pts requis*`, ruleNote: '* Règle « points requis par ligne » : à confirmer (elle n’est pas dans les fichiers du client). Un talent demande aussi le dernier rang de son prérequis, comme indiqué par le client.',
+    row: (n, pts) => `Ligne ${n} · ${pts} pts requis*`, ruleNote: '* Règle « points requis par ligne » (elle n’est pas dans le client). Un talent demande aussi le dernier rang de son prérequis, comme indiqué par le client.',
     tree: 'Arbre', spent: n => `${n} pt${n > 1 ? 's' : ''}`, resetTree: 'Remettre l’arbre à zéro', reset: 'Tout réinitialiser', share: 'Partager par lien', save: 'Enregistrer', saveName: 'Nom de la configuration',
     saved: 'Configurations enregistrées', savedNone: 'Aucune configuration enregistrée dans ce navigateur.', load: 'Charger', del: 'Supprimer', defName: c => `${c} — build`,
     saveFull: `Maximum ${MAX_CFG} configurations : supprime-en une.`, savedOk: 'Configuration enregistrée dans ce navigateur.', loaded: 'Configuration chargée.', deleted: 'Configuration supprimée.',
     linkReady: 'Lien prêt (copie-le) :', copied: 'Lien copié.', 
     hint: 'Touche un talent pour ajouter un point. Appui long (ou bouton −) pour en retirer un.', panelEmpty: 'Touche un talent pour lire son effet.',
-    unnamed: id => `Talent n° ${id} (nom non indiqué)`, rankLine: (i, m) => `Rang ${i}/${m}`, rankMissing: 'non indiqué', ranksNote: 'Les sorts des rangs « non indiqué » sont absents des données du client.',
-    partial: 'Description incomplète : les valeurs marquées « non indiqué » ne figurent pas dans les données du client.',
+    unnamed: id => `Talent n° ${id}`, rankLine: (i, m) => `Rang ${i}/${m}`, rankMissing: '', ranksNote: 'Certains rangs n’ont pas de sort dans les données du client.',
+    partial: 'Certaines valeurs de cette description sont absentes des données du client.',
     pos: (t, c) => `Ligne ${t + 1} · colonne ${c + 1}`, plus: 'Ajouter un point', minus: 'Retirer un point', rank: 'Rang',
-    reqs: 'Conditions', reqTier: (n, pts, have) => `Ligne ${n} : ${pts} points dans cet arbre* (tu en as ${have}) — règle à confirmer`, reqPrereq: (nm, r, m, have) => `Requiert « ${nm} » au rang ${r}/${m} (actuel : ${have})`,
+    reqs: 'Conditions', reqTier: (n, pts, have) => `Ligne ${n} : ${pts} points dans cet arbre* (tu en as ${have})`, reqPrereq: (nm, r, m, have) => `Requiert « ${nm} » au rang ${r}/${m} (actuel : ${have})`,
     reqSpell: id => `Sort requis n° ${id} : non vérifié ici`, none: 'aucune',
     why: {max_rank: 'Rang maximal atteint.', no_points: 'Plus de point disponible à ce niveau.', tier: 'Pas assez de points dans les lignes précédentes de cet arbre.', prereq: 'Le talent prérequis n’est pas au rang requis.',
       required_spell: 'Sort requis non connu.', unknown_talent: 'Talent inconnu.', no_rank: 'Aucun point à retirer.', tree_version: 'Version des données différente.', version: 'Format du lien non reconnu.',
       format: 'Lien invalide.', rank: 'Rang invalide dans le lien.', class: 'Classe inconnue.', points: 'Plus de points que le niveau n’en permet.'},
     removeBlocked: 'Retrait impossible : un autre talent en dépend (ligne ou prérequis).', badLink: 'Lien de build refusé : ', badSaved: 'Configuration illisible : ',
-    recoTitle: 'Builds recommandés', recoText: 'Non indiqué. Aucune source officielle ni fichier du client ne fournit de build recommandé (leveling, JcE, JcJ) : aucun n’est affiché.',
+    recoTitle: 'Builds recommandés', recoText: 'Aucune source officielle ni donnée du client ne fournit de build recommandé : la liste n’est pas affichée.',
     verTitle: 'Données', ver: (d, c) => `Client Forever ${d.client_build} · version des arbres ${d.tree_version} · ${c.classes} classes, ${c.trees} arbres, ${c.talents} talents. Les liens de partage ne valent que pour cette version.`,
     cmpTitle: 'Comparer deux builds', cmpHint: 'Choisis deux configurations enregistrées, le build actuel, ou colle un lien de partage. Un lien collé remplace le choix ci-dessus. Les deux builds doivent être de la même classe.',
     cmpSide: n => 'Build ' + n, cmpCurrent: 'Build actuel', cmpPaste: 'Lien ou code de partage', cmpGo: 'Comparer',
@@ -40,24 +40,24 @@ const T = {
   },
   en: {
     loading: 'Loading talents…', error: 'Data unavailable.', pickClass: 'Pick a class to show its three trees.',
-    klass: 'Class', level: 'Level', levelExact: 'Exact level (1–%max%)', levelNote: 'Maximum level %max%: to be confirmed (deduced from the official dungeons).',
+    klass: 'Class', level: 'Level', levelExact: 'Exact level (1–%max%)', levelNote: 'Maximum level %max% (deduced from the official dungeons).',
     points: (s, a, t) => `Points: ${s} spent · ${a} left (of ${t})`, over: 'Too many points spent for this level: remove points or raise the level.',
-    row: (n, pts) => `Row ${n} · ${pts} pts required*`, ruleNote: '* The “points required per row” rule is to be confirmed (it is not in the client files). A talent also needs the last rank of its prerequisite, as given by the client.',
+    row: (n, pts) => `Row ${n} · ${pts} pts required*`, ruleNote: '* The “points required per row” rule is not in the client. A talent also needs the last rank of its prerequisite, as given by the client.',
     tree: 'Tree', spent: n => `${n} pt${n === 1 ? '' : 's'}`, resetTree: 'Reset this tree', reset: 'Reset everything', share: 'Share by link', save: 'Save', saveName: 'Configuration name',
     saved: 'Saved configurations', savedNone: 'No configuration saved in this browser.', load: 'Load', del: 'Delete', defName: c => `${c} — build`,
     saveFull: `Maximum ${MAX_CFG} configurations: delete one first.`, savedOk: 'Configuration saved in this browser.', loaded: 'Configuration loaded.', deleted: 'Configuration deleted.',
     linkReady: 'Link ready (copy it):', copied: 'Link copied.',
     hint: 'Tap a talent to add a point. Long-press (or the − button) to remove one.', panelEmpty: 'Tap a talent to read its effect.',
-    unnamed: id => `Talent #${id} (name not specified)`, rankLine: (i, m) => `Rank ${i}/${m}`, rankMissing: 'not specified', ranksNote: 'The spells of the “not specified” ranks are missing from the client data.',
-    partial: 'Incomplete description: values marked “not specified” are not in the client data.',
+    unnamed: id => `Talent #${id}`, rankLine: (i, m) => `Rank ${i}/${m}`, rankMissing: '', ranksNote: 'Some ranks have no spell in the client data.',
+    partial: 'Some values in this description are absent from the client data.',
     pos: (t, c) => `Row ${t + 1} · column ${c + 1}`, plus: 'Add a point', minus: 'Remove a point', rank: 'Rank',
-    reqs: 'Requirements', reqTier: (n, pts, have) => `Row ${n}: ${pts} points in this tree* (you have ${have}) — rule to be confirmed`, reqPrereq: (nm, r, m, have) => `Requires “${nm}” at rank ${r}/${m} (current: ${have})`,
+    reqs: 'Requirements', reqTier: (n, pts, have) => `Row ${n}: ${pts} points in this tree* (you have ${have})`, reqPrereq: (nm, r, m, have) => `Requires “${nm}” at rank ${r}/${m} (current: ${have})`,
     reqSpell: id => `Required spell #${id}: not checked here`, none: 'none',
     why: {max_rank: 'Maximum rank reached.', no_points: 'No point left at this level.', tier: 'Not enough points in the earlier rows of this tree.', prereq: 'The prerequisite talent is not at the required rank.',
       required_spell: 'Required spell not known.', unknown_talent: 'Unknown talent.', no_rank: 'No point to remove.', tree_version: 'Different data version.', version: 'Link format not recognised.',
       format: 'Invalid link.', rank: 'Invalid rank in the link.', class: 'Unknown class.', points: 'More points than this level allows.'},
     removeBlocked: 'Cannot remove: another talent depends on it (row or prerequisite).', badLink: 'Build link rejected: ', badSaved: 'Unreadable configuration: ',
-    recoTitle: 'Recommended builds', recoText: 'Not specified. No official source or client file provides a recommended build (leveling, PvE, PvP): none is shown.',
+    recoTitle: 'Recommended builds', recoText: 'No official source or client data provides a recommended build: the list is not shown.',
     verTitle: 'Data', ver: (d, c) => `Forever client ${d.client_build} · tree version ${d.tree_version} · ${c.classes} classes, ${c.trees} trees, ${c.talents} talents. Share links are only valid for this version.`,
     cmpTitle: 'Compare two builds', cmpHint: 'Pick two saved configurations, the current build, or paste a share link. A pasted link overrides the choice above. Both builds must be of the same class.',
     cmpSide: n => 'Build ' + n, cmpCurrent: 'Current build', cmpPaste: 'Share link or code', cmpGo: 'Compare',
@@ -189,7 +189,7 @@ async function start() {
     t.ranks.forEach((rk, i) => {
       const li = h('li', {class: i + 1 === r ? 'is-cur' : ''}, h('strong', {text: T.rankLine(i + 1, t.max) + ' : '}));
       const text = rk.desc && rk.desc[lang];
-      li.append(text ? h('span', {text}) : h('span', {class: 'wk-tal-miss', text: T.rankMissing}));
+      li.append(text ? h('span', {text}) : (T.rankMissing ? h('span', {class: 'wk-tal-miss', text: T.rankMissing}) : h('span', {text: ''})));
       ranks.append(li);
     });
     const req = h('ul', {class: 'wk-tal-req'});

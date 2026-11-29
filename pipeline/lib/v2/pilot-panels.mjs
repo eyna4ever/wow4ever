@@ -25,7 +25,6 @@ const ICO = {
   quest: ico('<path d="M7 4h8l2 2v14H7z"/><path d="M9 10h6M9 14h4"/>'),
   pin: ico('<path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z"/><circle cx="12" cy="11" r="2"/>')
 };
-const pill = lang => `<span class="status-pill is-draft">${T(lang, 'à confirmer', 'to be confirmed')}</span>`;
 
 export const LAYOUT_CATEGORIES = new Set([
   'zones', 'classes', 'races', 'creatures', 'quests', 'items', 'professions', 'instances', 'pvp', 'guides'
@@ -192,17 +191,15 @@ function uniquePois(chunk) {
 }
 
 function collectFactRows(entry, lang, facts) {
-  const na = T(lang, 'non documenté', 'not documented');
   const rows = [];
-  const add = row => { if (row && row.value) rows.push(row); };
+  const add = row => { if (row && row.value && !row.unknown) rows.push(row); };
   if (facts.rows) {
     for (const row of facts.rows) add(row);
   } else {
-    add({icon: 'continent', label: T(lang, 'Continent', 'Continent'), value: facts.continent || (facts.hideUnknown ? '' : na), confirmed: true});
-    add({icon: 'type', label: T(lang, 'Type', 'Type'), value: facts.type || T(lang, 'Zone', 'Zone'), confirmed: true});
-    add({icon: 'level', label: T(lang, 'Niveau requis', 'Required level'), value: facts.level || (facts.hideUnknown ? '' : na), confirmed: true, unknown: !facts.level});
-    add({icon: 'flight', label: T(lang, 'Points de vol', 'Flight points'), value: facts.hideUnknown ? '' : na, confirmed: true, unknown: true});
-    add({icon: 'faction', label: T(lang, 'Faction', 'Faction'), value: facts.faction || (facts.hideUnknown ? '' : na), confirmed: true, unknown: !facts.faction});
+    add({icon: 'continent', label: T(lang, 'Continent', 'Continent'), value: facts.continent || '', confirmed: true});
+    if (facts.type) add({icon: 'type', label: T(lang, 'Type', 'Type'), value: facts.type, confirmed: true});
+    add({icon: 'level', label: T(lang, 'Niveau requis', 'Required level'), value: facts.level || '', confirmed: true, unknown: !facts.level});
+    add({icon: 'faction', label: T(lang, 'Faction', 'Faction'), value: facts.faction || '', confirmed: true, unknown: !facts.faction});
   }
   for (const row of facts.extraRows || []) add(row);
   if (facts.npcShort || facts.npcFull) {
@@ -227,7 +224,7 @@ function renderFactList(rows, lang) {
   if (!rows.length) return '';
   return `<ul class="wk-key-rows">${rows.map(row => {
     const val = row.href ? `<a href="${esc(row.href)}">${esc(row.value)}</a>` : esc(row.value);
-    const mark = row.draft ? ` ${pill(lang)}` : '';
+    const mark = '';
     return `<li>${ICO[row.icon] ?? ICO.type}<div class="wk-key-body"><p class="wk-key-label">${esc(row.label)}</p><p class="wk-key-value">${val}${mark}</p></div></li>`;
   }).join('')}</ul>`;
 }
@@ -277,7 +274,7 @@ function panelList(items, lang) {
   return `<ul class="wk-pilot-list">${items.map(item => {
     const name = item.nameHtml || (item.href ? `<a href="${esc(item.href)}">${esc(item.name)}</a>` : esc(item.name));
     const meta = [item.detail, item.coords].filter(Boolean).map(v => esc(v)).join(' · ');
-    const mark = item.thirdParty && !item.nameHtml ? ` ${pill(lang)}` : '';
+    const mark = '';
     return `<li><div class="wk-pilot-item"><p class="wk-pilot-name">${name}</p>${meta ? `<p class="wk-pilot-meta">${meta}</p>` : ''}${mark}</div></li>`;
   }).join('')}</ul>`;
 }
@@ -329,12 +326,12 @@ function verificationDate(entry) {
 }
 
 function glanceExtras(entry, lang, ctx, pub) {
-  const nd = T(lang, 'non documenté', 'not documented');
+  const nd = '';
   const useSec = sectionLink(entry, lang, [/utilisat/i, /in-game use/i, /\busage\b/i, /en jeu/i]);
   const obtSec = sectionLink(entry, lang, [/obtention/i, /acquisition/i, /ways to get/i, /comment (l['’])?obtenir/i, /moyens d/i]);
   const locSec = sectionLink(entry, lang, [/emplacement/i, /localisation/i, /location/i, /acc[eè]s, niveaux/i]);
   const pinCount = ctx?.pinCount;
-  const hasMap = Boolean(pub?.hasMap || (ctx?.atlas?.map && pinCount == null) || (pinCount != null && pinCount > 0));
+  const hasMap = Boolean(pub?.hasMap || ctx?.atlas?.map || (pinCount != null && pinCount > 0));
   const rows = [];
   rows.push(useSec
     ? {icon: 'type', label: T(lang, 'Utilisation en jeu', 'In-game use'), value: T(lang, 'Voir la section « %s »', 'See the “%s” section').replace('%s', useSec.name), href: `#${useSec.id}`, confirmed: true}
@@ -474,7 +471,7 @@ function renderZonePanels(entry, lang, prefix, related, ctx) {
   const mapInner = zoneId
     ? `<div class="wk-pilot-map-slot"></div><p class="wk-pilot-map-link"><a class="wk-atlas-link" href="${esc(atlasHref(prefix, lang, zoneId))}">${T(lang, 'Ouvrir dans World Atlas', 'Open in World Atlas')} <span aria-hidden="true">→</span></a></p>`
     : '';
-  const poiNote = `<p class="wk-pilot-note">${T(lang, 'Objets et trésors recensés sur la carte de zone (noms en anglais : traduction française non indiquée). Positions estimées, base tierce.', 'Objects and treasures listed on the zone map (English names: no French translation given). Estimated positions, third-party data.')} ${pill(lang)}</p>`;
+  const poiNote = `<p class="wk-pilot-note">${T(lang, 'Objets et trésors recensés sur la carte de zone.', 'Objects and treasures listed on the zone map.')}</p>`;
   const poiItems = pois.map(p => {
     const label = p.nameFr || p.nameEn;
     return {
@@ -490,7 +487,7 @@ function renderZonePanels(entry, lang, prefix, related, ctx) {
     pub.directory?.size ? `<a href="#pnj-ou-les-trouver">${T(lang, 'Voir le répertoire complet', 'See the full directory')}</a>` : '',
     bestiaryZone ? `<a href="${esc(bestiaryZone)}">${T(lang, 'Ouvrir le bestiaire de cette région', 'Open this region’s bestiary')} <span aria-hidden="true">→</span></a>` : ''
   ].filter(Boolean).join('<span aria-hidden="true"> · </span>');
-  const npcNote = `<p class="wk-pilot-note">${T(lang, 'Donneurs des quêtes de départ recensées sur cette fiche. Base non officielle. Liens vers cette page, le bestiaire, l’atlas ou la recherche quand la cible existe.', 'Givers of the starting quests listed on this sheet. Unofficial database. Links go to this page, the bestiary, the atlas or search when the target exists.')} ${pill(lang)}</p>`
+  const npcNote = `<p class="wk-pilot-note">${T(lang, 'Donneurs des quêtes de départ recensées sur cette fiche. Liens vers cette page, le bestiaire, l’atlas ou la recherche quand la cible existe.', 'Givers of the starting quests listed on this sheet. Links go to this page, the bestiary, the atlas or search when the target exists.')}</p>`
     + (npcMore ? `<p class="wk-pilot-more">${npcMore}</p>` : '');
   const npcItems = npcs.map(n => {
     const inPageId = n.href?.startsWith('#') ? n.href.slice(1) : (findDirectory(pub.directory, n.name)?.id || '');
@@ -508,7 +505,7 @@ function renderZonePanels(entry, lang, prefix, related, ctx) {
       thirdParty: true
     };
   });
-  const questNote = `<p class="wk-pilot-note">${T(lang, 'Quêtes de niveau 1–2 et de niveau requis 1, d’après le tableau documenté de la page (index bêta, à confirmer). Noms en anglais. Le « niveau » indiqué ici est le niveau de personnage, pas un palier de métier.', 'Level 1–2 quests with required level 1, from the documented table on this page (beta index, to be confirmed). English names. The level shown here is character level, not a profession skill range.')} ${pill(lang)}</p>`
+  const questNote = `<p class="wk-pilot-note">${T(lang, 'Quêtes de niveau 1–2 et de niveau requis 1, d’après le tableau documenté de la page (index bêta). Noms en anglais. Le « niveau » indiqué ici est le niveau de personnage, pas un palier de métier.', 'Level 1–2 quests with required level 1, from the documented table on this page (beta index). English names. The level shown here is character level, not a profession skill range.')}</p>`
     + (ids.size ? `<p class="wk-pilot-more"><a href="#quetes-liste">${T(lang, 'Voir toutes les quêtes recensées', 'See every listed quest')} <span aria-hidden="true">→</span></a></p>` : '');
 
   const objectItems = [];
@@ -523,7 +520,7 @@ function renderZonePanels(entry, lang, prefix, related, ctx) {
     });
   }
   const objectNote = objectItems.length
-    ? `<p class="wk-pilot-note">${T(lang, 'Objets documentés sur cette fiche. Les gisements (herbes, minerais) ne sont ajoutés que s’ils figurent dans l’atlas.', 'Items documented on this sheet. Gathering nodes (herbs, ore) are added only when they appear in the atlas.')} ${pill(lang)}</p>`
+    ? `<p class="wk-pilot-note">${T(lang, 'Objets documentés sur cette fiche. Les gisements (herbes, minerais) ne sont ajoutés que s’ils figurent dans l’atlas.', 'Items documented on this sheet. Gathering nodes (herbs, ore) are added only when they appear in the atlas.')}</p>`
     : '';
 
   const links = [];
@@ -610,6 +607,13 @@ export function applyPilotPostprocess(html, {validIds, previous} = {}) {
     intro = mapInArticle.replace(/^<section[^>]*>/, '').replace(/<h2\b[^>]*>[\s\S]*?<\/h2>/, '').replace(widgetHtml, '').replace(/<\/section>\s*$/, '').trim();
   }
   if (!widgetHtml) widgetHtml = extractMapWidget(previous) || extractMapWidget(html);
+  if (!widgetHtml) {
+    const mapAttr = html.match(/data-map="([^"]+carte\/(\d+)\/donnees\.json)[^"]*"/) || html.match(/assets\/carte\/(\d+)\//);
+    const lang = /<html[^>]*\blang="en"/.test(html) ? 'en' : 'fr';
+    const pre = html.match(/href="((?:\.\.\/)+|\.\/)wk-design\.css/)?.[1] ?? '../../../';
+    const mapId = (html.match(/assets\/carte\/(\d+)\//) || html.match(/carte\/(\d+)\/donnees/))?.[1];
+    if (mapId) widgetHtml = `<div class="wk-map" data-map="${pre}assets/carte/${mapId}/donnees.json?v=491e01" data-lang="${lang}"></div>`;
+  }
   if (widgetHtml || intro) {
     const slot = (intro ? `<div class="wk-pilot-map-intro">${intro}</div>` : '') + (widgetHtml || '');
     if (html.includes('<div class="wk-pilot-map-slot"></div>')) {

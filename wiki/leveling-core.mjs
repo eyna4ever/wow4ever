@@ -1,6 +1,6 @@
 // V47 MM1 — cœur du générateur de guides de leveling. Fonctions pures, sans DOM, sans réseau, sans hasard : mêmes choix => même guide.
 // Données : leveling-data.json (dérivé de pipeline/data/leveling/leveling-v47.json par outils/v47/build_leveling.py).
-// Rien n'est deviné : une section sans source reste « non indiqué » (data.gaps). Le profil est un objet JSON simple (v:1) :
+// Rien n'est deviné: une section sans source est omise (data.gaps en interne). Le profil est un objet JSON simple (v:1):
 // une future synchronisation avec l'armurerie pourra le remplir sans que la page en dépende.
 
 export const PROFILE_VERSION = 1;
@@ -62,7 +62,7 @@ function zoneScores(data, side, level) {
 /**
  * Parcours de zones : pour chaque niveau L de `from` à `to - 1`, la zone avec le plus de quêtes adaptées au camp ; à égalité, celle dont la
  * fourchette officielle contient L, puis l'identifiant. On reste dans la zone précédente tant qu'elle garde au moins 70 % du meilleur score.
- * Aucune zone avec quêtes : on retient la zone dont la fourchette officielle contient L (quêtes « non indiquées »), sinon aucune (zone null).
+ * Aucune zone avec quêtes : on retient la zone dont la fourchette officielle contient L (sans quêtes listées), sinon aucune (zone null).
  */
 export function planStages(data, profile) {
   const side = SIDE[profile.faction], perLevel = [], start = byId(data.races, profile.race)?.start ?? null;

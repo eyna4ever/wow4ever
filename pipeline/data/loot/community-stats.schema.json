@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Wowkipedia community loot observations (not activated)",
+  "description": "Prepared for a future community drop-stat collection. Do not ingest into the public index until explicitly activated.",
+  "enabled": false,
+  "type": "object",
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["itemId", "sourceId", "sourceType"],
+        "properties": {
+          "itemId": { "type": "integer" },
+          "sourceId": { "type": "string" },
+          "sourceType": { "type": "string" },
+          "drops": { "type": "integer", "minimum": 0 },
+          "kills": { "type": "integer", "minimum": 1 },
+          "qtyMin": { "type": "integer" },
+          "qtyMax": { "type": "integer" },
+          "difficulty": { "type": "string" },
+          "recordedAt": { "type": "string", "format": "date-time" },
+          "clientBuild": { "type": "string" },
+          "contributor": { "type": "string" }
+        }
+      }
+    }
+  }
+}

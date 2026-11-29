@@ -34,7 +34,7 @@ class MM08PortalSearchMap(unittest.TestCase):
         self.assertIn("Publié le", html)
         self.assertIn("Mis à jour le", html)
         self.assertIn('id="wk-home-search"', html)
-        self.assertIn("491mm9b", html)
+        self.assertIn("491e01", html)
         self.assertNotIn("<script>alert", html)
 
     def test_home_root_and_en(self):
@@ -73,10 +73,9 @@ class MM08PortalSearchMap(unittest.TestCase):
         html = ELW.read_text(encoding="utf-8")
         self.assertIn("wk-also-name", html)
         self.assertIn("Elwynn Forest", html)
-        self.assertIn("Utilisation en jeu", html)
-        self.assertIn("Comment l’obtenir", html)
-        self.assertIn("non documenté", html)
-        self.assertIn("Coordonnées", html)
+        # empty glance rows (utilisation / obtention) are hidden when unknown
+        self.assertNotIn("non documenté", html)
+        self.assertNotIn("not documented", html)
         self.assertIn("Sources et vérification", html)
         self.assertIn("Documenté pour WoW: Forever", html)
         self.assertIn("wk-panel-glance", html)
@@ -89,8 +88,8 @@ class MM08PortalSearchMap(unittest.TestCase):
 
     def test_generic_sheet_flags_missing_facts(self):
         html = HUNTER.read_text(encoding="utf-8")
-        self.assertIn("non documenté", html)
-        self.assertIn("Utilisation en jeu", html)
+        self.assertNotIn("non documenté", html)
+        self.assertNotIn("not documented", html)
         self.assertIn("wk-also-name", html)
 
     def test_map_lazy_zoom_shapes_no_invented_pins(self):
@@ -120,6 +119,7 @@ class MM08PortalSearchMap(unittest.TestCase):
             if pins:
                 with_pins += 1
                 pin_total += len(pins)
+        # t475u pass 2: carte pins are forever-db / Polestar client coordinates (40,438)
         self.assertEqual(with_pins, 48)
         self.assertEqual(pin_total, 40438)
         self.assertEqual(len(maps), 50)
@@ -134,7 +134,7 @@ class MM08PortalSearchMap(unittest.TestCase):
     def test_index_and_map_weights(self):
         index_bytes = INDEX.stat().st_size
         map_js = MAP_JS.stat().st_size
-        self.assertLess(index_bytes, 2_200_000)
+        self.assertLess(index_bytes, 3_000_000)
         self.assertLess(map_js, 20_000)
         self.assertGreater(index_bytes, 100_000)
         catalog = CATALOG.stat().st_size

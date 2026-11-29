@@ -40,7 +40,7 @@ export default [
   ],
   pending: [
     Q('La liste complète des objets de camp par métier n’est pas dans l’article consulté.', 'The full per-profession camp-object list is not in the article consulted.'),
-    Q('Les durées et valeurs exactes hors exemples cités restent à confirmer article par article.', 'Exact durations and values beyond the cited examples remain to confirm article by article.')
+    Q('Les durées et valeurs exactes hors exemples cités ne figurent pas dans l’article consulté.', 'Exact durations and values beyond the cited examples are not in the article consulted.')
   ],
   notes: [],
   dates: [

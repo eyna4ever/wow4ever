@@ -4,7 +4,7 @@
  * home search. No inline script/style, no network request other than the same-origin search-index.json and, once the reader
  * types, search-detail-fr.json / search-detail-en.json, plus a prefix chunk of assets/search/ (v49: full catalog, lazy-loaded).
  */
-import {prepareSearch, searchPrepared, entryTitle, localized, normalizeQuery, detailSnippet, prepareDetails, searchDetails, attachRelations, relatedSuggestions} from './ui-core.mjs?v=491mm9b';  // v42c: versioned URL (no stale module after an update)
+import {prepareSearch, searchPrepared, entryTitle, localized, normalizeQuery, detailSnippet, prepareDetails, searchDetails, attachRelations, relatedSuggestions} from './ui-core.mjs?v=491e01';  // v42c: versioned URL (no stale module after an update)
 import {searchCatalog} from './wk-search-catalog.mjs?v=49npc';
 
 function decorateResult(link, {thumb, category, type} = {}, indexURL) {
@@ -237,7 +237,6 @@ if (header && !header.dataset.wkReady) {
         const title = document.createElement('strong'); highlight(title, item.name, found.terms);
         const bits = [];
         if (item.zone) bits.push(item.zone);
-        if (item.origin === 'e') bits.push(t('à confirmer', 'to be confirmed'));
         const text = document.createElement('span'); text.className = 'wk-result-text'; text.textContent = bits.join(' · ');
         link.append(kind, title, text); li.append(link); list.append(li);
       }

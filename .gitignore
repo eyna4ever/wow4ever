@@ -6,3 +6,10 @@ instance/
 *.sqlite3*
 test-results/
 node_modules/
+
+# Derived loot store (full CMaNGOS+Questie+AtlasLoot graph, rebuilt from /workspace/loot-caches)
+pipeline/data/internal/loot/loot.sqlite
+pipeline/data/internal/loot/public-relations.json
+pipeline/data/internal/loot/relations.jsonl
+pipeline/data/internal/loot/source-files.json
+pipeline/data/internal/loot/item-files.json

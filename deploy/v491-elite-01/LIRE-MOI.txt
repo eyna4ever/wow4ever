@@ -1,0 +1,25 @@
+Paquet V49.1 elite-01 (data/elite-01, 29/11/2026, Europe/Paris)
+Pass 2 : restauration des 40 438 repères de carte (forever-db / Polestar, GPL-3.0),
+import des tables de butin (CMaNGOS classic-db GPL-3.0, QuestieDB Forever, AtlasLoot Classic GPL-2.0),
+fiches boss/rares/élites et objets, sections Butin / Obtention, index de recherche, JSON de butin lazy par instance/zone.
+Correctif chemins : même disposition que update-v491.sh (/srv/wow4ever-app, /etc/caddy/Caddyfile, /etc/wow4ever-community.env existence seulement, wow4ever-community.service, DB /var/lib/wow4ever-community/community.sqlite3).
+Base attendue : release 20261129T203556 (surcharge $W491_EXPECT_OLD).
+Le script refuse d'agir si current n'est pas releases/20261129T203556, puis sauvegarde intégralement cette release avant d'écrire.
+
+Archive : wow4ever-wiki-v491-elite-01.tar.gz
+  SHA-256 2408c4b9b266f092df8d157378bf47d660a97d2a5f3cdc08547470458ecfae8b
+  9403 fichiers (wiki modifié ou nouveau, + tests/wiki-baseline.json)
+Script de mise à jour : update-v491-elite-01.sh
+  SHA-256 a1dec5494c489458ed27c3bdb142f94163cd7edbf5c46a5cc6bc83181f0625f4
+Script de retour arrière (modèle) : rollback-v491-elite-01.sh
+  SHA-256 2dd2991679803d516d1c24d7bc4701c7c905feb47dd54a87471e7ef72306c55b
+Empreinte wiki attendue après application : 55ae0d5889bd5747bd2b8cd03cc0f8ac06ba14a156145a1452a414ae4f0844ba
+  11179 fichiers wiki, 6329 pages HTML, jeton ?v=491e01
+Succès : V491_ELITE01_READY
+Retour arrière : bash /root/wow4ever-rollback-v491-elite-01.sh
+  (-> WOW4EVER_ROLLBACK_V491_ELITE01_DONE, release 20261129T203556)
+Caddyfile, CSP, Raveforge, sitemap 404 : inchangés.
+
+NE PAS téléverser ni lancer send.py / l'expéditeur. Attendre le « Oui » de Mathieu.
+
+Dry-run fidèle (W491_TEST=1, current=releases/20261129T203556) : V491_ELITE01_READY, aucune bascule, aucun envoi.

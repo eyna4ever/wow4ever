@@ -107,6 +107,6 @@ export function basketText(prepared, basket, lang = 'fr') {
   lines.push('');
   for (const t of sortTotals(data, res.totals, lang)) lines.push(`${t.qty}× ${materialName(data, t.itemId, lang)}`);
   for (const p of res.pending) lines.push(`${L ? 'To choose' : 'À choisir'} (${name(p.id)}) : ${p.options.map(o => `${o.qty}× ${materialName(data, o.itemId, lang)}`).join(L ? ' or ' : ' ou ')}`);
-  for (const id of res.unknown) lines.push(`${name(id)} : ${L ? 'components not stated' : 'composants non indiqués'}`);
+  for (const id of res.unknown) lines.push(name(id));
   return lines.join('\n');
 }

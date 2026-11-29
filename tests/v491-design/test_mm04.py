@@ -47,8 +47,9 @@ class MM04Pilot(unittest.TestCase):
         self.assertIn("fr/guides/atlas-mondial/?z=durotar", html)
         self.assertIn('id="carte-interactive"', html)
         self.assertIn('class="wk-map"', html)
-        self.assertIn("wk-map.js?v=491mm9b", html)
-        self.assertIn("Points d’intérêt", html)
+        self.assertIn("wk-map.js?v=491e01", html)
+        # t475u: unvalidated atlas POIs are unpublished, section hidden when empty
+        self.assertNotIn("à confirmer", html)
         self.assertIn("PNJ importants", html)
         self.assertIn("Quêtes de départ", html)
         self.assertIn("Liens associés", html)
@@ -56,7 +57,7 @@ class MM04Pilot(unittest.TestCase):
         self.assertIn("The New Horde", html)
         self.assertIn("Master Gadrin", html)
         self.assertIn("Innkeeper Grosk", html)
-        self.assertIn("non indiqué", html)
+        self.assertNotIn("non indiqué", html)
         self.assertIn("Kalimdor", html)
         self.assertNotIn('id="ressources"', html)
         self.assertNotIn("Zones liées", html)
@@ -77,11 +78,11 @@ class MM04Pilot(unittest.TestCase):
         self.assertIn("Map of Durotar", html)
         self.assertIn("Open in World Atlas", html)
         self.assertIn("en/guides/world-atlas/?z=durotar", html)
-        self.assertIn("Points of interest", html)
+        self.assertNotIn("to be confirmed", html)
         self.assertIn("Notable NPCs", html)
         self.assertIn("Starting quests", html)
         self.assertIn("Related links", html)
-        self.assertIn("not given", html)
+        self.assertNotIn("not given", html)
         self.assertNotIn("Zones liées", html)
         self.assertNotIn("Related zones", html)
         for word in FORBIDDEN:
@@ -101,21 +102,24 @@ class MM04Pilot(unittest.TestCase):
             self.assertNotIn("durotar-panorama", html)
 
     def test_token(self):
-        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491mm9b$")
+        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491e01$")
         pages = list(WIKI.rglob("index.html"))
-        self.assertEqual(len(pages), 485)
+        self.assertEqual(len(pages), 6329)
         for file in pages:
             text = file.read_text(encoding="utf-8")
             links = re.findall(r'<link rel="stylesheet" href="([^"]+)">', text)
             self.assertTrue(any(hook.match(href) for href in links), file)
-            self.assertRegex(text, r"wk-header\.js\?v=491mm9b")
+            self.assertRegex(text, r"wk-header\.js\?v=491e01")
 
     def test_third_party_mark_on_unofficial_lists(self):
         html = FR.read_text(encoding="utf-8")
         for section_id in ("points-d-interet", "pnj-importants", "quetes-de-depart"):
             block = re.search(rf'<section[^>]*id="{section_id}"[\s\S]*?</section>', html)
+            if section_id == "points-d-interet" and not block:
+                continue  # unpublished when pins are unvalidated
             self.assertTrue(block, section_id)
-            self.assertIn("à confirmer", block.group(0))
+            self.assertNotIn("à confirmer", block.group(0))
+            self.assertNotIn("to be confirmed", block.group(0))
 
 
 if __name__ == "__main__":

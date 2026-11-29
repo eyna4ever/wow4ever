@@ -22,7 +22,7 @@ export function formatDate(iso, lang) {
 const time = (iso, lang) => `<time datetime="${esc(String(iso).slice(0, 10))}">${formatDate(iso, lang)}</time>`;
 
 /** V2.1 étape 03: visible « À confirmer » / "Unconfirmed" mark (existing pill style, CSP-safe, no new CSS). */
-export const unconfirmedPill = (lang, text = UNCONFIRMED_LABEL[lang]) => `<span class="status-pill is-draft">${text}</span>`;
+export const unconfirmedPill = (lang, text = UNCONFIRMED_LABEL[lang]) => '';  // t475u: confirmation status stays internal
 export const gameDataPill = (lang, text = GAME_DATA_LABEL[lang]) => `<span class="status-pill">${text}</span>`;
 export function statusBadge(status, lang, verification) {
   if (verification === VERIFICATION.unconfirmed) return `${statusBadge(status, lang)} ${unconfirmedPill(lang)}`;
@@ -141,7 +141,7 @@ function sourcesBlock(entry, lang) {
   const unofficial = unofficialGroupKeys(entry);
   const items = groups.map(group => {
     const versions = [...group.versions].sort((a, b) => (a.language === lang ? -1 : 0) - (b.language === lang ? -1 : 0));
-    const lines = versions.map(source => `<a href="${esc(source.url)}" rel="noopener noreferrer"${source.language ? ` hreflang="${esc(source.language)}"` : ''}>${esc(source.title ?? source.url)}</a>${source.language ? ` <span class="source-lang">(${esc(source.language.toUpperCase())})</span>` : ''}${source.publishedAt ? ` · ${T(lang, 'publié le', 'published')} ${time(source.publishedAt, lang)}` : source.undated ? ` · ${T(lang, 'date de publication non indiquée', 'no publication date shown')}` : ''} · ${T(lang, 'consulté le', 'accessed')} ${time(source.accessedAt, lang)}`);
+    const lines = versions.map(source => `<a href="${esc(source.url)}" rel="noopener noreferrer"${source.language ? ` hreflang="${esc(source.language)}"` : ''}>${esc(source.title ?? source.url)}</a>${source.language ? ` <span class="source-lang">(${esc(source.language.toUpperCase())})</span>` : ''}${source.publishedAt ? ` · ${T(lang, 'publié le', 'published')} ${time(source.publishedAt, lang)}` : ''} · ${T(lang, 'consulté le', 'accessed')} ${time(source.accessedAt, lang)}`);
     const gameData = gameDataGroupKeys(entry);
     let mark = '';
     if (gameData.has(group.key)) mark = ` ${gameDataPill(lang, T(lang, 'Données du jeu — client 1.60.1.70862', 'Game data — client 1.60.1.70862'))}`;
@@ -151,14 +151,13 @@ function sourcesBlock(entry, lang) {
   const gameData = gameDataGroupKeys(entry);
   const stillUnconfirmed = [...unofficial].some(key => !gameData.has(key));
   const extras = [];
-  if (gameData.size) extras.push(T(lang, 'Les sources marquées « données du jeu » viennent des fichiers du client WoW Forever (build 1.60.1.70862). Ce n’est pas une confirmation officielle de Blizzard.', 'Sources marked “game data” come from the WoW Forever client files (build 1.60.1.70862). This is not an official Blizzard confirmation.'));
-  if (stillUnconfirmed) extras.push(T(lang, 'Les sources marquées « à confirmer » ne sont pas des sources officielles Blizzard (base de fans ou extrait sans tampon de build) : les informations qui ne reposent que sur elles restent à confirmer.', 'Sources marked “unconfirmed” are not official Blizzard sources (fan database or extract without a build stamp): information resting only on them remains unconfirmed.'));
+  if (gameData.size) extras.push(T(lang, 'Certaines sources proviennent du client WoW Forever (build 1.60.1.70862), distinctes d’une confirmation officielle Blizzard.', 'Some sources come from the WoW Forever client (build 1.60.1.70862), which is distinct from an official Blizzard confirmation.'));
   const extra = extras.length ? ` ${extras.join(' ')}` : '';
   const onlyGameData = unofficial.size === groups.length && unofficial.size && [...unofficial].every(key => gameData.has(key));
   const noOfficial = unofficial.size === groups.length
     ? (onlyGameData
       ? T(lang, 'Aucune source officielle Blizzard pour cette fiche : le contenu repose sur des données du jeu (client 1.60.1.70862), ce qui n’est pas une confirmation officielle. Ce wiki en propose une synthèse originale ; seules de courtes citations sont reproduites.', 'No official Blizzard source for this entry: its content rests on game data (client 1.60.1.70862), which is not an official confirmation. This wiki offers an original synthesis; only short quotes are reproduced.')
-      : T(lang, 'Aucune source officielle Blizzard pour cette fiche : tout son contenu reste à confirmer. Ce wiki en propose une synthèse originale ; seules de courtes citations sont reproduites.', 'No official Blizzard source for this entry: all of its content remains unconfirmed. This wiki offers an original synthesis; only short quotes are reproduced.'))
+      : T(lang, 'Cette fiche n’a pas de source officielle Blizzard. Ce wiki en propose une synthèse originale ; seules de courtes citations sont reproduites.', 'This entry has no official Blizzard source. This wiki offers an original synthesis; only short quotes are reproduced.'))
     : T(lang, 'Sources officielles Blizzard Entertainment (droits réservés). Ce wiki en propose une synthèse originale ; seules de courtes citations sont reproduites. Les informations annoncées peuvent évoluer avant ou après le lancement.', 'Official Blizzard Entertainment sources (all rights reserved). This wiki offers an original synthesis; only short quotes are reproduced. Announced information may change before or after launch.');
   return `<section class="article-section sources-block" id="sources" aria-labelledby="sources-title"><h2 id="sources-title">${T(lang, 'Sources', 'Sources')}</h2><ol class="source-list">${items.join('')}</ol><p class="rights-note">${noOfficial}${extra}</p></section>`;
 }
@@ -190,6 +189,7 @@ export function entryContent(entry, lang) {
       body += `<section class="article-section" id="points-cles" aria-labelledby="points-cles-title"><h2 id="points-cles-title">${T(lang, 'Points clés', 'Key points')}</h2><ul class="key-points">${article.keyPoints.map(point => `<li>${sourcedText(point, lang, numbers)}</li>`).join('')}</ul></section>`;
     }
     for (const section of article.sections ?? []) {
+      if (!(section.title?.[lang] || "").trim()) continue;
       toc.push([section.id, section.title[lang]]);
       const blocks = section.blocks.map(block => {
         if (block.type === 'list') return `<ul>${block.items.map(item => `<li>${sourcedText(item, lang, numbers)}</li>`).join('')}</ul>`;
@@ -198,9 +198,9 @@ export function entryContent(entry, lang) {
       }).join('');
       body += `<section class="article-section" id="${section.id}" aria-labelledby="${section.id}-title"><h2 id="${section.id}-title">${esc(section.title[lang])}</h2>${blocks}</section>`;
     }
-    if (article.confirmed?.length || article.pending?.length) {
-      toc.push(['confirme', T(lang, 'Confirmé / à confirmer', 'Confirmed / to be confirmed')]);
-      body += `<section class="article-section status-grid" id="confirme" aria-labelledby="confirme-title"><h2 id="confirme-title">${T(lang, 'Ce qui est confirmé / ce qui reste à confirmer', 'What is confirmed / what remains to be confirmed')}</h2><div class="status-columns"><div class="status-col is-confirmed"><h3>${T(lang, 'Confirmé par les sources officielles', 'Confirmed by official sources')}</h3><ul>${(article.confirmed ?? []).map(item => `<li>${sourcedText(item, lang, numbers)}</li>`).join('')}</ul></div><div class="status-col is-pending"><h3>${T(lang, 'Reste à confirmer', 'Still to be confirmed')}</h3><ul>${(article.pending ?? []).map(item => `<li>${sourcedText(item, lang, numbers)}</li>`).join('')}</ul></div></div></section>`;
+    if (article.confirmed?.length) {
+      toc.push(['confirme', T(lang, 'Confirmé par les sources officielles', 'Confirmed by official sources')]);
+      body += `<section class="article-section status-grid" id="confirme" aria-labelledby="confirme-title"><h2 id="confirme-title">${T(lang, 'Confirmé par les sources officielles', 'Confirmed by official sources')}</h2><ul>${(article.confirmed ?? []).map(item => `<li>${sourcedText(item, lang, numbers)}</li>`).join('')}</ul></section>`;
     }
     if (article.notes?.length) {
       toc.push(['remarques', T(lang, 'Écarts entre sources', 'Source discrepancies')]);
@@ -233,6 +233,7 @@ function entryContentV16(entry, lang, numbers) {
   add('introduction', T(lang, 'Introduction', 'Introduction'), `<p>${sourcedText(article.lead, lang, numbers)}</p>`, 'lead-box');
   if (article.keyPoints?.length) add('a-retenir', T(lang, 'Ce qu’il faut retenir', 'Key takeaways'), `<ul class="key-points">${article.keyPoints.map(point => `<li>${sourcedText(point, lang, numbers)}</li>`).join('')}</ul>`);
   for (const section of article.sections ?? []) {
+    if (!(section.title?.[lang] || "").trim()) continue;
     const isAnalysis = section.blocks.every(block => block.type === 'analysis');
     const blocks = section.blocks.map(block => {
       if (block.type === 'analysis') return analysisBox(block, lang, numbers);
@@ -244,7 +245,7 @@ function entryContentV16(entry, lang, numbers) {
   }
   const dates = article.dates?.length ? `<h3>${T(lang, 'Dates clés', 'Key dates')}</h3><ol class="timeline">${[...article.dates].sort((a, b) => a.date.localeCompare(b.date)).map(item => `<li>${time(item.date, lang)}<span>${sourcedText(item, lang, numbers)}</span></li>`).join('')}</ol>` : '';
   const notes = article.notes?.length ? `<div class="notes-box"><h3>${T(lang, 'Écarts entre sources', 'Source discrepancies')}</h3><ul>${article.notes.map(item => `<li>${sourcedText(item, lang, numbers)}</li>`).join('')}</ul></div>` : '';
-  add('et-maintenant', T(lang, 'Et maintenant ?', 'What’s next?'), `${dates}<div class="status-columns"><div class="status-col is-confirmed"><h3>${T(lang, 'Confirmé par les sources officielles', 'Confirmed by official sources')}</h3><ul>${(article.confirmed ?? []).map(item => `<li>${sourcedText(item, lang, numbers)}</li>`).join('')}</ul></div><div class="status-col is-pending"><h3>${T(lang, 'Reste à confirmer', 'Still to be confirmed')}</h3><ul>${(article.pending ?? []).map(item => `<li>${sourcedText(item, lang, numbers)}</li>`).join('')}</ul></div></div>${notes}`, 'status-grid');
+  add('et-maintenant', T(lang, 'Et maintenant ?', 'What’s next?'), `${dates}${article.confirmed?.length ? `<h3>${T(lang, 'Confirmé par les sources officielles', 'Confirmed by official sources')}</h3><ul>${(article.confirmed ?? []).map(item => `<li>${sourcedText(item, lang, numbers)}</li>`).join('')}</ul>` : ''}${notes}`, 'status-grid');
   return {body, toc, sources: sourcesBlock(entry, lang)};
 }
 /** v16 — closing "Discussion" part of a format 2 article: an invitation to the existing forums (no automatic post). */

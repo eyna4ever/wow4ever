@@ -1,0 +1,14 @@
+{
+  "meta": {
+    "origin": "merged",
+    "date": "2026-11-29"
+  },
+  "stats": {
+    "pairs": 1149162,
+    "officialForeverRates": 0,
+    "observedOrAverageRates": 1147341,
+    "singleSourceApprox": 1142866,
+    "averagedApprox": 4475,
+    "emptyRates": 1821
+  }
+}
