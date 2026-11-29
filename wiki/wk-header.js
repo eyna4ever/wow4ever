@@ -2,9 +2,10 @@
  * Wowkipedia shared header behaviour (lots L1/L1b): mega-menu disclosures, mobile accordion drawer and search overlay.
  * Progressive enhancement: without JavaScript the menu stays a plain list and the magnifier links to the
  * home search. No inline script/style, no network request other than the same-origin search-index.json and, once the reader
- * types, search-detail-fr.json / search-detail-en.json (v42b: NPCs, items, quests, materials, recipes… with their exact anchor).
+ * types, search-detail-fr.json / search-detail-en.json, plus a prefix chunk of assets/search/ (v49: full catalog, lazy-loaded).
  */
 import {prepareSearch, searchPrepared, entryTitle, localized, normalizeQuery, detailSnippet, prepareDetails, searchDetails, attachRelations, relatedSuggestions} from './ui-core.mjs?v=45mm3';  // v42c: versioned URL (no stale module after an update)
+import {searchCatalog} from './wk-search-catalog.mjs?v=49npc';
 
 const header = document.querySelector('[data-wk-header]');
 if (header && !header.dataset.wkReady) {
@@ -155,7 +156,65 @@ if (header && !header.dataset.wkReady) {
   const dbox = document.createElement('div');
   dbox.className = 'wk-dresults'; dbox.hidden = true;
   results?.after(dbox);
+  const cbox = document.createElement('div');
+  cbox.className = 'wk-dresults wk-cresults'; cbox.hidden = true;
+  dbox.after(cbox);
   let pageTotal = 0;
+  let cquery = '', ctype = '', climit = 12;
+  const renderCatalog = query => {
+    const folded = normalizeQuery(query);
+    if (folded !== cquery) { cquery = folded; ctype = ''; climit = 12; }
+    if (folded.length < 2) { cbox.replaceChildren(); cbox.hidden = true; return; }
+    searchCatalog(query, {lang, limit: climit, type: ctype}).then(found => {
+      if (normalizeQuery(input.value.slice(0, 120)) !== folded) return;
+      cbox.replaceChildren();
+      if (found.failed || !found.total) {
+        cbox.hidden = true;
+        if (!pageTotal && !found.failed) status.textContent = t('Aucun résultat pour cette recherche.', 'No result for this search.');
+        return;
+      }
+      cbox.hidden = false;
+      const catn = found.total;
+      if (pageTotal) status.textContent = t(`${pageTotal} fiche${pageTotal > 1 ? 's' : ''} · ${catn} dans le catalogue`, `${pageTotal} sheet${pageTotal > 1 ? 's' : ''} · ${catn} in the catalog`);
+      else status.textContent = t(`${catn} résultat${catn > 1 ? 's' : ''} dans le catalogue`, `${catn} catalog result${catn > 1 ? 's' : ''}`);
+      const head = document.createElement('p'); head.className = 'wk-dhead';
+      head.textContent = t('Dans le catalogue : PNJ, créatures, quêtes, objets, recettes, montures…', 'In the catalog: NPCs, creatures, quests, items, recipes, mounts…');
+      const bar = document.createElement('div'); bar.className = 'wk-dfilters'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', t('Filtrer par type', 'Filter by type'));
+      const chip = (label, value, n) => {
+        const button = document.createElement('button'); button.type = 'button'; button.className = 'wk-dfilter';
+        button.setAttribute('aria-pressed', String(ctype === value)); button.textContent = `${label} (${n})`;
+        button.addEventListener('click', () => { ctype = ctype === value ? '' : value; climit = 12; renderCatalog(input.value.slice(0, 120)); cbox.querySelector('[aria-pressed="true"]')?.focus(); });
+        bar.append(button);
+      };
+      chip(t('Tous', 'All'), '', found.total);
+      const labels = found.types || {};
+      for (const [typ, n] of Object.entries(found.counts || {}).sort((a, b) => b[1] - a[1])) {
+        const lab = (labels[typ] && labels[typ][lang]) || typ;
+        chip(lab, typ, n);
+      }
+      const list = document.createElement('ul'); list.className = 'wk-search-results wk-dlist'; list.setAttribute('aria-label', t('Résultats du catalogue', 'Catalog results'));
+      for (const item of found.results) {
+        const li = document.createElement('li'); const link = document.createElement('a');
+        link.href = new URL(item.href + (preview && item.href.indexOf('?') < 0 && item.href.endsWith('/') ? 'index.html' : ''), indexURL).href;
+        link.className = 'wk-result';
+        if (item.id) link.dataset.wkId = item.id;
+        const kind = document.createElement('span'); kind.className = 'wk-result-cat'; kind.textContent = item.typeLabel;
+        const title = document.createElement('strong'); highlight(title, item.name, found.terms);
+        const bits = [];
+        if (item.zone) bits.push(item.zone);
+        if (item.origin === 'e') bits.push(t('à confirmer', 'to be confirmed'));
+        const text = document.createElement('span'); text.className = 'wk-result-text'; text.textContent = bits.join(' · ');
+        link.append(kind, title, text); li.append(link); list.append(li);
+      }
+      cbox.append(head, bar, list);
+      if (found.total > found.results.length) {
+        const more = document.createElement('button'); more.type = 'button'; more.className = 'wk-dmore';
+        more.textContent = t(`Afficher plus (${found.total - found.results.length} de plus)`, `Show more (${found.total - found.results.length} more)`);
+        more.addEventListener('click', () => { climit += 20; renderCatalog(input.value.slice(0, 120)); });
+        cbox.append(more);
+      }
+    }).catch(() => { cbox.replaceChildren(); cbox.hidden = true; });
+  };
   const plural = (n, fr, en) => t(`${n} ${fr}${n > 1 ? 's' : ''}`, `${n} ${en}${n > 1 ? 's' : ''}`);
   const renderDetails = query => {
     dbox.replaceChildren(); dbox.hidden = true;
@@ -218,12 +277,12 @@ if (header && !header.dataset.wkReady) {
     pbar.replaceChildren();
     pbar.hidden = true;
     allLink.parentElement.hidden = true;
-    if (!foldedQuery) { status.textContent = ''; dbox.replaceChildren(); dbox.hidden = true; return; }
+    if (!foldedQuery) { status.textContent = ''; dbox.replaceChildren(); dbox.hidden = true; cbox.replaceChildren(); cbox.hidden = true; return; }
     if (!index) { status.textContent = t('Chargement…', 'Loading…'); load().then(render); return; }
     if (index.failed) { status.textContent = t('Recherche indisponible pour le moment. Appuyez sur Entrée pour chercher dans le registre.', 'Search is unavailable right now. Press Enter to search the registry.'); return; }
     const {total, results: found, terms, corrected = [], counts = {}} = searchPrepared(prepared, {query, lang, limit: 8, category: pcat});
     pageTotal = total;
-    status.textContent = total ? t(`${total} résultat${total > 1 ? 's' : ''}`, `${total} result${total > 1 ? 's' : ''}`) : t('Aucun résultat publié pour cette recherche.', 'No published result for this search.');
+    status.textContent = total ? t(`${total} résultat${total > 1 ? 's' : ''}`, `${total} result${total > 1 ? 's' : ''}`) : t('Recherche dans le catalogue…', 'Searching the catalog…');
     // v45: typo tolerance — say which word was used instead of the typed one.
     if (total && corrected.length) status.textContent += t(` · Résultats pour « ${corrected.map(pair => pair[1]).join(' ')} »`, ` · Results for “${corrected.map(pair => pair[1]).join(' ')}”`);
     const catKeys = Object.keys(counts);
@@ -275,6 +334,7 @@ if (header && !header.dataset.wkReady) {
       }
       results.append(item);
     }
+    renderCatalog(query);
     if (total && !preview && !inline) {
       // "Tout le wiki" (/fr/wiki/, /en/wiki/) holds the full registry with filters; ?q= pre-fills its search.
       allLink.href = `${registry}?q=${encodeURIComponent(query)}#catalog-section`;

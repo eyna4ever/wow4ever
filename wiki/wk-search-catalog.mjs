@@ -1,0 +1,144 @@
+/**
+ * Lazy, chunked catalog for the site search (v49 npc+).
+ * Loads only the prefix chunk that matches the typed query. Nothing is invented:
+ * names, types and zones come from the prebuilt catalog.
+ */
+import { foldSearch } from './ui-core.mjs?v=45mm3';
+
+const CACHE = 'wk-search-catalog-v49npc';
+const memory = new Map();
+let manifest = null;
+let manifestPromise = null;
+
+function catalogURL(path) {
+  return new URL(path, import.meta.url);
+}
+
+async function getJSON(url) {
+  const href = typeof url === 'string' ? url : url.href;
+  if (memory.has(href)) return memory.get(href);
+  try {
+    const cache = await caches.open(CACHE);
+    const hit = await cache.match(href);
+    if (hit) {
+      const data = await hit.json();
+      memory.set(href, data);
+      return data;
+    }
+  } catch (e) { /* Cache API optional */ }
+  const response = await fetch(href, { credentials: 'same-origin' });
+  if (!response.ok) throw new Error(String(response.status));
+  try {
+    const cache = await caches.open(CACHE);
+    cache.put(href, response.clone());
+  } catch (e) { /* ignore */ }
+  const data = await response.json();
+  memory.set(href, data);
+  return data;
+}
+
+export function chunkKey(folded) {
+  const compact = String(folded || '').replace(/ /g, '');
+  if (compact.length >= 2) return compact.slice(0, 2);
+  if (compact.length === 1) return compact + '_';
+  return '';
+}
+
+export async function loadCatalogManifest() {
+  if (manifest) return manifest;
+  if (!manifestPromise) {
+    manifestPromise = getJSON(catalogURL('assets/search/catalog-v49.json')).catch(err => {
+      manifestPromise = null;
+      throw err;
+    });
+  }
+  manifest = await manifestPromise;
+  return manifest;
+}
+
+async function loadChunk(key) {
+  const man = await loadCatalogManifest();
+  if (!man.chunks[key]) return { e: [] };
+  return getJSON(catalogURL(`${man.prefix}${key}.json`));
+}
+
+function edit1(a, b) {
+  if (a === b) return 0;
+  if (Math.abs(a.length - b.length) > 1) return 2;
+  if (a.length === b.length) {
+    let n = 0;
+    for (let i = 0; i < a.length; i += 1) if (a[i] !== b[i] && (n += 1) > 1) return 2;
+    return n;
+  }
+  const [s, l] = a.length < b.length ? [a, b] : [b, a];
+  let i = 0, j = 0, n = 0;
+  while (i < s.length && j < l.length) {
+    if (s[i] === l[j]) { i += 1; j += 1; }
+    else { n += 1; j += 1; if (n > 1) return 2; }
+  }
+  return n + (l.length - j);
+}
+
+function scoreRow(row, terms, lang) {
+  const name = foldSearch(lang === 'en' ? row[3] : row[2]);
+  const alt = foldSearch(lang === 'en' ? row[2] : row[3]);
+  const zone = foldSearch(lang === 'en' ? row[5] : row[4]);
+  const hay = `${name} ${alt} ${zone}`.trim();
+  let score = 0;
+  for (const term of terms) {
+    if (name === term) score += 80;
+    else if (name.startsWith(term)) score += 50;
+    else if (name.split(' ').includes(term)) score += 40;
+    else if (name.includes(term)) score += 24;
+    else if (alt === term || alt.startsWith(term) || alt.includes(term)) score += 16;
+    else if (zone.includes(term)) score += 8;
+    else if (term.length >= 4 && (edit1(name, term) === 1 || name.split(' ').some(w => edit1(w, term) === 1))) score += 12;
+    else return 0;
+  }
+  if (name.length) score += Math.max(0, 8 - name.length / 8);
+  return score;
+}
+
+export async function searchCatalog(query, { lang = 'fr', limit = 12, type = '' } = {}) {
+  const phrase = foldSearch(query);
+  const terms = phrase.split(' ').filter(Boolean);
+  if (terms.length === 0 || phrase.replace(/ /g, '').length < 2) {
+    return { total: 0, results: [], terms, types: {}, failed: false };
+  }
+  let man;
+  try { man = await loadCatalogManifest(); }
+  catch (e) { return { total: 0, results: [], terms, types: {}, failed: true }; }
+  const key = chunkKey(terms[0]);
+  let chunk;
+  try { chunk = await loadChunk(key); }
+  catch (e) { return { total: 0, results: [], terms, types: man.types, failed: true }; }
+  const counts = {};
+  const scored = [];
+  for (const row of chunk.e || []) {
+    if (type && row[1] !== type) continue;
+    const s = scoreRow(row, terms, lang);
+    if (!s) continue;
+    counts[row[1]] = (counts[row[1]] || 0) + 1;
+    scored.push({ s, row });
+  }
+  scored.sort((a, b) => b.s - a.s || a.row[3].localeCompare(b.row[3]));
+  const results = scored.slice(0, limit).map(({ row }) => shape(row, man, lang));
+  return { total: scored.length, results, terms, types: man.types, counts, atlas: man.atlas, failed: false };
+}
+
+function shape(row, man, lang) {
+  const [id, typ, fr, en, zf, ze, zid, sheet, origin] = row;
+  const name = lang === 'en' ? en : fr;
+  const zone = lang === 'en' ? ze : zf;
+  const typeLabel = (man.types[typ] && man.types[typ][lang]) || typ;
+  const atlasBase = (man.atlas && man.atlas[lang]) || man.atlas.fr;
+  let href;
+  if (sheet) href = sheet;
+  else if (zid) href = `${atlasBase}?z=${encodeURIComponent(zid)}&q=${encodeURIComponent(name)}&m=${encodeURIComponent(id)}`;
+  else href = `${atlasBase}?q=${encodeURIComponent(name)}&m=${encodeURIComponent(id)}`;
+  return { id, type: typ, typeLabel, name, zone, zid, href, origin, fr, en };
+}
+
+export function atlasHref(item, lang = 'fr') {
+  return item.href;
+}

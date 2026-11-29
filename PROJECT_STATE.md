@@ -4,7 +4,11 @@ Journal unique de progression Wowkipedia (protocole V44). Point d’entrée des 
 
 ## Version actuelle
 
-Production : **V47** (Leveling Builder MM1–MM2), release `20261129T004522`, branche `leveling/v47-mm2` (`b8dd4d7`), déployée par Mathieu (29/11/2026). Retour arrière : `bash /root/wow4ever-rollback-v47.sh` (-> V46b, release `20261129T000425`).
+Production : **V49** (V48 Simulateur de talents + V49 Atlas mondial), release `20261129T022314`, branche `atlas/v49-mm2` (`9c58d7a`), déployée par Mathieu (29/11/2026, Europe/Paris) après relance t458u. Retour arrière : `bash /root/wow4ever-rollback-v49.sh` (-> V47, release `20261129T004522`).
+
+En cours (non déployé) : **recherche catalogue** `search/v49-npc` (t459u / t460u) — la recherche du site couvre tout ce que nous détenons (lazy-load par préfixe). Paquet préparé, **pas d’upload ni de send.py**, console non touchée.
+
+Précédent : **V47** (Leveling Builder MM1–MM2), release `20261129T004522`, branche `leveling/v47-mm2` (`b8dd4d7`). Retour arrière V47 : `bash /root/wow4ever-rollback-v47.sh` (-> V46b, release `20261129T000425`).
 
 Précédent : **V46b** (V46 + MM3–MM4 : origines de recettes issues du client sur les 24 pages), release `20261129T000425` (déployée après le Oui t445u ; branche `crafting/v46-mm4` `c1cb404`). Sauvegarde `/root/wow4ever-v46b-backup-20261129T000425` ; retour arrière `bash /root/wow4ever-rollback-v46b.sh` (-> V46, release `20261128T232110`). `main` inchangé (`3efde03`). Mathieu a refusé l'étape « liens vers l'Armurerie » (t446u) : non faite.
 
@@ -164,6 +168,20 @@ Essais : suite unittest de la release 51/51 (v43e : 50/50 + 1 test V45) ; MM1 52
 
 Note : les pages HTML contiennent `modulepreload ui-core.mjs?v=42c` (non modifiées) ; le navigateur charge donc aussi cette URL (~24 Ko, contenu v45) en plus de `?v=45mm3`. Sans effet fonctionnel.
 
+## Recherche catalogue V49 (t459u / t460u, 29/11/2026, Europe/Paris)
+
+Branche `search/v49-npc` (de `atlas/v49-mm2` `9c58d7a`). **Non déployée**, aucune PR, serveur inchangé, `send.py` non lancé, assets non téléversés.
+
+Diagnostic : la recherche V45 n’indexe que 221 fiches publiées (`search-index.json`) ; l’index atlas `search-v49.json` (7 755 marqueurs) n’est pas branché sur la recherche du site. **Gamon** est dans nos données (forever-db, id 6466, apparition Orgrimmar) mais absent de l’atlas et de l’index live.
+
+Correctif : catalogue paresseux `wiki/assets/search/catalog-v49.json` + paquets `v49/xx.json` (préfixe de 2 lettres, max 181 Ko). La recherche charge uniquement le paquet du terme saisi. Chaque résultat affiche le type, la zone si connue, un lien vers la fiche ou l’atlas (`?z=&q=&m=`), et « à confirmer » pour les données tierces. Rien d’inventé (pas de traduction FR fabriquée). `search-index.json` reste à 221 fiches.
+
+Effectifs devenus recherchables : item 25124, npc 12603, object 9794, quest 6316, creature 2668, recipe 2153, poi 464, mount 138, pet 113, vendor 106, treasure 58, zone 44, trainer 30, service 25, instance 22, ore 21, herb 17, toy 16, settlement 6, transport 2 — **total 59 720**. Origines : 21 683 officielles (client), 38 037 tierces.
+
+Tests : `tests/v49-search/test_catalog_npc.py` 8/8 ; fumée Chrome 412×915, CSP de production (`outils/v49/browser49_search.py`) : Gamon, type PNJ, zone Orgrimmar, à confirmer, lien atlas. Capture : `/workspace/wowkipedia-v21-elite/v49-test/captures/search-gamon.png`.
+
+Paquet : `/workspace/wowkipedia-v21-elite/v49-npc-test/` ; base attendue release `20261129T022314`. Non uploadé.
+
 ## Décisions techniques importantes
 
 - Périmètre Forever uniquement.
@@ -183,8 +201,9 @@ Note : les pages HTML contiennent `modulepreload ui-core.mjs?v=42c` (non modifi�
 
 ## Fichiers concernés
 
+- Recherche V49 (t459u/t460u) : `outils/v49/{build_search_catalog.py,browser49_search.py}`, `wiki/wk-search-catalog.mjs`, `wiki/wk-header.js`, `wiki/assets/search/`, `community/app.py`, `tests/v49-search/test_catalog_npc.py`.
 - V49 MM2 : `outils/v49/{publish_atlas.py,make_pages_mm2.py,browser49_mm2.py}`, `wiki/{wk-atlas.mjs,wk-atlas.css,atlas-data.json,wk-map.js,wk-header.js}`, `wiki/assets/atlas/`, `wiki/fr/guides/atlas-mondial/index.html`, `wiki/en/guides/world-atlas/index.html`, `community/app.py`, `tests/v49-atlas/test_pages_mm2.py`, `tests/wiki-baseline.json`, `tests/test_community.py`.
-- V49 MM2 : cinq catégories toujours vides (intendants, pêche, dépeçables, composants, événements) — affichées « non documenté », rien d’inventé. Quasi aucun nom FR de PNJ. Hyjal / Rives Claires sans repère. Pas d’essai sur Android réel. V48 et V49 non déployés.
+- V49 MM2 : cinq catégories toujours vides (intendants, pêche, dépeçables, composants, événements) — affichées « non documenté », rien d’inventé. Quasi aucun nom FR de PNJ. Hyjal / Rives Claires sans repère. Pas d’essai sur Android réel. V48+V49 déployés en production (release `20261129T022314`).
 - V49 MM1 : `outils/v49/build_atlas.py`, `pipeline/data/atlas/{atlas,markers,unlocated}-v49.json`, `pipeline/data/atlas/zones/{uiMapID}.json` (50), `tests/v49-atlas/test_atlas_mm1.py`. Aucun fichier `wiki/`.
 - V48 MM3 : `wiki/{wk-talents.mjs,wk-talents.css,wk-header.js}`, `outils/v48/browser48_mm3.py`, `tests/v48-talents/test_mm3.py`, `tests/v48-talents/test_pages_mm2.py` (cache-buster), `tests/wiki-baseline.json`, `tests/test_community.py` (empreinte).
 - V48 MM2 : `outils/v48/{spell_text.py,make_pages_mm2.py,browser48.py,extract_talents.py}`, `pipeline/data/talents/talents-v48.json`, `wiki/{talents-data.json,talent-core.mjs,wk-talents.mjs,wk-talents.css,wk-header.js,wk-leveling.mjs,wk-leveling.css}`, `wiki/fr/guides/simulateur-de-talents/index.html`, `wiki/en/guides/talent-builder/index.html`, `community/app.py` (liste blanche), `tests/v48-talents/{test_resolver_mm2.py,test_pages_mm2.py}`, `tests/test_community.py` (comptes), `tests/wiki-baseline.json`, `tests/v47-leveling/test_pages_mm2.py` (cache-buster 48mm2).
@@ -228,7 +247,7 @@ MM3 : 22/22 contrôles (filtre catégorie pages et détail, comptes, suggestions
 ## Prochaine mission prioritaire
 
 
-V49 : MM2 faite (branche `atlas/v49-mm2`, non déployée). Prochaine micro-mission proposée : liens depuis les pages de zones vers l’atlas (même zone), sans nouvel audit ni téléchargement. Déploiement V48+V49 ensemble uniquement sur Oui de Mathieu. Production : V47.
+V49 est en production (release `20261129T022314`). Recherche catalogue (`search/v49-npc`) : paquet prêt, en attente du Oui pour mise en ligne (pas d’upload, `send.py` non lancé). Gamon (npc:6466, Orgrimmar, source tierce à confirmer) est désormais trouvable ; 59 720 entrées au catalogue (voir section Recherche V49).
 V47 : paquet prêt ; déploiement effectif quand Mathieu lance `send.py` (non démarré ici). Après mise en ligne : contrôles curl des pages FR/EN et de `/wk-header.js?v=47mm2`. Autres pistes à décider : ajout de la page à la recherche, quêtes en français (aucune source), restrictions de race/classe (aucune source).
 
 Rappel V46b : en production ; décisions encore ouvertes (284 recettes du client absentes des tableaux ; source légale des PNJ formateur/vendeur/butin/quête). Pas d'essai Android réel.
