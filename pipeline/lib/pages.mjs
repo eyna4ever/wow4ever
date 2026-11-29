@@ -185,9 +185,11 @@ export function entryContent(entry, lang) {
   if (article) {
     toc.push(['en-bref', T(lang, 'En bref', 'In brief')]);
     body += `<section class="article-section lead-box" id="en-bref" aria-labelledby="en-bref-title"><h2 id="en-bref-title">${T(lang, 'En bref', 'In brief')}</h2><p>${sourcedText(article.lead, lang, numbers)}</p></section>`;
-    toc.push(['points-cles', T(lang, 'Points clés', 'Key points')]);
-    body += `<section class="article-section" id="points-cles" aria-labelledby="points-cles-title"><h2 id="points-cles-title">${T(lang, 'Points clés', 'Key points')}</h2><ul class="key-points">${article.keyPoints.map(point => `<li>${sourcedText(point, lang, numbers)}</li>`).join('')}</ul></section>`;
-    for (const section of article.sections) {
+    if (article.keyPoints?.length) {
+      toc.push(['points-cles', T(lang, 'Points clés', 'Key points')]);
+      body += `<section class="article-section" id="points-cles" aria-labelledby="points-cles-title"><h2 id="points-cles-title">${T(lang, 'Points clés', 'Key points')}</h2><ul class="key-points">${article.keyPoints.map(point => `<li>${sourcedText(point, lang, numbers)}</li>`).join('')}</ul></section>`;
+    }
+    for (const section of article.sections ?? []) {
       toc.push([section.id, section.title[lang]]);
       const blocks = section.blocks.map(block => {
         if (block.type === 'list') return `<ul>${block.items.map(item => `<li>${sourcedText(item, lang, numbers)}</li>`).join('')}</ul>`;
@@ -196,8 +198,10 @@ export function entryContent(entry, lang) {
       }).join('');
       body += `<section class="article-section" id="${section.id}" aria-labelledby="${section.id}-title"><h2 id="${section.id}-title">${esc(section.title[lang])}</h2>${blocks}</section>`;
     }
-    toc.push(['confirme', T(lang, 'Confirmé / à confirmer', 'Confirmed / to be confirmed')]);
-    body += `<section class="article-section status-grid" id="confirme" aria-labelledby="confirme-title"><h2 id="confirme-title">${T(lang, 'Ce qui est confirmé / ce qui reste à confirmer', 'What is confirmed / what remains to be confirmed')}</h2><div class="status-columns"><div class="status-col is-confirmed"><h3>${T(lang, 'Confirmé par les sources officielles', 'Confirmed by official sources')}</h3><ul>${article.confirmed.map(item => `<li>${sourcedText(item, lang, numbers)}</li>`).join('')}</ul></div><div class="status-col is-pending"><h3>${T(lang, 'Reste à confirmer', 'Still to be confirmed')}</h3><ul>${article.pending.map(item => `<li>${sourcedText(item, lang, numbers)}</li>`).join('')}</ul></div></div></section>`;
+    if (article.confirmed?.length || article.pending?.length) {
+      toc.push(['confirme', T(lang, 'Confirmé / à confirmer', 'Confirmed / to be confirmed')]);
+      body += `<section class="article-section status-grid" id="confirme" aria-labelledby="confirme-title"><h2 id="confirme-title">${T(lang, 'Ce qui est confirmé / ce qui reste à confirmer', 'What is confirmed / what remains to be confirmed')}</h2><div class="status-columns"><div class="status-col is-confirmed"><h3>${T(lang, 'Confirmé par les sources officielles', 'Confirmed by official sources')}</h3><ul>${(article.confirmed ?? []).map(item => `<li>${sourcedText(item, lang, numbers)}</li>`).join('')}</ul></div><div class="status-col is-pending"><h3>${T(lang, 'Reste à confirmer', 'Still to be confirmed')}</h3><ul>${(article.pending ?? []).map(item => `<li>${sourcedText(item, lang, numbers)}</li>`).join('')}</ul></div></div></section>`;
+    }
     if (article.notes?.length) {
       toc.push(['remarques', T(lang, 'Écarts entre sources', 'Source discrepancies')]);
       body += `<section class="article-section notes-box" id="remarques" aria-labelledby="remarques-title"><h2 id="remarques-title">${T(lang, 'Écarts entre sources', 'Source discrepancies')}</h2><ul>${article.notes.map(item => `<li>${sourcedText(item, lang, numbers)}</li>`).join('')}</ul></section>`;
@@ -227,8 +231,8 @@ function entryContentV16(entry, lang, numbers) {
   let body = '';
   const add = (id, title, inner, cls = '') => { toc.push([id, title]); body += `<section class="article-section${cls ? ` ${cls}` : ''}" id="${id}" aria-labelledby="${id}-title"><h2 id="${id}-title">${esc(title)}</h2>${inner}</section>`; };
   add('introduction', T(lang, 'Introduction', 'Introduction'), `<p>${sourcedText(article.lead, lang, numbers)}</p>`, 'lead-box');
-  add('a-retenir', T(lang, 'Ce qu’il faut retenir', 'Key takeaways'), `<ul class="key-points">${article.keyPoints.map(point => `<li>${sourcedText(point, lang, numbers)}</li>`).join('')}</ul>`);
-  for (const section of article.sections) {
+  if (article.keyPoints?.length) add('a-retenir', T(lang, 'Ce qu’il faut retenir', 'Key takeaways'), `<ul class="key-points">${article.keyPoints.map(point => `<li>${sourcedText(point, lang, numbers)}</li>`).join('')}</ul>`);
+  for (const section of article.sections ?? []) {
     const isAnalysis = section.blocks.every(block => block.type === 'analysis');
     const blocks = section.blocks.map(block => {
       if (block.type === 'analysis') return analysisBox(block, lang, numbers);
@@ -240,7 +244,7 @@ function entryContentV16(entry, lang, numbers) {
   }
   const dates = article.dates?.length ? `<h3>${T(lang, 'Dates clés', 'Key dates')}</h3><ol class="timeline">${[...article.dates].sort((a, b) => a.date.localeCompare(b.date)).map(item => `<li>${time(item.date, lang)}<span>${sourcedText(item, lang, numbers)}</span></li>`).join('')}</ol>` : '';
   const notes = article.notes?.length ? `<div class="notes-box"><h3>${T(lang, 'Écarts entre sources', 'Source discrepancies')}</h3><ul>${article.notes.map(item => `<li>${sourcedText(item, lang, numbers)}</li>`).join('')}</ul></div>` : '';
-  add('et-maintenant', T(lang, 'Et maintenant ?', 'What’s next?'), `${dates}<div class="status-columns"><div class="status-col is-confirmed"><h3>${T(lang, 'Confirmé par les sources officielles', 'Confirmed by official sources')}</h3><ul>${article.confirmed.map(item => `<li>${sourcedText(item, lang, numbers)}</li>`).join('')}</ul></div><div class="status-col is-pending"><h3>${T(lang, 'Reste à confirmer', 'Still to be confirmed')}</h3><ul>${article.pending.map(item => `<li>${sourcedText(item, lang, numbers)}</li>`).join('')}</ul></div></div>${notes}`, 'status-grid');
+  add('et-maintenant', T(lang, 'Et maintenant ?', 'What’s next?'), `${dates}<div class="status-columns"><div class="status-col is-confirmed"><h3>${T(lang, 'Confirmé par les sources officielles', 'Confirmed by official sources')}</h3><ul>${(article.confirmed ?? []).map(item => `<li>${sourcedText(item, lang, numbers)}</li>`).join('')}</ul></div><div class="status-col is-pending"><h3>${T(lang, 'Reste à confirmer', 'Still to be confirmed')}</h3><ul>${(article.pending ?? []).map(item => `<li>${sourcedText(item, lang, numbers)}</li>`).join('')}</ul></div></div>${notes}`, 'status-grid');
   return {body, toc, sources: sourcesBlock(entry, lang)};
 }
 /** v16 — closing "Discussion" part of a format 2 article: an invitation to the existing forums (no automatic post). */

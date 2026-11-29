@@ -467,7 +467,7 @@ if (document.body?.classList.contains('v39')) {
         if (refocus) toggle.focus();
       }
     };
-    closer.setAttribute('aria-label', fr ? 'Fermer les catégories' : 'Close categories');
+    closer.setAttribute('aria-label', fr ? "Fermer l’encyclopédie" : 'Close the encyclopedia');
     toggle.addEventListener('click', () => setOpen(true));
     closer.addEventListener('click', () => setOpen(false));
     backdrop.addEventListener('click', () => setOpen(false));
@@ -484,6 +484,60 @@ if (document.body?.classList.contains('v39')) {
     // Bureau : la page courante visible dans l'arbre (colonne collante qui défile seule).
     // Bureau : faire défiler l'arbre (colonne collante) seulement si la page courante est sous le bas de la colonne.
     if (!drawer.matches) { const cur = side.querySelector('[aria-current="page"]'); if (cur && cur.offsetTop + cur.offsetHeight > side.clientHeight - 24) side.scrollTop = cur.offsetTop + cur.offsetHeight - side.clientHeight + 120; }
+  }
+
+  // ---- Tiroir du sommaire (colonne droite) ----
+  const rail = document.getElementById('wk-rail');
+  const railBtn = document.querySelector('.wk-rail-toggle');
+  const railCloser = rail?.querySelector('.wk-rail-close');
+  if (rail && railBtn && railCloser && backdrop) {
+    const fr = (header?.dataset.lang ?? 'fr') !== 'en';
+    railBtn.hidden = false; railCloser.hidden = false;
+    const isRailOpen = () => rail.classList.contains('is-open');
+    const setRail = (open, refocus = true) => {
+      if (open && side?.classList.contains('is-open')) {
+        toggle?.setAttribute('aria-expanded', 'false');
+        side.classList.remove('is-open');
+        side.removeAttribute('role'); side.removeAttribute('aria-modal');
+        root.classList.remove('v39-side-open');
+      }
+      railBtn.setAttribute('aria-expanded', String(open));
+      rail.classList.toggle('is-open', open);
+      backdrop.hidden = !open;
+      root.classList.toggle('v39-rail-open', open);
+      if (open) {
+        rail.setAttribute('role', 'dialog'); rail.setAttribute('aria-modal', 'true');
+        railCloser.focus({preventScroll: true});
+      } else {
+        rail.removeAttribute('role'); rail.removeAttribute('aria-modal');
+        if (refocus) railBtn.focus();
+      }
+    };
+    railCloser.setAttribute('aria-label', fr ? 'Fermer le sommaire' : 'Close contents');
+    railBtn.addEventListener('click', () => setRail(true));
+    railCloser.addEventListener('click', () => setRail(false));
+    backdrop.addEventListener('click', () => { if (isRailOpen()) setRail(false); });
+    rail.addEventListener('keydown', event => {
+      if (!isRailOpen()) return;
+      if (event.key === 'Escape') { event.preventDefault(); setRail(false); return; }
+      if (event.key !== 'Tab') return;
+      const items = [...rail.querySelectorAll('a[href], button')].filter(node => node.offsetParent !== null || node === railCloser);
+      const first = items[0], last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) { last.focus(); event.preventDefault(); }
+      else if (!event.shiftKey && document.activeElement === last) { first.focus(); event.preventDefault(); }
+    });
+    drawer.addEventListener?.('change', () => { if (!drawer.matches && isRailOpen()) setRail(false, false); });
+    // Close the left drawer when opening it if the rail is open (shared backdrop).
+    if (toggle && side) {
+      toggle.addEventListener('click', () => {
+        if (isRailOpen()) {
+          railBtn.setAttribute('aria-expanded', 'false');
+          rail.classList.remove('is-open');
+          rail.removeAttribute('role'); rail.removeAttribute('aria-modal');
+          root.classList.remove('v39-rail-open');
+        }
+      });
+    }
   }
 
   // ---- Recherche de l'accueil : ouvre la recherche instantanée de l'en-tête ----

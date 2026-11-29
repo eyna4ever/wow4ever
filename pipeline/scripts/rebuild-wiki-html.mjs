@@ -1,0 +1,167 @@
+// V49.1 MM03 — apply the shared encyclopedia template to wiki HTML.
+// Entry pages: render via lib/v2/render.mjs, then keep the already published
+// <article> (maps and later documentary edits). Other pages keep their later
+// layouts (v40 home, tool pages) and only receive the shared chrome (nav, tokens).
+import {readFile, writeFile, readdir} from 'node:fs/promises';
+import {existsSync} from 'node:fs';
+import {resolve, dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {setCategoryNames, setVisualLinks} from '../lib/pages.mjs';
+import {entryPath, categoryPath} from '../lib/articles.mjs';
+import {setV2Catalog, setAtlasZones, renderEntry, sideTree, gamePath, wikiIndexPath} from '../lib/v2/render.mjs';
+import {SECTIONS, CATEGORY_LABELS, inListing, listingCategory} from '../lib/v2/structure.mjs';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const pipeline = resolve(here, '..');
+const repo = resolve(pipeline, '..');
+const wiki = resolve(repo, 'wiki');
+const mm02 = resolve('/tmp/wiki-mm02/wiki');
+const TOKEN = '491mm3';
+const PREV = '491mm2';
+const SKIP = new Set([
+  'fr/guides/atlas-mondial',
+  'en/guides/world-atlas',
+  'fr/guides/simulateur-de-talents',
+  'en/guides/talent-builder',
+  'fr/guides/generateur-de-leveling',
+  'en/guides/leveling-builder'
+]);
+
+const records = JSON.parse(await readFile(resolve(pipeline, 'data/entries-runtime-v43e.json'), 'utf8'));
+const entries = records.filter(entry => entry.status === 'published');
+const atlas = JSON.parse(await readFile(resolve(wiki, 'atlas-data.json'), 'utf8'));
+setAtlasZones(atlas.zones ?? []);
+setCategoryNames(Object.entries(CATEGORY_LABELS).map(([id, labels]) => [id, labels.fr, labels.en]));
+setVisualLinks(entries);
+setV2Catalog(entries);
+
+const entryPaths = new Set();
+for (const lang of ['fr', 'en']) {
+  for (const entry of entries) entryPaths.add(entryPath(entry, lang).replace(/\/$/, ''));
+}
+
+function prefixFor(rel) {
+  const depth = rel.split('/').filter(Boolean).length;
+  return depth ? '../'.repeat(depth) : './';
+}
+
+function extract(html, re) {
+  return html.match(re)?.[0] ?? '';
+}
+
+function syncOutline(html) {
+  const article = extract(html, /<article class="v2-article"[\s\S]*?<\/article>/);
+  if (!article) return html;
+  const items = [...article.matchAll(/<section\b[^>]*\bid="([^"]+)"[\s\S]*?<h2\b[^>]*>([^<]+)<\/h2>/g)]
+    .map(match => [match[1], match[2]]);
+  if (!items.length) return html;
+  const tabLabel = html.includes('lang="en"') ? 'Page sections' : 'Sections de la page';
+  const tabs = items.length > 1
+    ? `<nav class="v39-tabs" aria-label="${tabLabel}"><ul>${items.map(([id, text]) => `<li><a href="#${id}">${text}</a></li>`).join('')}</ul></nav>`
+    : '';
+  if (/<nav class="v39-tabs"[\s\S]*?<\/nav>/.test(html)) {
+    html = html.replace(/<nav class="v39-tabs"[\s\S]*?<\/nav>/, tabs);
+  } else if (tabs) {
+    html = html.replace('<article class="v2-article"', `${tabs}<article class="v2-article"`);
+  }
+  const toc = items.map(([id, text]) => `<li><a href="#${id}"><span>${text}</span></a></li>`).join('');
+  if (/<nav class="v2-toc v39-toc"[\s\S]*?<ol>[\s\S]*?<\/ol>/.test(html)) {
+    html = html.replace(/(<nav class="v2-toc v39-toc"[\s\S]*?<ol>)[\s\S]*?(<\/ol>)/, `$1${toc}$2`);
+  }
+  return html;
+}
+
+function attachMapAssets(oldHtml, html) {
+  if (!oldHtml?.includes('wk-map.css') && !html.includes('id="carte-interactive"')) return html;
+  const pre = html.match(/href="((?:\.\.\/)+|\.\/)wk-design\.css/)?.[1] ?? '../../../';
+  if ((oldHtml.includes('wk-map.css') || html.includes('id="carte-interactive"')) && !html.includes('wk-map.css')) {
+    html = html.replace('</head>', `<link rel="stylesheet" href="${pre}wk-map.css?v=43"></head>`);
+  }
+  if ((oldHtml.includes('wk-map.js') || html.includes('class="wk-map"')) && !html.includes('wk-map.js')) {
+    html = html.replace('</body>', `<script type="module" src="${pre}wk-map.js?v=43"></script></body>`);
+  }
+  return html;
+}
+
+function bumpTokens(html) {
+  return html.replaceAll(`?v=${PREV}`, `?v=${TOKEN}`);
+}
+
+function replaceSide(html, lang, prefix, cat = '', id = '') {
+  const side = sideTree(lang, prefix, cat, id);
+  if (/<nav class="v39-side\b[\s\S]*?<\/nav>/.test(html)) {
+    html = html.replace(/<nav class="v39-side\b[\s\S]*?<\/nav>/, side);
+  }
+  html = html.replace(
+    /<button type="button" class="v39-side-toggle" aria-controls="v39-side" aria-expanded="false" hidden>[\s\S]*?<\/button>/,
+    `<button type="button" class="v39-side-toggle" aria-controls="v39-side" aria-expanded="false" hidden><svg class="v2-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>${lang === 'en' ? 'Encyclopedia' : 'Encyclopédie'}</span></button>`
+  );
+  // Don't invent a new icon if we don't know the icon() path — keep whatever icon the generated sideTree uses.
+  // The toggle above may not match icon('list'). Better: if generated toggle exists in a dummy layout...
+  return html;
+}
+
+const written = new Set();
+let entriesWritten = 0;
+for (const lang of ['fr', 'en']) {
+  for (const entry of entries) {
+    const rel = entryPath(entry, lang).replace(/\/$/, '');
+    const dest = resolve(wiki, rel, 'index.html');
+    const snap = resolve(mm02, rel, 'index.html');
+    const old = existsSync(snap) ? await readFile(snap, 'utf8') : (existsSync(dest) ? await readFile(dest, 'utf8') : '');
+    let html = renderEntry(entry, lang);
+    const oldArticle = extract(old, /<article class="v2-article"[\s\S]*?<\/article>/);
+    if (oldArticle) html = html.replace(/<article class="v2-article"[\s\S]*?<\/article>/, oldArticle);
+    const oldTitle = extract(old, /<title>[^<]*<\/title>/);
+    const oldDesc = extract(old, /<meta name="description" content="[^"]*">/);
+    const oldH1 = extract(old, /<h1 id="page-title"[^>]*>[^<]*<\/h1>/);
+    if (oldTitle) html = html.replace(/<title>[^<]*<\/title>/, oldTitle);
+    if (oldDesc) html = html.replace(/<meta name="description" content="[^"]*">/, oldDesc);
+    if (oldH1) html = html.replace(/<h1 id="page-title"[^>]*>[^<]*<\/h1>/, oldH1);
+    html = syncOutline(html);
+    html = attachMapAssets(old, html);
+    await writeFile(dest, html);
+    written.add(`${rel}/index.html`);
+    entriesWritten += 1;
+  }
+}
+
+async function walk(dir, rel = '') {
+  for (const ent of await readdir(dir, {withFileTypes: true})) {
+    const next = `${rel}${rel ? '/' : ''}${ent.name}`;
+    if (ent.isDirectory()) {
+      if (ent.name === 'assets' || ent.name.startsWith('.')) continue;
+      await walk(resolve(dir, ent.name), next);
+    } else if (ent.name === 'index.html' && !written.has(next)) {
+      const file = resolve(dir, ent.name);
+      let html = await readFile(file, 'utf8');
+      const pageRel = next.replace(/\/index\.html$/, '').replace(/^index\.html$/, '');
+      if (!SKIP.has(pageRel) && html.includes('id="v39-side"')) {
+        const lang = html.includes('lang="en"') ? 'en' : 'fr';
+        const prefix = prefixFor(pageRel);
+        let cat = '';
+        for (const item of SECTIONS.flatMap(section => section.categories)) {
+          if (pageRel === categoryPath(item, lang).replace(/\/$/, '')) cat = item;
+        }
+        const side = sideTree(lang, prefix, cat, '');
+        html = html.replace(/<nav class="v39-side\b[\s\S]*?<\/nav>/, side);
+        if (html.includes('class="v39-side-toggle"')) {
+          const toggle = `<button type="button" class="v39-side-toggle" aria-controls="v39-side" aria-expanded="false" hidden>${side.includes('</p>') ? '' : ''}<span>${lang === 'en' ? 'Encyclopedia' : 'Encyclopédie'}</span></button>`;
+          // Use the generated toggle icon by rendering a tiny throwaway: extract from a generated entry? Simpler: reuse first toggle markup from a just-written entry with the right prefix.
+        }
+        html = html.replace(
+          /(<button type="button" class="v39-side-toggle"[^>]*>)([\s\S]*?)(<\/button>)/,
+          (_, a, inner, c) => {
+            const icon = inner.match(/<svg[\s\S]*?<\/svg>/)?.[0] ?? '';
+            const label = lang === 'en' ? 'Encyclopedia' : 'Encyclopédie';
+            return `${a}${icon}<span>${label}</span>${c}`;
+          }
+        );
+      }
+      if (html.includes(`?v=${PREV}`)) html = bumpTokens(html);
+      await writeFile(file, html);
+    }
+  }
+}
+await walk(wiki);
+console.log(`rebuild-wiki-html: ${entriesWritten} entry pages rendered (articles preserved), leftover pages token/nav updated.`);
