@@ -13,7 +13,7 @@ import {gameDataGroupKeys, unofficialGroupKeys, VERIFICATION} from '../source-po
 import {SECTIONS, CATEGORY_LABELS, PLACEMENT, listingCategory, sectionOf, inListing} from './structure.mjs';
 import {MENU, MORE, TREE_ORDER, groupsFor, continentLabel} from '../v39/nav.mjs';
 import {isPilotEntry, layoutFigure, renderPilotPanels, pilotAssociatedItems} from './pilot-panels.mjs';
-import {renderPortal, homeSearchMount} from './portal.mjs';
+import {renderPortal, homeSearchMount, renderEncyclopedia as renderEncyInner, encyPath, ENCY_GROUPS, TOOL_PAGES} from './portal.mjs';
 
 function zoneFigure(entry, prefix, lang) {
   return layoutFigure(entry, prefix, lang);
@@ -26,6 +26,7 @@ const label = (cat, lang) => CATEGORY_LABELS[cat]?.[lang] ?? cat;
 const section = id => SECTIONS.find(item => item.id === id);
 export const gamePath = lang => `${lang}/${section('jeu').slug[lang]}/`;
 export const wikiIndexPath = lang => `${lang}/wiki/`;
+export {encyPath};
 const date = (iso, lang) => `<time datetime="${esc(String(iso).slice(0, 10))}">${formatDate(iso, lang)}</time>`;
 const byDate = (a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt));
 
@@ -75,7 +76,7 @@ const catHref = (cat, lang, prefix) => cat === 'community' ? '/community/' : `${
 const sectionHref = (id, lang, prefix) => id === 'actualites' ? `${prefix}${categoryPath('news', lang)}` : id === 'jeu' ? `${prefix}${gamePath(lang)}` : id === 'guides' ? `${prefix}${categoryPath('guides', lang)}` : '/community/';
 
 /* V49.1 MM03 — cache token for wk-design.css and wk-header.js (wiki only). */
-const WK_CACHE = '491mm8';
+const WK_CACHE = '491mm9';
 let ATLAS_ZONES = new Set();
 let ATLAS_BY_PATH = new Map();
 export function setAtlasZones(zones = []) {
@@ -117,18 +118,24 @@ const catIcon = cat => icon(cat === 'news' ? 'actualites' : cat === 'guides' ? '
 /** current: 'home' | a category id | 'more' (classes, races, guides, glossary, community) | ''. self: true when the page IS that category page. */
 function header({lang, prefix, switchHref, current, self = false}) {
   const home = `${prefix}${lang}/`;
+  const encyHref = `${prefix}${encyPath(lang)}`;
+  const guidesHref = catHref('guides', lang, prefix);
+  const newsHref = catHref('news', lang, prefix);
+  const encyCats = new Set(ENCY_GROUPS.map(item => item.id));
+  const encyOn = current === 'ency' || encyCats.has(current);
   const top = (iconName, href, text, id, extra = '') => `<li class="wk-item${current === id ? ' is-current' : ''}"><a class="wk-top" href="${href}"${current === id ? (self || id === 'home' ? ' aria-current="page"' : ' aria-current="true"') : ''}${extra}>${icon(iconName)}<span>${text}</span></a></li>`;
   const panelLink = (href, text, n, attrs = '') => `<li><a href="${href}"${attrs}><span class="wk-label">${esc(text)}</span>${n === undefined ? '' : `<span class="wk-count">${n}<span class="visually-hidden"> ${T(lang, n > 1 ? 'fiches' : 'fiche', n > 1 ? 'entries' : 'entry')}</span></span>`}</a></li>`;
-  const menu = MENU.filter(item => count(item.id)).map(item => top(item.id === 'news' ? 'actualites' : item.id, catHref(item.id, lang, prefix), esc(item.label[lang]), item.id));
-  const portal = CTX.byId.get('forever-news-portal-room');
-  const more = [...MORE.filter(count).map(cat => panelLink(catHref(cat, lang, prefix), label(cat, lang), count(cat))),
-    panelLink('/community/', T(lang, 'Forums', 'Forums'), undefined, ' data-community-link'),
-    portal ? panelLink(`${prefix}${entryPath(portal, lang)}`, T(lang, 'Discord officiel (WoW Portal Room)', 'Official Discord (WoW Portal Room)')) : '',
-    podcast() ? panelLink(`${prefix}${entryPath(podcast(), lang)}`, T(lang, 'Podcast officiel WoW: Forever', 'Official WoW: Forever podcast')) : '',
-    panelLink('/account/', T(lang, 'Mon compte', 'My account'), undefined, ' data-community-link')].filter(Boolean);
-  const all = `<a class="wk-all" href="${prefix}${wikiIndexPath(lang)}">${T(lang, 'Tout le wiki de A à Z', 'The whole wiki, A to Z')} <span aria-hidden="true">→</span></a>`;
-  const game = `<a class="wk-all" href="${prefix}${gamePath(lang)}">${T(lang, 'Vue d’ensemble du jeu', 'Game overview')} <span aria-hidden="true">→</span></a>`;
-  const plus = `<li class="wk-item wk-has-panel v39-more${current === 'more' ? ' is-current' : ''}"><button type="button" class="wk-top" aria-expanded="false" aria-controls="wk-panel-plus">${icon('list')}<span>${T(lang, 'Plus', 'More')}</span>${CHEVRON}</button><div class="wk-panel" id="wk-panel-plus" hidden><ul class="v2-panel-list">${more.join('')}</ul>${game}${all}</div></li>`;
+  const encyItems = [
+    panelLink(encyHref, T(lang, 'Toutes les catégories', 'All categories')),
+    ...ENCY_GROUPS.filter(item => count(item.id)).map(item => panelLink(catHref(item.id, lang, prefix), lang === 'en' ? item.en : item.fr, count(item.id))),
+    panelLink(`${prefix}${wikiIndexPath(lang)}`, T(lang, 'Tout le wiki (A–Z)', 'The whole wiki (A–Z)'))
+  ];
+  const toolItems = TOOL_PAGES.map(item => panelLink(`${prefix}${item[lang]}`, lang === 'en' ? item.enLabel : item.frLabel));
+  const ency = `<li class="wk-item wk-has-panel${encyOn ? ' is-current' : ''}"><button type="button" class="wk-top" aria-expanded="false" aria-controls="wk-panel-ency">${icon('jeu')}<span>${T(lang, 'Encyclopédie', 'Encyclopedia')}</span>${CHEVRON}</button><div class="wk-panel" id="wk-panel-ency" hidden><ul class="v2-panel-list">${encyItems.join('')}</ul></div></li>`;
+  const tools = toolItems.length
+    ? `<li class="wk-item wk-has-panel${current === 'tools' ? ' is-current' : ''}"><button type="button" class="wk-top" aria-expanded="false" aria-controls="wk-panel-tools">${icon('chart')}<span>${T(lang, 'Outils', 'Tools')}</span>${CHEVRON}</button><div class="wk-panel" id="wk-panel-tools" hidden><ul class="v2-panel-list">${toolItems.join('')}</ul></div></li>`
+    : '';
+  const all = `<a class="wk-all" href="${encyHref}">${T(lang, 'Encyclopédie', 'Encyclopedia')} <span aria-hidden="true">→</span></a>`;
   const discord = `<a class="wk-discord" href="/account/" data-community-link>${DISCORD}<span>${T(lang, 'Se connecter', 'Sign in')}<span class="visually-hidden"> ${T(lang, 'avec Discord', 'with Discord')}</span></span></a>`;
   const seg = ['fr', 'en'].map(code => code === lang ? `<b>${code.toUpperCase()}</b>` : `<span>${code.toUpperCase()}</span>`).join('');
   return `<header class="wk-header v2-header v39-header" data-wk-header data-lang="${lang}">
@@ -143,15 +150,17 @@ ${discord}
 </div>
 </div>
 <nav class="wk-nav v39-nav" id="wk-nav" aria-label="${T(lang, 'Navigation principale', 'Main navigation')}">
-<ul class="wk-menu">${top('home', home, T(lang, 'Accueil', 'Home'), 'home')}${menu.join('')}${plus}</ul>
+<ul class="wk-menu">${top('home', home, T(lang, 'Accueil', 'Home'), 'home')}${ency}${top('guides', guidesHref, T(lang, 'Guides', 'Guides'), 'guides')}${tools}${top('actualites', newsHref, T(lang, 'Actualités', 'News'), 'news')}</ul>
 <div class="wk-drawer-extra">${all}${discord}</div>
 </nav>
 </header>
 ${searchOverlay({lang, target: `${prefix}${wikiIndexPath(lang)}`})}`;
 }
 
+export function renderHeader(opts) { return header(opts); }
+
 function page({lang, prefix, title, description, switchHref, current, self = false, body, bodyClass = '', head = '', tail = ''}) {
-  return `<!doctype html><html lang="${lang}" data-theme="wow"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0d1118"><link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml"><title>${esc(title)} — ${SITE_NAME}</title><meta name="description" content="${esc(description)}">${switchHref ? `<link rel="alternate" hreflang="${other(lang)}" href="${esc(switchHref)}">` : ''}<link rel="stylesheet" href="${prefix}v2.css?v=42c"><link rel="stylesheet" href="${prefix}theme-wow.css"><link rel="stylesheet" href="${prefix}wk-design.css?v=${WK_CACHE}"><script src="${prefix}theme.js"></script><link rel="modulepreload" href="${prefix}wk-header.js?v=${WK_CACHE}"><link rel="modulepreload" href="${prefix}ui-core.mjs?v=42c">${head}</head><body class="v2 v39${bodyClass ? ` ${bodyClass}` : ''}">
+  return `<!doctype html><html lang="${lang}" data-theme="wow"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0D1117"><link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml"><title>${esc(title)} — ${SITE_NAME}</title><meta name="description" content="${esc(description)}">${switchHref ? `<link rel="alternate" hreflang="${other(lang)}" href="${esc(switchHref)}">` : ''}<link rel="stylesheet" href="${prefix}v2.css?v=42c"><link rel="stylesheet" href="${prefix}theme-wow.css"><link rel="stylesheet" href="${prefix}wk-design.css?v=${WK_CACHE}"><script src="${prefix}theme.js"></script><link rel="modulepreload" href="${prefix}wk-header.js?v=${WK_CACHE}"><link rel="modulepreload" href="${prefix}ui-core.mjs?v=491mm9">${head}</head><body class="v2 v39${bodyClass ? ` ${bodyClass}` : ''}">
 <a href="#main-content" class="skip-link">${T(lang, 'Aller au contenu', 'Skip to content')}</a>
 ${header({lang, prefix, switchHref, current, self})}
 <main id="main-content" tabindex="-1">${body}</main>
@@ -173,7 +182,11 @@ const railToggle = lang => `<button type="button" class="wk-rail-toggle" aria-co
 /** Anchor « tabs » to the real sections of the page (no hidden content, no JS needed). */
 const sectionTabs = (lang, items) => items.length > 1 ? `<nav class="v39-tabs" aria-label="${T(lang, 'Sections de la page', 'Page sections')}"><ul>${items.map(([id, text]) => `<li><a href="#${id}">${esc(text)}</a></li>`).join('')}</ul></nav>` : '';
 /** Layout: main first in the source (reading order), then the right rail, then the side tree (moved left by CSS). */
-const layout = ({lang, prefix, cat = '', id = '', main, rail = '', cls = ''}) => `<div class="v39-layout${rail ? '' : ' no-rail'}${cls ? ` ${cls}` : ''}"><div class="v39-main"><div class="wk-col-toggles">${sideToggle(lang)}${rail ? railToggle(lang) : ''}</div>${main}</div>${rail}${sideTree(lang, prefix, cat, id)}<div class="v39-backdrop" hidden></div></div>`;
+const layout = ({lang, prefix, cat = '', id = '', main, rail = '', cls = '', side = true}) => {
+  const shell = `v39-layout${rail ? '' : ' no-rail'}${side ? '' : ' no-side'}${cls ? ` ${cls}` : ''}`;
+  if (!side) return `<div class="${shell}"><div class="v39-main">${main}</div></div>`;
+  return `<div class="${shell}"><div class="v39-main"><div class="wk-col-toggles">${sideToggle(lang)}${rail ? railToggle(lang) : ''}</div>${main}</div>${rail}${sideTree(lang, prefix, cat, id)}<div class="v39-backdrop" hidden></div></div>`;
+};
 
 function footer(lang, prefix) {
   const portal = CTX.byId.get('forever-news-portal-room');
@@ -278,7 +291,12 @@ function whatsNewBlock(lang, prefix) {
     + `<h3 class="v17-sub">${icon('clock')}${T(lang, 'Dernières mises à jour', 'Latest updates')}</h3><ul class="v17-updates">${pageItems}</ul>`
     + `<p class="v2-more"><a href="${sectionHref('actualites', lang, prefix)}">${T(lang, 'Toutes les actualités', 'All news')} <span aria-hidden="true">→</span></a> · <a href="${prefix}${wikiIndexPath(lang)}">${T(lang, 'Tout le wiki (A–Z)', 'The whole wiki (A–Z)')} <span aria-hidden="true">→</span></a></p></section>`;
 }
-const menuCurrent = cat => MENU.some(item => item.id === cat) ? cat : 'more';
+export const menuCurrent = cat => {
+  if (cat === 'news') return 'news';
+  if (cat === 'guides') return 'guides';
+  if (ENCY_GROUPS.some(item => item.id === cat)) return cat;
+  return 'ency';
+};
 const pageHead = (title, lede = '', kicker = '', chips = [], also = null) => `<header class="v39-pagehead">${kicker ? `<p class="v2-kicker">${esc(kicker)}</p>` : ''}<h1 id="page-title" class="v39-h1">${esc(title)}</h1>${also ? `<p class="wk-also-name" lang="${also.lang}"><span class="visually-hidden">${esc(also.hint)} </span>${esc(also.name)}</p>` : ''}${chips.length ? `<ul class="wk-title-chips">${chips.map(item => `<li><span class="wk-ds-chip">${esc(item)}</span></li>`).join('')}</ul>` : ''}${lede ? `<p class="v39-lede">${esc(lede)}</p>` : ''}</header>`;
 export function renderHome(lang, prefix = '../') {
   const starters = inListing(CTX.entries, 'guides').sort(newestFirst(lang)).slice(0, 6);   // v22: newest-updated guides
@@ -289,7 +307,7 @@ export function renderHome(lang, prefix = '../') {
     wiki: {href: `${prefix}${wikiIndexPath(lang)}`, label: T(lang, 'Tout le wiki (A–Z)', 'The whole wiki (A–Z)')},
     guides: {href: `${prefix}${categoryPath('guides', lang)}`, label: T(lang, 'Tous les guides', 'All guides')}
   };
-  const hero = `<section class="v2-hero v39-hero" aria-labelledby="hero-title"><div class="v2-hero-art v25-map" aria-hidden="true"></div><div class="v2-hero-shade"></div><div class="v2-hero-copy"><span class="v2-hero-spark">${icon('sparkle')}</span><h1 id="hero-title" class="v2-hero-title">Wowkipedia</h1><p class="v2-hero-kicker"><span class="v2-hero-k1">${T(lang, 'Le wiki communautaire', 'The community wiki')}</span><span class="v2-hero-k2">World of Warcraft: Forever</span></p>${homeSearchMount(lang, prefix, wikiIndexPath(lang))}<p class="v2-hero-actions"><a class="v2-btn is-gold" href="${prefix}${gamePath(lang)}">${T(lang, 'Explorer le jeu', 'Explore the game')} <span aria-hidden="true">→</span></a><a class="v2-btn is-outline" href="/community/" data-community-link>${DISCORD}${T(lang, 'Rejoindre la communauté', 'Join the community')}</a></p></div></section>`;
+  const hero = `<section class="wk-home-hero" aria-labelledby="hero-title"><div class="v2-hero-copy"><h1 id="hero-title" class="wk-home-line">${T(lang, 'Fiches, guides et actualités de World of Warcraft: Forever, vérifiés et sourcés.', 'Sheets, guides and news for World of Warcraft: Forever, reviewed and sourced.')}</h1>${homeSearchMount(lang, prefix, wikiIndexPath(lang))}<p class="v2-hero-actions"><a class="v2-btn is-gold" href="${prefix}${encyPath(lang)}">${T(lang, 'Ouvrir l’encyclopédie', 'Open the encyclopedia')} <span aria-hidden="true">→</span></a><a class="v2-btn is-outline" href="/community/" data-community-link>${DISCORD}${T(lang, 'Rejoindre la communauté', 'Join the community')}</a></p></div></section>`;
   const explore = `<section class="v39-explore" aria-labelledby="explore-title"><h2 id="explore-title" class="v2-h2">${T(lang, 'Explorer le wiki', 'Explore the wiki')}</h2><ul class="v39-explore-grid">${TREE_ORDER.filter(count).map(cat => `<li><a href="${catHref(cat, lang, prefix)}">${catIcon(cat)}<strong>${esc(label(cat, lang))}</strong><span class="wk-count">${count(cat)}<span class="visually-hidden"> ${T(lang, 'fiches', 'entries')}</span></span></a></li>`).join('')}</ul></section>`;
   const main = `${explore}
 ${renderPortal(CTX.entries, lang, prefix, hrefs)}
@@ -297,8 +315,15 @@ ${renderPortal(CTX.entries, lang, prefix, hrefs)}
 <aside class="v2-home-right wk-home-community" aria-labelledby="start-title"><div class="v2-start-box"><h2 id="start-title" class="v2-h3">${icon('guides')}${T(lang, 'Bien débuter', 'Getting started')}</h2><ul class="v2-links">${starters.map(entry => `<li><a href="${prefix}${entryPath(entry, lang)}"><span>${esc(entry.title[lang])}</span></a></li>`).join('')}</ul></div>
 <div class="v2-community-box"><h2 class="v2-h3">${icon('communaute')}${T(lang, 'Communauté', 'Community')}</h2><p>${(podcast() ? T(lang, 'Forums du wiki, Discord officiel et podcast officiel de Blizzard pour les joueurs Forever.', 'Wiki forums, plus Blizzard’s official Discord and podcast for Forever players.') : T(lang, 'Forums du wiki et Discord officiel de Blizzard pour les joueurs Forever.', 'Wiki forums and Blizzard’s official Discord for Forever players.'))}</p><ul class="v2-links"><li><a href="/community/" data-community-link><span>${T(lang, 'Forums', 'Forums')}</span></a></li>${portal ? `<li><a href="${prefix}${entryPath(portal, lang)}"><span>${T(lang, 'Discord officiel (WoW Portal Room)', 'Official Discord (WoW Portal Room)')}</span></a></li>` : ''}${podcast() ? `<li><a href="${prefix}${entryPath(podcast(), lang)}"><span>${T(lang, 'Podcast officiel WoW: Forever', 'Official WoW: Forever podcast')}</span></a></li>` : ''}</ul></div></aside>
 </div>`;
-  const body = hero + layout({lang, prefix, main, cls: 'is-home'});
+  const body = hero + layout({lang, prefix, main, cls: 'is-home', side: false});
   return page({lang, prefix, title: T(lang, 'Le wiki communautaire de World of Warcraft: Forever', 'The World of Warcraft: Forever community wiki'), description: T(lang, 'Wiki communautaire indépendant de World of Warcraft: Forever.', 'Independent community wiki for World of Warcraft: Forever.'), switchHref: `${prefix}${other(lang)}/`, current: 'home', body, bodyClass: 'is-home'});
+}
+
+export function renderEncyclopedia(lang) {
+  const prefix = '../../';
+  const main = renderEncyInner(CTX.entries, lang, prefix);
+  const body = layout({lang, prefix, cat: '', main, cls: 'is-ency'});
+  return page({lang, prefix, title: T(lang, 'Encyclopédie', 'Encyclopedia'), description: T(lang, 'Catégories et fiches publiées de l’encyclopédie Wowkipedia.', 'Published categories and sheets of the Wowkipedia encyclopedia.'), switchHref: `${prefix}${encyPath(other(lang))}`, current: 'ency', self: true, body, bodyClass: 'is-ency'});
 }
 
 export function renderGame(lang) {
@@ -307,7 +332,7 @@ export function renderGame(lang) {
   const cats = sec.categories.filter(count);
   const main = crumbs(lang, [[T(lang, 'Accueil', 'Home'), `${prefix}${lang}/`], [sec.label[lang], '']]) + pageHead(sec.label[lang], sec.intro[lang])
     + `<ul class="v2-cat-grid">${cats.map(cat => `<li><a class="v2-cat" href="${catHref(cat, lang, prefix)}"><span class="v2-card-img">${artPicture(cat, prefix, lang, false)}</span><span class="v2-cat-body"><strong>${esc(label(cat, lang))}</strong><span class="v2-card-text">${esc(CATEGORY_INTROS[cat][lang])}</span><span class="wk-count">${count(cat)}<span class="visually-hidden"> ${T(lang, 'fiches', 'entries')}</span></span></span></a></li>`).join('')}</ul>`;
-  return page({lang, prefix, title: sec.label[lang], description: sec.intro[lang], switchHref: `${prefix}${gamePath(other(lang))}`, current: 'more', body: layout({lang, prefix, main})});
+  return page({lang, prefix, title: sec.label[lang], description: sec.intro[lang], switchHref: `${prefix}${gamePath(other(lang))}`, current: 'ency', body: layout({lang, prefix, main})});
 }
 
 

@@ -12,11 +12,15 @@ FORBIDDEN_CSS = re.compile(r"(?i)@import|https?:|url\(\s*['\"]?//|expression\(")
 class DesignSystemMM01Test(unittest.TestCase):
     def test_tokens_and_components(self):
         for token in (
-            "--wk-bg:#050b14",
-            "--wk-panel:#0b1828",
-            "--wk-border:#806039",
-            "--wk-gold:#ffda8b",
-            "--wk-blue:#75c9ff",
+            "--wk-bg:#0D1117",
+            "--wk-panel:#161B22",
+            "--wk-border:#6E7681",
+            "--wk-gold:#D4AF67",
+            "--wk-blue:#8CB8FF",
+            "--wk-title:#F5F1E8",
+            "--wk-text:#E2E8F0",
+            "--wk-muted:#A8B3C5",
+            "--wk-link:#8CB8FF",
             "--wk-display",
         ):
             self.assertIn(token, CSS)
@@ -45,14 +49,14 @@ class DesignSystemMM01Test(unittest.TestCase):
         app = (ROOT / "community/app.py").read_text(encoding="utf-8")
         self.assertIn("'wk-design.css'", app)
         pages = list(WIKI.rglob("index.html"))
-        self.assertEqual(len(pages), 483)
-        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491mm8$")
+        self.assertEqual(len(pages), 485)
+        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491mm9$")
         for file in pages:
             text = file.read_text(encoding="utf-8")
             links = re.findall(r'<link rel="stylesheet" href="([^"]+)">', text)
             self.assertTrue(any(hook.match(href) for href in links), file)
             i = next(n for n, href in enumerate(links) if "theme-wow.css" in href)
-            self.assertRegex(links[i + 1], r"wk-design\.css\?v=491mm8$")
+            self.assertRegex(links[i + 1], r"wk-design\.css\?v=491mm9$")
 
 
 if __name__ == "__main__":

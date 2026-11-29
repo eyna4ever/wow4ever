@@ -2,15 +2,16 @@
 // the listed encyclopedia categories via the generator. Entry pages: render via
 // lib/v2/render.mjs, then keep the already published <article>. Engine pages
 // (atlas, talent builder, leveling) stay in SKIP and only receive chrome/tokens.
-import {readFile, writeFile, readdir} from 'node:fs/promises';
+import {readFile, writeFile, readdir, mkdir} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {resolve, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {setCategoryNames, setVisualLinks} from '../lib/pages.mjs';
 import {entryPath, categoryPath} from '../lib/articles.mjs';
-import {setV2Catalog, setAtlasZones, renderEntry, renderHome, sideTree, gamePath, wikiIndexPath} from '../lib/v2/render.mjs';
+import {setV2Catalog, setAtlasZones, renderEntry, renderHome, renderEncyclopedia, renderHeader, sideTree, gamePath, wikiIndexPath, encyPath, menuCurrent} from '../lib/v2/render.mjs';
 import {setPilotContext, parsePublishedZone, applyPilotPostprocess, isLayoutEntry} from '../lib/v2/pilot-panels.mjs';
 import {SECTIONS, CATEGORY_LABELS, inListing, listingCategory} from '../lib/v2/structure.mjs';
+import {ENCY_GROUPS, TOOL_PAGES} from '../lib/v2/portal.mjs';
 import {visualFor} from '../lib/visuals.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -18,8 +19,8 @@ const pipeline = resolve(here, '..');
 const repo = resolve(pipeline, '..');
 const wiki = resolve(repo, 'wiki');
 const mm02 = resolve('/tmp/wiki-mm02/wiki');
-const TOKEN = '491mm8';
-const PREV = '491mm7b';
+const TOKEN = '491mm9';
+const PREV = '491mm8';
 const SKIP = new Set([
   'fr/guides/atlas-mondial',
   'en/guides/world-atlas',
@@ -123,10 +124,26 @@ function extract(html, re) {
   return html.match(re)?.[0] ?? '';
 }
 
+function extractOuterArticle(html) {
+  const start = html.search(/<article class="v2-article"/);
+  if (start < 0) return '';
+  const tag = /<\/?article\b[^>]*>/gi;
+  tag.lastIndex = start;
+  let depth = 0, match;
+  while ((match = tag.exec(html))) {
+    if (match[0][1] === '/') {
+      depth -= 1;
+      if (depth === 0) return html.slice(start, match.index + match[0].length);
+    } else depth += 1;
+  }
+  return '';
+}
+
+
 function syncOutline(html) {
-  const article = extract(html, /<article class="v2-article"[\s\S]*?<\/article>/);
+  const article = extractOuterArticle(html);
   if (!article) return html;
-  const area = extract(html, /<div class="wk-pilot-panels"[\s\S]*?<article class="v2-article"[\s\S]*?<\/article>/) || article;
+  const area = article;
   const items = [...area.matchAll(/<section\b[^>]*\bid="([^"]+)"[\s\S]*?<h2\b[^>]*>([^<]+)<\/h2>/g)]
     .map(match => [match[1], match[2].replace(/<[^>]+>/g, '').trim()]).filter((item, i, all) => all.findIndex(x => x[0] === item[0]) === i);
   if (!items.length) return html;
@@ -158,11 +175,13 @@ function attachMapAssets(oldHtml, html) {
   return html;
 }
 
-const PREV_TOKENS = [PREV, '491mm7', '491mm6', '49npc'];
+const PREV_TOKENS = [PREV, '491mm7b', '491mm7', '491mm6', '49npc'];
 function bumpTokens(html) {
   for (const prev of PREV_TOKENS) html = html.replaceAll(`?v=${prev}`, `?v=${TOKEN}`);
   html = html.replaceAll('wk-map.js?v=43"', `wk-map.js?v=${TOKEN}"`);
   html = html.replaceAll('wk-map.css?v=43"', `wk-map.css?v=${TOKEN}"`);
+  html = html.replaceAll('ui-core.mjs?v=42c', `ui-core.mjs?v=${TOKEN}`);
+  html = html.replaceAll('ui-core.mjs?v=45mm3', `ui-core.mjs?v=${TOKEN}`);
   return html.replaceAll('content="width=device-width,initial-scale=1"', 'content="width=device-width,initial-scale=1,viewport-fit=cover"');
 }
 
@@ -204,7 +223,7 @@ for (const lang of ['fr', 'en']) {
     const snap = resolve(mm02, rel, 'index.html');
     const old = existsSync(snap) ? await readFile(snap, 'utf8') : (existsSync(dest) ? await readFile(dest, 'utf8') : '');
     let html = renderEntry(entry, lang);
-    const oldArticle = extract(old, /<article class="v2-article"[\s\S]*?<\/article>/);
+    const oldArticle = extractOuterArticle(old);
     if (oldArticle) html = html.replace(/<article class="v2-article"[\s\S]*?<\/article>/, oldArticle);
     const oldTitle = extract(old, /<title>[^<]*<\/title>/);
     const oldDesc = extract(old, /<meta name="description" content="[^"]*">/);
@@ -221,6 +240,33 @@ for (const lang of ['fr', 'en']) {
   }
 }
 
+
+function currentFor(pageRel, lang) {
+  const trim = value => value.replace(/\/$/, '');
+  if (!pageRel || pageRel === lang) return 'home';
+  if (pageRel === trim(encyPath(lang))) return 'ency';
+  if (pageRel === trim(categoryPath('guides', lang))) return 'guides';
+  if (pageRel === trim(categoryPath('news', lang))) return 'news';
+  if (TOOL_PAGES.some(item => trim(item[lang]) === pageRel)) return 'tools';
+  for (const item of ENCY_GROUPS) {
+    if (pageRel === trim(categoryPath(item.id, lang))) return item.id;
+  }
+  if (pageRel.startsWith(`${lang}/guides/`)) return 'guides';
+  if (pageRel.startsWith(`${lang}/actualites/`) || pageRel.startsWith(`${lang}/news/`)) return 'news';
+  return 'ency';
+}
+
+function replaceHeader(html, pageRel) {
+  const lang = /<html[^>]*\blang="en"/.test(html) ? 'en' : 'fr';
+  const prefix = prefixFor(pageRel);
+  const switchHref = html.match(/class="wk-lang"[^>]*href="([^"]+)"/)?.[1]
+    || html.match(/hreflang="(?:en|fr)"[^>]*href="([^"]+)"/)?.[1]
+    || `${prefix}${lang === 'fr' ? 'en' : 'fr'}/`;
+  const chrome = renderHeader({lang, prefix, switchHref, current: currentFor(pageRel, lang)});
+  const next = html.replace(/<header class="wk-header\b[\s\S]*?<div class="wk-search" id="wk-search"[\s\S]*?<p class="wk-search-all" hidden>[\s\S]*?<\/p>\s*<\/div>\s*<\/div>/, chrome);
+  return next === html ? html : next;
+}
+
 async function walk(dir, rel = '') {
   for (const ent of await readdir(dir, {withFileTypes: true})) {
     const next = `${rel}${rel ? '/' : ''}${ent.name}`;
@@ -231,6 +277,7 @@ async function walk(dir, rel = '') {
       const file = resolve(dir, ent.name);
       let html = await readFile(file, 'utf8');
       const pageRel = next.replace(/\/index\.html$/, '').replace(/^index\.html$/, '');
+      if (html.includes('class="wk-header')) html = replaceHeader(html, pageRel);
       if (!SKIP.has(pageRel) && html.includes('id="v39-side"')) {
         const lang = html.includes('lang="en"') ? 'en' : 'fr';
         const prefix = prefixFor(pageRel);
@@ -253,7 +300,7 @@ async function walk(dir, rel = '') {
           }
         );
       }
-      if (PREV_TOKENS.some(tok => html.includes(`?v=${tok}`))) html = bumpTokens(html);
+      html = bumpTokens(html);
       await writeFile(file, html);
     }
   }
@@ -264,14 +311,35 @@ await writeFile(resolve(wiki, 'fr/index.html'), renderHome('fr', '../'));
 written.add('fr/index.html');
 await writeFile(resolve(wiki, 'en/index.html'), renderHome('en', '../'));
 written.add('en/index.html');
+for (const lang of ['fr', 'en']) {
+  const rel = encyPath(lang);
+  const dest = resolve(wiki, rel, 'index.html');
+  await mkdir(dirname(dest), {recursive: true});
+  await writeFile(dest, renderEncyclopedia(lang));
+  written.add(`${rel}index.html`);
+}
 const searchPath = resolve(wiki, 'search-index.json');
 const index = JSON.parse(await readFile(searchPath, 'utf8'));
 const byId = new Map(entries.map(entry => [entry.id, entry]));
+const fold = value => String(value ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('en').replace(/\s+/gu, ' ').trim();
+const slimText = (searchText, title, description) => {
+  const out = {};
+  for (const [lang, text] of Object.entries(searchText ?? {})) {
+    const base = new Set(fold(`${title?.[lang] ?? ''} ${description?.[lang] ?? ''}`).split(' ').filter(Boolean));
+    const extra = [...new Set(fold(text).split(' ').filter(word => word && !base.has(word)))].join(' ');
+    if (extra) out[lang] = extra;
+  }
+  return out;
+};
 for (const item of index.entries || []) {
   const entry = byId.get(item.id);
   const visual = entry ? visualFor(entry) : null;
   item.thumb = visual ? `assets/art-${visual.file}-640.webp` : `assets/art-${item.category}-640.webp`;
+  delete item.sources;
+  const slim = slimText(item.searchText, item.title, item.description);
+  if (Object.keys(slim).length) item.searchText = slim;
+  else delete item.searchText;
 }
 await writeFile(searchPath, JSON.stringify(index));
 await walk(wiki);
-console.log(`rebuild-wiki-html: ${entriesWritten} entry pages rendered (articles preserved), homes and search-index written, leftover pages token/nav updated.`);
+console.log(`rebuild-wiki-html: ${entriesWritten} entry pages rendered (articles preserved), homes, encyclopedia pages and search-index written, leftover pages token/nav updated.`);

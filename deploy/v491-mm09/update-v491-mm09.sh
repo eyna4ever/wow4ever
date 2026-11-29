@@ -1,0 +1,147 @@
+#!/bin/bash
+# V49.1 MM09 — mise à jour depuis la release en ligne 20261129T115810.
+# Ne pas lancer sans validation. Ne touche pas Caddyfile, CSP, forum schéma, Raveforge.
+# W491_TEST=1 : dry-run local (pas root, pas systemctl). W491_EXPECT_OLD pour surcharger l'id de release.
+set -euo pipefail
+say(){ printf '%s\n' "$*"; }
+die(){ say "ERREUR: $*"; exit 1; }
+sha(){ sha256sum | awk '{print $1}'; }
+
+R="${W491_ROOT:-}"
+APP="${W491_APP:-/opt/wow4ever}"
+SVC="${W491_SVC:-wow4ever}"
+CF="${W491_CADDY:-/etc/caddy/Caddyfile}"
+ENVF="${W491_ENV:-/opt/wow4ever/.env}"
+DB="${W491_DB:-/var/lib/wow4ever/community.sqlite3}"
+HOST="${W491_HOST:-wowkipedia.com}"
+NAME=wow4ever-wiki-v491-mm09.tar.gz
+SUM=87e8653565bc06bb1dde5bc831d1498d68674ec7f4a3bb406dac8844a77cef69
+V491FP=7657dc60ce77c910b7f428d9aad56b49b78b58fc2820487642a1850b173a34da
+EXPECT_OLD="${W491_EXPECT_OLD:-releases/20261129T115810}"
+URL="${W491_URL:-}"
+TS=$(date +%Y%m%dT%H%M%S)
+if [ -n "${W491_TEST:-}" ]; then
+  R=${R:-/tmp/w491-mm09-test}
+  APP=$R/app
+  CF=$R/Caddyfile
+  ENVF=$R/env
+  mkdir -p "$R"
+fi
+R=${R:-/root}
+BK=$R/wow4ever-backup-v491-mm09-$TS
+RBS=$R/wow4ever-rollback-v491-mm09.sh
+HERE=$(cd "$(dirname "$0")" && pwd)
+
+say "1/7 Vérifications"
+[ -n "${W491_TEST:-}" ] || [ "$(id -u)" = 0 ] || die "à lancer en root."
+for c in python3 curl tar sha256sum find; do command -v "$c" >/dev/null || die "$c introuvable."; done
+[ -n "${W491_TEST:-}" ] || { [ -f "$CF" ] && [ -f "$ENVF" ] || die "$CF ou $ENVF introuvable."; }
+[ -n "${W491_TEST:-}" ] || [ -L "$APP/current" ] || die "$APP/current n'est pas un lien symbolique."
+if [ -z "${W491_TEST:-}" ]; then
+  OLD=$(readlink "$APP/current")
+  case "$OLD" in releases/*) ;; *) die "cible inattendue pour current : $OLD";; esac
+  [ "$OLD" = "$EXPECT_OLD" ] || die "la release en ligne est $OLD (attendu $EXPECT_OLD, 20261129T115810) : rien modifié."
+  OLDREL=$(cd "$APP" && cd "$OLD" && pwd -P)
+  [ -f "$OLDREL/community/app.py" ] && [ -d "$OLDREL/wiki" ] || die "release actuelle incomplète ($OLD)."
+else
+  OLD=$EXPECT_OLD
+  OLDREL=${W491_OLDREL:-}
+  [ -n "$OLDREL" ] || die "W491_TEST=1 requiert W491_OLDREL."
+fi
+say "   release en ligne reconnue : $OLD (sauvegarde prévue, rien modifié pour l'instant)"
+
+say "2/7 Archive + SHA-256"
+TMP=$HERE/$NAME
+[ -f "$TMP" ] || TMP=$R/$NAME
+if [ -f "$TMP" ] && echo "$SUM  $TMP" | sha256sum -c - >/dev/null 2>&1; then say "   archive déjà présente, empreinte conforme"
+else
+  [ -n "$URL" ] || die "archive absente de $TMP et W491_URL non défini."
+  curl -fsSL --retry 6 --retry-all-errors --retry-delay 3 -o "$TMP" "$URL" || die "téléchargement impossible ($URL)."
+  echo "$SUM  $TMP" | sha256sum -c - >/dev/null 2>&1 || die "SHA-256 de l'archive incorrect."
+fi
+LIST=$(tar -tzf "$TMP")
+grep -vqE '^(wiki/[a-z0-9./_-]+|tests/(test_community\.py|wiki-baseline\.json))$' <<<"$LIST" && die "archive : fichier inattendu."
+grep -qE '(^/|(^|/)\.\.(/|$))' <<<"$LIST" && die "archive : chemin dangereux."
+TV=$(tar -tvzf "$TMP"); ! grep -qvE '^-' <<<"$TV" || die "archive : lien, dossier ou fichier spécial."
+[ "$(wc -l <<<"$LIST")" = 491 ] || die "archive : 491 fichiers attendus (obtenu $(wc -l <<<"$LIST"))."
+
+say "3/7 Sauvegardes ($BK)"
+mkdir -p "$BK"; chmod 700 "$BK"
+tar -C "$OLDREL" --exclude=./.venv --exclude='__pycache__' -czf "$BK/release-20261129T115810.tar.gz" .
+echo "$OLD" > "$BK/current.target"
+if [ -z "${W491_TEST:-}" ] && [ -f "$CF" ]; then cp -a "$CF" "$BK/Caddyfile"; fi
+if [ -z "${W491_TEST:-}" ] && [ -f "$DB" ]; then
+  python3 - "$DB" "$BK/community.sqlite3" <<'PY' || die "sauvegarde de la base impossible."
+import sqlite3,sys
+src=sqlite3.connect(f'file:{sys.argv[1]}?mode=ro',uri=True); dst=sqlite3.connect(sys.argv[2])
+src.backup(dst); dst.close(); src.close()
+PY
+  chmod 600 "$BK/community.sqlite3"
+fi
+BKLIST=$(tar -tzf "$BK/release-20261129T115810.tar.gz") || die "sauvegarde de la release illisible."
+grep -qx './community/app.py' <<<"$BKLIST" && grep -qx './wiki/index.html' <<<"$BKLIST" || die "sauvegarde de la release incomplète."
+
+say "4/7 Nouvelle release (copie de $OLD + MM09)"
+NEWREL=$APP/releases/$TS
+mkdir -p "$NEWREL"
+cp -a "$OLDREL"/. "$NEWREL/"
+rm -rf "$NEWREL/.venv"
+if [ -e "$OLDREL/.venv" ]; then ln -s "$OLDREL/.venv" "$NEWREL/.venv"; fi
+tar -xzf "$TMP" -C "$NEWREL" --no-same-owner
+python3 - "$NEWREL" "$V491FP" <<'PY' || die "la nouvelle release n'a pas l'empreinte wiki MM09 attendue."
+import hashlib,json,sys
+from pathlib import Path
+new,fp=Path(sys.argv[1]),sys.argv[2]
+H=lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+b=json.loads((new/'tests/wiki-baseline.json').read_text('utf-8'))
+assert b['tarball_sha256']==fp, b['tarball_sha256']
+w=new/'wiki'
+files={str(p.relative_to(w)) for p in w.rglob('*') if p.is_file()}
+assert files==set(b['files']), sorted(files^set(b['files']))[:8]
+bad=[k for k in sorted(files) if H(w/k)!=b['files'][k]]
+assert not bad, bad[:8]
+fp2=hashlib.sha256(('\n'.join(f'{k}\t{b["files"][k]}' for k in sorted(files))+'\n').encode()).hexdigest()
+assert fp2==fp, fp2
+html=[f for f in files if f.endswith('.html')]
+assert len(html)==485, len(html)
+for rel in ('fr/encyclopedie/index.html','en/encyclopedia/index.html','fr/index.html','en/index.html'):
+    t=(w/rel).read_text('utf-8')
+    assert 'wk-header.js?v=491mm9' in t and 'wk-design.css?v=491mm9' in t, rel
+    assert 'name="robots" content="noindex' in t, rel
+home=(w/'fr/index.html').read_text('utf-8')
+assert 'no-side' in home and 'id="v39-side"' not in home
+assert (w/'fr/zones/foret-d-elwynn/index.html').read_text().count('id="v39-side"')
+assert 'wk-panel-ency' in home and 'wk-panel-plus' not in home
+print('ok')
+PY
+[ -n "${W491_TEST:-}" ] || chown -R root:root "$NEWREL"
+chmod -R u=rwX,go=rX "$NEWREL"
+
+say "5/7 Script de retour arrière"
+cat > "$RBS" <<RB
+# Retour arrière V49.1 MM09 -> release $OLD (20261129T115810). Caddyfile et schéma non modifiés.
+# Sauvegarde : $BK
+set -euo pipefail
+[ -d $APP/$OLD/wiki ] && [ -f $APP/$OLD/community/app.py ] || { echo "ERREUR: $APP/$OLD absent ou incomplet"; exit 1; }
+ln -sfn $OLD $APP/current.rb && mv -Tf $APP/current.rb $APP/current
+if [ -z "\${W491_TEST:-}" ]; then systemctl restart $SVC; fi
+echo WOW4EVER_ROLLBACK_V491_MM09_DONE
+RB
+chmod 700 "$RBS"
+# also keep a copy next to the backup
+cp -a "$RBS" "$BK/wow4ever-rollback-v491-mm09.sh"
+
+say "6/7 Bascule du lien current"
+if [ -z "${W491_TEST:-}" ]; then
+  ln -sfn "releases/$TS" "$APP/current.new" && mv -Tf "$APP/current.new" "$APP/current"
+  systemctl restart "$SVC"
+  say "   current -> releases/$TS"
+else
+  say "   W491_TEST=1 : pas de bascule ni de redémarrage (nouvelle release préparée dans $NEWREL)"
+fi
+
+say "7/7 Terminé"
+echo V491_MM09_READY
+say "Sauvegardes : $BK"
+say "Retour arrière : bash $RBS  (-> $OLD, 20261129T115810)"
+say "Caddyfile, CSP, forum : inchangés. Aucun envoi n'a été lancé par ce paquet."

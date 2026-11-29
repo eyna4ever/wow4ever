@@ -2,7 +2,7 @@
  * V49.1 MM08 — homepage portal fed only from published entries (no manual copy).
  * Dates shown are real source publishedAt, review.at or updatedAt, always labelled.
  */
-import {entryPath} from '../articles.mjs';
+import {entryPath, categoryPath} from '../articles.mjs';
 import {entryPicture, formatDate} from '../pages.mjs';
 import {CATEGORY_LABELS, inListing} from './structure.mjs';
 
@@ -115,4 +115,61 @@ export function homeSearchMount(lang, prefix, wikiIndexPath) {
     + `<span>${esc(ph)}</span></a>`
     + `<p class="wk-home-search-fallback"><a href="${prefix}${wikiIndexPath}">${esc(labelText)}</a></p>`
     + `</div>`;
+}
+
+
+/** Encyclopedia groups shown on the entry page and in the nav dropdown. Only real published categories. */
+export const ENCY_GROUPS = Object.freeze([
+  {id: 'races', fr: 'Races', en: 'Races'},
+  {id: 'classes', fr: 'Classes', en: 'Classes'},
+  {id: 'professions', fr: 'Métiers', en: 'Professions'},
+  {id: 'items', fr: 'Objets', en: 'Items'},
+  {id: 'quests', fr: 'Quêtes', en: 'Quests'},
+  {id: 'zones', fr: 'Zones', en: 'Zones'},
+  {id: 'creatures', fr: 'Créatures et PNJ', en: 'Creatures and NPCs'},
+  {id: 'instances', fr: 'Donjons et raids', en: 'Dungeons and raids'},
+  {id: 'pvp', fr: 'JcJ', en: 'PvP'},
+  {id: 'glossary', fr: 'Mécaniques', en: 'Game mechanics'}
+]);
+
+export function encyPath(lang) {
+  return lang === 'en' ? 'en/encyclopedia/' : 'fr/encyclopedie/';
+}
+
+/** Interactive tools that already have a published page (no empty section). */
+export const TOOL_PAGES = Object.freeze([
+  {fr: 'fr/guides/atlas-mondial/', en: 'en/guides/world-atlas/', frLabel: 'Atlas mondial', enLabel: 'World Atlas'},
+  {fr: 'fr/guides/simulateur-de-talents/', en: 'en/guides/talent-builder/', frLabel: 'Simulateur de talents', enLabel: 'Talent builder'},
+  {fr: 'fr/guides/generateur-de-leveling/', en: 'en/guides/leveling-builder/', frLabel: 'Générateur de leveling', enLabel: 'Leveling builder'}
+]);
+
+export function renderEncyclopedia(entries, lang, prefix) {
+  const published = entries.filter(entry => entry.status === 'published');
+  const byIso = (a, b) => a.title[lang].localeCompare(b.title[lang], lang);
+  const groups = ENCY_GROUPS.map(group => {
+    const items = inListing(published, group.id).slice().sort(byIso);
+    return items.length ? {group, items} : null;
+  }).filter(Boolean);
+  const filterPh = T(lang, 'Filtrer les catégories et les fiches…', 'Filter categories and sheets…');
+  const sections = groups.map(({group, items}) => {
+    const title = lang === 'en' ? group.en : group.fr;
+    const href = `${prefix}${categoryPath(group.id, lang)}`;
+    const list = items.map(entry => `<li data-ency-item="${esc((entry.title.fr + ' ' + entry.title.en + ' ' + title).toLowerCase())}"><a href="${prefix}${entryPath(entry, lang)}">${esc(entry.title[lang])}</a></li>`).join('');
+    return `<section class="wk-ency-group" data-ency-group="${esc(group.id)}" aria-labelledby="ency-${group.id}-title">`
+      + `<h2 id="ency-${group.id}-title" class="v2-h2"><a href="${href}">${esc(title)}</a> <span class="wk-count">${items.length}</span></h2>`
+      + `<ul class="wk-ency-list">${list}</ul>`
+      + `</section>`;
+  }).join('');
+  const crumbs = `<nav class="v2-crumbs" aria-label="${T(lang, 'Fil d’Ariane', 'Breadcrumb')}"><ol>`
+    + `<li><a href="${prefix}${lang}/">${T(lang, 'Accueil', 'Home')}</a></li>`
+    + `<li><span aria-current="page">${T(lang, 'Encyclopédie', 'Encyclopedia')}</span></li>`
+    + `</ol></nav>`;
+  return `${crumbs}<header class="v39-pagehead"><h1 id="page-title" class="v39-h1">${T(lang, 'Encyclopédie', 'Encyclopedia')}</h1>`
+    + `<p class="v39-lede">${T(lang, 'Parcourez les fiches publiées par catégorie. Filtrez par nom, ou ouvrez une rubrique pour tout afficher.', 'Browse published sheets by category. Filter by name, or open a section to see them all.')}</p></header>`
+    + `<form class="wk-ency-filter" role="search" id="wk-ency-filter-form" data-wk-ency-filter>`
+    + `<label class="visually-hidden" for="wk-ency-filter">${T(lang, 'Filtrer l’encyclopédie', 'Filter the encyclopedia')}</label>`
+    + `<input id="wk-ency-filter" type="search" maxlength="80" autocomplete="off" placeholder="${esc(filterPh)}">`
+    + `</form>`
+    + `<p class="wk-ency-filter-status" role="status" aria-live="polite"></p>`
+    + `<div class="wk-ency-home">${sections}</div>`;
 }

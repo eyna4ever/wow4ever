@@ -4,7 +4,7 @@
  * home search. No inline script/style, no network request other than the same-origin search-index.json and, once the reader
  * types, search-detail-fr.json / search-detail-en.json, plus a prefix chunk of assets/search/ (v49: full catalog, lazy-loaded).
  */
-import {prepareSearch, searchPrepared, entryTitle, localized, normalizeQuery, detailSnippet, prepareDetails, searchDetails, attachRelations, relatedSuggestions} from './ui-core.mjs?v=45mm3';  // v42c: versioned URL (no stale module after an update)
+import {prepareSearch, searchPrepared, entryTitle, localized, normalizeQuery, detailSnippet, prepareDetails, searchDetails, attachRelations, relatedSuggestions} from './ui-core.mjs?v=491mm9';  // v42c: versioned URL (no stale module after an update)
 import {searchCatalog} from './wk-search-catalog.mjs?v=49npc';
 
 function decorateResult(link, {thumb, category, type} = {}, indexURL) {
@@ -682,4 +682,35 @@ if (/\/(fr\/guides\/atlas-mondial|en\/guides\/world-atlas)\//.test(location.path
     a.append(label); li.append(a);
     anchor ? anchor.after(li) : list.append(li);
   }
+}
+
+
+const encyForm = document.querySelector('[data-wk-ency-filter]');
+if (encyForm && !encyForm.dataset.wkReady) {
+  encyForm.dataset.wkReady = '1';
+  const input = encyForm.querySelector('#wk-ency-filter');
+  const status = document.querySelector('.wk-ency-filter-status');
+  const groups = [...document.querySelectorAll('[data-ency-group]')];
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
+  const apply = () => {
+    const query = (input.value || '').trim().toLowerCase();
+    let shown = 0, total = 0;
+    for (const group of groups) {
+      let visible = 0;
+      for (const item of group.querySelectorAll('[data-ency-item]')) {
+        total += 1;
+        const ok = !query || (item.getAttribute('data-ency-item') || '').includes(query);
+        item.hidden = !ok;
+        if (ok) { visible += 1; shown += 1; }
+      }
+      group.hidden = Boolean(query) && visible === 0;
+    }
+    if (status) {
+      status.textContent = query
+        ? (lang === 'en' ? `${shown} of ${total} sheets` : `${shown} fiche${shown > 1 ? 's' : ''} sur ${total}`)
+        : '';
+    }
+  };
+  input.addEventListener('input', apply);
+  encyForm.addEventListener('submit', event => { event.preventDefault(); apply(); });
 }

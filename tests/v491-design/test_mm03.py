@@ -34,7 +34,7 @@ class MM03Layout(unittest.TestCase):
         self.assertIn("rail-history-title", html)
         self.assertIn("fr/guides/atlas-mondial/?z=durotar", html)
         self.assertIn('id="carte-interactive"', html)
-        self.assertIn("wk-map.css?v=491mm8", html)
+        self.assertIn("wk-map.css?v=491mm9", html)
         self.assertEqual(chips(html), ["Zone", "Kalimdor"])
         self.assertIn("Zones", nav_labels(html))
         self.assertIn("Guides", nav_labels(html))
@@ -56,13 +56,13 @@ class MM03Layout(unittest.TestCase):
 
     def test_tokens_and_shared_template(self):
         pages = list(WIKI.rglob("index.html"))
-        self.assertEqual(len(pages), 483)
-        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491mm8$")
+        self.assertEqual(len(pages), 485)
+        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491mm9$")
         for file in pages:
             text = file.read_text(encoding="utf-8")
             links = re.findall(r'<link rel="stylesheet" href="([^"]+)">', text)
             self.assertTrue(any(hook.match(href) for href in links), file)
-            self.assertRegex(text, r'wk-header\.js\?v=491mm8')
+            self.assertRegex(text, r'wk-header\.js\?v=491mm9')
 
     def test_css_tokens_and_cutoff_fix(self):
         css = (WIKI / "wk-design.css").read_text(encoding="utf-8")

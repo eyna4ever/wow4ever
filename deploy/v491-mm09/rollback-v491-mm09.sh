@@ -1,0 +1,12 @@
+#!/bin/bash
+# Modèle de retour arrière V49.1 MM09 -> release 20261129T115810.
+# Le script installé par update-v491-mm09.sh (sur le serveur) est la référence :
+# il pointe vers le chemin exact de la release sauvegardée.
+set -euo pipefail
+APP="${W491_APP:-/opt/wow4ever}"
+SVC="${W491_SVC:-wow4ever}"
+OLD="${W491_EXPECT_OLD:-releases/20261129T115810}"
+[ -d "$APP/$OLD/wiki" ] && [ -f "$APP/$OLD/community/app.py" ] || { echo "ERREUR: $APP/$OLD absent ou incomplet"; exit 1; }
+ln -sfn "$OLD" "$APP/current.rb" && mv -Tf "$APP/current.rb" "$APP/current"
+if [ -z "${W491_TEST:-}" ]; then systemctl restart "$SVC"; fi
+echo WOW4EVER_ROLLBACK_V491_MM09_DONE

@@ -1,0 +1,21 @@
+Paquet V49.1 MM09 (design/v491-mm07, 29/11/2026, Europe/Paris)
+Base attendue : release 20261129T115810 (surcharge $W491_EXPECT_OLD).
+L'empreinte fichier par fichier de cette release en ligne n'était pas disponible
+sur le poste de préparation : le script refuse d'agir si current n'est pas
+releases/20261129T115810, puis sauvegarde intégralement cette release avant d'écrire.
+
+Archive : wow4ever-wiki-v491-mm09.tar.gz
+  SHA-256 87e8653565bc06bb1dde5bc831d1498d68674ec7f4a3bb406dac8844a77cef69
+  491 fichiers (wiki modifié + tests/test_community.py + tests/wiki-baseline.json)
+Script de mise à jour : update-v491-mm09.sh
+  SHA-256 9a0e77b01a2824851a4688c47c010db925310909f92a0d82f447d7d227ec0564
+Script de retour arrière (modèle) : rollback-v491-mm09.sh
+  SHA-256 38eb8ef00be6d521110c0032488614fda34986f11aed7e269d2a8de7efa9c567
+Empreinte wiki attendue après application : 7657dc60ce77c910b7f428d9aad56b49b78b58fc2820487642a1850b173a34da
+  2409 fichiers, 485 pages HTML, jeton ?v=491mm9
+Succès : V491_MM09_READY
+Retour arrière : bash /root/wow4ever-rollback-v491-mm09.sh
+  (-> WOW4EVER_ROLLBACK_V491_MM09_DONE, release 20261129T115810)
+Caddyfile, CSP, Raveforge, sitemap 404 : inchangés.
+
+NE PAS téléverser ni lancer send.py / l'expéditeur. Attendre le « Oui » de Mathieu.

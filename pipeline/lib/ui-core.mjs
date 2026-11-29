@@ -28,8 +28,8 @@ export function isDisplayableEntry(entry) {
     typeof entry.id === 'string' && /^[a-z0-9][a-z0-9-]{2,99}$/.test(entry.id) &&
     entry.status === 'published' && entry.publicationValidated === true &&
     ['fr', 'en'].every(lang => entryTitle(entry, lang).trim() && localized(entry.description, lang).trim()) &&
-    Array.isArray(entry.sources) && entry.sources.length > 0 &&
-    entry.sources.every(source => safeSourceURL(source?.url) && typeof source?.license === 'string' && source.license.trim() && typeof source?.accessedAt === 'string'));
+    (!Array.isArray(entry.sources) || (entry.sources.length > 0 &&
+    entry.sources.every(source => safeSourceURL(source?.url) && typeof source?.license === 'string' && source.license.trim() && typeof source?.accessedAt === 'string'))));
 }
 
 export function safeSourceURL(value) {

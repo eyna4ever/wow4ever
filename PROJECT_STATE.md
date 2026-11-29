@@ -6,7 +6,7 @@ Journal unique de progression Wowkipedia (protocole V44). Point d’entrée des 
 
 Production : **V49-npc** (recherche catalogue, 59 720 entrées), release `20261129T030241`, branche `search/v49-npc` (`0efb606`), en ligne le 29/11/2026 (Europe/Paris). Retour arrière : `bash /root/wow4ever-rollback-v49-npc.sh` (-> V49, release `20261129T022314`).
 
-En cours (non déployé) : **Design system V49.1 MM08** (t472u) sur `design/v491-mm07` (de `132d316`). Portail d’accueil auto-alimenté, recherche combobox FR/EN (tolérance de fautes déjà V45 + catalogue 59 720), gabarit de fiche (FR+EN, « non documenté », carte au-dessus de la ligne de flottaison), carte partagée (zoom, formes, chargement différé, aucun repère inventé). Jeton `?v=491mm8`. Ressources : `/workspace/wowkipedia-v21-elite/design-v49.1/` ; protocole `docs/MASTER_PROMPT_V49.1.md`.
+En cours (non déployé) : **Design system V49.1 MM09** (t471u, complément t472u déjà livré en MM08) sur `design/v491-mm07`. Accueil indépendant de l’encyclopédie, pages d’entrée `/fr/encyclopedie/` et `/en/encyclopedia/`, navigation allégée Accueil / Encyclopédie / Guides / Outils / Actualités, palette WCAG 2.2 AA centralisée, index de recherche allégé (1 179 766 o / gzip 273 692 o), jeton `?v=491mm9`. Paquet prêt dans `deploy/v491-mm09/` (base de sauvegarde prévue : release `20261129T115810`) : **non téléversé, send.py non lancé**. Ressources : `/workspace/wowkipedia-v21-elite/design-v49.1/` ; protocole `docs/MASTER_PROMPT_V49.1.md`.
 
 Précédent : **V47** (Leveling Builder MM1–MM2), release `20261129T004522`, branche `leveling/v47-mm2` (`b8dd4d7`). Retour arrière V47 : `bash /root/wow4ever-rollback-v47.sh` (-> V46b, release `20261129T000425`).
 

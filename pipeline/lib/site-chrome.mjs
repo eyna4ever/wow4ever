@@ -192,7 +192,17 @@ const foldText = value => String(value ?? '').normalize('NFD').replace(/\p{M}/gu
 export function compactSearchText(searchText) {
   return Object.fromEntries(Object.entries(searchText ?? {}).map(([lang, text]) => [lang, [...new Set(foldText(text).split(' ').filter(Boolean))].join(' ')]));
 }
-/** Search index for the overlay: published entries only, minimal DTO fields accepted by ui-core isDisplayableEntry. */
+/** Drop words already present in title+description so the index stays gzip-friendly without losing typo search. */
+export function slimSearchText(searchText, title, description) {
+  const out = {};
+  for (const [lang, text] of Object.entries(searchText ?? {})) {
+    const base = new Set(foldText(`${title?.[lang] ?? ''} ${description?.[lang] ?? ''}`).split(' ').filter(Boolean));
+    const extra = [...new Set(foldText(text).split(' ').filter(word => word && !base.has(word)))].join(' ');
+    if (extra) out[lang] = extra;
+  }
+  return out;
+}
+/** Search index for the overlay: published entries only, minimal DTO fields accepted by ui-core isDisplayableEntry. Sources live on the sheets, not in the index. */
 export function searchIndex({categories, entries}) {
   const published = entries.filter(entry => entry.status === 'published' && entry.publicationValidated === true);
   return {
@@ -204,11 +214,10 @@ export function searchIndex({categories, entries}) {
       id: entry.id, status: entry.status, publicationValidated: true, category: entry.category,
       ...(entry.subcategory === undefined ? {} : {subcategory: entry.subcategory}),
       title: entry.title, description: entry.description, url: entry.url,
-      ...(entry.searchText === undefined ? {} : {searchText: compactSearchText(entry.searchText)}),
+      ...(entry.searchText === undefined ? {} : {searchText: slimSearchText(entry.searchText, entry.title, entry.description)}),
       ...(entry.hasArticle ? {hasArticle: true} : {}),
       ...(entry.verification === undefined ? {} : {verification: entry.verification}),   // V2.1 étape 03: « à confirmer » only
-      thumb,
-      sources: entry.sources.map(source => ({url: source.url, license: source.license, accessedAt: source.accessedAt}))
+      thumb
     };})
   };
 }
