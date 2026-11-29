@@ -75,7 +75,9 @@ def fold(value: str) -> str:
 
 
 def chunk_key(folded: str) -> str:
-    compact = folded.replace(' ', '')
+    # URL-safe: letters and digits only (a "5%" item must not create 5%.json).
+    compact = re.sub(r'[^a-z0-9]', '_', folded.replace(' ', ''))
+    compact = re.sub(r'_+', '_', compact).strip('_')
     if len(compact) >= 2:
         return compact[:2]
     if len(compact) == 1:

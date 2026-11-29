@@ -26,6 +26,8 @@ class CatalogTest(unittest.TestCase):
         sizes = [c['b'] for c in MAN['chunks'].values()]
         self.assertLessEqual(max(sizes), 200_000)
         self.assertIn('ga', MAN['chunks'])
+        for name in (OUT / 'v49').glob('*.json'):
+            self.assertRegex(name.name, r'^[a-z0-9_]{1,4}\.json$', name.name)
 
     def test_gamon_is_searchable(self):
         rec = self.rows.get('npc:6466')

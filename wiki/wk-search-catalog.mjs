@@ -38,7 +38,8 @@ async function getJSON(url) {
 }
 
 export function chunkKey(folded) {
-  const compact = String(folded || '').replace(/ /g, '');
+  // URL-safe: letters and digits only (a "5%" item must not create 5%.json).
+  let compact = String(folded || '').replace(/ /g, '').replace(/[^a-z0-9]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
   if (compact.length >= 2) return compact.slice(0, 2);
   if (compact.length === 1) return compact + '_';
   return '';
