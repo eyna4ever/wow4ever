@@ -6,14 +6,25 @@
 # W491_EXPECT_OLD pour surcharger l'id de release. Existence de l'env uniquement : jamais lu.
 set -euo pipefail
 say(){ printf '%s\n' "$*"; }
-die(){ say "ERREUR: $*"; exit 1; }
+die(){
+  say "ERREUR: $*"
+  if [ -n "${NEWREL:-}" ] && [ -d "$NEWREL" ] && [ -n "${APP:-}" ]; then
+    cur=$(readlink "$APP/current" 2>/dev/null || true)
+    if [ "$cur" != "releases/$(basename "$NEWREL")" ]; then
+      rm -rf "$NEWREL"
+      say "   répertoire temporaire $NEWREL supprimé (site en ligne inchangé)."
+    fi
+  fi
+  exit 1
+}
+NEWREL=
 sha(){ sha256sum | awk '{print $1}'; }
 
 R="${W491_ROOT:-}"
 TS=$(date +%Y%m%dT%H%M%S)
 HOST=wowkipedia.com
 NAME=wow4ever-wiki-v491-mm09.tar.gz
-SUM=aebc614742b6d5b7175ea06bb38ac8f11a1fbf82cd74cdd76261d310dc200f25
+SUM=a9d0ac95d46f6adc829a42e7c2db0a807f5d46bd32a454db4a37e057d2a3e6b7
 V491FP=19afb33cfc9ee8b886f619ba9d782e84507fb8977686a54f542ba08ac18b22f7
 URL="${W491_URL:-}"
 CF="${W491_CADDYFILE:-$R/etc/caddy/Caddyfile}"
@@ -46,6 +57,19 @@ if [ -e "$RBS" ]; then
 fi
 [ -n "${W491_TEST:-}" ] || [ -f "$DB" ] || die "base $DB introuvable : rien modifié."
 say "   release en ligne reconnue : $OLD (sauvegarde prévue, rien modifié pour l'instant)"
+if [ -n "${W491_RETRY:-}" ]; then
+  expect_ts=${EXPECT_OLD#releases/}
+  for d in "$APP/releases/"[0-9]*; do
+    [ -d "$d" ] || continue
+    base=$(basename "$d")
+    case "$base" in *.incomplet-*) continue;; esac
+    [ "releases/$base" = "$OLD" ] && continue
+    [ "releases/$base" = "$(readlink "$APP/current")" ] && continue
+    [ "$base" \> "$expect_ts" ] || continue
+    mv "$d" "$d.incomplet-$TS"
+    say "   leftover releases/$base renamed to $base.incomplet-$TS"
+  done
+fi
 
 say "2/7 Archive + SHA-256"
 TMP=$R/root/$NAME
@@ -59,7 +83,7 @@ LIST=$(tar -tzf "$TMP")
 grep -vqE '^(wiki/[a-z0-9./_-]+|tests/(test_community\.py|wiki-baseline\.json))$' <<<"$LIST" && die "archive : fichier inattendu."
 grep -qE '(^/|(^|/)\.\.(/|$))' <<<"$LIST" && die "archive : chemin dangereux."
 TV=$(tar -tvzf "$TMP"); ! grep -qvE '^-' <<<"$TV" || die "archive : lien, dossier ou fichier spécial."
-[ "$(wc -l <<<"$LIST")" = 491 ] || die "archive : 491 fichiers attendus (obtenu $(wc -l <<<"$LIST"))."
+[ "$(wc -l <<<"$LIST")" = 495 ] || die "archive : 495 fichiers attendus (obtenu $(wc -l <<<"$LIST"))."
 
 say "3/7 Sauvegardes ($BK)"
 mkdir -p "$BK"; chmod 700 "$BK"
@@ -79,6 +103,10 @@ grep -qx './community/app.py' <<<"$BKLIST" && grep -qx './wiki/index.html' <<<"$
 
 say "4/7 Nouvelle release (copie de $OLD + MM09)"
 NEWREL=$APP/releases/$TS
+if [ -e "$NEWREL" ]; then
+  mv "$NEWREL" "$NEWREL.incomplet-$TS"
+  say "   $NEWREL existait déjà, renommé en $NEWREL.incomplet-$TS"
+fi
 mkdir -p "$NEWREL"
 cp -a "$OLDREL"/. "$NEWREL/"
 rm -rf "$NEWREL/.venv"

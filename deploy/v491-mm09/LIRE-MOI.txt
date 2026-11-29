@@ -1,16 +1,17 @@
 Paquet V49.1 MM09 (design/v491-mm07, 29/11/2026, Europe/Paris)
 Complément : correctif du tiroir mobile (backdrop-filter déplacé sur .wk-header::before, jeton 491mm9b). L'ordre du menu Accueil / Actualités / Encyclopédie / Guides / Outils (FR+EN) est inchangé.
 Correctif chemins : même disposition que update-v491.sh (/srv/wow4ever-app, /etc/wow4ever-community.env, existence seulement).
+Correctif archive : wk-map.js, wk-map.css, search-detail-fr.json et search-detail-en.json ajoutés au tar (omis du paquet 491 fichiers ; empreinte MM09 attendue, versions post-V49.1).
 Base attendue : release 20261129T115810 (surcharge $W491_EXPECT_OLD).
 L'empreinte fichier par fichier de cette release en ligne n'était pas disponible
 sur le poste de préparation : le script refuse d'agir si current n'est pas
 releases/20261129T115810, puis sauvegarde intégralement cette release avant d'écrire.
 
 Archive : wow4ever-wiki-v491-mm09.tar.gz
-  SHA-256 aebc614742b6d5b7175ea06bb38ac8f11a1fbf82cd74cdd76261d310dc200f25
-  491 fichiers (wiki modifié + tests/test_community.py + tests/wiki-baseline.json)
+  SHA-256 a9d0ac95d46f6adc829a42e7c2db0a807f5d46bd32a454db4a37e057d2a3e6b7
+  495 fichiers (wiki modifié, dont wk-map.js/css et search-detail-fr/en.json, + tests/test_community.py + tests/wiki-baseline.json)
 Script de mise à jour : update-v491-mm09.sh
-  SHA-256 5ac39385255d96d2e1bd1c20c6e94fab1b4d2697e8394f05742378f4b3f7d0ca
+  SHA-256 f2d5efb5084c0a9844b3e4c220c1de0658ea809329c4a5f0dff2d4ded4266d83
 Script de retour arrière (modèle) : rollback-v491-mm09.sh
   SHA-256 324895357e5f92bf09827608829b1f749fc38c62170387fc7d5b653e2ed47393
 Empreinte wiki attendue après application : 19afb33cfc9ee8b886f619ba9d782e84507fb8977686a54f542ba08ac18b22f7

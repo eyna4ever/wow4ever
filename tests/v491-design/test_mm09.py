@@ -221,6 +221,22 @@ class MM09Restructure(unittest.TestCase):
 
 
 
+
+    def test_mm09_tarball_includes_map_and_search_details(self):
+        """These four wiki files changed after V49.1 (115810) and must be in the overlay archive."""
+        import tarfile
+        tar = ROOT / "deploy/v491-mm09/wow4ever-wiki-v491-mm09.tar.gz"
+        with tarfile.open(tar) as archive:
+            names = set(archive.getnames())
+        needed = {
+            "wiki/search-detail-en.json",
+            "wiki/search-detail-fr.json",
+            "wiki/wk-map.css",
+            "wiki/wk-map.js",
+        }
+        self.assertTrue(needed <= names, f"missing from tarball: {sorted(needed - names)}")
+        self.assertEqual(len(names), 495)
+
     def test_mm09_updater_uses_v491_paths(self):
         """Same layout as update-v491.sh: not /opt/wow4ever, env file existence only."""
         text = (ROOT / "deploy/v491-mm09/update-v491-mm09.sh").read_text(encoding="utf-8")

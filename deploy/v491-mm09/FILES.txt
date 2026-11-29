@@ -485,7 +485,11 @@ wiki/fr/zones/vallee-d-alterac/index.html
 wiki/fr/zones/vallee-de-strangleronce/index.html
 wiki/fr/zones/zones-forever/index.html
 wiki/index.html
+wiki/search-detail-en.json
+wiki/search-detail-fr.json
 wiki/search-index.json
 wiki/ui-core.mjs
 wiki/wk-design.css
 wiki/wk-header.js
+wiki/wk-map.css
+wiki/wk-map.js
