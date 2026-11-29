@@ -490,3 +490,19 @@ if (/\/(fr\/guides\/simulateur-de-talents|en\/guides\/talent-builder)\//.test(lo
     anchor ? anchor.after(li) : list.append(li);
   }
 }
+
+// v49 mm2 (t455u): world atlas (its own page only) + one extra link in the « Plus » menu, after the talent link.
+if (/\/(fr\/guides\/atlas-mondial|en\/guides\/world-atlas)\//.test(location.pathname) && document.getElementById('wk-atlas-root')) import('./wk-atlas.mjs?v=49mm2');
+{
+  const list = document.querySelector('#wk-panel-plus .v2-panel-list');
+  if (list && !list.querySelector('[data-wk-atlas]')) {
+    const en = document.documentElement.lang === 'en';
+    const anchor = list.querySelector('[data-wk-tal]')?.closest('li') || list.querySelector('[data-wk-lvl]')?.closest('li') || [...list.children].find(item => /\/guides\/$/.test(item.querySelector('a')?.getAttribute('href') || ''));
+    const li = document.createElement('li'), a = document.createElement('a'), label = document.createElement('span');
+    a.href = new URL(en ? 'en/guides/world-atlas/' : 'fr/guides/atlas-mondial/', import.meta.url).pathname;
+    a.setAttribute('data-wk-atlas', '');
+    label.className = 'wk-label'; label.textContent = en ? 'World atlas' : 'Atlas mondial';
+    a.append(label); li.append(a);
+    anchor ? anchor.after(li) : list.append(li);
+  }
+}

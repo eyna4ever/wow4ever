@@ -102,3 +102,5 @@ async function setup(box) {
 }
 
 for (const box of document.querySelectorAll('.wk-map[data-map]')) setup(box);
+
+export { el, T, mainRole, setup };

@@ -1,0 +1,56 @@
+/* V49 MM2 — Atlas mondial. Complète wk-map.css (journal de quêtes). Portée .wk-atlas uniquement. */
+.wk-atlas #wk-atlas-root{color:var(--q-ink,#2b1d0e)}
+.wk-atlas-bar{display:flex;flex-wrap:wrap;gap:.45em .6em;margin:0 0 .6em;align-items:stretch}
+.wk-atlas-bar label{display:flex;flex-direction:column;gap:.15em;font-size:.85em;color:var(--q-ink2,#4a3216);flex:1 1 10em}
+.wk-atlas-bar select,.wk-atlas-search input{min-height:44px;width:100%;padding:.35em .55em;border:1px solid var(--q-gold2,#8a6a2a);border-radius:4px;background:var(--q-parch,#f4e7c5);color:var(--q-ink,#2b1d0e);font:inherit}
+.wk-atlas-search{position:relative;flex:1 1 14em}
+.wk-atlas-hits{position:absolute;left:0;right:0;top:100%;z-index:5;max-height:40vh;overflow:auto;margin:.15em 0 0;padding:0;list-style:none;border:2px solid var(--q-gold,#b8913a);border-radius:4px;background:var(--q-parch,#f4e7c5);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.wk-atlas-hits button{display:block;width:100%;text-align:left;min-height:44px;padding:.35em .7em;border:0;border-bottom:1px solid rgba(138,106,42,.35);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.wk-atlas-hits button:focus-visible,.wk-atlas-hits button:hover{background:rgba(184,145,58,.22)}
+.wk-atlas-hits small{display:block;font-size:.82em;color:var(--q-ink2,#4a3216)}
+.wk-atlas .wk-map-filters{max-height:38vh;overflow:auto;overscroll-behavior:contain}
+.wk-atlas .wk-map-filters label{gap:.4em}
+.wk-atlas .wk-swatch{width:14px;height:14px;border-radius:50%;border:2px solid #2b1d0e;flex:0 0 14px;background:#f3c64b}
+.wk-atlas .wk-map-filters label.is-empty{opacity:.7;cursor:not-allowed}
+.wk-atlas .wk-map-filters label.is-empty .wk-swatch{background:transparent;border-style:dashed}
+.wk-atlas-stage-wrap{position:relative}
+.wk-atlas .wk-map-frame{touch-action:none;overscroll-behavior:contain}
+.wk-atlas .wk-map-stage{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.wk-atlas .wk-map-tiles,.wk-atlas .wk-map-pins{position:absolute;left:0;top:0;width:100%;height:100%}
+.wk-atlas-zoom{position:absolute;left:.4em;bottom:.4em;z-index:3;display:flex;flex-direction:column;gap:.3em}
+.wk-atlas-zoom button{min-width:44px;min-height:44px;padding:0;border:2px solid var(--q-gold,#b8913a);border-radius:4px;background:var(--q-parch,#f4e7c5);color:var(--q-ink,#2b1d0e);font:700 1.15em/1 var(--q-serif,serif);cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.wk-atlas-zoom button:focus-visible{outline:3px solid #fff;outline-offset:1px}
+.wk-atlas-xy{position:absolute;right:.4em;bottom:.4em;z-index:3;min-height:32px;padding:.2em .55em;border:1px solid var(--q-gold2,#8a6a2a);border-radius:4px;background:rgba(244,231,197,.92);color:var(--q-ink,#2b1d0e);font-variant-numeric:tabular-nums;pointer-events:none}
+.wk-atlas .wk-pin[data-cluster]{width:28px;height:28px;margin:-14px 0 0 -14px;background:#5a3a10;color:#f4e7c5;font:700 11px/24px var(--q-serif,serif)}
+.wk-atlas .wk-pin[data-cat="zone"],.wk-atlas .wk-swatch[data-cat="zone"]{background:#b8913a}
+.wk-atlas .wk-pin[data-cat="settlement"],.wk-atlas .wk-swatch[data-cat="settlement"]{background:#8a5a28}
+.wk-atlas .wk-pin[data-cat="npc"],.wk-atlas .wk-swatch[data-cat="npc"]{background:#c4a056}
+.wk-atlas .wk-pin[data-cat="quest"],.wk-atlas .wk-swatch[data-cat="quest"]{background:#f3c64b}
+.wk-atlas .wk-pin[data-cat="creature"],.wk-atlas .wk-swatch[data-cat="creature"]{background:#e46a4a}
+.wk-atlas .wk-pin[data-cat="vendor"],.wk-atlas .wk-swatch[data-cat="vendor"]{background:#9fd36b}
+.wk-atlas .wk-pin[data-cat="trainer-class"],.wk-atlas .wk-swatch[data-cat="trainer-class"]{background:#6aa4e4}
+.wk-atlas .wk-pin[data-cat="trainer-prof"],.wk-atlas .wk-swatch[data-cat="trainer-prof"]{background:#4cb8a4}
+.wk-atlas .wk-pin[data-cat="quartermaster"],.wk-atlas .wk-swatch[data-cat="quartermaster"]{background:#c9a3e6}
+.wk-atlas .wk-pin[data-cat="service"],.wk-atlas .wk-swatch[data-cat="service"]{background:#d48ad0}
+.wk-atlas .wk-pin[data-cat="transport"],.wk-atlas .wk-swatch[data-cat="transport"]{background:#7ad0e4}
+.wk-atlas .wk-pin[data-cat="instance"],.wk-atlas .wk-swatch[data-cat="instance"]{background:#7a4a16}
+.wk-atlas .wk-pin[data-cat="treasure"],.wk-atlas .wk-swatch[data-cat="treasure"]{background:#d4a84b}
+.wk-atlas .wk-pin[data-cat="resource-ore"],.wk-atlas .wk-swatch[data-cat="resource-ore"]{background:#8a8070}
+.wk-atlas .wk-pin[data-cat="resource-herb"],.wk-atlas .wk-swatch[data-cat="resource-herb"]{background:#6aab4a}
+.wk-atlas .wk-pin[data-cat="fishing"],.wk-atlas .wk-swatch[data-cat="fishing"]{background:#4a7ab8}
+.wk-atlas .wk-pin[data-cat="skinnable"],.wk-atlas .wk-swatch[data-cat="skinnable"]{background:#c4845a}
+.wk-atlas .wk-pin[data-cat="drop-component"],.wk-atlas .wk-swatch[data-cat="drop-component"]{background:#b85a7a}
+.wk-atlas .wk-pin[data-cat="event"],.wk-atlas .wk-swatch[data-cat="event"]{background:#e07a2a}
+.wk-atlas .wk-pin[data-cat="poi"],.wk-atlas .wk-swatch[data-cat="poi"]{background:#c9a3e6}
+.wk-atlas-status{display:inline-block;margin:.2em .35em 0 0;padding:.1em .45em;border:1px solid var(--q-gold2,#8a6a2a);border-radius:3px;font-size:.82em}
+.wk-atlas-status[data-s="confirmed"]{background:rgba(159,211,107,.35)}
+.wk-atlas-status[data-s="estimated"]{background:rgba(243,198,75,.4)}
+.wk-atlas-status[data-s="unavailable"]{background:transparent}
+.wk-atlas-sheet{display:inline-flex;align-items:center;min-height:44px;margin-top:.25em}
+.wk-atlas-msg{margin:.4em 0;color:var(--q-ink2,#4a3216)}
+ .wk-atlas .wk-map-card button{padding:0 .75em;border:2px solid var(--q-gold,#b8913a);border-radius:4px;background:var(--q-parch,#f4e7c5);color:var(--q-ink,#2b1d0e);font:inherit;cursor:pointer}
+.wk-atlas .wk-map-card button:focus-visible{outline:3px solid #fff;outline-offset:1px}
+@media (max-width:640px){
+  .wk-atlas .wk-map-filters{max-height:28vh}
+  .wk-atlas .wk-pin[data-cluster]{width:32px;height:32px;margin:-16px 0 0 -16px;font:700 12px/28px var(--q-serif,serif)}
+}

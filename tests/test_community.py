@@ -79,7 +79,7 @@ class CommunityTest(unittest.TestCase):
         baseline=json.loads((ROOT/'tests/wiki-baseline.json').read_text())
         # v17 (ameliorations-v17, « Oui » de Mathieu t255u, 01/11/2026 17:16): home « Quoi de neuf », faster search, 9 beginner
         # guides published via review.mjs (18 new pages FR/EN). v16 format styles kept, v17 styles appended.
-        self.assertEqual(baseline['tarball_sha256'],'7c612dc10a6180b2288fa6f6ab4f3b5f704bce937206055c1115d4f39eacabd4')  # v48 MM3 ; précédent = 033168762e164d0553f017dfa4919c52fc12461700ac193e7b54f91e9cb368c4
+        self.assertEqual(baseline['tarball_sha256'],'a113d18c7c7d2e63446f82fd5d1038865876bced65d4f97bc46af6022f743b5e')  # v49 MM2 ; précédent = 7c612dc10a6180b2288fa6f6ab4f3b5f704bce937206055c1115d4f39eacabd4
         css=(ROOT/'wiki/v2.css').read_text()
         self.assertIn('.v16-analysis{',css); self.assertIn('.v16-tags{',css); self.assertIn('.v16-discussion{',css)
         self.assertIn('.v17-whatsnew',css); self.assertIn('.wk-result mark{',css)
@@ -98,7 +98,7 @@ class CommunityTest(unittest.TestCase):
         self.assertNotIn('@import', css)
         files={str(p.relative_to(WIKI_ROOT)) for p in WIKI_ROOT.rglob('*') if p.is_file()}
         self.assertEqual(files,set(baseline['files']))
-        self.assertEqual(sum(1 for f in files if f.endswith('.html')),481)  # v48 MM2 (t450u): +2 Simulateur de talents FR+EN ; v47 MM2 (t447u): +2 Générateur de leveling FR+EN ; v43c: +2 article Blackmaw FR+EN  # v43 (t418u): +2 Sources et licences FR+EN  # v42 (t407u): +22 pages (Collections FR+EN, 10 fiches Matériaux FR+EN)  # v39 (t391u): +52 pages (26 fiches de complétion, FR+EN)  # v38 (t361u): +96 pages (48 fiches de zones, FR+EN)  # v37 (t355u): +22 pages (10 bestiaire + 1 poissons, FR+EN)  # v36 (t351u): +30 pages  # v35 (t347u): +2 factions  # v33: +8 lot 2  # v32: +14 lot 1
+        self.assertEqual(sum(1 for f in files if f.endswith('.html')),483)  # v49 MM2 (t455u): +2 Atlas mondial FR+EN ; v48 MM2 (t450u): +2 Simulateur de talents FR+EN ; v47 MM2 (t447u): +2 Générateur de leveling FR+EN ; v43c: +2 article Blackmaw FR+EN  # v43 (t418u): +2 Sources et licences FR+EN  # v42 (t407u): +22 pages (Collections FR+EN, 10 fiches Matériaux FR+EN)  # v39 (t391u): +52 pages (26 fiches de complétion, FR+EN)  # v38 (t361u): +96 pages (48 fiches de zones, FR+EN)  # v37 (t355u): +22 pages (10 bestiaire + 1 poissons, FR+EN)  # v36 (t351u): +30 pages  # v35 (t347u): +2 factions  # v33: +8 lot 2  # v32: +14 lot 1
         self.assertFalse(files&{'site.css','app.js','wiki-theme.css','assets/cinzel-latin.woff2','PROPOSITION-V2-LOCALE.txt'})
         for key in sorted(files):
             with self.subTest(path=key):
@@ -217,7 +217,7 @@ class CommunityTest(unittest.TestCase):
         self.assertTrue(redirects<=set(reference['pages']) and not redirects&set(current))
         self.assertTrue(self.V22_GOLIVE<=set(reference['pages']) and self.V22_GOLIVE<=set(current))
         self.assertEqual(set(reference['pages'])-set(current),redirects)
-        self.assertEqual(len(set(current)-set(reference['pages'])),340)  # v48 MM2 (t450u): +2 Simulateur de talents FR+EN ; v47 MM2 (t447u): +2 Générateur de leveling FR+EN ; v43c: +2 article Blackmaw FR+EN ;  # v43 (t418u): +2 Sources et licences FR+EN ;  # v42 (t407u): +22 (Collections et Matériaux FR+EN) ; v39 (t391u): +52 fiches de complétion FR+EN ; v38 (t361u): +96 zones FR+EN ; v37 (t355u): +22 bestiaire/poissons FR+EN ; v36 (t351u): +30 listes FR+EN ; v35 (t347u): +2 factions ; v33: +8 lot 2 ; v32: +14 lot 1 ; v31: +4 ; v30: +4 ; v23: + article 03 ; v10's 52 + v17's 18 + v22 Priest, launch notes, gamepad FR/EN
+        self.assertEqual(len(set(current)-set(reference['pages'])),342)  # v49 MM2 (t455u): +2 Atlas mondial FR+EN ; v48 MM2 (t450u): +2 Simulateur de talents FR+EN ; v47 MM2 (t447u): +2 Générateur de leveling FR+EN ; v43c: +2 article Blackmaw FR+EN ;  # v43 (t418u): +2 Sources et licences FR+EN ;  # v42 (t407u): +22 (Collections et Matériaux FR+EN) ; v39 (t391u): +52 fiches de complétion FR+EN ; v38 (t361u): +96 zones FR+EN ; v37 (t355u): +22 bestiaire/poissons FR+EN ; v36 (t351u): +30 listes FR+EN ; v35 (t347u): +2 factions ; v33: +8 lot 2 ; v32: +14 lot 1 ; v31: +4 ; v30: +4 ; v23: + article 03 ; v10's 52 + v17's 18 + v22 Priest, launch notes, gamepad FR/EN
         self.assertTrue(self.V10_CORRECTED<=set(reference['pages']) and self.V15_KEPT<=set(reference['pages']))
         normalized={}
         for file in WIKI_ROOT.rglob('index.html'):
@@ -365,7 +365,7 @@ class CommunityTest(unittest.TestCase):
         fh=(ROOT/'community/templates/_v2_header.html').read_text(); self.assertIn('<span class="wk-wordmark">Wowkipedia</span>',fh); self.assertNotIn('v2-tagline',fh)
         # One shared header on every page: brand, menu, search overlay, FR/EN switch, Discord sign-in, no inline script/style.
         pages=list(WIKI_ROOT.rglob('index.html'))
-        self.assertEqual(len(pages),481)  # v48 MM2 (t450u): +2 Simulateur de talents FR+EN ; v47 MM2 (t447u): +2 Générateur de leveling FR+EN ; v43c: +2 article Blackmaw FR+EN  # v43 (t418u): +2 Sources et licences FR+EN  # v42 (t407u): +2 Collections FR+EN +20 Matériaux FR+EN ; v39 (t391u): +52 pages (26 fiches de complétion FR+EN) ; v38 (t361u): +96 zones FR+EN ; v37 (t355u): +22 bestiaire/poissons FR+EN ; v36 (t351u): +30 listes FR+EN ; v35 (t347u): +2 factions ; v33: +8 lot 2 ; v32: +14 lot 1
+        self.assertEqual(len(pages),483)  # v49 MM2 (t455u): +2 Atlas mondial FR+EN ; v48 MM2 (t450u): +2 Simulateur de talents FR+EN ; v47 MM2 (t447u): +2 Générateur de leveling FR+EN ; v43c: +2 article Blackmaw FR+EN  # v43 (t418u): +2 Sources et licences FR+EN  # v42 (t407u): +2 Collections FR+EN +20 Matériaux FR+EN ; v39 (t391u): +52 pages (26 fiches de complétion FR+EN) ; v38 (t361u): +96 zones FR+EN ; v37 (t355u): +22 bestiaire/poissons FR+EN ; v36 (t351u): +30 listes FR+EN ; v35 (t347u): +2 factions ; v33: +8 lot 2 ; v32: +14 lot 1
         for file in pages:
             text=file.read_text()
             with self.subTest(path=str(file.relative_to(WIKI_ROOT))):
@@ -403,6 +403,9 @@ class CommunityTest(unittest.TestCase):
         self.assertEqual(self.get('/search-detail-de.json').status_code,404)
         # v43 (t418u): interactive map files and credits data are served; nothing else in those folders
         self.assertEqual(self.get('/assets/carte/1411/donnees.json').status_code,200)
+        self.assertEqual(self.get('/atlas-data.json').status_code,200)  # v49 MM2
+        self.assertEqual(self.get('/assets/atlas/zones/1411.json').status_code,200)
+        self.assertEqual(self.get('/wk-atlas.mjs?v=49mm2').status_code,200)
         self.assertEqual(self.get('/wk-map.js?v=43').mimetype,'text/javascript')
         g=self.get('/fr/sources-et-licences/donnees-polestar.json.gz')
         self.assertEqual((g.status_code,g.mimetype),(200,'application/gzip')); self.assertIn('attachment',g.headers['Content-Disposition'])
@@ -425,16 +428,21 @@ class CommunityTest(unittest.TestCase):
         self.assertNotIn('wk-theme-txt',js); self.assertIn("localStorage.removeItem('wk-theme')",js)  # v22: single WoW Forever theme, no switcher
         self.assertIn('localStorage',js); self.assertNotRegex(js,r'document\.cookie|fetch\(|XMLHttpRequest|https?://(?!www\.w3\.org/2000/svg)')
         pages=list(WIKI_ROOT.rglob('index.html'))
-        self.assertEqual(len(pages),481)  # v48 MM2 (t450u): +2 Simulateur de talents FR+EN ; v47 MM2 (t447u): +2 Générateur de leveling FR+EN ; v43c: +2 article Blackmaw FR+EN  # v43 (t418u): +2 Sources et licences FR+EN  # v42 (t407u): +2 Collections FR+EN +20 Matériaux FR+EN ; v39 (t391u): +52 pages (26 fiches de complétion FR+EN) ; v38 (t361u): +96 zones FR+EN ; v37 (t355u): +22 bestiaire/poissons FR+EN ; v36 (t351u): +30 listes FR+EN ; v35 (t347u): +2 factions ; v33: +8 lot 2 ; v32: +14 lot 1
+        self.assertEqual(len(pages),483)  # v49 MM2 (t455u): +2 Atlas mondial FR+EN ; v48 MM2 (t450u): +2 Simulateur de talents FR+EN ; v47 MM2 (t447u): +2 Générateur de leveling FR+EN ; v43c: +2 article Blackmaw FR+EN  # v43 (t418u): +2 Sources et licences FR+EN  # v42 (t407u): +2 Collections FR+EN +20 Matériaux FR+EN ; v39 (t391u): +52 pages (26 fiches de complétion FR+EN) ; v38 (t361u): +96 zones FR+EN ; v37 (t355u): +22 bestiaire/poissons FR+EN ; v36 (t351u): +30 listes FR+EN ; v35 (t347u): +2 factions ; v33: +8 lot 2 ; v32: +14 lot 1
         for file in pages:
             text=file.read_text()
             with self.subTest(path=str(file.relative_to(WIKI_ROOT))):
                 links=re.findall(r'<link rel="stylesheet" href="([^"]+)">',text)
                 # v20: v2.css, then the opt-in theme-wow.css (every rule scoped to html[data-theme=wow]) and the
                 # self-hosted theme.js (classic script, CSP script-src 'self'; localStorage only).
-                zone_map='wk-map.css?v=43' in text and '/zones/' in '/'+str(file.relative_to(WIKI_ROOT))  # v43 (t418u): zone pages load the map stylesheet
-                self.assertEqual(len(links),3 if zone_map else 2)
-                if zone_map: self.assertRegex(links[2],r'^(\.\./)+wk-map\.css\?v=43$')
+                rel='/'+str(file.relative_to(WIKI_ROOT))
+                zone_map='wk-map.css?v=43' in text and '/zones/' in rel  # v43 (t418u): zone pages load the map stylesheet
+                atlas='wk-atlas.css?v=49mm2' in text and ('/guides/atlas-mondial/' in rel or '/guides/world-atlas/' in rel)  # v49 MM2
+                self.assertEqual(len(links),4 if atlas else 3 if zone_map else 2)
+                if atlas:
+                    self.assertRegex(links[2],r'^(\.\./)+wk-map\.css\?v=43$')
+                    self.assertRegex(links[3],r'^(\.\./)+wk-atlas\.css\?v=49mm2$')
+                elif zone_map: self.assertRegex(links[2],r'^(\.\./)+wk-map\.css\?v=43$')
                 self.assertRegex(links[0],r'^(\./|(\.\./)+)v2\.css\?v=42c$')  # v42c (t412u/t413u): versioned URL
                 self.assertRegex(links[1],r'^(\./|(\.\./)+)theme-wow\.css$')
                 self.assertRegex(text,r'<script src="(\./|(\.\./)+)theme\.js"></script>')

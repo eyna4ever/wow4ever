@@ -24,6 +24,13 @@ Précédent : **V45** depuis le 28/11/2026 (release `20261128T221856`, déployé
 
 ## Dernière étape validée
 
+V49 MM2 (t455u, 29/11/2026, Europe/Paris) : branche `atlas/v49-mm2` (de `atlas/v49-mm1` `400d57e`, SHA dans le rapport). **Non déployée**, aucune PR, serveur inchangé. Deux pages noindex : `wiki/fr/guides/atlas-mondial/` et `wiki/en/guides/world-atlas/` (483 pages au lieu de 481). Production reste **V47**.
+- **Pages** générées par `outils/v49/make_pages_mm2.py` (`--check`) : même gabarit que les guides, pas de script ni de style en ligne, `wk-map.css` + `wk-atlas.css`. Module `wiki/wk-atlas.mjs` (vanilla, `createElement`/`textContent`, CSP de production, import de `wk-map.js` pour `el`). Jeu publié par `outils/v49/publish_atlas.py` : `wiki/atlas-data.json` (27 Ko, mêmes comptes que MM1), 50 paquets `wiki/assets/atlas/zones/{uiMapID}.json`, index `wiki/assets/atlas/search-v49.json` (chargés à la demande, cache mémoire + Cache API).
+- **Interface** : sélecteur de zone (groupé par continent), filtres/légende des 20 catégories (les 5 vides sont visibles, désactivées, libellées « non documenté » / « not documented »), recherche bilingue, zoom tactile (pincement, molette, boutons +/− / 1:1), déplacement au doigt, coordonnées en % de la carte, regroupement des repères selon le zoom, fiche au toucher (statut confirmé / à confirmer, niveau, services, quêtes, lien vers une fiche existante s’il y en a une). Lien « fiche de la zone ». Tuiles officielles du client (`assets/carte/`, inchangées). Rien d’inventé.
+- **Menu** : lien « Atlas mondial » / « World atlas » dans « Plus », après le simulateur de talents (`data-wk-atlas`, `wk-atlas.mjs?v=49mm2`). `community/app.py` : liste blanche +3 fichiers racine + paquets `assets/atlas/`. `tests/wiki-baseline.json` recalculé (2014 fichiers). `wk-map.js` : uniquement des `export` (cartes de zone inchangées).
+- Tests : `tests/v49-atlas/test_pages_mm2.py` 7/7 (publication reproductible, noindex, liens, formulation honnête, CSP, crochet, portée CSS) ; MM1 8/8. `outils/v49/browser49_mm2.py` (Chrome 412×915, CSP de production, FR et EN) : 12 tuiles, 20 filtres dont 5 « non documenté », repères/regroupements, fiche avec statut, zoom, coordonnées, recherche, Hyjal sans repère, Tarides regroupées, cibles visibles ≥ 36 px, pas de débordement, lien de menu. Régression : `tests.test_community` 49/49, V48 `test_pages_mm2` + `test_mm3`. Captures : `/workspace/wowkipedia-v21-elite/v49-test/captures/mm2-fr.png`, `mm2-en.png`. Pas d’essai sur Android réel.
+
+Étape précédente (V49 MM1) :
 V49 MM1 (t453u / t454u, 29/11/2026, Europe/Paris) : branche `atlas/v49-mm1` (de `talents/v48-mm3` `0f1b95c`, SHA dans le rapport). **Non déployée**, aucune PR, serveur inchangé. Aucune page ni fichier de `wiki/` modifié (`wk-map.js` / `wk-map.css` réutilisés tels quels, 481 pages inchangées). Production reste **V47**.
 - **Sources inventoriées (aucun nouvel audit ni téléchargement)** : 50 cartes `wiki/assets/carte/*/donnees.json` (40 438 repères, tous « à confirmer »), `pipeline/data/lots/v42-research/npc-data.json` (501 PNJ), bestiaire `npc-liste-{fr,en}.json` (3 284), `leveling-v47.json` (50 zones, 6 capitales, 22 donjons), `professions-v46.json` (9 formateurs), `materials.json` (herbes), `wiki/search-index.json` (14 fiches créatures, surtout des index). Optionnel hors dépôt déjà présent : AreaTable, cache de quêtes (374 noms FR de PNJ, presque aucun rattaché : clé = nom anglais exact).
 - **Importateur** `outils/v49/build_atlas.py` (`--check`) : dédup par id stable (`npc:`, `object:`, `npcslug:`, `zone:`, `instance:`), une fiche par entité avec `locations[]` (ex. Sanglier tacheté `npc:3098`, 25 lieux), mise à jour différentielle (SHA-256, paquets de zone réécrits seulement s'ils changent). Statut `confirmed` = client/officiel ; `estimated` = valeur communautaire déjà importée, à confirmer en jeu (pas une estimation inventée) ; `unavailable` = absent des sources. 20 catégories (continents/zones, villes, PNJ, quêtes, créatures, vendeurs, formateurs classe/métier, intendants, services, transports, instances, trésors, minerais, herbes, pêche, dépeçables, composants, événements, POI). Champs : id, FR/EN, catégorie, continent/zone/sous-zone, min/max niveau, faction, accès, quêtes/objets, services, conditions d'apparition, fiche, source, statut par champ.
@@ -176,6 +183,8 @@ Note : les pages HTML contiennent `modulepreload ui-core.mjs?v=42c` (non modifi�
 
 ## Fichiers concernés
 
+- V49 MM2 : `outils/v49/{publish_atlas.py,make_pages_mm2.py,browser49_mm2.py}`, `wiki/{wk-atlas.mjs,wk-atlas.css,atlas-data.json,wk-map.js,wk-header.js}`, `wiki/assets/atlas/`, `wiki/fr/guides/atlas-mondial/index.html`, `wiki/en/guides/world-atlas/index.html`, `community/app.py`, `tests/v49-atlas/test_pages_mm2.py`, `tests/wiki-baseline.json`, `tests/test_community.py`.
+- V49 MM2 : cinq catégories toujours vides (intendants, pêche, dépeçables, composants, événements) — affichées « non documenté », rien d’inventé. Quasi aucun nom FR de PNJ. Hyjal / Rives Claires sans repère. Pas d’essai sur Android réel. V48 et V49 non déployés.
 - V49 MM1 : `outils/v49/build_atlas.py`, `pipeline/data/atlas/{atlas,markers,unlocated}-v49.json`, `pipeline/data/atlas/zones/{uiMapID}.json` (50), `tests/v49-atlas/test_atlas_mm1.py`. Aucun fichier `wiki/`.
 - V48 MM3 : `wiki/{wk-talents.mjs,wk-talents.css,wk-header.js}`, `outils/v48/browser48_mm3.py`, `tests/v48-talents/test_mm3.py`, `tests/v48-talents/test_pages_mm2.py` (cache-buster), `tests/wiki-baseline.json`, `tests/test_community.py` (empreinte).
 - V48 MM2 : `outils/v48/{spell_text.py,make_pages_mm2.py,browser48.py,extract_talents.py}`, `pipeline/data/talents/talents-v48.json`, `wiki/{talents-data.json,talent-core.mjs,wk-talents.mjs,wk-talents.css,wk-header.js,wk-leveling.mjs,wk-leveling.css}`, `wiki/fr/guides/simulateur-de-talents/index.html`, `wiki/en/guides/talent-builder/index.html`, `community/app.py` (liste blanche), `tests/v48-talents/{test_resolver_mm2.py,test_pages_mm2.py}`, `tests/test_community.py` (comptes), `tests/wiki-baseline.json`, `tests/v47-leveling/test_pages_mm2.py` (cache-buster 48mm2).
@@ -195,6 +204,8 @@ Note : les pages HTML contiennent `modulepreload ui-core.mjs?v=42c` (non modifi�
 - Paquet v43e : `/workspace/wowkipedia-v21-elite/v43e-test/`.
 
 ## Tests et résultats
+
+V49 MM2 : `tests/v49-atlas/test_pages_mm2.py` 7/7 ; fumée `outils/v49/browser49_mm2.py` OK (412 px, CSP). Régression : communauté 49/49, V48 pages + MM3, V49 MM1 8/8.
 
 V49 MM1 : `tests/v49-atlas/test_atlas_mm1.py` 8/8 ; `python3 outils/v49/build_atlas.py --check` : OK identique. Wiki, communauté, V45–V48 : non relancés (aucune page ni runtime touché).
 
@@ -217,7 +228,7 @@ MM3 : 22/22 contrôles (filtre catégorie pages et détail, comptes, suggestions
 ## Prochaine mission prioritaire
 
 
-V49 : MM1 faite (branche `atlas/v49-mm1`, non déployée). Prochaine micro-mission proposée : interface de l'atlas (filtres multi-catégories, regroupement au zoom, chargement progressif par zone) en réutilisant `wk-map.js` / `wk-map.css`, sans inventer les catégories encore vides. V48 MM3 reste prête, non déployée. Production : V47. Déploiement V48+V49 ensemble plus tard, sur Oui de Mathieu.
+V49 : MM2 faite (branche `atlas/v49-mm2`, non déployée). Prochaine micro-mission proposée : liens depuis les pages de zones vers l’atlas (même zone), sans nouvel audit ni téléchargement. Déploiement V48+V49 ensemble uniquement sur Oui de Mathieu. Production : V47.
 V47 : paquet prêt ; déploiement effectif quand Mathieu lance `send.py` (non démarré ici). Après mise en ligne : contrôles curl des pages FR/EN et de `/wk-header.js?v=47mm2`. Autres pistes à décider : ajout de la page à la recherche, quêtes en français (aucune source), restrictions de race/classe (aucune source).
 
 Rappel V46b : en production ; décisions encore ouvertes (284 recettes du client absentes des tableaux ; source légale des PNJ formateur/vendeur/butin/quête). Pas d'essai Android réel.
