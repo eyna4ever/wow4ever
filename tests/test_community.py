@@ -79,7 +79,7 @@ class CommunityTest(unittest.TestCase):
         baseline=json.loads((ROOT/'tests/wiki-baseline.json').read_text())
         # v17 (ameliorations-v17, « Oui » de Mathieu t255u, 01/11/2026 17:16): home « Quoi de neuf », faster search, 9 beginner
         # guides published via review.mjs (18 new pages FR/EN). v16 format styles kept, v17 styles appended.
-        self.assertEqual(baseline['tarball_sha256'],'a113d18c7c7d2e63446f82fd5d1038865876bced65d4f97bc46af6022f743b5e')  # v49 MM2 ; précédent = 7c612dc10a6180b2288fa6f6ab4f3b5f704bce937206055c1115d4f39eacabd4
+        self.assertEqual(baseline['tarball_sha256'],'176aed9a4d386623ae19800b299b00d858529320e3cdf8fb1af89bceb6896f3a')  # v49.1 MM01 (+ catalogue de recherche désormais dans l'empreinte)
         css=(ROOT/'wiki/v2.css').read_text()
         self.assertIn('.v16-analysis{',css); self.assertIn('.v16-tags{',css); self.assertIn('.v16-discussion{',css)
         self.assertIn('.v17-whatsnew',css); self.assertIn('.wk-result mark{',css)
@@ -433,18 +433,19 @@ class CommunityTest(unittest.TestCase):
             text=file.read_text()
             with self.subTest(path=str(file.relative_to(WIKI_ROOT))):
                 links=re.findall(r'<link rel="stylesheet" href="([^"]+)">',text)
-                # v20: v2.css, then the opt-in theme-wow.css (every rule scoped to html[data-theme=wow]) and the
+                # v20: v2.css, then theme-wow.css, then wk-design.css?v=491mm1 (V49.1 tokens, wiki only) and the
                 # self-hosted theme.js (classic script, CSP script-src 'self'; localStorage only).
                 rel='/'+str(file.relative_to(WIKI_ROOT))
                 zone_map='wk-map.css?v=43' in text and '/zones/' in rel  # v43 (t418u): zone pages load the map stylesheet
                 atlas='wk-atlas.css?v=49mm2' in text and ('/guides/atlas-mondial/' in rel or '/guides/world-atlas/' in rel)  # v49 MM2
-                self.assertEqual(len(links),4 if atlas else 3 if zone_map else 2)
+                self.assertEqual(len(links),5 if atlas else 4 if zone_map else 3)
                 if atlas:
-                    self.assertRegex(links[2],r'^(\.\./)+wk-map\.css\?v=43$')
-                    self.assertRegex(links[3],r'^(\.\./)+wk-atlas\.css\?v=49mm2$')
-                elif zone_map: self.assertRegex(links[2],r'^(\.\./)+wk-map\.css\?v=43$')
+                    self.assertRegex(links[3],r'^(\.\./)+wk-map\.css\?v=43$')
+                    self.assertRegex(links[4],r'^(\.\./)+wk-atlas\.css\?v=49mm2$')
+                elif zone_map: self.assertRegex(links[3],r'^(\.\./)+wk-map\.css\?v=43$')
                 self.assertRegex(links[0],r'^(\./|(\.\./)+)v2\.css\?v=42c$')  # v42c (t412u/t413u): versioned URL
                 self.assertRegex(links[1],r'^(\./|(\.\./)+)theme-wow\.css$')
+                self.assertRegex(links[2],r'^(\./|(\.\./)+)wk-design\.css\?v=491mm1$')  # v49.1 MM01
                 self.assertRegex(text,r'<script src="(\./|(\.\./)+)theme\.js"></script>')
                 self.assertNotRegex(text,r'(?i)\b(src|srcset)="(https?:)?//|<link[^>]+href="(https?:)?//')  # no external resource (source links stay)
                 self.assertIn('Site indépendant et non officiel de Blizzard Entertainment.',text)

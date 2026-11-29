@@ -4,9 +4,9 @@ Journal unique de progression Wowkipedia (protocole V44). Point d’entrée des 
 
 ## Version actuelle
 
-Production : **V49** (V48 Simulateur de talents + V49 Atlas mondial), release `20261129T022314`, branche `atlas/v49-mm2` (`9c58d7a`), déployée par Mathieu (29/11/2026, Europe/Paris) après relance t458u. Retour arrière : `bash /root/wow4ever-rollback-v49.sh` (-> V47, release `20261129T004522`).
+Production : **V49-npc** (recherche catalogue, 59 720 entrées), release `20261129T030241`, branche `search/v49-npc` (`0efb606`), en ligne le 29/11/2026 (Europe/Paris). Retour arrière : `bash /root/wow4ever-rollback-v49-npc.sh` (-> V49, release `20261129T022314`).
 
-En cours (non déployé) : **recherche catalogue** `search/v49-npc` (t459u / t460u) — la recherche du site couvre tout ce que nous détenons (lazy-load par préfixe). Paquet préparé, **pas d’upload ni de send.py**, console non touchée.
+En cours (non déployé) : **Design system V49.1 MM01** sur `design/v491-mm01` (t462u). Ressources graphiques : `/workspace/wowkipedia-v21-elite/design-v49.1/` (zip + maquette Durotar) ; décompression unique dans `design-v49.1/extracted/` ; protocole `docs/MASTER_PROMPT_V49.1.md`.
 
 Précédent : **V47** (Leveling Builder MM1–MM2), release `20261129T004522`, branche `leveling/v47-mm2` (`b8dd4d7`). Retour arrière V47 : `bash /root/wow4ever-rollback-v47.sh` (-> V46b, release `20261129T000425`).
 
@@ -170,7 +170,7 @@ Note : les pages HTML contiennent `modulepreload ui-core.mjs?v=42c` (non modifi�
 
 ## Recherche catalogue V49 (t459u / t460u, 29/11/2026, Europe/Paris)
 
-Branche `search/v49-npc` (de `atlas/v49-mm2` `9c58d7a`). **Non déployée**, aucune PR, serveur inchangé, `send.py` non lancé, assets non téléversés.
+Branche `search/v49-npc` (de `atlas/v49-mm2` `9c58d7a`, correctif paquets `0efb606`). **Déployée** en production, release `20261129T030241`. Retour arrière : `bash /root/wow4ever-rollback-v49-npc.sh` (-> `20261129T022314`).
 
 Diagnostic : la recherche V45 n’indexe que 221 fiches publiées (`search-index.json`) ; l’index atlas `search-v49.json` (7 755 marqueurs) n’est pas branché sur la recherche du site. **Gamon** est dans nos données (forever-db, id 6466, apparition Orgrimmar) mais absent de l’atlas et de l’index live.
 
@@ -182,7 +182,16 @@ Tests : `tests/v49-search/test_catalog_npc.py` 8/8 ; fumée Chrome 412×915, CSP
 
 Paquet : `/workspace/wowkipedia-v21-elite/v49-npc-test/` ; base attendue release `20261129T022314`. Non uploadé.
 
+## Design system V49.1 (t462u, 29/11/2026, Europe/Paris)
+
+Ressources persistantes (hors git) : `/workspace/wowkipedia-v21-elite/design-v49.1/` (`Wowkipedia_V49.1_Full_Design_System.zip`, `Wowkipedia_Durotar_Reference_V49.1.webp`) ; décompression unique : `design-v49.1/extracted/wowkipedia-v491-full/`. Protocole : `docs/MASTER_PROMPT_V49.1.md`.
+
+**MM01** (branche `design/v491-mm01`, de `search/v49-npc` `0efb606`) : jetons et composants centralisés dans `wiki/wk-design.css` (repris de `assets/design.css` du zip), liés sur les 483 pages (`?v=491mm1`), liste blanche `community/app.py`. Thème wiki (body.v2) rapproché de la maquette (navy, bordures or, accents bleus) ; forum, URL, CSP et Caddyfile inchangés. **Non déployé**, aucune PR.
+
+Lacunes d’assets : le zip n’a pas de fichiers distincts nain / tauren / panorama de Durotar (seulement `panorama.svg` générique et des captures de maquette). Les gabarits du zip sont des prototypes et contiennent des données fictives (ex. « V49.1 il y a 3 j », « Communauté active ») : ne pas les publier. Ne pas utiliser la capture Durotar comme fond.
+
 ## Décisions techniques importantes
+
 
 - Périmètre Forever uniquement.
 - Sources officielles Blizzard en premier.
@@ -201,6 +210,7 @@ Paquet : `/workspace/wowkipedia-v21-elite/v49-npc-test/` ; base attendue release
 
 ## Fichiers concernés
 
+- V49.1 MM01 (t462u) : `docs/MASTER_PROMPT_V49.1.md`, `wiki/wk-design.css`, 483 pages (`wk-design.css?v=491mm1`), `community/app.py`, `tests/v491-design/test_mm01.py`, `tests/test_community.py`, `tests/wiki-baseline.json`. Ressources hors git : `/workspace/wowkipedia-v21-elite/design-v49.1/`.
 - Recherche V49 (t459u/t460u) : `outils/v49/{build_search_catalog.py,browser49_search.py}`, `wiki/wk-search-catalog.mjs`, `wiki/wk-header.js`, `wiki/assets/search/`, `community/app.py`, `tests/v49-search/test_catalog_npc.py`.
 - V49 MM2 : `outils/v49/{publish_atlas.py,make_pages_mm2.py,browser49_mm2.py}`, `wiki/{wk-atlas.mjs,wk-atlas.css,atlas-data.json,wk-map.js,wk-header.js}`, `wiki/assets/atlas/`, `wiki/fr/guides/atlas-mondial/index.html`, `wiki/en/guides/world-atlas/index.html`, `community/app.py`, `tests/v49-atlas/test_pages_mm2.py`, `tests/wiki-baseline.json`, `tests/test_community.py`.
 - V49 MM2 : cinq catégories toujours vides (intendants, pêche, dépeçables, composants, événements) — affichées « non documenté », rien d’inventé. Quasi aucun nom FR de PNJ. Hyjal / Rives Claires sans repère. Pas d’essai sur Android réel. V48+V49 déployés en production (release `20261129T022314`).
@@ -246,8 +256,4 @@ MM3 : 22/22 contrôles (filtre catégorie pages et détail, comptes, suggestions
 
 ## Prochaine mission prioritaire
 
-
-V49 est en production (release `20261129T022314`). Recherche catalogue (`search/v49-npc`) : paquet prêt, en attente du Oui pour mise en ligne (pas d’upload, `send.py` non lancé). Gamon (npc:6466, Orgrimmar, source tierce à confirmer) est désormais trouvable ; 59 720 entrées au catalogue (voir section Recherche V49).
-V47 : paquet prêt ; déploiement effectif quand Mathieu lance `send.py` (non démarré ici). Après mise en ligne : contrôles curl des pages FR/EN et de `/wk-header.js?v=47mm2`. Autres pistes à décider : ajout de la page à la recherche, quêtes en français (aucune source), restrictions de race/classe (aucune source).
-
-Rappel V46b : en production ; décisions encore ouvertes (284 recettes du client absentes des tableaux ; source légale des PNJ formateur/vendeur/butin/quête). Pas d'essai Android réel.
+MM02 — bandeau supérieur V49.1 (nain à gauche, tauren à droite, titre unique central, navigation en pastilles). Les assets distincts nain/tauren sont absents du zip : signaler le manque et n’utiliser que des ressources déjà autorisées, sans générer d’image sans Oui. Durotar (MM04) seulement après MM02–MM03. Pas de déploiement sans Oui. Production actuelle : V49-npc, release `20261129T030241`.

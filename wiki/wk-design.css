@@ -1,0 +1,235 @@
+/* V49.1 MM01 — Design system (tokens + composants).
+   Jetons repris de design-v49.1/extracted/.../assets/design.css.
+   Appliqué aux pages wiki (body.v2) sous le thème wow ; le forum n'est pas restylé.
+   Aucune ressource externe, pas d'import CSS, aucun fond issu d'une capture de maquette. */
+
+:root{
+  --wk-bg:#050b14;
+  --wk-bg2:#091320;
+  --wk-panel:#0b1828;
+  --wk-panel2:#102238;
+  --wk-border:#806039;
+  --wk-border2:#c4a05a;
+  --wk-gold:#ffda8b;
+  --wk-gold2:#ffe7b0;
+  --wk-blue:#75c9ff;
+  --wk-blue2:#259dff;
+  --wk-text:#f2f4fa;
+  --wk-muted:#b1c1d3;
+  --wk-gap:16px;
+  --wk-radius:8px;
+  --wk-display:var(--wow-display,Georgia,"Times New Roman",serif);
+  --wk-sans:system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;
+  --wk-glow:0 0 24px #259dff55;
+  --wk-panel-bg:linear-gradient(155deg,var(--wk-panel2),var(--wk-panel) 65%);
+  --wk-panel-shadow:inset 0 1px 0 #f7ce7820,0 8px 22px #000a;
+}
+
+/* --- Composants réutilisables (MM03–MM04) --- */
+.wk-ds-panel,.wk-ds-card{
+  border:1px solid var(--wk-border);
+  border-radius:var(--wk-radius);
+  background:var(--wk-panel-bg);
+  box-shadow:var(--wk-panel-shadow);
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.wk-ds-panel{padding:16px}
+.wk-ds-panel>h2,.wk-ds-card>h2{
+  margin:0 0 12px;
+  padding-bottom:10px;
+  border-bottom:1px solid #80603988;
+  color:var(--wk-gold);
+  font:700 1.13rem/1.2 var(--wk-display);
+}
+.wk-ds-btn{
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:9px 14px;
+  border:1px solid var(--wk-border);
+  border-radius:999px;
+  background:linear-gradient(#17334e,#0a1626);
+  color:var(--wk-gold);
+  font:600 .9rem/1.25 var(--wk-sans);
+  text-decoration:none;
+}
+.wk-ds-btn:hover{border-color:var(--wk-border2);text-decoration:none;color:var(--wk-gold2)}
+.wk-ds-btn.is-primary{background:#123c6a;border-color:#70b9f4;color:#fff}
+.wk-ds-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:28px;
+  padding:2px 10px;
+  border:1px solid var(--wk-border);
+  border-radius:999px;
+  background:#0d1c2e;
+  color:var(--wk-gold);
+  font:600 .75rem/1.2 var(--wk-sans);
+}
+.wk-ds-ico{
+  width:24px;height:24px;flex:none;
+  stroke:currentColor;fill:none;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round;
+  color:var(--wk-gold);
+}
+.wk-ds-input,.wk-ds-select{
+  background:#071220;
+  color:var(--wk-text);
+  border:1px solid #657c91;
+  border-radius:5px;
+  padding:11px;
+  font:inherit;
+  min-height:44px;
+  max-width:100%;
+  width:100%;
+}
+.wk-ds-input:focus,.wk-ds-select:focus{border-color:var(--wk-blue);outline:3px solid #8bd1ff;outline-offset:2px}
+
+/* --- Application au site actuel (wiki uniquement) --- */
+html[data-theme=wow] body.v2{
+  --bg:var(--wk-bg);
+  --bg2:var(--wk-bg2);
+  --panel:var(--wk-panel);
+  --panel2:var(--wk-panel2);
+  --line:var(--wk-border);
+  --line2:var(--wk-border2);
+  --text:var(--wk-text);
+  --fg:var(--wk-text);
+  --muted:var(--wk-muted);
+  --gold:var(--wk-gold);
+  --gold2:var(--wk-gold2);
+  --link:var(--wk-blue);
+  --blue:var(--wk-blue);
+  --blue2:var(--wk-blue2);
+  --wow-frame:var(--wk-border);
+  --wow-leather:var(--wk-panel-bg);
+  --wow-wood:linear-gradient(180deg,#102238,#091320);
+  --wow-stone:linear-gradient(160deg,#152536,#0c1826);
+  background-color:var(--wk-bg);
+  color:var(--wk-text);
+  background-image:
+    radial-gradient(1000px 480px at 50% -10%,#259dff22,transparent 62%),
+    radial-gradient(700px 500px at -10% 50%,#259dff14,transparent 60%),
+    radial-gradient(700px 500px at 110% 80%,#80603922,transparent 60%);
+  overflow-x:clip;
+  min-width:0;
+}
+html[data-theme=wow] body.v2 .wk-header{
+  background:var(--wow-wood);
+  border-bottom:2px solid var(--wk-border);
+  box-shadow:0 2px 0 #000,0 6px 18px #0009,var(--wk-glow);
+}
+html[data-theme=wow] body.v2 .v2-footer{
+  background:#050910;
+  border-top:2px solid var(--wk-border);
+}
+html[data-theme=wow] body.v2 h1,
+html[data-theme=wow] body.v2 h2,
+html[data-theme=wow] body.v2 .v2-hero-title,
+html[data-theme=wow] body.v2 .v2-h3,
+html[data-theme=wow] body.v2 .wk-wordmark{
+  color:var(--wk-gold);
+}
+html[data-theme=wow] body.v2 h1{
+  text-shadow:0 2px 0 #000,0 0 22px #259dff33;
+}
+html[data-theme=wow] body.v2 a{color:var(--wk-blue)}
+html[data-theme=wow] body.v2 a:hover{color:var(--wk-gold2)}
+html[data-theme=wow] body.v2 .article-section,
+html[data-theme=wow] body.v2 .v2-card,
+html[data-theme=wow] body.v2 .v2-infocard,
+html[data-theme=wow] body.v2 .v2-toc,
+html[data-theme=wow] body.v2 .wk-panel{
+  background:var(--wk-panel-bg);
+  border:1px solid var(--wk-border);
+  color:var(--wk-text);
+  box-shadow:var(--wk-panel-shadow);
+  border-radius:var(--wk-radius);
+  min-width:0;
+}
+html[data-theme=wow] body.v2 .v2-card:hover{border-color:var(--wk-blue)}
+html[data-theme=wow] body.v2 .v2-btn,
+html[data-theme=wow] body.v2 .wk-nav a,
+html[data-theme=wow] body.v2 .wk-lang{
+  border:1px solid var(--wk-border);
+  border-radius:999px;
+  background:linear-gradient(#17334e,#0a1626);
+  color:var(--wk-gold);
+}
+html[data-theme=wow] body.v2 .v2-btn:hover,
+html[data-theme=wow] body.v2 .wk-nav a:hover{
+  border-color:var(--wk-border2);
+  color:var(--wk-gold2);
+}
+html[data-theme=wow] body.v2 img,
+html[data-theme=wow] body.v2 svg,
+html[data-theme=wow] body.v2 video{
+  max-width:100%;
+}
+html[data-theme=wow] body.v2 main,
+html[data-theme=wow] body.v2 .v2-wrap,
+html[data-theme=wow] body.v2 .v2-grid{
+  min-width:0;
+}
+html[data-theme=wow] body.v2 :focus-visible{
+  outline:3px solid #8bd1ff;
+  outline-offset:3px;
+}
+
+/* Fiches v39 : remapper le parchemin vers les jetons V49.1 (navy / or). */
+html[data-theme=wow] body.v39{
+  --q-desk:var(--wk-bg);
+  --q-desk2:var(--wk-bg2);
+  --q-parch:var(--wk-panel);
+  --q-parch2:var(--wk-panel2);
+  --q-parch3:var(--wk-panel2);
+  --q-ink:var(--wk-text);
+  --q-ink2:var(--wk-muted);
+  --q-title:var(--wk-gold);
+  --q-gold:var(--wk-gold);
+  --q-gold2:var(--wk-gold2);
+  --q-frame:var(--wk-border);
+  --q-frame2:var(--wk-border2);
+  --q-link:var(--wk-blue);
+  --q-paper:var(--wk-panel-bg);
+  --q-frame-shadow:var(--wk-panel-shadow);
+  background-color:var(--wk-bg);
+  background-image:
+    radial-gradient(1000px 480px at 50% -10%,#259dff22,transparent 62%),
+    linear-gradient(180deg,var(--wk-bg),var(--wk-bg2));
+  color:var(--wk-text);
+}
+html[data-theme=wow] body.v39 .wk-header{
+  background:var(--wow-wood);
+  border-bottom:2px solid var(--wk-border);
+}
+html[data-theme=wow] body.v39 .v39-pagehead,
+html[data-theme=wow] body.v39 .v39-figure,
+html[data-theme=wow] body.v39 .v2-article,
+html[data-theme=wow] body.v39 .v39-tabs{
+  background:var(--wk-panel-bg);
+  color:var(--wk-text);
+  box-shadow:var(--wk-panel-shadow);
+}
+html[data-theme=wow] body.v39 .v39-pagehead .v2-kicker{color:var(--wk-gold)}
+html[data-theme=wow] body.v39 .v39-h1,
+html[data-theme=wow] body.v39 h1.v39-h1{
+  color:var(--wk-gold);
+  text-shadow:0 2px 0 #000,0 0 22px #259dff33;
+}
+html[data-theme=wow] body.v39 .v39-figure picture,
+html[data-theme=wow] body.v39 .v39-figure.is-game picture{
+  background:#071220;
+  box-shadow:none;
+  border-color:var(--wk-border);
+}
+html[data-theme=wow] body.v39 .v2-article,
+html[data-theme=wow] body.v39 .v2-article p,
+html[data-theme=wow] body.v39 .v2-article li{color:var(--wk-text)}
+html[data-theme=wow] body.v39 .v2-article a{color:var(--wk-blue)}
+html[data-theme=wow] body.v39 .v2-crumbs a{color:var(--wk-text)}
+html[data-theme=wow] body.v39 .v2-crumbs [aria-current]{color:var(--wk-gold2)}
