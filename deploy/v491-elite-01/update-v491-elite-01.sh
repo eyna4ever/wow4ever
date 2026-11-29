@@ -24,8 +24,8 @@ R="${W491_ROOT:-}"
 TS=$(date +%Y%m%dT%H%M%S)
 HOST=wowkipedia.com
 NAME=wow4ever-wiki-v491-elite-01.tar.gz
-SUM=2408c4b9b266f092df8d157378bf47d660a97d2a5f3cdc08547470458ecfae8b
-V491FP=55ae0d5889bd5747bd2b8cd03cc0f8ac06ba14a156145a1452a414ae4f0844ba
+SUM=69e853aaa48f546b1216644238cbd54b45e932d39db97f33df9d39b84590a30c
+V491FP=d6e1cc718cfcc11007dcb8f70c631dd686585aeb62c98f7b08e386b13dc297d1
 URL="${W491_URL:-}"
 CF="${W491_CADDYFILE:-$R/etc/caddy/Caddyfile}"
 ENVF=$R/etc/wow4ever-community.env
@@ -83,7 +83,7 @@ LIST=$(tar -tzf "$TMP")
 grep -vqE '^(wiki/[a-z0-9./_-]+|tests/(test_community\.py|wiki-baseline\.json))$' <<<"$LIST" && die "archive : fichier inattendu."
 grep -qE '(^/|(^|/)\.\.(/|$))' <<<"$LIST" && die "archive : chemin dangereux."
 TV=$(tar -tvzf "$TMP"); ! grep -qvE '^-' <<<"$TV" || die "archive : lien, dossier ou fichier spécial."
-[ "$(wc -l <<<"$LIST")" = 9403 ] || die "archive : 9403 fichiers attendus (obtenu $(wc -l <<<"$LIST"))."
+[ "$(wc -l <<<"$LIST")" = 9361 ] || die "archive : 9361 fichiers attendus (obtenu $(wc -l <<<"$LIST"))."
 
 say "3/7 Sauvegardes ($BK)"
 mkdir -p "$BK"; chmod 700 "$BK"
@@ -127,7 +127,7 @@ assert not bad, bad[:8]
 fp2=hashlib.sha256(('\n'.join(f'{k}\t{b["files"][k]}' for k in sorted(files))+'\n').encode()).hexdigest()
 assert fp2==fp, fp2
 html=[f for f in files if f.endswith('.html')]
-assert len(html)==6329, len(html)
+assert len(html)==6301, len(html)
 for rel in ('fr/encyclopedie/index.html','en/encyclopedia/index.html','fr/index.html','en/index.html'):
     t=(w/rel).read_text('utf-8')
     assert 'wk-header.js?v=491e01' in t and 'wk-design.css?v=491e01' in t, rel

@@ -15,7 +15,7 @@ class MM06Validation(unittest.TestCase):
     def test_viewport_fit_and_token(self):
         hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491e01$")
         pages = list(WIKI.rglob("index.html"))
-        self.assertEqual(len(pages), 6329)
+        self.assertEqual(len(pages), 6301)
         for file in pages:
             text = file.read_text(encoding="utf-8")
             self.assertIn('content="width=device-width,initial-scale=1,viewport-fit=cover"', text)

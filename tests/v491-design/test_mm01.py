@@ -49,7 +49,7 @@ class DesignSystemMM01Test(unittest.TestCase):
         app = (ROOT / "community/app.py").read_text(encoding="utf-8")
         self.assertIn("'wk-design.css'", app)
         pages = list(WIKI.rglob("index.html"))
-        self.assertEqual(len(pages), 6329)
+        self.assertEqual(len(pages), 6301)
         hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491e01$")
         for file in pages:
             text = file.read_text(encoding="utf-8")

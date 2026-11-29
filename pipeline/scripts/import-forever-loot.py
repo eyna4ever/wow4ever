@@ -283,7 +283,48 @@ def load_sql_templates():
         data1 = int(r[9] or 0)  # data1
         gameobjects[entry] = {"name": r[3], "type": typ, "loot": data1 if typ in GO_LOOT_TYPES else 0}
     print(f"  gameobject_template: {len(gameobjects)}", flush=True)
-    return tables, creatures, gameobjects
+
+    item_stats = {}
+    for r in extract_table(sql, "item_template"):
+        if len(r) < 15:
+            continue
+        try:
+            entry = int(r[0])
+        except (TypeError, ValueError):
+            continue
+        def inum(i):
+            try:
+                return int(r[i]) if r[i] is not None else None
+            except (TypeError, ValueError):
+                return None
+        def fnum(i):
+            try:
+                return float(r[i]) if r[i] is not None else None
+            except (TypeError, ValueError):
+                return None
+        stats = []
+        # stat_type1=25, stat_value1=26, pairs through 10
+        for i in range(10):
+            typ, val = inum(25 + i*2), inum(26 + i*2)
+            if typ and val:
+                stats.append({"type": typ, "value": val})
+        item_stats[entry] = {
+            "quality": inum(5),
+            "class": inum(1),
+            "subclass": inum(2),
+            "inv": inum(10),
+            "ilvl": inum(13),
+            "req": inum(14),
+            "armor": inum(60) or None,
+            "dmgMin": fnum(45),
+            "dmgMax": fnum(46),
+            "delay": inum(67),
+            "bonding": inum(105),
+            "displayId": inum(4),
+            "stats": stats,
+        }
+    print(f"  item_template: {len(item_stats)}", flush=True)
+    return tables, creatures, gameobjects, item_stats
 
 
 def resolved_group_chances(entries):
@@ -344,7 +385,8 @@ def expand_template(tables, table_name, entry, scale=1.0, depth=0, seen=None):
             ref_id = abs(minref)
             ref_scale = (effective if effective is not None else 100.0) / 100.0
             # rates stay per-roll (don't invent multiplied odds)
-            out.extend(list(expand_template(tables, "reference_loot_template", ref_id, scale=ref_scale, depth=depth+1, seen=seen)))
+            for row in expand_template(tables, "reference_loot_template", ref_id, scale=ref_scale, depth=depth+1, seen=seen):
+                out.append({**row, "via_ref": True})
         else:
             out.append({
                 "item": it["item"],
@@ -352,6 +394,7 @@ def expand_template(tables, table_name, entry, scale=1.0, depth=0, seen=None):
                 "qty_min": max(1, minref),
                 "qty_max": max(max(1, minref), it["max"] or 1),
                 "quest": it.get("quest") or False,
+                "via_ref": table_name == "reference_loot_template" or depth > 0,
             })
     if depth == 0:
         _EXPAND_CACHE[cache_key] = out
@@ -424,6 +467,7 @@ def merge_relations(tables, creatures, gameobjects, q_items, q_npcs, q_objs, for
                     "version": "cmangos/classic-db ClassicDB_1_12_1_z2815",
                     "qty_min": row["qty_min"], "qty_max": row["qty_max"],
                     "method": "drop", "quest": row["quest"],
+                    "via_ref": bool(row.get("via_ref")),
                 })
         if ct["skinning"]:
             for row in expand_template(tables, "skinning_loot_template", ct["skinning"]):
@@ -431,7 +475,7 @@ def merge_relations(tables, creatures, gameobjects, q_items, q_npcs, q_objs, for
                     "rate": row["chance"], "origin": "classic", "kind": "observed",
                     "version": "cmangos/classic-db ClassicDB_1_12_1_z2815",
                     "qty_min": row["qty_min"], "qty_max": row["qty_max"],
-                    "method": "skinning",
+                    "method": "skinning", "via_ref": bool(row.get("via_ref")),
                 })
         if ct["pickpocket"]:
             for row in expand_template(tables, "pickpocketing_loot_template", ct["pickpocket"]):
@@ -439,7 +483,7 @@ def merge_relations(tables, creatures, gameobjects, q_items, q_npcs, q_objs, for
                     "rate": row["chance"], "origin": "classic", "kind": "observed",
                     "version": "cmangos/classic-db ClassicDB_1_12_1_z2815",
                     "qty_min": row["qty_min"], "qty_max": row["qty_max"],
-                    "method": "pickpocketing",
+                    "method": "pickpocketing", "via_ref": bool(row.get("via_ref")),
                 })
 
     # Gameobjects
@@ -550,7 +594,7 @@ def add_atlasloot(groups, bosses, forever_ids, forever_npcs):
     return groups
 
 
-def finalize(groups, names_fr, names_en, quality, creatures, q_npcs, q_objs, q_items=None):
+def finalize(groups, names_fr, names_en, quality, creatures, q_npcs, q_objs, q_items=None, item_stats=None):
     public = []
     internal = []
     stats = {"pairs": 0, "officialForeverRates": 0, "observedOrAverageRates": 0,
@@ -587,15 +631,22 @@ def finalize(groups, names_fr, names_en, quality, creatures, q_npcs, q_objs, q_i
             if isinstance(row, (list, tuple)) and row and isinstance(row[0], str):
                 en = row[0]
         name = {"fr": names_fr.get(item_id) or "", "en": en}
+        rarity = quality.get(item_id)
+        if rarity is None and item_stats and item_id in item_stats:
+            rarity = item_stats[item_id].get("quality")
+        classic_obs = [r for r in recs if r.get("origin") == "classic"]
+        via_ref = bool(classic_obs) and all(r.get("via_ref") for r in classic_obs)
         public.append({
             "itemId": item_id,
             "sourceId": sid,
             "sourceType": stype,
             "name": {k: v for k, v in name.items() if v},
-            "rarity": quality.get(item_id),
+            "rarity": rarity,
             "qtyMin": qty_min, "qtyMax": qty_max,
             "methods": methods,
             "instanceKey": inst,
+            "viaRef": via_ref,
+            "pool": "world" if via_ref else "specific",
             "rate": ({
                 "display": rate["display"], "value": rate["value"], "approx": rate["approx"],
                 "kind": rate["kind"], "originLabel": rate["originLabel"], "tooltip": rate["tooltip"],
@@ -628,7 +679,19 @@ def source_meta(sid, stype, creatures, q_npcs, q_objs):
         if not name and iid in creatures:
             name = creatures[iid]["name"]
             rank = creatures[iid]["rank"]
-        return {"name_en": name or f"NPC {iid}", "rank": rank, "zone": zone, "spawns": spawns, "id": iid}
+        minlevel = maxlevel = None
+        if isinstance(q, (list, tuple)):
+            if len(q) > 4:
+                try:
+                    minlevel = int(q[3]) if q[3] is not None else None
+                    maxlevel = int(q[4]) if q[4] is not None else None
+                except (TypeError, ValueError):
+                    pass
+        if minlevel is None and iid in creatures:
+            minlevel = creatures[iid].get("minlevel")
+            maxlevel = creatures[iid].get("maxlevel")
+        return {"name_en": name or f"NPC {iid}", "rank": rank, "zone": zone, "spawns": spawns, "id": iid,
+                "min_level": minlevel, "max_level": maxlevel}
     if stype == "object":
         q = q_objs.get(iid) or q_objs.get(str(iid))
         name = q[0] if isinstance(q, (list, tuple)) and q else f"Object {iid}"
@@ -641,7 +704,7 @@ def main():
     STAGING_OUT.mkdir(parents=True, exist_ok=True)
     forever_ids, names_fr, names_en, quality, ilvl, iclass = load_forever_items()
     print("Forever client items:", len(forever_ids), flush=True)
-    tables, creatures, gameobjects = load_sql_templates()
+    tables, creatures, gameobjects, item_stats = load_sql_templates()
     q_items, q_npcs, q_objs = load_questie()
     bosses = load_atlasloot()
     # normalize questie keys to int
@@ -651,7 +714,7 @@ def main():
     groups = merge_relations(tables, creatures, gameobjects, q_items, q_npcs_i, q_objs_i, forever_ids)
     groups = add_atlasloot(groups, bosses, forever_ids, set(q_npcs_i))
     print("raw grouped pairs", len(groups), flush=True)
-    public, internal, stats = finalize(groups, names_fr, names_en, quality, creatures, q_npcs_i, q_objs_i, q_items)
+    public, internal, stats = finalize(groups, names_fr, names_en, quality, creatures, q_npcs_i, q_objs_i, q_items, item_stats)
     print("stats", json.dumps(stats), flush=True)
 
     # Persist a compact SQLite store (not served; also cached under /workspace/loot-caches).
@@ -678,6 +741,7 @@ def main():
       methods TEXT,
       instance_key TEXT,
       rate_json TEXT,
+      via_ref INTEGER,
       PRIMARY KEY (source_type, source_id, item_id)
     );
     CREATE INDEX idx_rel_item ON relations(item_id);
@@ -689,6 +753,8 @@ def main():
       zone_id INTEGER,
       instance_key TEXT,
       instance_kind TEXT,
+      min_level INTEGER,
+      max_level INTEGER,
       PRIMARY KEY (source_type, source_id)
     );
     """)
@@ -703,6 +769,7 @@ def main():
             ",".join(row.get("methods") or []),
             row.get("instanceKey"),
             json.dumps(row["rate"], ensure_ascii=False) if row.get("rate") else None,
+            1 if row.get("viaRef") else 0,
         ))
         key = (row["sourceType"], str(row["sourceId"]))
         if key not in src_rows:
@@ -711,16 +778,16 @@ def main():
             kind = None
             src_rows[key] = (key[0], key[1], meta.get("name_en"), int(meta.get("rank") or 0),
                              meta.get("zone") if isinstance(meta.get("zone"), int) else None,
-                             inst, kind)
-    c.executemany("INSERT OR REPLACE INTO relations VALUES (?,?,?,?,?,?,?,?,?,?,?)", rel_rows)
+                             inst, kind, meta.get("min_level"), meta.get("max_level"))
+    c.executemany("INSERT OR REPLACE INTO relations VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", rel_rows)
     # overlay atlas instance keys on sources
     boss_by_npc = {str(b["npc"]): b for b in bosses}
     for key, rec in list(src_rows.items()):
         if key[0] == "creature" and key[1] in boss_by_npc:
             b = boss_by_npc[key[1]]
-            rec = (rec[0], rec[1], rec[2] or b["name"], rec[3], rec[4], b.get("instance_key") or rec[5], b.get("kind"))
+            rec = (rec[0], rec[1], rec[2] or b["name"], rec[3], rec[4], b.get("instance_key") or rec[5], b.get("kind"), rec[7] if len(rec)>7 else None, rec[8] if len(rec)>8 else None)
             src_rows[key] = rec
-    c.executemany("INSERT OR REPLACE INTO sources VALUES (?,?,?,?,?,?,?)", list(src_rows.values()))
+    c.executemany("INSERT OR REPLACE INTO sources VALUES (?,?,?,?,?,?,?,?,?)", list(src_rows.values()))
     c.execute("CREATE TABLE stats (k TEXT PRIMARY KEY, v TEXT)")
     c.execute("INSERT INTO stats VALUES ('report', ?)", (json.dumps(stats),))
     conn.commit(); conn.close()
@@ -730,7 +797,10 @@ def main():
     (WIKI / "loot-index.json").write_text(json.dumps({"version": 1, "generated": TODAY, "stats": stats, "relations": [], "sharded": True}, ensure_ascii=False)+"\n", encoding="utf-8")
     (INTERNAL / "import-report.json").write_text(json.dumps(stats, indent=2)+"\n", encoding="utf-8")
     (STAGING_OUT / "_generated-from-caches.json").write_text(json.dumps({"meta": {"origin": "merged", "date": TODAY}, "stats": stats}, indent=2)+"\n")
-    print("wrote sqlite", db_cache, "pairs", stats["pairs"], "sources", len(src_rows), flush=True)
+    stats_path = Path("/workspace/loot-caches/item-stats.json")
+    stats_path.write_text(json.dumps(item_stats, ensure_ascii=False, separators=(",", ":"))+"\n", encoding="utf-8")
+    (INTERNAL / "item-stats-count.json").write_text(json.dumps({"items": len(item_stats)}, indent=2)+"\n")
+    print("wrote sqlite", db_cache, "pairs", stats["pairs"], "sources", len(src_rows), "item_stats", len(item_stats), flush=True)
     return 0
 
 

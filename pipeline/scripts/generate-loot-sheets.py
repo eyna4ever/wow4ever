@@ -78,7 +78,7 @@ def existing_slugs():
     import subprocess
     out = {"creatures": set(), "items": set(), "objets": set()}
     raw = subprocess.check_output(
-        ["git", "ls-tree", "-r", "--name-only", "HEAD",
+        ["git", "ls-tree", "-r", "--name-only", "0bd5ea80",
          "wiki/en/creatures", "wiki/fr/creatures", "wiki/en/items", "wiki/fr/objets"],
         cwd=str(ROOT), text=True)
     for line in raw.splitlines():
@@ -214,9 +214,99 @@ def compact_rate(rate_json):
     except json.JSONDecodeError:
         return None
 
+Q_LABEL = {0: ("Médiocre", "Poor"), 1: ("Commun", "Common"), 2: ("Inhabituel", "Uncommon"),
+           3: ("Rare", "Rare"), 4: ("Épique", "Epic"), 5: ("Légendaire", "Legendary")}
+ITEM_CLASS = {0: ("Consommable", "Consumable"), 1: ("Conteneur", "Container"), 2: ("Arme", "Weapon"),
+              4: ("Armure", "Armor"), 5: ("Réactif", "Reagent"), 6: ("Projectile", "Projectile"),
+              7: ("Artisanat", "Trade goods"), 9: ("Recette", "Recipe"), 11: ("Carquois", "Quiver"),
+              12: ("Quête", "Quest"), 13: ("Clé", "Key"), 15: ("Divers", "Miscellaneous")}
+INV = {1: ("Tête", "Head"), 2: ("Cou", "Neck"), 3: ("Épaules", "Shoulder"), 4: ("Chemise", "Shirt"),
+       5: ("Torse", "Chest"), 6: ("Taille", "Waist"), 7: ("Jambes", "Legs"), 8: ("Pieds", "Feet"),
+       9: ("Poignets", "Wrist"), 10: ("Mains", "Hands"), 11: ("Doigt", "Finger"), 12: ("Bijou", "Trinket"),
+       13: ("Une main", "One-hand"), 14: ("Bouclier", "Shield"), 15: ("À distance", "Ranged"),
+       16: ("Dos", "Back"), 17: ("Deux mains", "Two-hand"), 18: ("Sac", "Bag"), 19: ("Tabard", "Tabard"),
+       21: ("Main droite", "Main hand"), 22: ("Main gauche", "Off hand"), 23: ("Tenu en main gauche", "Held in off hand"),
+       25: ("Arme de jet", "Thrown"), 26: ("À distance", "Ranged"), 28: ("Relique", "Relic")}
+WEAPON_SUB = {0: ("Hache", "Axe"), 1: ("Hache à deux mains", "Two-handed axe"), 2: ("Arc", "Bow"),
+              3: ("Arme à feu", "Gun"), 4: ("Masse", "Mace"), 5: ("Masse à deux mains", "Two-handed mace"),
+              6: ("Arme d'hast", "Polearm"), 7: ("Épée", "Sword"), 8: ("Épée à deux mains", "Two-handed sword"),
+              10: ("Bâton", "Staff"), 13: ("Arme de pugilat", "Fist weapon"), 15: ("Dague", "Dagger"),
+              16: ("Arme de jet", "Thrown"), 18: ("Arbalète", "Crossbow"), 19: ("Baguette", "Wand"),
+              20: ("Canne à pêche", "Fishing pole")}
+ARMOR_SUB = {0: ("Divers", "Miscellaneous"), 1: ("Tissu", "Cloth"), 2: ("Cuir", "Leather"),
+             3: ("Mailles", "Mail"), 4: ("Plaques", "Plate"), 6: ("Bouclier", "Shield")}
+STAT_NAME = {3: ("Agilité", "Agility"), 4: ("Force", "Strength"), 5: ("Intelligence", "Intellect"),
+             6: ("Esprit", "Spirit"), 7: ("Endurance", "Stamina"), 0: ("Mana", "Mana"), 1: ("Vie", "Health")}
+
+
+def item_type_labels(st):
+    if not st:
+        return "", ""
+    cls, sub, inv = st.get("class"), st.get("subclass"), st.get("inv")
+    fr, en = [], []
+    if cls in ITEM_CLASS:
+        fr.append(ITEM_CLASS[cls][0]); en.append(ITEM_CLASS[cls][1])
+    if cls == 2 and sub in WEAPON_SUB:
+        fr.append(WEAPON_SUB[sub][0]); en.append(WEAPON_SUB[sub][1])
+    elif cls == 4 and sub in ARMOR_SUB:
+        fr.append(ARMOR_SUB[sub][0]); en.append(ARMOR_SUB[sub][1])
+    if inv in INV:
+        fr.append(INV[inv][0]); en.append(INV[inv][1])
+    return " · ".join(fr), " · ".join(en)
+
+
+def item_stats_summary(st, lang):
+    if not st:
+        return ""
+    bits = []
+    dmin, dmax = st.get("dmgMin"), st.get("dmgMax")
+    if dmin and dmax:
+        bits.append(f"{int(dmin)}–{int(dmax)} " + ("dégâts" if lang == "fr" else "damage"))
+    delay = st.get("delay")
+    if delay:
+        bits.append(f"{delay/1000:.1f} s")
+    if st.get("armor"):
+        bits.append(f"{st['armor']} " + ("armure" if lang == "fr" else "armor"))
+    for s in st.get("stats") or []:
+        names = STAT_NAME.get(s.get("type"))
+        if names and s.get("value"):
+            bits.append(f"+{s['value']} {names[0 if lang=='fr' else 1]}")
+    return " · ".join(bits)
+
+
+def glance_row(icon, lab_fr, lab_en, val_fr, val_en, href_fr=None, href_en=None, rarity=None):
+    if not (val_fr or val_en):
+        return None
+    rec = {"icon": icon, "labelFr": lab_fr, "labelEn": lab_en,
+           "valueFr": val_fr or val_en, "valueEn": val_en or val_fr}
+    if href_fr:
+        rec["hrefFr"] = href_fr
+    if href_en:
+        rec["hrefEn"] = href_en
+    if rarity is not None:
+        rec["rarity"] = rarity
+    return rec
+
+
+def map_payload(ui, pin_id, pin_count):
+    folder = WIKI / "assets/carte" / str(ui)
+    if not folder.is_dir():
+        return None
+    tiles = sorted(p.name for p in folder.glob("r*-c*.webp"))
+    if not tiles:
+        return None
+    return {"ui": str(ui), "pinId": str(pin_id), "pinCount": pin_count, "tiles": tiles}
+
+
 def main():
     if not DB.is_file():
         sys.exit(f"missing {DB}")
+    item_stats = {}
+    stats_path = Path("/workspace/loot-caches/item-stats.json")
+    if stats_path.is_file():
+        raw = json.loads(stats_path.read_text(encoding="utf-8"))
+        item_stats = {int(k): v for k, v in raw.items()}
+
     zones, instances, area_to_ui, ui_to_en, pins = load_zone_maps()
     conn = sqlite3.connect(DB)
     conn.row_factory = sqlite3.Row
@@ -270,10 +360,12 @@ def main():
     for iid, meta in item_meta.items():
         rar = meta["rarity"]
         n = item_counts.get(iid, 99)
-        if iid in al_items or (rar is not None and rar >= 2) or n <= 3:
-            # require at least a display name so the sheet is not empty
-            if meta["en"] or meta["fr"]:
-                publish_items.add(iid)
+        # Green+ world-drop pool items are listed on Butin tables but do not get
+        # a standalone sheet unless they are AtlasLoot, creature-specific, or rare (few sources).
+        is_specific = any(not row.get("via_ref") for row in rels_by_item[iid] if str(row["source_id"]) in pub_ids)
+        notable = iid in al_items or n <= 3 or (is_specific and rar is not None and rar >= 2)
+        if notable and (meta["en"] or meta["fr"]):
+            publish_items.add(iid)
     print("publish items", len(publish_items), "atlas", len(al_items & publish_items), flush=True)
 
     # slugs
@@ -293,9 +385,8 @@ def main():
     for iid in publish_items:
         name = item_meta[iid]["en"] or item_meta[iid]["fr"] or f"item-{iid}"
         sl = slugify(name, str(iid))
-        folder_fr, folder_en = "objets", "items"
-        if sl in exist.get("items", set()) or sl in exist.get("objets", set()):
-            sl = slugify(name, f"id-{iid}")
+        if (sl in exist.get("items", set()) or sl in exist.get("objets", set())) and not sl.endswith("-" + str(iid)):
+            sl = slugify("item", str(iid))
         item_slug[iid] = sl
 
     def npc_href(lang, sid):
@@ -338,6 +429,8 @@ def main():
                 "qtyMin": row["qty_min"], "qtyMax": row["qty_max"],
                 "methods": [m for m in (row["methods"] or "").split(",") if m],
                 "rate": rate,
+                "viaRef": bool(row.get("via_ref")),
+                "pool": "world" if row.get("via_ref") else "specific",
             }
             if iid in item_slug:
                 rec["itemHrefFr"] = item_href("fr", iid)
@@ -380,6 +473,8 @@ def main():
                 "qtyMin": row["qty_min"], "qtyMax": row["qty_max"],
                 "methods": [m for m in (row["methods"] or "").split(",") if m],
                 "rate": rate,
+                "viaRef": bool(row.get("via_ref")),
+                "pool": "world" if row.get("via_ref") else "specific",
                 "sourceHrefFr": npc_href("fr", sid),
                 "sourceHrefEn": npc_href("en", sid),
             }
@@ -408,9 +503,10 @@ def main():
         "items": {str(i): item_slug[i] for i in publish_items},
     }, ensure_ascii=False)+"\n")
 
-    # --- HTML pages ---
+    # --- payloads for official chrome (generate-loot-pages.mjs) ---
     created = {"npc_fr": 0, "npc_en": 0, "item_fr": 0, "item_en": 0, "empty_skipped": 0}
     search_entries = []
+    payloads = []
 
     for s in publish_npcs:
         sid = s["source_id"]
@@ -419,7 +515,7 @@ def main():
             created["empty_skipped"] += 1
             continue
         name_en = s["name_en"] or f"NPC {sid}"
-        name_fr = ""  # never invent
+        name_fr = ""
         display_fr = name_fr or name_en
         sl = npc_slug[sid]
         url_fr, url_en = f"fr/creatures/{sl}/", f"en/creatures/{sl}/"
@@ -433,34 +529,52 @@ def main():
                               (boss_by_npc.get(sid) or {}).get("name"), instances)
         loot_file = source_file.get(f"creature:{sid}")
         pin_list = pins.get(int(sid)) if sid.isdigit() else []
-        loc_fr = loc_en = ""
+        glance = []
+        glance.append(glance_row("type", "Type", "Type", typ_fr, typ_en))
+        glance.append(glance_row("rank", "Rang", "Rank", typ_fr, typ_en))
+        mn, mx = s.get("min_level"), s.get("max_level")
+        if mn or mx:
+            if mn and mx and int(mn) != int(mx):
+                lvl = f"{int(mn)}–{int(mx)}"
+            else:
+                lvl = str(int(mn or mx))
+            glance.append(glance_row("level", "Niveau", "Level", lvl, lvl))
         if inst:
-            loc_fr += f'<p>{I18N["fr"]["instance"]}: <a href="../../../{inst["fr"]}">{esc(inst["title"].get("fr") or inst["title"]["en"])}</a></p>'
-            loc_en += f'<p>{I18N["en"]["instance"]}: <a href="../../../{inst["en"]}">{esc(inst["title"].get("en") or inst["title"]["fr"])}</a></p>'
+            glance.append(glance_row("instance", "Donjon / raid", "Dungeon / raid",
+                                     inst["title"].get("fr") or inst["title"]["en"], inst["title"].get("en") or inst["title"]["fr"],
+                                     inst["fr"], inst["en"]))
         if z:
-            loc_fr += f'<p>{I18N["fr"]["zone"]}: <a href="../../../{z["fr"]}">{esc(z["title"].get("fr") or z["title"]["en"])}</a></p>'
-            loc_en += f'<p>{I18N["en"]["zone"]}: <a href="../../../{z["en"]}">{esc(z["title"]["en"])}</a></p>'
-        if pin_list and z:
-            loc_fr += f'<p><a href="../../../{z["fr"]}">{I18N["fr"]["map"]}</a></p>'
-            loc_en += f'<p><a href="../../../{z["en"]}">{I18N["en"]["map"]}</a></p>'
-        # desc: type only, no filler
+            glance.append(glance_row("zone", "Zone", "Zone",
+                                     z["title"].get("fr") or z["title"]["en"], z["title"]["en"],
+                                     z["fr"], z["en"]))
+        glance = [g for g in glance if g]
+        # de-dup type/rank if identical
+        seen=set(); uniq=[]
+        for g in glance:
+            key=(g["labelFr"], g["valueFr"])
+            if key in seen: continue
+            seen.add(key); uniq.append(g)
+        glance = uniq
+        mapinfo = None
+        if pin_list and z and z.get("ui"):
+            mapinfo = map_payload(z["ui"], sid, len(pin_list))
         desc_fr = typ_fr
         desc_en = typ_en
         if z:
             desc_en = f"{typ_en} — {z['title']['en']}"
             desc_fr = f"{typ_fr} — {z['title'].get('fr') or z['title']['en']}"
-        loot_div = (f'<div class="wk-loot" data-loot-source="creature:{esc(sid)}" '
-                    f'data-loot-file="../../../{esc(loot_file)}" data-prefix="../../../" data-loot-lang="LANG"></div>')
-        body_fr = f'<h1 id="page-title" class="v2-h1">{esc(display_fr)}</h1>'
-        if name_fr:
-            body_fr += f'<p class="v2-lede" lang="en">{esc(name_en)}</p>'
-        body_fr += f'<p>{esc(typ_fr)}</p>{loc_fr}{loot_div.replace("LANG","fr")}'
-        body_en = f'<h1 id="page-title" class="v2-h1">{esc(name_en)}</h1>'
-        if name_fr:
-            body_en += f'<p class="v2-lede" lang="fr">{esc(name_fr)}</p>'
-        body_en += f'<p>{esc(typ_en)}</p>{loc_en}{loot_div.replace("LANG","en")}'
-        write_html(WIKI / url_fr / "index.html", body_fr, lang="fr", title=display_fr, desc=desc_fr, url=url_fr, alt=url_en, crumb=display_fr, kind="creature")
-        write_html(WIKI / url_en / "index.html", body_en, lang="en", title=name_en, desc=desc_en, url=url_en, alt=url_fr, crumb=name_en, kind="creature")
+        chips_fr = [typ_fr]
+        chips_en = [typ_en]
+        payloads.append({
+            "kind": "creature", "entryId": f"forever-npc-{sid}", "cat": "creatures",
+            "lootKey": f"creature:{sid}", "lootFile": loot_file,
+            "title": {"en": name_en, "fr": display_fr},
+            "urls": {"fr": url_fr, "en": url_en},
+            "desc": {"fr": desc_fr, "en": desc_en},
+            "chipsFr": chips_fr, "chipsEn": chips_en,
+            "glance": glance, "map": mapinfo,
+            "zoneTitle": z["title"] if z else None,
+        })
         created["npc_fr"] += 1
         created["npc_en"] += 1
         search_entries.append({
@@ -485,23 +599,35 @@ def main():
         sl = item_slug[iid]
         url_fr, url_en = f"fr/objets/{sl}/", f"en/items/{sl}/"
         loot_file = item_file[iid]
-        rarity = meta["rarity"]
-        typ_fr = typ_en = "Objet" if True else ""
-        typ_fr, typ_en = "Objet", "Item"
-        desc_fr = typ_fr + (f" — {name_en}" if name_en and name_fr else "")
+        st = item_stats.get(int(iid)) or {}
+        rarity = meta["rarity"] if meta["rarity"] is not None else st.get("quality")
+        typ_fr, typ_en = item_type_labels(st)
+        if not typ_fr:
+            typ_fr, typ_en = "Objet", "Item"
+        glance = []
+        if rarity is not None and rarity in Q_LABEL:
+            glance.append(glance_row("rarity", "Rareté", "Rarity", Q_LABEL[rarity][0], Q_LABEL[rarity][1], rarity=rarity))
+        glance.append(glance_row("slot", "Type", "Type", typ_fr, typ_en))
+        if st.get("ilvl"):
+            glance.append(glance_row("ilvl", "Niveau d'objet", "Item level", str(st["ilvl"]), str(st["ilvl"])))
+        if st.get("req"):
+            glance.append(glance_row("level", "Niveau requis", "Required level", str(st["req"]), str(st["req"])))
+        sum_fr, sum_en = item_stats_summary(st, "fr"), item_stats_summary(st, "en")
+        glance.append(glance_row("stats", "Caractéristiques", "Stats", sum_fr, sum_en))
+        glance = [g for g in glance if g]
+        desc_fr = typ_fr
         desc_en = typ_en
-        loot_div = (f'<div class="wk-loot" data-loot-item="{iid}" '
-                    f'data-loot-file="../../../{esc(loot_file)}" data-prefix="../../../"></div>')
-        body_fr = f'<h1 id="page-title" class="v2-h1">{esc(display_fr)}</h1>'
-        if name_fr and name_en:
-            body_fr += f'<p class="v2-lede" lang="en">{esc(name_en)}</p>'
-        body_fr += loot_div
-        body_en = f'<h1 id="page-title" class="v2-h1">{esc(name_en)}</h1>'
-        if name_fr:
-            body_en += f'<p class="v2-lede" lang="fr">{esc(name_fr)}</p>'
-        body_en += loot_div
-        write_html(WIKI / url_fr / "index.html", body_fr, lang="fr", title=display_fr, desc=desc_fr if name_fr else typ_fr, url=url_fr, alt=url_en, crumb=display_fr, kind="item")
-        write_html(WIKI / url_en / "index.html", body_en, lang="en", title=name_en, desc=desc_en, url=url_en, alt=url_fr, crumb=name_en, kind="item")
+        chips_fr = [x for x in [Q_LABEL.get(rarity, (None, None))[0], typ_fr.split(" · ")[0] if typ_fr else None] if x]
+        chips_en = [x for x in [Q_LABEL.get(rarity, (None, None))[1], typ_en.split(" · ")[0] if typ_en else None] if x]
+        payloads.append({
+            "kind": "item", "entryId": f"forever-item-{iid}", "cat": "items",
+            "lootKey": str(iid), "lootFile": loot_file, "rarity": rarity,
+            "title": {"en": name_en, "fr": display_fr},
+            "urls": {"fr": url_fr, "en": url_en},
+            "desc": {"fr": desc_fr, "en": desc_en},
+            "chipsFr": chips_fr, "chipsEn": chips_en,
+            "glance": glance, "map": None,
+        })
         created["item_fr"] += 1
         created["item_en"] += 1
         search_entries.append({
@@ -518,6 +644,12 @@ def main():
             "thumb": "assets/art-items-640.webp",
             "typeLabel": {"fr": typ_fr, "en": typ_en},
         })
+
+    (INTERNAL / "sheet-payloads.json").write_text(json.dumps(payloads, ensure_ascii=False, separators=(",", ":"))+"\n", encoding="utf-8")
+    import subprocess
+    r = subprocess.run(["node", str(ROOT / "pipeline/scripts/generate-loot-pages.mjs")], cwd=str(ROOT))
+    if r.returncode != 0:
+        sys.exit("generate-loot-pages.mjs failed")
 
     # merge search index
     idx_path = WIKI / "search-index.json"

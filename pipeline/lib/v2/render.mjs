@@ -516,3 +516,12 @@ export function renderMoved(retired, target, lang, mergedAt) {
   const body = `<div class="v2-wrap v2-moved">${crumbs(lang, [[T(lang, 'Accueil', 'Home'), `${prefix}${lang}/`], [T(lang, 'Page fusionnée', 'Merged page'), '']])}<h1 id="page-title" class="v2-h1">${T(lang, 'Cette page a été fusionnée', 'This page has been merged')}</h1><p class="v2-lede">${T(lang, `« ${esc(retired.title[lang])} » a été réunie${when} avec « ${esc(target.title[lang])} », qui regroupe désormais tous les faits et toutes les sources officielles des deux pages.`, `“${esc(retired.title[lang])}” was merged${when} into “${esc(target.title[lang])}”, which now gathers all the facts and all the official sources of both pages.`)}</p><p><a class="v2-btn is-gold" href="${esc(href)}">${T(lang, 'Lire la page', 'Read the page')} « ${esc(target.title[lang])} » <span aria-hidden="true">→</span></a></p></div>`;
   return page({lang, prefix, title: T(lang, 'Page fusionnée', 'Merged page'), description: T(lang, `Page fusionnée avec « ${target.title[lang]} ».`, `Page merged into “${target.title[lang]}”.`), switchHref: `${prefix}${entryPath(target, other(lang))}`, current: '', body, head});
 }
+
+
+/** Shared wiki chrome for generated loot sheets (same template as renderEntry). */
+export function renderWikiPage({lang, prefix, title, description, switchHref, current, cat = '', id = '', main, rail = '', head = '', tail = '', bodyClass = ''}) {
+  return page({lang, prefix, title, description, switchHref, current, bodyClass, head, tail,
+    body: layout({lang, prefix, cat, id, main, rail, cls: 'is-entry'})});
+}
+export function renderCrumbs(lang, items) { return crumbs(lang, items); }
+export function renderPageHead(title, lede, kicker, chips, also) { return pageHead(title, lede, kicker, chips, also); }

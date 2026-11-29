@@ -75,13 +75,24 @@ class Elite01Loot(unittest.TestCase):
             self.assertTrue(p.is_file(), p)
             t = p.read_text(encoding="utf-8")
             self.assertIn('class="wk-loot"', t)
-            self.assertIn("wk-loot.mjs?v=491e01", t)
-            self.assertIn("wk-loot.css?v=491e01", t)
+            self.assertIn("wk-loot.mjs?v=491e02", t)
+            self.assertIn("wk-loot.css?v=491e02", t)
             self.assertIn('id="page-title"', t)
+        for pth, text in ((hogger, hogger.read_text(encoding="utf-8")), (tara, tara.read_text(encoding="utf-8")), (item, item.read_text(encoding="utf-8"))):
+            self.assertIn("wk-nav v39-nav", text, pth)
+            self.assertIn("Encyclopédie", text, pth)
+            self.assertIn("id=\"v39-side\"", text, pth)
+            self.assertIn("fr/encyclopedie/", text, pth)
+            self.assertIn("donnees-cles", text, pth)
+            self.assertIn("v2-footer", text, pth)
+            self.assertIn("wk-pilot-zone", text, pth)
         self.assertIn("data-loot-source=\"creature:448\"", hogger.read_text(encoding="utf-8"))
         self.assertIn("foret-d-elwynn", hogger.read_text(encoding="utf-8"))
+        self.assertIn("wk-map", hogger.read_text(encoding="utf-8"))
         self.assertIn("gouffre-de-ragefeu", tara.read_text(encoding="utf-8"))
         self.assertIn("data-loot-item=\"14145\"", item.read_text(encoding="utf-8"))
+        self.assertIn("Inhabituel", item.read_text(encoding="utf-8"))
+        self.assertIn("data-q=\"2\"", item.read_text(encoding="utf-8"))
         # loot json exists and has rows
         hjson = WIKI / "assets/loot/zones/12/448.json"
         tjson = WIKI / "assets/loot/instances/ragefire/11520.json"
@@ -91,6 +102,16 @@ class Elite01Loot(unittest.TestCase):
             data = json.loads(p.read_text(encoding="utf-8"))
             rows = next(iter(data.values()))
             self.assertGreater(len(rows), 0)
+
+    def test_taragaman_pool_split(self):
+        data = json.loads((WIKI / "assets/loot/instances/ragefire/11520.json").read_text(encoding="utf-8"))
+        rows = data["creature:11520"]
+        specific = [r for r in rows if r.get("pool") != "world"]
+        world = [r for r in rows if r.get("pool") == "world"]
+        self.assertEqual({r["itemId"] for r in specific}, {14145, 14148, 14149})
+        self.assertGreater(len(world), 10)
+        fel = next(r for r in rows if r["itemId"] == 14145)
+        self.assertEqual(fel.get("rarity"), 2)
 
     def test_search_index_has_type_labels(self):
         idx = json.loads((WIKI / "search-index.json").read_text(encoding="utf-8"))

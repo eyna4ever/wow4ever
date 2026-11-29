@@ -1,1 +1,1 @@
-{"21475":[{"itemId":21475,"sourceId":"15340","sourceType":"creature","sourceNameEn":"Moam","sourceName":{"en":"Moam"},"rarity":null,"qtyMin":1,"qtyMax":1,"methods":["drop"],"rate":null,"sourceHrefFr":"fr/creatures/moam-15340/","sourceHrefEn":"en/creatures/moam-15340/"}]}
+{"21475":[{"itemId":21475,"sourceId":"15340","sourceType":"creature","sourceNameEn":"Moam","sourceName":{"en":"Moam"},"rarity":3,"qtyMin":1,"qtyMax":1,"methods":["drop"],"rate":null,"viaRef":false,"pool":"specific","sourceHrefFr":"fr/creatures/moam-15340/","sourceHrefEn":"en/creatures/moam-15340/"}]}

@@ -2,13 +2,13 @@
   "created": {
     "npc_fr": 1018,
     "npc_en": 1018,
-    "item_fr": 1904,
-    "item_en": 1904,
+    "item_fr": 1890,
+    "item_en": 1890,
     "empty_skipped": 0
   },
   "publishedNpcs": 1018,
-  "publishedItems": 1904,
-  "searchEntries": 3141,
-  "searchBytes": 2549701,
+  "publishedItems": 1890,
+  "searchEntries": 3127,
+  "searchBytes": 2779515,
   "pinnedRank1": 372
 }

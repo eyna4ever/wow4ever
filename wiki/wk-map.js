@@ -98,7 +98,8 @@ async function setup(box) {
     card.textContent = t.fail;
     return;
   }
-  const pinsData = (data.pins || []).filter(p => Number.isFinite(p.x) && Number.isFinite(p.y));
+  const focusId = box.getAttribute('data-pin-id');
+  const pinsData = (data.pins || []).filter(p => Number.isFinite(p.x) && Number.isFinite(p.y) && (!focusId || String(p.id) === String(focusId)));
   if (!pinsData.length) {
     const note = el('p', {class: 'wk-map-empty'}, t.empty);
     box.insertBefore(note, card);

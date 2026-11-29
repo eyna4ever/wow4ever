@@ -104,7 +104,7 @@ class MM04Pilot(unittest.TestCase):
     def test_token(self):
         hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491e01$")
         pages = list(WIKI.rglob("index.html"))
-        self.assertEqual(len(pages), 6329)
+        self.assertEqual(len(pages), 6301)
         for file in pages:
             text = file.read_text(encoding="utf-8")
             links = re.findall(r'<link rel="stylesheet" href="([^"]+)">', text)
