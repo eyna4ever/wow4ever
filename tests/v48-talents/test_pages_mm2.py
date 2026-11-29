@@ -53,12 +53,12 @@ class PagesMM2(unittest.TestCase):
         for bad in ('innerHTML', 'outerHTML', 'insertAdjacentHTML', 'eval(', 'new Function', "setAttribute('style'", '.style.', 'cssText', 'document.write', 'XMLHttpRequest', 'sendBeacon', 'WebSocket', 'cookie', 'Math.random'):
             self.assertNotIn(bad, code, bad)
         self.assertEqual(sorted(set(re.findall(r"fetch\((new URL\([^)]*\))\)", code))), ["new URL('talents-data.json?v=48mm2', ROOT)"])
-        self.assertEqual(re.findall(r"^import .* from '([^']+)'", code, flags=re.M), ['./talent-core.mjs?v=48mm2'])
+        self.assertEqual(re.findall(r"^import .* from '([^']+)'", code, flags=re.M), ['./talent-core.mjs?v=48mm3'])
         self.assertEqual(sorted(set(re.findall(r"localStorage\.(\w+)\(", code))), ['getItem', 'setItem']); self.assertEqual(code.count("'wk-tal-v1'"), 1)
         self.assertNotRegex(code, r'(?<![.\w])(?:sessionStorage|indexedDB)\b'); self.assertNotRegex(CSS, r'@import|url\(|expression\(')
 
     def test_header_hook_menu_link_and_whitelist(self):
-        self.assertIn("wk-talents.mjs?v=48mm2", HEADER); self.assertIn("document.getElementById('wk-tal-root')", HEADER); self.assertIn('data-wk-tal', HEADER)
+        self.assertIn("wk-talents.mjs?v=48mm3", HEADER); self.assertIn("document.getElementById('wk-tal-root')", HEADER); self.assertIn('data-wk-tal', HEADER)
         self.assertIn('wk-crafting.mjs?v=46mm3', HEADER); self.assertIn('data-wk-lvl', HEADER)   # V46/V47 intacts
         for f in ('wk-talents.mjs', 'wk-talents.css', 'talent-core.mjs', 'talents-data.json'): self.assertIn(f"'{f}'", APP)
 

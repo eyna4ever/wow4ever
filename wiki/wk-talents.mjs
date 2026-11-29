@@ -1,7 +1,7 @@
-// V48 MM2 — simulateur de talents (page « Simulateur de talents » / « Talent builder »). Vanilla, sans dépendance, sans réseau hors lecture de talents-data.json (même origine).
+// V48 MM2–MM3 — simulateur de talents (MM3 : comparateur de deux builds, césure des noms sans coupure au milieu d’un mot) (page « Simulateur de talents » / « Talent builder »). Vanilla, sans dépendance, sans réseau hors lecture de talents-data.json (même origine).
 // Données : fichiers du client Forever (talents-data.json) ; règles et validation : talent-core.mjs (déterministe). Rien n'est inventé : « non indiqué » là où le client ne dit rien ;
 // la règle « points requis par ligne » est affichée « à confirmer ». Configurations en localStorage seulement, partage par lien (?b=…&l=…).
-import * as C from './talent-core.mjs?v=48mm2';
+import * as C from './talent-core.mjs?v=48mm3';
 
 const ROOT = new URL('./', import.meta.url);
 const STORE = 'wk-tal-v1', MAX_CFG = 20, LONG_MS = 500;
@@ -29,6 +29,13 @@ const T = {
     removeBlocked: 'Retrait impossible : un autre talent en dépend (ligne ou prérequis).', badLink: 'Lien de build refusé : ', badSaved: 'Configuration illisible : ',
     recoTitle: 'Builds recommandés', recoText: 'Non indiqué. Aucune source officielle ni fichier du client ne fournit de build recommandé (leveling, JcE, JcJ) : aucun n’est affiché.',
     verTitle: 'Données', ver: (d, c) => `Client Forever ${d.client_build} · version des arbres ${d.tree_version} · ${c.classes} classes, ${c.trees} arbres, ${c.talents} talents. Les liens de partage ne valent que pour cette version.`,
+    cmpTitle: 'Comparer deux builds', cmpHint: 'Choisis deux configurations enregistrées, le build actuel, ou colle un lien de partage. Un lien collé remplace le choix ci-dessus. Les deux builds doivent être de la même classe.',
+    cmpSide: n => 'Build ' + n, cmpCurrent: 'Build actuel', cmpPaste: 'Lien ou code de partage', cmpGo: 'Comparer',
+    cmpNeed: 'Choisis ou colle deux builds à comparer.', cmpClass: 'Les deux builds doivent être de la même classe : on ne compare pas des classes différentes.',
+    cmpSame: 'Identiques : mêmes rangs dans les trois arbres.', cmpTrees: 'Points par arbre', cmpDiff: 'Différences par talent',
+    cmpPts: (a, b) => `${a} pts → ${b} pts`, cmpRank: (a, b, m) => `${a}/${m} → ${b}/${m}`,
+    cmpHead: (ca, la, sa, cb, lb, sb) => `${ca} (niv. ${la}, ${sa} pts) vs ${cb} (niv. ${lb}, ${sb} pts)`,
+    cmpInvalid: 'Lien ou code refusé : ',
     leveling: 'Générateur de leveling', levelingNote: 'Guide de leveling pour la même classe :',
   },
   en: {
@@ -52,6 +59,13 @@ const T = {
     removeBlocked: 'Cannot remove: another talent depends on it (row or prerequisite).', badLink: 'Build link rejected: ', badSaved: 'Unreadable configuration: ',
     recoTitle: 'Recommended builds', recoText: 'Not specified. No official source or client file provides a recommended build (leveling, PvE, PvP): none is shown.',
     verTitle: 'Data', ver: (d, c) => `Forever client ${d.client_build} · tree version ${d.tree_version} · ${c.classes} classes, ${c.trees} trees, ${c.talents} talents. Share links are only valid for this version.`,
+    cmpTitle: 'Compare two builds', cmpHint: 'Pick two saved configurations, the current build, or paste a share link. A pasted link overrides the choice above. Both builds must be of the same class.',
+    cmpSide: n => 'Build ' + n, cmpCurrent: 'Current build', cmpPaste: 'Share link or code', cmpGo: 'Compare',
+    cmpNeed: 'Pick or paste two builds to compare.', cmpClass: 'Both builds must be of the same class: different classes cannot be compared.',
+    cmpSame: 'Identical: the same ranks in all three trees.', cmpTrees: 'Points per tree', cmpDiff: 'Differences per talent',
+    cmpPts: (a, b) => `${a} pts → ${b} pts`, cmpRank: (a, b, m) => `${a}/${m} → ${b}/${m}`,
+    cmpHead: (ca, la, sa, cb, lb, sb) => `${ca} (lvl ${la}, ${sa} pts) vs ${cb} (lvl ${lb}, ${sb} pts)`,
+    cmpInvalid: 'Link or code rejected: ',
     leveling: 'Leveling builder', levelingNote: 'Leveling guide for the same class:',
   },
 }[lang];
@@ -70,8 +84,8 @@ async function start() {
   const rootEl = document.getElementById('wk-tal-root');
   if (!rootEl || rootEl.dataset.ready) return;
   rootEl.dataset.ready = '1';
-  document.head.append(h('link', {rel: 'stylesheet', href: new URL('wk-talents.css?v=48mm2', import.meta.url).href}));
-  rootEl.classList.add('wk-tal');
+  document.head.append(h('link', {rel: 'stylesheet', href: new URL('wk-talents.css?v=48mm3', import.meta.url).href}));
+  rootEl.classList.add('wk-tal'); rootEl.setAttribute('lang', lang);
   rootEl.textContent = T.loading;
   let data;
   try { data = await (await fetch(new URL('talents-data.json?v=48mm2', ROOT))).json(); } catch { rootEl.textContent = T.error; return; }
@@ -104,11 +118,12 @@ async function start() {
   // ---- squelette
   const controls = h('div', {class: 'wk-tal-controls'}), summary = h('div', {class: 'wk-tal-card wk-tal-summary'}), live = h('p', {class: 'wk-tal-note', role: 'status', 'aria-live': 'polite'});
   const trees = h('div', {class: 'wk-tal-trees'}), panel = h('section', {class: 'wk-tal-panel', 'aria-label': T.rank}), saved = h('section', {class: 'wk-tal-card', 'aria-labelledby': 'wk-tal-saved-t'});
-  const reco = h('section', {class: 'wk-tal-card', 'aria-labelledby': 'wk-tal-reco-t'}, h('h3', {id: 'wk-tal-reco-t', text: T.recoTitle}), h('p', {class: 'wk-tal-note', 'data-reco': data.recommended_builds.status, text: T.recoText}));
+  const cmp = h('section', {class: 'wk-tal-card', 'aria-labelledby': 'wk-tal-cmp-t'}), reco = h('section', {class: 'wk-tal-card', 'aria-labelledby': 'wk-tal-reco-t'}, h('h3', {id: 'wk-tal-reco-t', text: T.recoTitle}), h('p', {class: 'wk-tal-note', 'data-reco': data.recommended_builds.status, text: T.recoText}));
   const cov = data.coverage;
   const ver = h('section', {class: 'wk-tal-card', 'aria-labelledby': 'wk-tal-ver-t'}, h('h3', {id: 'wk-tal-ver-t', text: T.verTitle}), h('p', {class: 'wk-tal-ver', text: T.ver(data, cov)}));
   rootEl.textContent = '';
-  rootEl.append(controls, live, summary, trees, panel, saved, reco, ver);
+  rootEl.append(controls, live, summary, trees, panel, saved, cmp, reco, ver);
+  const cmpState = {aSrc: 'current', bSrc: 'current', aUrl: '', bUrl: '', out: null, err: ''};
 
   const classChips = () => h('div', {class: 'wk-dfilters'}, ...classList.map(c => chip(nm(c.name), `class:${c.id}`, state.cls === c.id, {class: 'wk-dfilter wk-tal-cls', 'data-class': c.key.toLowerCase()})));
   function renderControls() {
@@ -155,7 +170,7 @@ async function start() {
           const t = at.get(tier * 4 + col);
           if (!t) { grid.append(h('div', {class: 'wk-tal-cell', 'aria-hidden': 'true'})); continue; }
           const s = talentState(t, b);
-          grid.append(h('div', {class: 'wk-tal-cell'}, h('button', {type: 'button', class: s.cls, 'data-id': String(t.id), 'aria-label': `${talentName(t)} — ${T.rankLine(s.r, t.max)}`}, h('span', {class: 'wk-tal-nm', text: talentName(t)}), h('span', {class: 'wk-tal-rk', text: `${s.r}/${t.max}`}))));
+          grid.append(h('div', {class: 'wk-tal-cell'}, h('button', {type: 'button', class: s.cls, 'data-id': String(t.id), 'aria-label': `${talentName(t)} — ${T.rankLine(s.r, t.max)}`}, h('span', {class: 'wk-tal-nm', lang, text: talentName(t)}), h('span', {class: 'wk-tal-rk', text: `${s.r}/${t.max}`}))));
         }
       }
       trees.append(h('section', {class: 'wk-tal-tree', 'data-tree': String(tr.id), 'aria-label': nm(tr.name)},
@@ -204,9 +219,70 @@ async function start() {
     saved.append(ul);
   }
 
+
+  function parseShare(raw) {
+    const s = (raw || '').trim(); if (!s) return null;
+    try { if (/[:/?]/.test(s)) { const u = new URL(s, location.href); return u.searchParams.get('b') || null; } } catch { /* pas une URL : peut-être un code */ }
+    return /^\d+\.\d+\.\d+/.test(s) ? s : null;
+  }
+  function labelOf(src, url, build, level) {
+    const cls = build && idx.classes.get(build.class), cn = cls ? nm(cls.name) : '', pts = build ? C.spentTotal(idx, build) : 0;
+    if (parseShare(url)) return (cn ? cn + ' · ' : '') + T.cmpPaste;
+    if (src === 'current') return T.cmpCurrent + (cn ? ' (' + cn + ', ' + T.level + ' ' + level + ')' : '');
+    if (src && src.startsWith('cfg:')) { const x = store.cfgs[+src.slice(4)]; return x ? x.n : src; }
+    return T.cmpSide('?');
+  }
+  function resolveSide(src, url) {
+    const code = parseShare(url);
+    if (code) { const r = C.decode(idx, code, null); const q = (() => { try { return new URL(url, location.href).searchParams.get('l'); } catch { return null; } })(); const l = Number.parseInt(q, 10); return { ...r, level: lvlOk(l) ? l : (r.build ? cap : null) }; }
+    if (src === 'current') return state.cls == null ? { ok: false, reason: 'none', build: null, level: null } : { ok: true, reason: null, build: curBuild(), level: state.level };
+    if (src && src.startsWith('cfg:')) { const x = store.cfgs[+src.slice(4)]; if (!x) return { ok: false, reason: 'format', build: null, level: null }; const r = C.decode(idx, x.code, null); return { ...r, level: x.l }; }
+    return { ok: false, reason: 'none', build: null, level: null };
+  }
+  function runCompare() {
+    const A = resolveSide(cmpState.aSrc, cmpState.aUrl), B = resolveSide(cmpState.bSrc, cmpState.bUrl);
+    if (!A.build || !B.build) { cmpState.out = null; cmpState.err = (!A.build && A.reason && A.reason !== 'none' ? T.cmpInvalid + why(A.reason) : !B.build && B.reason && B.reason !== 'none' ? T.cmpInvalid + why(B.reason) : T.cmpNeed); return; }
+    if (A.build.class !== B.build.class) { cmpState.out = null; cmpState.err = T.cmpClass; return; }
+    const r = C.compare(idx, A.build, B.build);
+    cmpState.err = '';
+    cmpState.out = { a: A, b: B, r, aLabel: labelOf(cmpState.aSrc, cmpState.aUrl, A.build, A.level), bLabel: labelOf(cmpState.bSrc, cmpState.bUrl, B.build, B.level) };
+  }
+  function renderCmp() {
+    const srcChips = (side, cur) => {
+      const list = [chip(T.cmpCurrent, side + ':current', cur === 'current' && !parseShare(cmpState[side + 'Url']))];
+      store.cfgs.forEach((x, i) => list.push(chip(x.n, side + ':cfg:' + i, cur === 'cfg:' + i && !parseShare(cmpState[side + 'Url']))));
+      return h('div', {class: 'wk-dfilters'}, ...list);
+    };
+    const sideBox = (side, letter) => h('fieldset', {class: 'wk-tal-cmp-side', 'data-side': side}, h('legend', {text: T.cmpSide(letter)}), srcChips(side, cmpState[side + 'Src']),
+      h('label', {class: 'wk-tal-hint', for: 'wk-tal-cmp-url-' + side, text: T.cmpPaste}),
+      h('input', {type: 'text', class: 'wk-tal-cmp-url', id: 'wk-tal-cmp-url-' + side, 'data-side': side, 'aria-label': T.cmpPaste, value: cmpState[side + 'Url'], inputmode: 'url', autocomplete: 'off'}));
+    const out = h('div', {class: 'wk-tal-cmp-out', 'data-cmp-out': ''});
+    if (cmpState.err) out.append(h('p', {class: 'wk-tal-warn', 'data-cmp-err': '', text: cmpState.err}));
+    else if (cmpState.out) {
+      const {a, b, r, aLabel, bLabel} = cmpState.out, cls = idx.classes.get(a.build.class);
+      out.append(h('p', {class: 'wk-tal-cmp-head', text: T.cmpHead(nm(cls.name), a.level ?? '—', r.spent[0], nm(cls.name), b.level ?? '—', r.spent[1])}),
+        h('p', {class: 'wk-tal-hint', text: aLabel + ' · ' + bLabel}),
+        h('h4', {text: T.cmpTrees}),
+        h('ul', {class: 'wk-tal-cmptrees'}, ...r.trees.map(t => {
+          const d = t.spent[1] - t.spent[0], delta = d === 0 ? '0' : (d > 0 ? '+' + d : String(d));
+          return h('li', {'data-tree': String(t.tree)}, h('span', {class: 'wk-tal-cn', text: nm(idx.trees.get(t.tree).name)}), h('span', {class: 'wk-tal-cmp-pts', text: T.cmpPts(t.spent[0], t.spent[1])}), h('span', {class: 'wk-tal-cmp-delta' + (d > 0 ? ' is-up' : d < 0 ? ' is-down' : ''), text: delta}));
+        })));
+      if (!r.diff.length) out.append(h('p', {class: 'wk-tal-note', 'data-cmp-same': '', text: T.cmpSame}));
+      else out.append(h('h4', {text: T.cmpDiff}), h('ul', {class: 'wk-tal-cmpdiff'}, ...r.diff.map(d => {
+        const t = idx.talents.get(d.talent);
+        return h('li', {'data-talent': String(d.talent)}, h('span', {class: 'wk-tal-cn', text: talentName(t)}), h('span', {class: 'wk-tal-tree-tag', text: nm(idx.trees.get(t.tree).name)}), h('span', {class: 'wk-tal-cmp-rk', text: T.cmpRank(d.a, d.b, t.max)}), h('span', {class: 'wk-tal-cmp-delta' + (d.b > d.a ? ' is-up' : ' is-down'), text: (d.b - d.a > 0 ? '+' : '') + (d.b - d.a)}));
+      })));
+    }
+    cmp.textContent = '';
+    cmp.append(h('h3', {id: 'wk-tal-cmp-t', text: T.cmpTitle}), h('p', {class: 'wk-tal-hint', text: T.cmpHint}),
+      h('div', {class: 'wk-tal-cmp-sides'}, sideBox('a', 'A'), sideBox('b', 'B')),
+      h('div', {class: 'wk-tal-actions'}, btn(T.cmpGo, 'compare', {class: 'wk-tal-btn is-gold'})), out);
+  }
+
   const paint = () => { live.textContent = state.msg; live.className = state.msgKind === 'warn' ? 'wk-tal-warn' : 'wk-tal-note'; renderSummary(); renderTrees(); renderPanel(); };
   const refocus = id => { if (id != null) trees.querySelector(`.wk-tal-node[data-id="${id}"]`)?.focus({preventScroll: true}); };
-  const full = () => { renderControls(); renderSaved(); paint(); persist(); };
+  const full = () => { renderControls(); renderSaved(); renderCmp(); paint(); persist(); };
+
 
   function tap(id) {
     state.sel = id; const r = C.allocate(idx, curBuild(), id, state.level);
@@ -263,14 +339,26 @@ async function start() {
       if (state.cls == null) return;
       if (store.cfgs.length >= MAX_CFG) { say(T.saveFull, 'warn'); paint(); return; }
       const raw = saved.querySelector('#wk-tal-cfgname').value.trim().slice(0, 40);
-      store.cfgs.push({n: raw || T.defName(nm(idx.classes.get(state.cls).name)), code: C.encode(idx, curBuild()), l: state.level}); say(T.savedOk); renderSaved(); paint(); persist();
-    } else if (b.dataset.act === 'del') { store.cfgs.splice(+b.dataset.i, 1); say(T.deleted); renderSaved(); paint(); persist(); }
+      store.cfgs.push({n: raw || T.defName(nm(idx.classes.get(state.cls).name)), code: C.encode(idx, curBuild()), l: state.level}); say(T.savedOk); renderSaved(); renderCmp(); paint(); persist();
+    } else if (b.dataset.act === 'del') { store.cfgs.splice(+b.dataset.i, 1); say(T.deleted); renderSaved(); renderCmp(); paint(); persist(); }
     else if (b.dataset.act === 'load') {
       const x = store.cfgs[+b.dataset.i]; if (!x) return;
       const r = C.decode(idx, x.code, x.l);
       if (r.build) { state.builds.set(r.build.class, r.build); state.cls = r.build.class; state.level = x.l; state.sel = null; state.shareUrl = ''; say(r.ok ? T.loaded : T.badSaved + why(r.reason), r.ok ? 'note' : 'warn'); full(); }
       else { say(T.badSaved + why(r.reason), 'warn'); paint(); }
     }
+  });
+
+  cmp.addEventListener('click', e => {
+    const b = e.target.closest('button[data-key], button[data-act]'); if (!b) return;
+    if (b.dataset.act === 'compare') { runCompare(); renderCmp(); return; }
+    const key = b.dataset.key || '';
+    const m = key.match(/^(a|b):(current|cfg:\d+)$/); if (!m) return;
+    cmpState[m[1] + 'Src'] = m[2]; cmpState[m[1] + 'Url'] = ''; renderCmp();
+  });
+  cmp.addEventListener('input', e => {
+    const inp = e.target.closest('.wk-tal-cmp-url'); if (!inp) return;
+    cmpState[inp.dataset.side + 'Url'] = inp.value;
   });
 
   // lien vers le générateur de leveling (même classe)

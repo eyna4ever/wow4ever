@@ -79,7 +79,7 @@ class CommunityTest(unittest.TestCase):
         baseline=json.loads((ROOT/'tests/wiki-baseline.json').read_text())
         # v17 (ameliorations-v17, « Oui » de Mathieu t255u, 01/11/2026 17:16): home « Quoi de neuf », faster search, 9 beginner
         # guides published via review.mjs (18 new pages FR/EN). v16 format styles kept, v17 styles appended.
-        self.assertEqual(baseline['tarball_sha256'],'033168762e164d0553f017dfa4919c52fc12461700ac193e7b54f91e9cb368c4')  # v48 MM2 ; précédent = a83376189a8b2cf51194d852a37b2cf15e560d85403808ad7d8540bd10b0f056
+        self.assertEqual(baseline['tarball_sha256'],'7c612dc10a6180b2288fa6f6ab4f3b5f704bce937206055c1115d4f39eacabd4')  # v48 MM3 ; précédent = 033168762e164d0553f017dfa4919c52fc12461700ac193e7b54f91e9cb368c4
         css=(ROOT/'wiki/v2.css').read_text()
         self.assertIn('.v16-analysis{',css); self.assertIn('.v16-tags{',css); self.assertIn('.v16-discussion{',css)
         self.assertIn('.v17-whatsnew',css); self.assertIn('.wk-result mark{',css)

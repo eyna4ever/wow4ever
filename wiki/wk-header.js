@@ -476,7 +476,7 @@ if (/\/(fr\/guides\/generateur-de-leveling|en\/guides\/leveling-builder)\//.test
 }
 
 // v48 mm2 (t450u): talent builder (its own page only) + one extra link in the « Plus » menu, after the leveling link.
-if (/\/(fr\/guides\/simulateur-de-talents|en\/guides\/talent-builder)\//.test(location.pathname) && document.getElementById('wk-tal-root')) import('./wk-talents.mjs?v=48mm2');
+if (/\/(fr\/guides\/simulateur-de-talents|en\/guides\/talent-builder)\//.test(location.pathname) && document.getElementById('wk-tal-root')) import('./wk-talents.mjs?v=48mm3');
 {
   const list = document.querySelector('#wk-panel-plus .v2-panel-list');
   if (list && !list.querySelector('[data-wk-tal]')) {
