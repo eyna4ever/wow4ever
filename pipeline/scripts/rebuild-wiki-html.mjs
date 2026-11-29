@@ -17,8 +17,8 @@ const pipeline = resolve(here, '..');
 const repo = resolve(pipeline, '..');
 const wiki = resolve(repo, 'wiki');
 const mm02 = resolve('/tmp/wiki-mm02/wiki');
-const TOKEN = '491mm4';
-const PREV = '491mm3';
+const TOKEN = '491mm5';
+const PREV = '491mm4';
 const SKIP = new Set([
   'fr/guides/atlas-mondial',
   'en/guides/world-atlas',
@@ -38,11 +38,17 @@ setV2Catalog(entries);
 {
   const chunk = JSON.parse(await readFile(resolve(wiki, 'assets/atlas/zones/1411.json'), 'utf8'));
   const published = {};
+  const bestiaryIds = {};
+  const collectIds = html => new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]));
+  const bestiaryPath = {fr: 'fr/creatures/bestiaire-kalimdor/index.html', en: 'en/creatures/bestiary-kalimdor/index.html'};
   for (const lang of ['fr', 'en']) {
     const dest = resolve(wiki, lang, 'zones/durotar/index.html');
     if (existsSync(dest)) published[lang] = parsePublishedZone(await readFile(dest, 'utf8'));
+    const bestiary = resolve(wiki, bestiaryPath[lang]);
+    if (existsSync(bestiary)) bestiaryIds[lang] = collectIds(await readFile(bestiary, 'utf8'));
   }
-  setPilotContext({'forever-zone-durotar': {chunk, published}});
+  const atlasNames = new Set((chunk.markers || []).map(m => (m.name?.en || m.name?.fr || '').toLowerCase()).filter(Boolean));
+  setPilotContext({'forever-zone-durotar': {chunk, published, bestiaryIds, atlasNames}});
 }
 
 const entryPaths = new Set();
@@ -112,6 +118,21 @@ function replaceSide(html, lang, prefix, cat = '', id = '') {
   return html;
 }
 
+const validMatIds = new Set();
+async function collectMatIds(dir) {
+  if (!existsSync(dir)) return;
+  for (const ent of await readdir(dir, {withFileTypes: true})) {
+    const p = resolve(dir, ent.name);
+    if (ent.isDirectory()) await collectMatIds(p);
+    else if (ent.name === 'index.html') {
+      const html = await readFile(p, 'utf8');
+      for (const m of html.matchAll(/\bid="(mat-[^"]+)"/g)) validMatIds.add(m[1]);
+    }
+  }
+}
+await collectMatIds(resolve(wiki, 'fr/metiers'));
+await collectMatIds(resolve(wiki, 'en/professions'));
+
 const written = new Set();
 let entriesWritten = 0;
 for (const lang of ['fr', 'en']) {
@@ -129,7 +150,7 @@ for (const lang of ['fr', 'en']) {
     if (oldTitle) html = html.replace(/<title>[^<]*<\/title>/, oldTitle);
     if (oldDesc) html = html.replace(/<meta name="description" content="[^"]*">/, oldDesc);
     if (oldH1) html = html.replace(/<h1 id="page-title"[^>]*>[^<]*<\/h1>/, oldH1);
-    if (isPilotEntry(entry)) html = applyPilotPostprocess(html);
+    if (isPilotEntry(entry)) html = applyPilotPostprocess(html, {validIds: validMatIds});
     html = syncOutline(html);
     html = attachMapAssets(old, html);
     await writeFile(dest, html);

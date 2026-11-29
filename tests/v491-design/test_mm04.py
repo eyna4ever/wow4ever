@@ -98,14 +98,14 @@ class MM04Pilot(unittest.TestCase):
             self.assertNotIn("Key facts", html)
 
     def test_token(self):
-        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491mm4$")
+        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491mm5$")
         pages = list(WIKI.rglob("index.html"))
         self.assertEqual(len(pages), 483)
         for file in pages:
             text = file.read_text(encoding="utf-8")
             links = re.findall(r'<link rel="stylesheet" href="([^"]+)">', text)
             self.assertTrue(any(hook.match(href) for href in links), file)
-            self.assertRegex(text, r"wk-header\.js\?v=491mm4")
+            self.assertRegex(text, r"wk-header\.js\?v=491mm5")
 
     def test_third_party_mark_on_unofficial_lists(self):
         html = FR.read_text(encoding="utf-8")

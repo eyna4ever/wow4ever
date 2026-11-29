@@ -26,7 +26,7 @@ function zoneFigure(entry, prefix, lang) {
 import {gameDataGroupKeys, unofficialGroupKeys, VERIFICATION} from '../source-policy.mjs';
 import {SECTIONS, CATEGORY_LABELS, PLACEMENT, listingCategory, sectionOf, inListing} from './structure.mjs';
 import {MENU, MORE, TREE_ORDER, groupsFor, continentLabel} from '../v39/nav.mjs';
-import {isPilotEntry, pilotFigure, renderPilotPanels} from './pilot-panels.mjs';
+import {isPilotEntry, pilotFigure, renderPilotPanels, pilotAssociatedItems} from './pilot-panels.mjs';
 
 const esc = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const T = (lang, fr, en) => lang === 'en' ? en : fr;
@@ -84,7 +84,7 @@ const catHref = (cat, lang, prefix) => cat === 'community' ? '/community/' : `${
 const sectionHref = (id, lang, prefix) => id === 'actualites' ? `${prefix}${categoryPath('news', lang)}` : id === 'jeu' ? `${prefix}${gamePath(lang)}` : id === 'guides' ? `${prefix}${categoryPath('guides', lang)}` : '/community/';
 
 /* V49.1 MM03 — cache token for wk-design.css and wk-header.js (wiki only). */
-const WK_CACHE = '491mm4';
+const WK_CACHE = '491mm5';
 let ATLAS_ZONES = new Set();
 let ATLAS_BY_PATH = new Map();
 export function setAtlasZones(zones = []) {
@@ -452,10 +452,13 @@ export function renderEntry(entry, lang) {
   ];
   const infocard = `<section class="v2-infocard v39-infobox" aria-labelledby="info-title"><p id="info-title" class="v39-box-title">${icon('info')}${T(lang, 'En résumé', 'At a glance')}</p><dl class="v2-info">${info.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><p class="v2-info-desc">${esc(entry.description[lang])}</p>${entry.tags?.length ? `<ul class="v16-tags" aria-label="${T(lang, 'Mots-clés', 'Tags')}">${entry.tags.map(item => `<li class="v16-tag">${esc(item[lang])}</li>`).join('')}</ul>` : ''}</section>`;
   const tocNav = `<nav class="v2-toc v39-toc" aria-labelledby="toc-title"><p id="toc-title" class="v39-box-title">${icon('guides')}${T(lang, 'Sommaire', 'Contents')}</p><ol>${toc.map(([id, text]) => `<li><a href="#${id}"><span>${esc(text)}</span></a></li>`).join('')}</ol></nav>`;
-  const links = related.length ? `<nav class="v2-related v39-related" aria-labelledby="related-title"><p id="related-title" class="v39-box-title">${icon('link')}${T(lang, 'Fiches associées', 'Related entries')}</p><ul class="v39-linklist">${related.map(item => `<li><a href="${prefix}${entryPath(item, lang)}">${catIcon(listingCategory(item))}<span>${esc(item.title[lang])}</span></a></li>`).join('')}</ul>${cat === 'community' ? '' : `<a class="v39-more-link" href="${catHref(cat, lang, prefix)}">${T(lang, 'Toute la rubrique', 'Whole section')} · ${esc(rubrique)} <span aria-hidden="true">→</span></a>`}</nav>` : '';
+  const associated = isPilotEntry(entry) ? pilotAssociatedItems(entry, lang, prefix, own, CTX.byId) : related;
+  const railRelated = isPilotEntry(entry) ? associated : related;
+  const links = railRelated.length ? `<nav class="v2-related v39-related" aria-labelledby="related-title"><p id="related-title" class="v39-box-title">${icon('link')}${T(lang, 'Fiches associées', 'Related entries')}</p><ul class="v39-linklist">${railRelated.map(item => `<li><a href="${esc(item.href || prefix + entryPath(item, lang))}">${catIcon(listingCategory(item))}<span>${esc(item.title[lang])}</span></a></li>`).join('')}</ul>${cat === 'community' ? '' : `<a class="v39-more-link" href="${catHref(cat, lang, prefix)}">${T(lang, 'Toute la rubrique', 'Whole section')} · ${esc(rubrique)} <span aria-hidden="true">→</span></a>`}</nav>` : '';
   const figure = zoneFigure(entry, prefix, lang) || `<figure class="v39-figure">${entryPicture(entry, prefix, lang, {eager: true, sizes: '(min-width: 1221px) 760px, (min-width: 700px) 92vw, 100vw', cls: 'v2-img'})}<figcaption>${esc(ART_LABEL[lang])}</figcaption></figure>`;
   const titleBlock = `<div class="wk-title-panel">${pageHead(entry.title[lang], '', rubrique, titleChips(entry, lang))}${figure}</div>`;
-  const panels = isPilotEntry(entry) ? renderPilotPanels(entry, lang, prefix, own) : '';
+  const panels = isPilotEntry(entry) ? renderPilotPanels(entry, lang, prefix, associated) : '';
+
   const main = crumbs(lang, trail) + titleBlock + panels + sectionTabs(lang, toc)
     + `<article class="v2-article" aria-labelledby="page-title">${content}${path}${sources}${v16 ? discussionBlock(lang, entry.category) : ''}<p class="article-version">${T(lang, 'Version documentaire', 'Documentary version')} : ${esc(entry.gameVersion)} · ${T(lang, 'révision', 'revision')} ${entry.version}</p></article>`;
   const railHead = `<div class="wk-rail-head"><p class="v39-side-title" id="wk-rail-title">${T(lang, 'Sommaire et fiche', 'Contents and entry')}</p><button type="button" class="wk-rail-close" hidden>${X_ICON}<span class="visually-hidden">${T(lang, 'Fermer le sommaire', 'Close contents')}</span></button></div>`;
