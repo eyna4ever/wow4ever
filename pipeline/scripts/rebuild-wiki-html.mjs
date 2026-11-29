@@ -8,17 +8,18 @@ import {resolve, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {setCategoryNames, setVisualLinks} from '../lib/pages.mjs';
 import {entryPath, categoryPath} from '../lib/articles.mjs';
-import {setV2Catalog, setAtlasZones, renderEntry, sideTree, gamePath, wikiIndexPath} from '../lib/v2/render.mjs';
+import {setV2Catalog, setAtlasZones, renderEntry, renderHome, sideTree, gamePath, wikiIndexPath} from '../lib/v2/render.mjs';
 import {setPilotContext, parsePublishedZone, applyPilotPostprocess, isLayoutEntry} from '../lib/v2/pilot-panels.mjs';
 import {SECTIONS, CATEGORY_LABELS, inListing, listingCategory} from '../lib/v2/structure.mjs';
+import {visualFor} from '../lib/visuals.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const pipeline = resolve(here, '..');
 const repo = resolve(pipeline, '..');
 const wiki = resolve(repo, 'wiki');
 const mm02 = resolve('/tmp/wiki-mm02/wiki');
-const TOKEN = '491mm7b';
-const PREV = '491mm7';
+const TOKEN = '491mm8';
+const PREV = '491mm7b';
 const SKIP = new Set([
   'fr/guides/atlas-mondial',
   'en/guides/world-atlas',
@@ -87,13 +88,22 @@ setV2Catalog(entries);
       en: bestiaryByContinent.en[continent] || new Set()
     };
     const atlasNames = new Set((chunk?.markers || []).map(m => (m.name?.en || m.name?.fr || '').toLowerCase()).filter(Boolean));
+    let pinCount = 0;
+    if (az?.map) {
+      const pinPath = resolve(wiki, `assets/carte/${az.map}/donnees.json`);
+      if (existsSync(pinPath)) {
+        const data = JSON.parse(await readFile(pinPath, 'utf8'));
+        pinCount = (data.pins || []).filter(pin => Number.isFinite(pin.x) && Number.isFinite(pin.y)).length;
+      }
+    }
     ctx[entry.id] = {
       chunk,
       published,
       bestiaryIds,
       atlasNames,
       atlas: az || null,
-      leveling: levelingByEntry.get(entry.id) || null
+      leveling: levelingByEntry.get(entry.id) || null,
+      pinCount
     };
   }
   setPilotContext(ctx);
@@ -140,17 +150,19 @@ function attachMapAssets(oldHtml, html) {
   if (!oldHtml?.includes('wk-map.css') && !html.includes('id="carte-interactive"')) return html;
   const pre = html.match(/href="((?:\.\.\/)+|\.\/)wk-design\.css/)?.[1] ?? '../../../';
   if ((oldHtml.includes('wk-map.css') || html.includes('id="carte-interactive"')) && !html.includes('wk-map.css')) {
-    html = html.replace('</head>', `<link rel="stylesheet" href="${pre}wk-map.css?v=43"></head>`);
+    html = html.replace('</head>', `<link rel="stylesheet" href="${pre}wk-map.css?v=${TOKEN}"></head>`);
   }
   if ((oldHtml.includes('wk-map.js') || html.includes('class="wk-map"')) && !html.includes('wk-map.js')) {
-    html = html.replace('</body>', `<script type="module" src="${pre}wk-map.js?v=43"></script></body>`);
+    html = html.replace('</body>', `<script type="module" src="${pre}wk-map.js?v=${TOKEN}"></script></body>`);
   }
   return html;
 }
 
-const PREV_TOKENS = [PREV, '491mm6', '49npc'];
+const PREV_TOKENS = [PREV, '491mm7', '491mm6', '49npc'];
 function bumpTokens(html) {
   for (const prev of PREV_TOKENS) html = html.replaceAll(`?v=${prev}`, `?v=${TOKEN}`);
+  html = html.replaceAll('wk-map.js?v=43"', `wk-map.js?v=${TOKEN}"`);
+  html = html.replaceAll('wk-map.css?v=43"', `wk-map.css?v=${TOKEN}"`);
   return html.replaceAll('content="width=device-width,initial-scale=1"', 'content="width=device-width,initial-scale=1,viewport-fit=cover"');
 }
 
@@ -200,7 +212,7 @@ for (const lang of ['fr', 'en']) {
     if (oldTitle) html = html.replace(/<title>[^<]*<\/title>/, oldTitle);
     if (oldDesc) html = html.replace(/<meta name="description" content="[^"]*">/, oldDesc);
     if (oldH1) html = html.replace(/<h1 id="page-title"[^>]*>[^<]*<\/h1>/, oldH1);
-    if (isLayoutEntry(entry)) html = applyPilotPostprocess(html, {validIds: validMatIds});
+    if (isLayoutEntry(entry)) html = applyPilotPostprocess(html, {validIds: validMatIds, previous: old});
     html = syncOutline(html);
     html = attachMapAssets(old, html);
     await writeFile(dest, html);
@@ -246,5 +258,20 @@ async function walk(dir, rel = '') {
     }
   }
 }
+await writeFile(resolve(wiki, 'index.html'), renderHome('fr', './'));
+written.add('index.html');
+await writeFile(resolve(wiki, 'fr/index.html'), renderHome('fr', '../'));
+written.add('fr/index.html');
+await writeFile(resolve(wiki, 'en/index.html'), renderHome('en', '../'));
+written.add('en/index.html');
+const searchPath = resolve(wiki, 'search-index.json');
+const index = JSON.parse(await readFile(searchPath, 'utf8'));
+const byId = new Map(entries.map(entry => [entry.id, entry]));
+for (const item of index.entries || []) {
+  const entry = byId.get(item.id);
+  const visual = entry ? visualFor(entry) : null;
+  item.thumb = visual ? `assets/art-${visual.file}-640.webp` : `assets/art-${item.category}-640.webp`;
+}
+await writeFile(searchPath, JSON.stringify(index));
 await walk(wiki);
-console.log(`rebuild-wiki-html: ${entriesWritten} entry pages rendered (articles preserved), leftover pages token/nav updated.`);
+console.log(`rebuild-wiki-html: ${entriesWritten} entry pages rendered (articles preserved), homes and search-index written, leftover pages token/nav updated.`);

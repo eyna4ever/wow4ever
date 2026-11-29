@@ -13,6 +13,7 @@ import {gameDataGroupKeys, unofficialGroupKeys, VERIFICATION} from '../source-po
 import {SECTIONS, CATEGORY_LABELS, PLACEMENT, listingCategory, sectionOf, inListing} from './structure.mjs';
 import {MENU, MORE, TREE_ORDER, groupsFor, continentLabel} from '../v39/nav.mjs';
 import {isPilotEntry, layoutFigure, renderPilotPanels, pilotAssociatedItems} from './pilot-panels.mjs';
+import {renderPortal, homeSearchMount} from './portal.mjs';
 
 function zoneFigure(entry, prefix, lang) {
   return layoutFigure(entry, prefix, lang);
@@ -74,7 +75,7 @@ const catHref = (cat, lang, prefix) => cat === 'community' ? '/community/' : `${
 const sectionHref = (id, lang, prefix) => id === 'actualites' ? `${prefix}${categoryPath('news', lang)}` : id === 'jeu' ? `${prefix}${gamePath(lang)}` : id === 'guides' ? `${prefix}${categoryPath('guides', lang)}` : '/community/';
 
 /* V49.1 MM03 — cache token for wk-design.css and wk-header.js (wiki only). */
-const WK_CACHE = '491mm7b';
+const WK_CACHE = '491mm8';
 let ATLAS_ZONES = new Set();
 let ATLAS_BY_PATH = new Map();
 export function setAtlasZones(zones = []) {
@@ -278,18 +279,22 @@ function whatsNewBlock(lang, prefix) {
     + `<p class="v2-more"><a href="${sectionHref('actualites', lang, prefix)}">${T(lang, 'Toutes les actualités', 'All news')} <span aria-hidden="true">→</span></a> · <a href="${prefix}${wikiIndexPath(lang)}">${T(lang, 'Tout le wiki (A–Z)', 'The whole wiki (A–Z)')} <span aria-hidden="true">→</span></a></p></section>`;
 }
 const menuCurrent = cat => MENU.some(item => item.id === cat) ? cat : 'more';
-const pageHead = (title, lede = '', kicker = '', chips = []) => `<header class="v39-pagehead">${kicker ? `<p class="v2-kicker">${esc(kicker)}</p>` : ''}<h1 id="page-title" class="v39-h1">${esc(title)}</h1>${chips.length ? `<ul class="wk-title-chips">${chips.map(item => `<li><span class="wk-ds-chip">${esc(item)}</span></li>`).join('')}</ul>` : ''}${lede ? `<p class="v39-lede">${esc(lede)}</p>` : ''}</header>`;
+const pageHead = (title, lede = '', kicker = '', chips = [], also = null) => `<header class="v39-pagehead">${kicker ? `<p class="v2-kicker">${esc(kicker)}</p>` : ''}<h1 id="page-title" class="v39-h1">${esc(title)}</h1>${also ? `<p class="wk-also-name" lang="${also.lang}"><span class="visually-hidden">${esc(also.hint)} </span>${esc(also.name)}</p>` : ''}${chips.length ? `<ul class="wk-title-chips">${chips.map(item => `<li><span class="wk-ds-chip">${esc(item)}</span></li>`).join('')}</ul>` : ''}${lede ? `<p class="v39-lede">${esc(lede)}</p>` : ''}</header>`;
 export function renderHome(lang, prefix = '../') {
-  const featured = featuredEntries(CTX.entries, lang);
   const starters = inListing(CTX.entries, 'guides').sort(newestFirst(lang)).slice(0, 6);   // v22: newest-updated guides
   const portal = CTX.byId.get('forever-news-portal-room');
-  const hero = `<section class="v2-hero v39-hero" aria-labelledby="hero-title"><div class="v2-hero-art v25-map" aria-hidden="true"></div><div class="v2-hero-shade"></div><div class="v2-hero-copy"><span class="v2-hero-spark">${icon('sparkle')}</span><h1 id="hero-title" class="v2-hero-title">Wowkipedia</h1><p class="v2-hero-kicker"><span class="v2-hero-k1">${T(lang, 'Le wiki communautaire', 'The community wiki')}</span><span class="v2-hero-k2">World of Warcraft: Forever</span></p><p class="v2-hero-text">${T(lang, 'Des guides, les classes, les zones, les donjons et toutes les actualités du jeu, vérifiés et sourcés.', 'Guides, classes, zones, dungeons and all the game news, reviewed and sourced.')}</p><a class="v39-hero-search" href="${prefix}${wikiIndexPath(lang)}" data-v39-search>${SEARCH}<span>${T(lang, 'Rechercher une zone, un objet, une recette…', 'Search a zone, an item, a recipe…')}</span></a><p class="v2-hero-actions"><a class="v2-btn is-gold" href="${prefix}${gamePath(lang)}">${T(lang, 'Explorer le jeu', 'Explore the game')} <span aria-hidden="true">→</span></a><a class="v2-btn is-outline" href="/community/" data-community-link>${DISCORD}${T(lang, 'Rejoindre la communauté', 'Join the community')}</a></p></div></section>`;
+  const hrefs = {
+    news: {href: sectionHref('actualites', lang, prefix), label: T(lang, 'Toutes les actualités', 'All news')},
+    articles: {href: sectionHref('actualites', lang, prefix), label: T(lang, 'Toutes les actualités', 'All news')},
+    wiki: {href: `${prefix}${wikiIndexPath(lang)}`, label: T(lang, 'Tout le wiki (A–Z)', 'The whole wiki (A–Z)')},
+    guides: {href: `${prefix}${categoryPath('guides', lang)}`, label: T(lang, 'Tous les guides', 'All guides')}
+  };
+  const hero = `<section class="v2-hero v39-hero" aria-labelledby="hero-title"><div class="v2-hero-art v25-map" aria-hidden="true"></div><div class="v2-hero-shade"></div><div class="v2-hero-copy"><span class="v2-hero-spark">${icon('sparkle')}</span><h1 id="hero-title" class="v2-hero-title">Wowkipedia</h1><p class="v2-hero-kicker"><span class="v2-hero-k1">${T(lang, 'Le wiki communautaire', 'The community wiki')}</span><span class="v2-hero-k2">World of Warcraft: Forever</span></p>${homeSearchMount(lang, prefix, wikiIndexPath(lang))}<p class="v2-hero-actions"><a class="v2-btn is-gold" href="${prefix}${gamePath(lang)}">${T(lang, 'Explorer le jeu', 'Explore the game')} <span aria-hidden="true">→</span></a><a class="v2-btn is-outline" href="/community/" data-community-link>${DISCORD}${T(lang, 'Rejoindre la communauté', 'Join the community')}</a></p></div></section>`;
   const explore = `<section class="v39-explore" aria-labelledby="explore-title"><h2 id="explore-title" class="v2-h2">${T(lang, 'Explorer le wiki', 'Explore the wiki')}</h2><ul class="v39-explore-grid">${TREE_ORDER.filter(count).map(cat => `<li><a href="${catHref(cat, lang, prefix)}">${catIcon(cat)}<strong>${esc(label(cat, lang))}</strong><span class="wk-count">${count(cat)}<span class="visually-hidden"> ${T(lang, 'fiches', 'entries')}</span></span></a></li>`).join('')}</ul></section>`;
   const main = `${explore}
-<section class="v2-featured" aria-labelledby="featured-title"><h2 id="featured-title" class="v2-h2">${T(lang, 'À la une', 'Featured')}</h2><div class="v2-cards">${featured.map(entry => card(entry, lang, prefix, {sizes: SIZES.featured})).join('')}</div><p class="v2-more"><a href="${sectionHref('actualites', lang, prefix)}">${T(lang, 'Voir toutes les actualités', 'See all news')} <span aria-hidden="true">→</span></a></p></section>
+${renderPortal(CTX.entries, lang, prefix, hrefs)}
 <div class="v2-home-grid v39-home-grid">
-${whatsNewBlock(lang, prefix)}
-<aside class="v2-home-right" aria-labelledby="start-title"><div class="v2-start-box"><h2 id="start-title" class="v2-h3">${icon('guides')}${T(lang, 'Bien débuter', 'Getting started')}</h2><ul class="v2-links">${starters.map(entry => `<li><a href="${prefix}${entryPath(entry, lang)}"><span>${esc(entry.title[lang])}</span></a></li>`).join('')}</ul></div>
+<aside class="v2-home-right wk-home-community" aria-labelledby="start-title"><div class="v2-start-box"><h2 id="start-title" class="v2-h3">${icon('guides')}${T(lang, 'Bien débuter', 'Getting started')}</h2><ul class="v2-links">${starters.map(entry => `<li><a href="${prefix}${entryPath(entry, lang)}"><span>${esc(entry.title[lang])}</span></a></li>`).join('')}</ul></div>
 <div class="v2-community-box"><h2 class="v2-h3">${icon('communaute')}${T(lang, 'Communauté', 'Community')}</h2><p>${(podcast() ? T(lang, 'Forums du wiki, Discord officiel et podcast officiel de Blizzard pour les joueurs Forever.', 'Wiki forums, plus Blizzard’s official Discord and podcast for Forever players.') : T(lang, 'Forums du wiki et Discord officiel de Blizzard pour les joueurs Forever.', 'Wiki forums and Blizzard’s official Discord for Forever players.'))}</p><ul class="v2-links"><li><a href="/community/" data-community-link><span>${T(lang, 'Forums', 'Forums')}</span></a></li>${portal ? `<li><a href="${prefix}${entryPath(portal, lang)}"><span>${T(lang, 'Discord officiel (WoW Portal Room)', 'Official Discord (WoW Portal Room)')}</span></a></li>` : ''}${podcast() ? `<li><a href="${prefix}${entryPath(podcast(), lang)}"><span>${T(lang, 'Podcast officiel WoW: Forever', 'Official WoW: Forever podcast')}</span></a></li>` : ''}</ul></div></aside>
 </div>`;
   const body = hero + layout({lang, prefix, main, cls: 'is-home'});
@@ -446,7 +451,10 @@ export function renderEntry(entry, lang) {
   const railRelated = isPilotEntry(entry) ? associated : related;
   const links = railRelated.length ? `<nav class="v2-related v39-related" aria-labelledby="related-title"><p id="related-title" class="v39-box-title">${icon('link')}${T(lang, 'Fiches associées', 'Related entries')}</p><ul class="v39-linklist">${railRelated.map(item => `<li><a href="${esc(item.href || prefix + entryPath(item, lang))}">${catIcon(listingCategory(item))}<span>${esc(item.title[lang])}</span></a></li>`).join('')}</ul>${cat === 'community' ? '' : `<a class="v39-more-link" href="${catHref(cat, lang, prefix)}">${T(lang, 'Toute la rubrique', 'Whole section')} · ${esc(rubrique)} <span aria-hidden="true">→</span></a>`}</nav>` : '';
   const figure = zoneFigure(entry, prefix, lang) || `<figure class="v39-figure">${entryPicture(entry, prefix, lang, {eager: true, sizes: '(min-width: 1221px) 760px, (min-width: 700px) 92vw, 100vw', cls: 'v2-img'})}<figcaption>${esc(ART_LABEL[lang])}</figcaption></figure>`;
-  const titleBlock = `<div class="wk-title-panel">${pageHead(entry.title[lang], '', rubrique, titleChips(entry, lang))}${figure}</div>`;
+  const alsoName = entry.title[other(lang)] && entry.title[other(lang)] !== entry.title[lang]
+    ? {lang: other(lang), name: entry.title[other(lang)], hint: T(lang, 'Nom en anglais', 'French name')}
+    : null;
+  const titleBlock = `<div class="wk-title-panel">${pageHead(entry.title[lang], '', rubrique, titleChips(entry, lang), alsoName)}${figure}</div>`;
   const panels = isPilotEntry(entry) ? renderPilotPanels(entry, lang, prefix, associated) : '';
 
   const main = crumbs(lang, trail) + titleBlock + panels + sectionTabs(lang, toc)

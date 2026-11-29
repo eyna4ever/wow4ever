@@ -7,6 +7,39 @@
 import {prepareSearch, searchPrepared, entryTitle, localized, normalizeQuery, detailSnippet, prepareDetails, searchDetails, attachRelations, relatedSuggestions} from './ui-core.mjs?v=45mm3';  // v42c: versioned URL (no stale module after an update)
 import {searchCatalog} from './wk-search-catalog.mjs?v=49npc';
 
+function decorateResult(link, {thumb, category, type} = {}, indexURL) {
+  link.setAttribute('role', 'option');
+  if (category) link.dataset.cat = category;
+  if (type) link.dataset.type = type;
+  if (thumb) {
+    const img = document.createElement('img');
+    img.className = 'wk-result-thumb';
+    img.alt = '';
+    img.width = 40;
+    img.height = 40;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.src = new URL(thumb, indexURL).href;
+    link.prepend(img);
+  } else {
+    const ico = document.createElement('span');
+    ico.className = 'wk-result-ico';
+    ico.setAttribute('aria-hidden', 'true');
+    if (type) ico.dataset.type = type;
+    if (category) ico.dataset.cat = category;
+    link.prepend(ico);
+  }
+}
+
+function syncCombobox(input, resultsEl, open) {
+  if (!input) return;
+  input.setAttribute('aria-expanded', open ? 'true' : 'false');
+  const active = resultsEl?.querySelector('a:focus, [role="option"][aria-selected="true"]');
+  if (active?.id) input.setAttribute('aria-activedescendant', active.id);
+  else input.removeAttribute('aria-activedescendant');
+}
+
+
 const header = document.querySelector('[data-wk-header]');
 if (header && !header.dataset.wkReady) {
   header.dataset.wkReady = '1';
@@ -198,6 +231,8 @@ if (header && !header.dataset.wkReady) {
         link.href = new URL(item.href + (preview && item.href.indexOf('?') < 0 && item.href.endsWith('/') ? 'index.html' : ''), indexURL).href;
         link.className = 'wk-result';
         if (item.id) link.dataset.wkId = item.id;
+        link.id = `wk-opt-c-${found.results.indexOf(item)}`;
+        decorateResult(link, {type: item.type}, indexURL);
         const kind = document.createElement('span'); kind.className = 'wk-result-cat'; kind.textContent = item.typeLabel;
         const title = document.createElement('strong'); highlight(title, item.name, found.terms);
         const bits = [];
@@ -248,6 +283,8 @@ if (header && !header.dataset.wkReady) {
       const li = document.createElement('li'); const link = document.createElement('a');
       link.href = new URL(page.path + (preview ? 'index.html' : '') + '#' + item.anchor, indexURL).href;
       link.className = 'wk-result';
+      link.id = `wk-opt-d-${found.results.indexOf(item)}`;
+      decorateResult(link, {type: String(item.type)}, indexURL);
       const kind = document.createElement('span'); kind.className = 'wk-result-cat'; kind.textContent = details.types[item.type].label;
       const title = document.createElement('strong'); highlight(title, item.name, found.terms);
       const text = document.createElement('span'); text.className = 'wk-result-text'; text.textContent = [detailSnippet(item, found.terms), page.title].filter(Boolean).join(' — ');
@@ -308,6 +345,8 @@ if (header && !header.dataset.wkReady) {
       const link = document.createElement('a');
       link.href = new URL(path + (preview ? 'index.html' : ''), indexURL).href;
       link.className = 'wk-result';
+      link.id = `wk-opt-p-${entry.id}`;
+      decorateResult(link, {thumb: entry.thumb, category: entry.category}, indexURL);
       const kind = document.createElement('span'); kind.className = 'wk-result-cat'; kind.textContent = categoryName(entry.category);
       const title = document.createElement('strong'); highlight(title, entryTitle(entry, lang), terms);
       const text = document.createElement('span'); text.className = 'wk-result-text'; text.textContent = localized(entry.description, lang);
@@ -341,15 +380,26 @@ if (header && !header.dataset.wkReady) {
       allLink.parentElement.hidden = false;
     }
     renderDetails(query);
+    syncCombobox(input, results, Boolean(foldedQuery));
   };
 
   // v42c (t412u/t413u): on « Tout le wiki » (/fr/wiki/, /en/wiki/) the search is shown IN the page, not as an overlay, so
   // a reader who lands there (icon tapped before the script ran, old tab, no-JS form) can type and see the same results.
   const box = overlay?.querySelector('.wk-search-box');
-  const inline = !!(overlay && box && registry && new URL(registry, location.href).pathname === location.pathname);
-  if (inline) {
-    const anchor = document.querySelector('.v2-index .v2-lede') ?? document.querySelector('main h1');
-    if (anchor) { anchor.after(box); box.classList.add('wk-search-inline'); box.querySelector('.wk-search-close').hidden = true; overlay.hidden = true; }
+  const homeMount = document.getElementById('wk-home-search');
+  const inline = !!(overlay && box && ((registry && new URL(registry, location.href).pathname === location.pathname) || homeMount));
+  if (inline && box) {
+    if (homeMount) {
+      homeMount.querySelectorAll('.v39-hero-search, .wk-home-search-fallback').forEach(node => { node.hidden = true; });
+      homeMount.append(box);
+      box.classList.add('wk-search-inline', 'wk-search-home');
+    } else {
+      const anchor = document.querySelector('.v2-index .v2-lede') ?? document.querySelector('main h1');
+      if (anchor) { anchor.after(box); box.classList.add('wk-search-inline'); }
+    }
+    const closer = box.querySelector('.wk-search-close');
+    if (closer) closer.hidden = true;
+    overlay.hidden = true;
   }
   const focusables = () => [...overlay.querySelectorAll('input, button, a[href]')].filter(node => node.offsetParent !== null || node === input);
   const openSearch = () => {
@@ -383,13 +433,26 @@ if (header && !header.dataset.wkReady) {
     // v17: fetch the index as soon as the reader shows intent (touch, hover, focus), before the overlay opens.
     for (const type of ['pointerdown', 'touchstart', 'mouseenter', 'focus']) opener.addEventListener(type, () => { load(); }, {once: true, passive: true});
     (inline ? box : overlay).addEventListener('keydown', event => {
-      if (event.key === 'Escape') { if (inline) return; event.preventDefault(); closeSearch(); return; }
-      const links = [...results.querySelectorAll('a'), ...dbox.querySelectorAll('a')];
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        if (inline) {
+          if (input.value) { input.value = ''; render(); }
+          else input.blur();
+          syncCombobox(input, results, false);
+          return;
+        }
+        closeSearch();
+        return;
+      }
+      const links = [...results.querySelectorAll('a.wk-result'), ...cbox.querySelectorAll('a.wk-result'), ...dbox.querySelectorAll('a.wk-result')];
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
         if (!links.length) return;
         const at = links.indexOf(document.activeElement);
         const next = event.key === 'ArrowDown' ? (at + 1) % links.length : (at <= 0 ? -1 : at - 1);
-        (next === -1 ? input : links[next]).focus();
+        const target = next === -1 ? input : links[next];
+        target.focus();
+        for (const a of links) a.setAttribute('aria-selected', a === target ? 'true' : 'false');
+        syncCombobox(input, results, true);
         event.preventDefault();
         return;
       }

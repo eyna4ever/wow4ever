@@ -191,19 +191,20 @@ function uniquePois(chunk) {
   return out;
 }
 
-function keyRows(entry, lang, facts) {
-  const na = T(lang, 'non indiqué', 'not given');
+function collectFactRows(entry, lang, facts) {
+  const na = T(lang, 'non documenté', 'not documented');
   const rows = [];
-  const add = row => { if (row.value) rows.push(row); };
+  const add = row => { if (row && row.value) rows.push(row); };
   if (facts.rows) {
     for (const row of facts.rows) add(row);
   } else {
     add({icon: 'continent', label: T(lang, 'Continent', 'Continent'), value: facts.continent || (facts.hideUnknown ? '' : na), confirmed: true});
     add({icon: 'type', label: T(lang, 'Type', 'Type'), value: facts.type || T(lang, 'Zone', 'Zone'), confirmed: true});
-    add({icon: 'level', label: T(lang, 'Niveau de zone', 'Zone level'), value: facts.level || (facts.hideUnknown ? '' : na), confirmed: true, unknown: !facts.level});
+    add({icon: 'level', label: T(lang, 'Niveau requis', 'Required level'), value: facts.level || (facts.hideUnknown ? '' : na), confirmed: true, unknown: !facts.level});
     add({icon: 'flight', label: T(lang, 'Points de vol', 'Flight points'), value: facts.hideUnknown ? '' : na, confirmed: true, unknown: true});
     add({icon: 'faction', label: T(lang, 'Faction', 'Faction'), value: facts.faction || (facts.hideUnknown ? '' : na), confirmed: true, unknown: !facts.faction});
   }
+  for (const row of facts.extraRows || []) add(row);
   if (facts.npcShort || facts.npcFull) {
     const bits = [];
     if (facts.npcShort) bits.push(T(lang, `${facts.npcShort} (liste utile)`, `${facts.npcShort} (useful list)`));
@@ -214,11 +215,28 @@ function keyRows(entry, lang, facts) {
     const extra = facts.questSplit ? ` — ${facts.questSplit}` : '';
     rows.push({icon: 'quest', label: T(lang, 'Quêtes', 'Quests'), value: `${facts.questCount}${extra}`, draft: true, href: '#quetes-liste'});
   }
+  return rows;
+}
+function isGlanceRow(row, lang) {
+  const labels = lang === 'en'
+    ? ['In-game use', 'How to obtain', 'Required level', 'Zone level', 'Location', 'Coordinates']
+    : ['Utilisation en jeu', 'Comment l’obtenir', 'Niveau requis', 'Niveau de zone', 'Localisation', 'Coordonnées'];
+  return labels.includes(row.label);
+}
+function renderFactList(rows, lang) {
+  if (!rows.length) return '';
   return `<ul class="wk-key-rows">${rows.map(row => {
     const val = row.href ? `<a href="${esc(row.href)}">${esc(row.value)}</a>` : esc(row.value);
     const mark = row.draft ? ` ${pill(lang)}` : '';
     return `<li>${ICO[row.icon] ?? ICO.type}<div class="wk-key-body"><p class="wk-key-label">${esc(row.label)}</p><p class="wk-key-value">${val}${mark}</p></div></li>`;
   }).join('')}</ul>`;
+}
+function keyRows(entry, lang, facts, mode = 'all') {
+  const rows = collectFactRows(entry, lang, facts);
+  const selected = mode === 'glance' ? rows.filter(row => isGlanceRow(row, lang))
+    : mode === 'rest' ? rows.filter(row => !isGlanceRow(row, lang))
+    : rows;
+  return renderFactList(selected, lang);
 }
 
 function notableNpcs(pub, lang, start) {
@@ -287,6 +305,69 @@ function zonePanel(id, title, inner, cls = '') {
   return `<section class="wk-pilot-card${cls ? ` ${cls}` : ''}" id="${id}" aria-labelledby="${id}-title"><h2 id="${id}-title">${esc(title)}</h2>${inner}</section>`;
 }
 
+
+function sectionLink(entry, lang, tests) {
+  for (const section of entry?.article?.sections ?? []) {
+    const titles = [section.id, section.title?.fr, section.title?.en].map(v => String(v || '').toLowerCase());
+    if (tests.some(test => titles.some(title => test.test(title)))) {
+      const name = section.title?.[lang] || section.title?.fr || section.title?.en || section.id;
+      return {id: section.id, name};
+    }
+  }
+  return null;
+}
+
+function originBadge(entry, lang) {
+  const gv = String(entry?.gameVersion || '');
+  if (/Forever/i.test(gv)) return T(lang, 'Documenté pour WoW: Forever', 'Documented for WoW: Forever');
+  if (gv) return T(lang, 'Version du jeu indiquée dans les sources', 'Game version given in the sources');
+  return '';
+}
+
+function verificationDate(entry) {
+  return entry?.review?.at || '';
+}
+
+function glanceExtras(entry, lang, ctx, pub) {
+  const nd = T(lang, 'non documenté', 'not documented');
+  const useSec = sectionLink(entry, lang, [/utilisat/i, /in-game use/i, /\busage\b/i, /en jeu/i]);
+  const obtSec = sectionLink(entry, lang, [/obtention/i, /acquisition/i, /ways to get/i, /comment (l['’])?obtenir/i, /moyens d/i]);
+  const locSec = sectionLink(entry, lang, [/emplacement/i, /localisation/i, /location/i, /acc[eè]s, niveaux/i]);
+  const pinCount = ctx?.pinCount;
+  const hasMap = Boolean(pub?.hasMap || (ctx?.atlas?.map && pinCount == null) || (pinCount != null && pinCount > 0));
+  const rows = [];
+  rows.push(useSec
+    ? {icon: 'type', label: T(lang, 'Utilisation en jeu', 'In-game use'), value: T(lang, 'Voir la section « %s »', 'See the “%s” section').replace('%s', useSec.name), href: `#${useSec.id}`, confirmed: true}
+    : {icon: 'type', label: T(lang, 'Utilisation en jeu', 'In-game use'), value: nd, confirmed: true, unknown: true});
+  rows.push(obtSec
+    ? {icon: 'quest', label: T(lang, 'Comment l’obtenir', 'How to obtain'), value: T(lang, 'Voir la section « %s »', 'See the “%s” section').replace('%s', obtSec.name), href: `#${obtSec.id}`, confirmed: true}
+    : {icon: 'quest', label: T(lang, 'Comment l’obtenir', 'How to obtain'), value: nd, confirmed: true, unknown: true});
+  if (locSec) {
+    rows.push({icon: 'continent', label: T(lang, 'Localisation', 'Location'), value: T(lang, 'Voir la section « %s »', 'See the “%s” section').replace('%s', locSec.name), href: `#${locSec.id}`, confirmed: true});
+  } else if (isZoneSheet(entry)) {
+    const bits = [entry.title?.[lang], continentLabelOf(ctx, lang)].filter(Boolean).join(' · ');
+    rows.push({icon: 'continent', label: T(lang, 'Localisation', 'Location'), value: bits || nd, confirmed: Boolean(bits), unknown: !bits});
+  } else {
+    rows.push({icon: 'continent', label: T(lang, 'Localisation', 'Location'), value: nd, confirmed: true, unknown: true});
+  }
+  if (pinCount > 0) {
+    rows.push({icon: 'pin', label: T(lang, 'Coordonnées', 'Coordinates'), value: T(lang, `${pinCount} repères documentés — voir la carte`, `${pinCount} documented markers — see the map`), href: '#carte-interactive', confirmed: true});
+  } else {
+    rows.push({icon: 'pin', label: T(lang, 'Coordonnées', 'Coordinates'), value: nd, confirmed: true, unknown: true});
+  }
+  const verified = verificationDate(entry);
+  const srcN = (entry.sources || []).length;
+  const srcLabel = srcN
+    ? (verified
+      ? T(lang, `${srcN} source${srcN > 1 ? 's' : ''} · dernière vérification le ${String(verified).slice(0, 10)}`, `${srcN} source${srcN > 1 ? 's' : ''} · last verified ${String(verified).slice(0, 10)}`)
+      : T(lang, `${srcN} source${srcN > 1 ? 's' : ''}`, `${srcN} source${srcN > 1 ? 's' : ''}`))
+    : nd;
+  rows.push({icon: 'type', label: T(lang, 'Sources et vérification', 'Sources and verification'), value: srcLabel, href: srcN ? '#sources' : '', confirmed: Boolean(srcN), unknown: !srcN});
+  const origin = originBadge(entry, lang);
+  if (origin) rows.push({icon: 'faction', label: T(lang, 'Périmètre', 'Scope'), value: origin, confirmed: true});
+  return rows;
+}
+
 function continentLabelOf(ctx, lang) {
   const id = ctx?.atlas?.continent;
   if (!id) return '';
@@ -324,7 +405,8 @@ function zoneFacts(entry, lang, pub, ctx) {
     level,
     npcFull: pub.directory?.size || 0,
     questCount: quests.length,
-    questSplit
+    questSplit,
+    extraRows: glanceExtras(entry, lang, ctx, pub)
   };
 }
 
@@ -370,7 +452,7 @@ function genericFacts(entry, lang, ctx) {
     };
     rows.push({icon: 'type', label: T(lang, 'Catégorie', 'Category'), value: kinds[leveling.kind] || leveling.kind, confirmed: true});
   }
-  return {rows};
+  return {rows: rows.concat(glanceExtras(entry, lang, ctx, ctx?.published?.[lang] ?? ctx?.published?.fr ?? {}))};
 }
 
 function renderZonePanels(entry, lang, prefix, related, ctx) {
@@ -457,10 +539,16 @@ function renderZonePanels(entry, lang, prefix, related, ctx) {
 
   const showMap = Boolean(zoneId);
 
+  const missingMap = !showMap
+    ? zonePanel('carte-interactive', T(lang, 'Carte', 'Map'), `<p class="wk-map-missing">${T(lang, 'Aucune coordonnée documentée pour cette fiche.', 'No documented coordinates for this sheet.')}</p>`, 'wk-panel-map')
+    : '';
+  const glance = keyRows(entry, lang, facts, 'glance');
+  const rest = keyRows(entry, lang, facts, 'rest');
   return `<div class="wk-pilot-panels" data-pilot="${esc(entry.id)}">`
+    + (glance ? zonePanel('donnees-cles', T(lang, 'Données clés', 'Key facts'), glance, 'wk-panel-glance') : '')
+    + (showMap ? zonePanel('carte-interactive', T(lang, `Carte de ${name}`, `Map of ${name}`), mapInner, 'wk-panel-map') : missingMap)
+    + (rest ? zonePanel('donnees-complement', T(lang, 'Autres données', 'Other facts'), rest) : '')
     + zonePanel('presentation', T(lang, 'Présentation', 'Overview'), presentationInner)
-    + zonePanel('donnees-cles', T(lang, 'Données clés', 'Key facts'), keyRows(entry, lang, facts))
-    + (showMap ? zonePanel('carte-interactive', T(lang, `Carte de ${name}`, `Map of ${name}`), mapInner, 'wk-panel-map') : '')
     + (poiItems.length ? zonePanel('points-d-interet', T(lang, 'Points d’intérêt', 'Points of interest'), poiNote + panelList(poiItems, lang)) : '')
     + (npcItems.length ? zonePanel('pnj-importants', T(lang, 'PNJ importants', 'Notable NPCs'), npcNote + panelList(npcItems, lang)) : '')
     + (questItems.length ? zonePanel('quetes-de-depart', T(lang, 'Quêtes de départ', 'Starting quests'), questNote + panelList(questItems, lang)) : '')
@@ -483,8 +571,8 @@ function renderGenericPanels(entry, lang, prefix, related, ctx) {
   }
   if (!lead && !facts.rows.length && !links.length) return '';
   return `<div class="wk-pilot-panels" data-pilot="${esc(entry.id)}">`
+    + (facts.rows.length ? zonePanel('donnees-cles', T(lang, 'Données clés', 'Key facts'), keyRows(entry, lang, facts), 'wk-panel-glance') : '')
     + (lead ? zonePanel('presentation', T(lang, 'Présentation', 'Overview'), `<div class="wk-pilot-lead">${lead}</div>`) : '')
-    + (facts.rows.length ? zonePanel('donnees-cles', T(lang, 'Données clés', 'Key facts'), keyRows(entry, lang, facts)) : '')
     + (links.length ? zonePanel('liens-associes', T(lang, 'Liens associés', 'Related links'), panelList(links, lang)) : '')
     + `</div>`;
 }
@@ -497,7 +585,14 @@ export function renderPilotPanels(entry, lang, prefix, related = []) {
 }
 
 /** After the published article is transplanted: drop the duplicated « En bref », move the existing interactive map into the Carte panel. */
-export function applyPilotPostprocess(html, {validIds} = {}) {
+export function extractMapWidget(html) {
+  if (!html) return '';
+  const start = html.search(/<div class="wk-map"/);
+  if (start < 0) return '';
+  return sliceEl(html, start);
+}
+
+export function applyPilotPostprocess(html, {validIds, previous} = {}) {
   if (!html.includes('class="wk-pilot-panels"')) return html;
   const enBref = extractById(html, 'en-bref');
   if (enBref) {
@@ -505,20 +600,24 @@ export function applyPilotPostprocess(html, {validIds} = {}) {
     if (lead) html = html.replace(/<div class="wk-pilot-lead">[\s\S]*?<\/div>/, `<div class="wk-pilot-lead">${lead}</div>`);
     html = html.replace(enBref, '');
   }
-  const mapSec = extractById(html, 'carte-interactive');
-  // After render, two nodes may share this id (panel + article). extractById finds the first (the panel).
   const articleStart = html.indexOf('<article class="v2-article"');
   const mapInArticle = articleStart >= 0 ? extractById(html.slice(articleStart), 'carte-interactive') : '';
+  let widgetHtml = '';
+  let intro = '';
   if (mapInArticle) {
-    const widget = mapInArticle.match(/<div class="wk-map"[\s\S]*$/)?.[0];
     const mapDivStart = mapInArticle.search(/<div class="wk-map"/);
-    let widgetHtml = '';
     if (mapDivStart >= 0) widgetHtml = sliceEl(mapInArticle, mapDivStart);
-    const intro = mapInArticle.replace(/^<section[^>]*>/, '').replace(/<h2\b[^>]*>[\s\S]*?<\/h2>/, '').replace(widgetHtml, '').replace(/<\/section>\s*$/, '').trim();
+    intro = mapInArticle.replace(/^<section[^>]*>/, '').replace(/<h2\b[^>]*>[\s\S]*?<\/h2>/, '').replace(widgetHtml, '').replace(/<\/section>\s*$/, '').trim();
+  }
+  if (!widgetHtml) widgetHtml = extractMapWidget(previous) || extractMapWidget(html);
+  if (widgetHtml || intro) {
     const slot = (intro ? `<div class="wk-pilot-map-intro">${intro}</div>` : '') + (widgetHtml || '');
-    html = html.replace('<div class="wk-pilot-map-slot"></div>', `<div class="wk-pilot-map-slot">${slot}</div>`);
-    html = html.replace(mapInArticle, '');
+    if (html.includes('<div class="wk-pilot-map-slot"></div>')) {
+      html = html.replace('<div class="wk-pilot-map-slot"></div>', `<div class="wk-pilot-map-slot">${slot}</div>`);
+    }
+    if (mapInArticle) html = html.replace(mapInArticle, '');
   }
   if (validIds?.size) html = rewriteMissingHashes(html, validIds);
   return html;
 }
+

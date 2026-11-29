@@ -387,7 +387,7 @@ class CommunityTest(unittest.TestCase):
                 self.assertIn('id="wk-search" role="dialog" aria-modal="true"',text)
                 self.assertRegex(text,r'<a class="wk-lang" href="[^"]+" hreflang="(fr|en)"')
                 self.assertEqual(len(re.findall(r'<a class="wk-discord" href="/account/" data-community-link>',text)),2)
-                self.assertRegex(text,r'<script type="module" src="(\./|(\.\./)+)wk-header\.js\?v=491mm7b"></script>')  # v49.1 MM03
+                self.assertRegex(text,r'<script type="module" src="(\./|(\.\./)+)wk-header\.js\?v=491mm8"></script>')  # v49.1 MM03
                 self.assertIsNone(re.search(r'<script(?![^>]*(\bsrc="|type="application/json"))[^>]*>',text))
                 self.assertNotIn(' style="',text)
                 self.assertNotIn('<style',text)
@@ -410,7 +410,7 @@ class CommunityTest(unittest.TestCase):
         self.assertEqual(self.get('/atlas-data.json').status_code,200)  # v49 MM2
         self.assertEqual(self.get('/assets/atlas/zones/1411.json').status_code,200)
         self.assertEqual(self.get('/wk-atlas.mjs?v=49mm2').status_code,200)
-        self.assertEqual(self.get('/wk-map.js?v=43').mimetype,'text/javascript')
+        self.assertEqual(self.get('/wk-map.js?v=491mm8').mimetype,'text/javascript')
         g=self.get('/fr/sources-et-licences/donnees-polestar.json.gz')
         self.assertEqual((g.status_code,g.mimetype),(200,'application/gzip')); self.assertIn('attachment',g.headers['Content-Disposition'])
         for p in ('/assets/carte/1411/manifest.json','/assets/carte/1411/../../v2.css','/assets/carte/x/r0-c0.webp','/fr/sources-et-licences/autre.json.gz','/fr/zones/durotar/donnees.json'):
@@ -419,8 +419,8 @@ class CommunityTest(unittest.TestCase):
             self.assertEqual(self.get(f'/{name}?v=42c').status_code,200)
         self.assertEqual(self.get('/wk-header.js?v=491mm2').status_code,200)
         self.assertEqual(self.get('/wk-design.css?v=491mm2').status_code,200)
-        self.assertEqual(self.get('/wk-header.js?v=491mm7b').status_code,200)
-        self.assertEqual(self.get('/wk-design.css?v=491mm7b').status_code,200)
+        self.assertEqual(self.get('/wk-header.js?v=491mm8').status_code,200)
+        self.assertEqual(self.get('/wk-design.css?v=491mm8').status_code,200)
         self.assertEqual(self.get('/wk-design.css?v=491mm1').status_code,200)  # ancien jeton toujours servi
         self.assertEqual(self.get('/wk-header.js').mimetype,'text/javascript')
 
@@ -442,19 +442,19 @@ class CommunityTest(unittest.TestCase):
             text=file.read_text()
             with self.subTest(path=str(file.relative_to(WIKI_ROOT))):
                 links=re.findall(r'<link rel="stylesheet" href="([^"]+)">',text)
-                # v20: v2.css, then theme-wow.css, then wk-design.css?v=491mm7b (V49.1 tokens + bandeau + gabarit 3 col, wiki only) and the
+                # v20: v2.css, then theme-wow.css, then wk-design.css?v=491mm8 (V49.1 tokens + bandeau + gabarit 3 col, wiki only) and the
                 # self-hosted theme.js (classic script, CSP script-src 'self'; localStorage only).
                 rel='/'+str(file.relative_to(WIKI_ROOT))
-                zone_map='wk-map.css?v=43' in text and '/zones/' in rel  # v43 (t418u): zone pages load the map stylesheet
+                zone_map='wk-map.css?v=491mm8' in text and '/zones/' in rel  # v43 (t418u): zone pages load the map stylesheet
                 atlas='wk-atlas.css?v=49mm2' in text and ('/guides/atlas-mondial/' in rel or '/guides/world-atlas/' in rel)  # v49 MM2
                 self.assertEqual(len(links),5 if atlas else 4 if zone_map else 3)
                 if atlas:
-                    self.assertRegex(links[3],r'^(\.\./)+wk-map\.css\?v=43$')
+                    self.assertRegex(links[3],r'^(\.\./)+wk-map\.css\?v=491mm8$')
                     self.assertRegex(links[4],r'^(\.\./)+wk-atlas\.css\?v=49mm2$')
-                elif zone_map: self.assertRegex(links[3],r'^(\.\./)+wk-map\.css\?v=43$')
+                elif zone_map: self.assertRegex(links[3],r'^(\.\./)+wk-map\.css\?v=491mm8$')
                 self.assertRegex(links[0],r'^(\./|(\.\./)+)v2\.css\?v=42c$')  # v42c (t412u/t413u): versioned URL
                 self.assertRegex(links[1],r'^(\./|(\.\./)+)theme-wow\.css$')
-                self.assertRegex(links[2],r'^(\./|(\.\./)+)wk-design\.css\?v=491mm7b$')  # v49.1 MM03
+                self.assertRegex(links[2],r'^(\./|(\.\./)+)wk-design\.css\?v=491mm8$')  # v49.1 MM03
                 self.assertRegex(text,r'<script src="(\./|(\.\./)+)theme\.js"></script>')
                 self.assertNotRegex(text,r'(?i)\b(src|srcset)="(https?:)?//|<link[^>]+href="(https?:)?//')  # no external resource (source links stay)
                 self.assertIn('Site indépendant et non officiel de Blizzard Entertainment.',text)

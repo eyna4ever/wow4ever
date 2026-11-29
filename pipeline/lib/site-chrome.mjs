@@ -7,6 +7,7 @@
  * (published DTO fields only, built by scripts/build-static.mjs).
  */
 import {categoryPath, entryPath} from './articles.mjs';
+import {visualFor} from './visuals.mjs';
 
 export const SITE_NAME = 'Wowkipedia';
 const esc = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -173,10 +174,10 @@ export function searchOverlay({lang, target, preview = false}) {
 <div class="wk-search-backdrop" data-wk-search-close></div>
 <div class="wk-search-box">
 <h2 id="wk-search-title" class="wk-search-title">${T(lang, 'Rechercher dans le wiki', 'Search the wiki')}</h2>
-<form class="wk-search-form" role="search" action="${esc(target)}" method="get"${preview ? ' data-preview' : ''}><label for="wk-search-input" class="visually-hidden">${T(lang, 'Mots-clés', 'Keywords')}</label>${SEARCH_ICON}<input id="wk-search-input" name="q" type="search" maxlength="120" autocomplete="off" spellcheck="false" placeholder="${T(lang, 'Une classe, une zone, un guide…', 'A class, a zone, a guide…')}" aria-describedby="wk-search-hint" aria-controls="wk-search-results"><button type="button" class="wk-icon wk-search-close" data-wk-search-close><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg><span class="visually-hidden">${T(lang, 'Fermer la recherche', 'Close search')}</span></button></form>
+<form class="wk-search-form" role="search" action="${esc(target)}" method="get"${preview ? ' data-preview' : ''}><label for="wk-search-input" class="visually-hidden">${T(lang, 'Mots-clés', 'Keywords')}</label>${SEARCH_ICON}<input id="wk-search-input" name="q" type="search" maxlength="120" autocomplete="off" spellcheck="false" placeholder="${T(lang, 'Une classe, une zone, un guide…', 'A class, a zone, a guide…')}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-haspopup="listbox" aria-controls="wk-search-results" aria-describedby="wk-search-hint"><button type="button" class="wk-icon wk-search-close" data-wk-search-close><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg><span class="visually-hidden">${T(lang, 'Fermer la recherche', 'Close search')}</span></button></form>
 <p id="wk-search-hint" class="wk-search-hint">${T(lang, 'Fiches et articles publiés uniquement. Échap pour fermer.', 'Published entries and articles only. Esc to close.')}</p>
 <p id="wk-search-status" class="wk-search-status" role="status" aria-live="polite"></p>
-<ul id="wk-search-results" class="wk-search-results" aria-label="${T(lang, 'Résultats', 'Results')}"></ul>
+<ul id="wk-search-results" class="wk-search-results" role="listbox" aria-label="${T(lang, 'Suggestions de recherche', 'Search suggestions')}"></ul>
 <p class="wk-search-all" hidden><a id="wk-search-all" href="${esc(target)}">${T(lang, 'Voir tous les résultats dans « Tout le wiki »', 'See all results in “The whole wiki”')}</a></p>
 </div>
 </div>`;
@@ -196,14 +197,18 @@ export function searchIndex({categories, entries}) {
   const published = entries.filter(entry => entry.status === 'published' && entry.publicationValidated === true);
   return {
     categories: categories.filter(([id]) => published.some(entry => entry.category === id)),
-    entries: published.map(entry => ({
+    entries: published.map(entry => {
+      const visual = visualFor(entry);
+      const thumb = visual ? `assets/art-${visual.file}-640.webp` : `assets/art-${entry.category}-640.webp`;
+      return {
       id: entry.id, status: entry.status, publicationValidated: true, category: entry.category,
       ...(entry.subcategory === undefined ? {} : {subcategory: entry.subcategory}),
       title: entry.title, description: entry.description, url: entry.url,
       ...(entry.searchText === undefined ? {} : {searchText: compactSearchText(entry.searchText)}),
       ...(entry.hasArticle ? {hasArticle: true} : {}),
       ...(entry.verification === undefined ? {} : {verification: entry.verification}),   // V2.1 étape 03: « à confirmer » only
+      thumb,
       sources: entry.sources.map(source => ({url: source.url, license: source.license, accessedAt: source.accessedAt}))
-    }))
+    };})
   };
 }

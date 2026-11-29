@@ -47,7 +47,7 @@ if (files.some(file => file.path === 'search-index.json')) {
   const publishedIds = new Set(records.filter(entry => entry.status === 'published').map(entry => entry.id));
   for (const entry of index.entries ?? []) {
     if (!publishedIds.has(entry.id) || entry.status !== 'published' || entry.publicationValidated !== true) throw new Error(`search-index.json: unpublished entry ${entry.id}`);
-    for (const key of Object.keys(entry)) if (!['id', 'status', 'publicationValidated', 'category', 'subcategory', 'title', 'description', 'url', 'searchText', 'hasArticle', 'sources'].includes(key)) throw new Error(`search-index.json: unexpected field ${key}`);
+    for (const key of Object.keys(entry)) if (!['id', 'status', 'publicationValidated', 'category', 'subcategory', 'title', 'description', 'url', 'searchText', 'hasArticle', 'sources', 'thumb', 'verification'].includes(key)) throw new Error(`search-index.json: unexpected field ${key}`);
   }
 }
 await mkdir(dirname(output), {recursive: true});

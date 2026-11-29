@@ -42,7 +42,7 @@ test('L1 search index: published entries only, minimal public fields, drafts AC2
   const ids = real.entries.map(item => item.id);
   assert.equal(ids.length, (await siteEntries()).length);
   assert.ok(!ids.includes('forever-news-beta') && ids.includes('forever-class-priest'));
-  for (const item of real.entries) assert.deepEqual(Object.keys(item).filter(key => !['id', 'status', 'publicationValidated', 'category', 'subcategory', 'title', 'description', 'url', 'searchText', 'hasArticle', 'sources'].includes(key)), []);
+  for (const item of real.entries) assert.deepEqual(Object.keys(item).filter(key => !['id', 'status', 'publicationValidated', 'category', 'subcategory', 'title', 'description', 'url', 'searchText', 'hasArticle', 'sources', 'thumb', 'verification'].includes(key)), []);
 });
 
 test('L1b menu: six entries in the approved order, logo = home, counts, "Tout le wiki" in each panel and in the drawer', async () => {

@@ -32,3 +32,29 @@
 .wk-map-card details p{margin:.15em 0}
 .wk-alt{font-size:.85em;color:var(--q-ink2,#4a3216);font-style:italic}
 @media (max-width:640px){.wk-map-card{max-height:42vh;font-size:.92em;padding:.5em .65em}.wk-map-card summary{min-height:44px}}
+
+/* V49.1 MM08 — zoom, formes distinctes des couleurs, grille de repli, chargement différé. */
+.wk-map-frame{touch-action:pan-y pinch-zoom}
+.wk-map-scene{position:absolute;inset:0;transform-origin:center center;transition:transform .15s ease;will-change:transform}
+.wk-map-zoom{position:absolute;right:8px;top:8px;z-index:4;display:flex;flex-direction:column;gap:4px}
+.wk-map-zoom button{min-width:44px;min-height:44px;padding:0;border:2px solid var(--q-gold,#b8913a);border-radius:4px;background:var(--q-parch,#f4e7c5);color:var(--q-ink,#2b1d0e);font:700 1rem/1 var(--q-serif,serif);cursor:pointer}
+.wk-map-zoom button:focus-visible{outline:3px solid #fff;outline-offset:1px}
+.wk-map-grid{display:block;width:100%;height:auto;background:#0b1828}
+.wk-map-empty{margin:.6em 0;padding:.6em .8em;border:2px dashed var(--q-gold,#b8913a);border-radius:4px;background:var(--q-parch,#f4e7c5);color:var(--q-ink,#2b1d0e)}
+.wk-map-sheet{display:inline-block;margin:.2em 0 .4em;min-height:44px;padding:.25em 0}
+.wk-pin[data-shape="circle"]{border-radius:50%}
+.wk-pin[data-shape="square"]{border-radius:2px}
+.wk-pin[data-shape="diamond"]{border-radius:2px;transform:translate(-50%,-50%) rotate(45deg);margin:0}
+.wk-pin[data-shape="triangle"]{width:0;height:0;padding:0;border:0;background:transparent;box-shadow:none;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:16px solid #c9a3e6;border-radius:0;margin:-10px 0 0 -9px}
+.wk-pin[data-shape="triangle"][data-role="dropper"],
+.wk-pin[data-shape="triangle"][data-kind="herb"]{border-bottom-color:#c9a3e6}
+.wk-pin[data-role="giver"]{background:#f3c64b;border-radius:50%}
+.wk-pin[data-role="ender"][data-shape="square"]{background:#9fd36b;border-radius:2px}
+.wk-pin[data-role="target"][data-shape="diamond"]{background:#e46a4a}
+.wk-pin[data-kind="vendor"],
+.wk-pin[data-kind="trainer"]{background:#6db7e4}
+.wk-pin[data-kind="instance"]{border-bottom-color:#e4c56d}
+@media (max-width:640px){
+  .wk-map-zoom button{min-width:44px;min-height:44px}
+  .wk-pin[data-shape="triangle"]{border-left-width:11px;border-right-width:11px;border-bottom-width:18px;margin:-12px 0 0 -11px}
+}
