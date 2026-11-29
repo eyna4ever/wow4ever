@@ -4,7 +4,7 @@
  * home search. No inline script/style, no network request other than the same-origin search-index.json and, once the reader
  * types, search-detail-fr.json / search-detail-en.json, plus a prefix chunk of assets/search/ (v49: full catalog, lazy-loaded).
  */
-import {prepareSearch, searchPrepared, entryTitle, localized, normalizeQuery, detailSnippet, prepareDetails, searchDetails, attachRelations, relatedSuggestions} from './ui-core.mjs?v=491mm9';  // v42c: versioned URL (no stale module after an update)
+import {prepareSearch, searchPrepared, entryTitle, localized, normalizeQuery, detailSnippet, prepareDetails, searchDetails, attachRelations, relatedSuggestions} from './ui-core.mjs?v=491mm9b';  // v42c: versioned URL (no stale module after an update)
 import {searchCatalog} from './wk-search-catalog.mjs?v=49npc';
 
 function decorateResult(link, {thumb, category, type} = {}, indexURL) {

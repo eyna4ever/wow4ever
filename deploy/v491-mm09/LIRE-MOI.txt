@@ -1,19 +1,19 @@
 Paquet V49.1 MM09 (design/v491-mm07, 29/11/2026, Europe/Paris)
-Complément t473u : ordre du menu Accueil / Actualités / Encyclopédie / Guides / Outils (FR+EN, bureau et mobile).
+Complément : correctif du tiroir mobile (backdrop-filter déplacé sur .wk-header::before, jeton 491mm9b). L'ordre du menu Accueil / Actualités / Encyclopédie / Guides / Outils (FR+EN) est inchangé.
 Base attendue : release 20261129T115810 (surcharge $W491_EXPECT_OLD).
 L'empreinte fichier par fichier de cette release en ligne n'était pas disponible
 sur le poste de préparation : le script refuse d'agir si current n'est pas
 releases/20261129T115810, puis sauvegarde intégralement cette release avant d'écrire.
 
 Archive : wow4ever-wiki-v491-mm09.tar.gz
-  SHA-256 9b1bba6dea5eb74069920e9e31594bb8b50f454d1162fec9b7a1cc0a972447f3
+  SHA-256 aebc614742b6d5b7175ea06bb38ac8f11a1fbf82cd74cdd76261d310dc200f25
   491 fichiers (wiki modifié + tests/test_community.py + tests/wiki-baseline.json)
 Script de mise à jour : update-v491-mm09.sh
-  SHA-256 fa4ff60957e3dceef7401b406fb40d98c651312993ba7dfcbc7db3b070d26894
+  SHA-256 afc19d0715ef93588600bae0c60bddc282a5fd5603964149f8d915e3536aa42a
 Script de retour arrière (modèle) : rollback-v491-mm09.sh
   SHA-256 38eb8ef00be6d521110c0032488614fda34986f11aed7e269d2a8de7efa9c567
-Empreinte wiki attendue après application : 3f7cfee5e98e3fcfa4b94bcf00d51a1c854aab147901834ce2ddb37becadc174
-  2409 fichiers, 485 pages HTML, jeton ?v=491mm9
+Empreinte wiki attendue après application : 19afb33cfc9ee8b886f619ba9d782e84507fb8977686a54f542ba08ac18b22f7
+  2409 fichiers, 485 pages HTML, jeton ?v=491mm9b
 Succès : V491_MM09_READY
 Retour arrière : bash /root/wow4ever-rollback-v491-mm09.sh
   (-> WOW4EVER_ROLLBACK_V491_MM09_DONE, release 20261129T115810)

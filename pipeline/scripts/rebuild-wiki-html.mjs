@@ -19,8 +19,8 @@ const pipeline = resolve(here, '..');
 const repo = resolve(pipeline, '..');
 const wiki = resolve(repo, 'wiki');
 const mm02 = resolve('/tmp/wiki-mm02/wiki');
-const TOKEN = '491mm9';
-const PREV = '491mm8';
+const TOKEN = '491mm9b';
+const PREV = '491mm9';
 const SKIP = new Set([
   'fr/guides/atlas-mondial',
   'en/guides/world-atlas',

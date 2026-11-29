@@ -47,7 +47,7 @@ class MM04Pilot(unittest.TestCase):
         self.assertIn("fr/guides/atlas-mondial/?z=durotar", html)
         self.assertIn('id="carte-interactive"', html)
         self.assertIn('class="wk-map"', html)
-        self.assertIn("wk-map.js?v=491mm9", html)
+        self.assertIn("wk-map.js?v=491mm9b", html)
         self.assertIn("Points d’intérêt", html)
         self.assertIn("PNJ importants", html)
         self.assertIn("Quêtes de départ", html)
@@ -101,14 +101,14 @@ class MM04Pilot(unittest.TestCase):
             self.assertNotIn("durotar-panorama", html)
 
     def test_token(self):
-        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491mm9$")
+        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491mm9b$")
         pages = list(WIKI.rglob("index.html"))
         self.assertEqual(len(pages), 485)
         for file in pages:
             text = file.read_text(encoding="utf-8")
             links = re.findall(r'<link rel="stylesheet" href="([^"]+)">', text)
             self.assertTrue(any(hook.match(href) for href in links), file)
-            self.assertRegex(text, r"wk-header\.js\?v=491mm9")
+            self.assertRegex(text, r"wk-header\.js\?v=491mm9b")
 
     def test_third_party_mark_on_unofficial_lists(self):
         html = FR.read_text(encoding="utf-8")

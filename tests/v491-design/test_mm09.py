@@ -134,7 +134,7 @@ class MM09Restructure(unittest.TestCase):
             self.assertIn('id="wk-home-search"', html)
             self.assertIn("wk-portal-card", html)
             self.assertIn("data-community-link", html)
-            self.assertIn("491mm9", html)
+            self.assertIn("491mm9b", html)
 
     def test_encyclopedia_entry_pages(self):
         fr = ENCY_FR.read_text(encoding="utf-8")
@@ -219,6 +219,27 @@ class MM09Restructure(unittest.TestCase):
         self.assertTrue(CONTRAST.is_file())
         self.assertIn("15,35:1", CONTRAST.read_text(encoding="utf-8"))
 
+
+    def test_drawer_containing_ancestor_has_no_backdrop_filter(self):
+        """A filter on .wk-header would make the position:fixed mobile drawer clip to the header box."""
+        css = re.sub(r"/\*.*?\*/", "", CSS.read_text(encoding="utf-8"), flags=re.S)
+        offenders = []
+        for match in re.finditer(r"([^{}@]+)\{([^{}]+)\}", css):
+            selectors, body = match.group(1), match.group(2)
+            filters = [part.strip() for part in body.split(";") if re.search(r"backdrop-filter", part)]
+            if not filters or all(re.search(r":\s*none\b", part) for part in filters):
+                continue
+            for selector in selectors.split(","):
+                selector = selector.strip()
+                if not selector or ".wk-header" not in selector:
+                    continue
+                subject = re.split(r"\s+|[>+~]", selector)[-1]
+                if ".wk-header" in subject and "::" not in subject:
+                    offenders.append(selector)
+        self.assertEqual(offenders, [], f"backdrop-filter on the drawer ancestor: {offenders}")
+        self.assertRegex(css, r"\.wk-header::before\s*,\s*html\[data-theme=wow\] body\.v39 \.wk-header::before|body\.v39 \.wk-header::before")
+        self.assertIn("backdrop-filter:saturate(1.1) blur(8px)", css)
+
     def test_search_index_slimmed(self):
         raw = INDEX.read_bytes()
         data = json.loads(raw)
@@ -230,7 +251,7 @@ class MM09Restructure(unittest.TestCase):
             self.assertIn("thumb", item)
         self.assertLess(len(raw), 1_300_000)
         self.assertIn("data-wk-ency-filter", HEADER.read_text(encoding="utf-8"))
-        self.assertIn("ui-core.mjs?v=491mm9", HEADER.read_text(encoding="utf-8"))
+        self.assertIn("ui-core.mjs?v=491mm9b", HEADER.read_text(encoding="utf-8"))
 
     def test_internal_links(self):
         broken = collect_broken_links()

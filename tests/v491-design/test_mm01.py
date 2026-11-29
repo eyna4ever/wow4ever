@@ -50,13 +50,13 @@ class DesignSystemMM01Test(unittest.TestCase):
         self.assertIn("'wk-design.css'", app)
         pages = list(WIKI.rglob("index.html"))
         self.assertEqual(len(pages), 485)
-        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491mm9$")
+        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491mm9b$")
         for file in pages:
             text = file.read_text(encoding="utf-8")
             links = re.findall(r'<link rel="stylesheet" href="([^"]+)">', text)
             self.assertTrue(any(hook.match(href) for href in links), file)
             i = next(n for n, href in enumerate(links) if "theme-wow.css" in href)
-            self.assertRegex(links[i + 1], r"wk-design\.css\?v=491mm9$")
+            self.assertRegex(links[i + 1], r"wk-design\.css\?v=491mm9b$")
 
 
 if __name__ == "__main__":
