@@ -9,24 +9,14 @@ import {categoryPath, entryPath, readingMinutes, sourceGroups} from '../articles
 import {visualFor} from '../visuals.mjs';
 import {entryPicture as entryPictureBase, entryContent, discussionBlock, formatDate, statusBadge, unconfirmedPill, gameDataPill, UNOFFICIAL, ART_LABEL, CATEGORY_INTROS} from '../pages.mjs';
 import {searchOverlay, SITE_NAME} from '../site-chrome.mjs';
-import {readFileSync} from 'node:fs';
-/** t390u: official in-game images (© Blizzard Entertainment) for zone pages — self-hosted, resized only (no crop, no filter), source linked in the caption. */
-const ZONE_IMAGES = JSON.parse(readFileSync(new URL('../../data/zone-images.json', import.meta.url), 'utf8'));
-function zoneFigure(entry, prefix, lang) {
-  const pilot = pilotFigure(entry, prefix, lang);
-  if (pilot) return pilot;
-  const img = ZONE_IMAGES[entry.id];
-  if (!img) return '';
-  const base = `${prefix}assets/${img.asset}`, sizes = '(min-width: 1221px) 760px, (min-width: 700px) 92vw, 100vw';
-  const name = entry.title?.[lang] ?? entry.title?.fr ?? '';
-  const alt = T(lang, `Image du jeu World of Warcraft: Forever — ${name}`, `World of Warcraft: Forever game image — ${name}`);
-  return `<figure class="v39-figure is-game"><picture><source type="image/avif" srcset="${base}-640.avif 640w, ${base}-1024.avif 1024w" sizes="${sizes}"><img class="v2-img" src="${base}-1024.webp" srcset="${base}-640.webp 640w, ${base}-1024.webp 1024w" sizes="${sizes}" width="${img.width}" height="${img.height}" alt="${esc(alt)}" fetchpriority="high" decoding="async"></picture>`
-    + `<figcaption><span>${T(lang, 'Image du jeu © Blizzard Entertainment', 'Game image © Blizzard Entertainment')}</span> <span class="v39-credit"><a href="${esc(img.source)}" rel="noopener" target="_blank">${T(lang, 'source de l’image', 'image source')}</a></span></figcaption></figure>`;
-}
 import {gameDataGroupKeys, unofficialGroupKeys, VERIFICATION} from '../source-policy.mjs';
 import {SECTIONS, CATEGORY_LABELS, PLACEMENT, listingCategory, sectionOf, inListing} from './structure.mjs';
 import {MENU, MORE, TREE_ORDER, groupsFor, continentLabel} from '../v39/nav.mjs';
-import {isPilotEntry, pilotFigure, renderPilotPanels, pilotAssociatedItems} from './pilot-panels.mjs';
+import {isPilotEntry, layoutFigure, renderPilotPanels, pilotAssociatedItems} from './pilot-panels.mjs';
+
+function zoneFigure(entry, prefix, lang) {
+  return layoutFigure(entry, prefix, lang);
+}
 
 const esc = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const T = (lang, fr, en) => lang === 'en' ? en : fr;
@@ -84,7 +74,7 @@ const catHref = (cat, lang, prefix) => cat === 'community' ? '/community/' : `${
 const sectionHref = (id, lang, prefix) => id === 'actualites' ? `${prefix}${categoryPath('news', lang)}` : id === 'jeu' ? `${prefix}${gamePath(lang)}` : id === 'guides' ? `${prefix}${categoryPath('guides', lang)}` : '/community/';
 
 /* V49.1 MM03 — cache token for wk-design.css and wk-header.js (wiki only). */
-const WK_CACHE = '491mm6';
+const WK_CACHE = '491mm7';
 let ATLAS_ZONES = new Set();
 let ATLAS_BY_PATH = new Map();
 export function setAtlasZones(zones = []) {

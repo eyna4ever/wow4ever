@@ -1,7 +1,7 @@
-// V49.1 MM04 — Durotar pilot panels + token bump. Entry pages: render via
-// lib/v2/render.mjs, then keep the already published <article> (maps and later
-// documentary edits). Only the flagged Durotar entry switches to the new centre
-// panels. Other pages keep their later layouts and only receive chrome/tokens.
+// V49.1 MM07 — generalize the validated Durotar layout to other zone sheets and
+// the listed encyclopedia categories via the generator. Entry pages: render via
+// lib/v2/render.mjs, then keep the already published <article>. Engine pages
+// (atlas, talent builder, leveling) stay in SKIP and only receive chrome/tokens.
 import {readFile, writeFile, readdir} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {resolve, dirname} from 'node:path';
@@ -9,7 +9,7 @@ import {fileURLToPath} from 'node:url';
 import {setCategoryNames, setVisualLinks} from '../lib/pages.mjs';
 import {entryPath, categoryPath} from '../lib/articles.mjs';
 import {setV2Catalog, setAtlasZones, renderEntry, sideTree, gamePath, wikiIndexPath} from '../lib/v2/render.mjs';
-import {setPilotContext, parsePublishedZone, applyPilotPostprocess, isPilotEntry} from '../lib/v2/pilot-panels.mjs';
+import {setPilotContext, parsePublishedZone, applyPilotPostprocess, isLayoutEntry} from '../lib/v2/pilot-panels.mjs';
 import {SECTIONS, CATEGORY_LABELS, inListing, listingCategory} from '../lib/v2/structure.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -17,8 +17,8 @@ const pipeline = resolve(here, '..');
 const repo = resolve(pipeline, '..');
 const wiki = resolve(repo, 'wiki');
 const mm02 = resolve('/tmp/wiki-mm02/wiki');
-const TOKEN = '491mm6';
-const PREV = '491mm5';
+const TOKEN = '491mm7';
+const PREV = '491mm6';
 const SKIP = new Set([
   'fr/guides/atlas-mondial',
   'en/guides/world-atlas',
@@ -36,19 +36,67 @@ setCategoryNames(Object.entries(CATEGORY_LABELS).map(([id, labels]) => [id, labe
 setVisualLinks(entries);
 setV2Catalog(entries);
 {
-  const chunk = JSON.parse(await readFile(resolve(wiki, 'assets/atlas/zones/1411.json'), 'utf8'));
-  const published = {};
-  const bestiaryIds = {};
   const collectIds = html => new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]));
-  const bestiaryPath = {fr: 'fr/creatures/bestiaire-kalimdor/index.html', en: 'en/creatures/bestiary-kalimdor/index.html'};
-  for (const lang of ['fr', 'en']) {
-    const dest = resolve(wiki, lang, 'zones/durotar/index.html');
-    if (existsSync(dest)) published[lang] = parsePublishedZone(await readFile(dest, 'utf8'));
-    const bestiary = resolve(wiki, bestiaryPath[lang]);
-    if (existsSync(bestiary)) bestiaryIds[lang] = collectIds(await readFile(bestiary, 'utf8'));
+  const BESTIARY_FILES = {
+    kalimdor: {fr: 'fr/creatures/bestiaire-kalimdor/index.html', en: 'en/creatures/bestiary-kalimdor/index.html'},
+    'eastern-kingdoms': {fr: 'fr/creatures/bestiaire-royaumes-de-lest/index.html', en: 'en/creatures/bestiary-eastern-kingdoms/index.html'},
+    'zephras-isle': {fr: 'fr/creatures/bestiaire-ile-de-zephras/index.html', en: 'en/creatures/bestiary-zephras-isle/index.html'},
+    shendralas: {fr: 'fr/creatures/bestiaire-shen-dralas/index.html', en: 'en/creatures/bestiary-shen-dralas/index.html'}
+  };
+  const bestiaryByContinent = {fr: {}, en: {}};
+  for (const [continent, paths] of Object.entries(BESTIARY_FILES)) {
+    for (const lang of ['fr', 'en']) {
+      const file = resolve(wiki, paths[lang]);
+      bestiaryByContinent[lang][continent] = existsSync(file) ? collectIds(await readFile(file, 'utf8')) : new Set();
+    }
   }
-  const atlasNames = new Set((chunk.markers || []).map(m => (m.name?.en || m.name?.fr || '').toLowerCase()).filter(Boolean));
-  setPilotContext({'forever-zone-durotar': {chunk, published, bestiaryIds, atlasNames}});
+  let leveling = {zones: [], classes: [], races: [], dungeons: [], professions: [], pvp: []};
+  const levelingPath = resolve(wiki, 'leveling-data.json');
+  if (existsSync(levelingPath)) leveling = JSON.parse(await readFile(levelingPath, 'utf8'));
+  const levelingByEntry = new Map();
+  for (const group of ['zones', 'classes', 'races', 'dungeons', 'professions', 'pvp']) {
+    for (const row of leveling[group] || []) {
+      if (row.entry) levelingByEntry.set(row.entry, row);
+    }
+  }
+  const atlasByEntry = new Map();
+  for (const zone of atlas.zones ?? []) {
+    const hit = entries.find(entry =>
+      (zone.u?.fr && entryPath(entry, 'fr') === zone.u.fr) ||
+      (zone.u?.en && entryPath(entry, 'en') === zone.u.en) ||
+      entry.id === `forever-zone-${zone.id}`
+    );
+    if (hit) atlasByEntry.set(hit.id, zone);
+  }
+  const ctx = {};
+  for (const entry of entries.filter(isLayoutEntry)) {
+    const az = atlasByEntry.get(entry.id);
+    let chunk = null;
+    if (az?.chunk) {
+      const chunkPath = resolve(wiki, az.chunk);
+      if (existsSync(chunkPath)) chunk = JSON.parse(await readFile(chunkPath, 'utf8'));
+    }
+    const published = {};
+    for (const lang of ['fr', 'en']) {
+      const dest = resolve(wiki, entryPath(entry, lang), 'index.html');
+      if (existsSync(dest)) published[lang] = parsePublishedZone(await readFile(dest, 'utf8'));
+    }
+    const continent = az?.continent || '';
+    const bestiaryIds = {
+      fr: bestiaryByContinent.fr[continent] || new Set(),
+      en: bestiaryByContinent.en[continent] || new Set()
+    };
+    const atlasNames = new Set((chunk?.markers || []).map(m => (m.name?.en || m.name?.fr || '').toLowerCase()).filter(Boolean));
+    ctx[entry.id] = {
+      chunk,
+      published,
+      bestiaryIds,
+      atlasNames,
+      atlas: az || null,
+      leveling: levelingByEntry.get(entry.id) || null
+    };
+  }
+  setPilotContext(ctx);
 }
 
 const entryPaths = new Set();
@@ -152,7 +200,7 @@ for (const lang of ['fr', 'en']) {
     if (oldTitle) html = html.replace(/<title>[^<]*<\/title>/, oldTitle);
     if (oldDesc) html = html.replace(/<meta name="description" content="[^"]*">/, oldDesc);
     if (oldH1) html = html.replace(/<h1 id="page-title"[^>]*>[^<]*<\/h1>/, oldH1);
-    if (isPilotEntry(entry)) html = applyPilotPostprocess(html, {validIds: validMatIds});
+    if (isLayoutEntry(entry)) html = applyPilotPostprocess(html, {validIds: validMatIds});
     html = syncOutline(html);
     html = attachMapAssets(old, html);
     await writeFile(dest, html);

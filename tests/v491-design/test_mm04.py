@@ -88,24 +88,27 @@ class MM04Pilot(unittest.TestCase):
             self.assertNotIn(word, html)
         self.assertNotIn("art-zones-1024.webp", html)
 
-    def test_other_zones_unchanged_layout(self):
-        for path in (ELWYNN, OTHER_ZONE):
+    def test_news_and_glossary_unchanged_layout(self):
+        news = WIKI / "fr/actualites/calendrier-forever/index.html"
+        gloss = WIKI / "fr/glossaire/index.html" if (WIKI / "fr/glossaire/index.html").exists() else None
+        pages = [p for p in (news, gloss) if p and p.exists()]
+        if not pages:
+            pages = [WIKI / "fr/actualites/index.html"]
+        for path in pages:
             html = path.read_text(encoding="utf-8")
             self.assertNotIn("wk-pilot-panels", html)
             self.assertNotIn("wk-pilot-zone", html)
             self.assertNotIn("durotar-panorama", html)
-            self.assertNotIn("Données clés", html)
-            self.assertNotIn("Key facts", html)
 
     def test_token(self):
-        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491mm6$")
+        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491mm7$")
         pages = list(WIKI.rglob("index.html"))
         self.assertEqual(len(pages), 483)
         for file in pages:
             text = file.read_text(encoding="utf-8")
             links = re.findall(r'<link rel="stylesheet" href="([^"]+)">', text)
             self.assertTrue(any(hook.match(href) for href in links), file)
-            self.assertRegex(text, r"wk-header\.js\?v=491mm6")
+            self.assertRegex(text, r"wk-header\.js\?v=491mm7")
 
     def test_third_party_mark_on_unofficial_lists(self):
         html = FR.read_text(encoding="utf-8")

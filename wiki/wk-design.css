@@ -927,3 +927,22 @@ html[data-theme=wow] body.wk-pilot-zone .wk-pilot-pano img{
     backdrop-filter:none;
   }
 }
+
+/* V49.1 MM07 — hero neutre pour les zones sans illustration documentée (pas de visuel inventé). */
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-fallback{
+  margin:0;
+}
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-fallback-art{
+  width:100%;
+  aspect-ratio:16/9;
+  border-radius:6px;
+  background:
+    radial-gradient(900px 320px at 50% 0%,#259dff22,transparent 62%),
+    linear-gradient(180deg,var(--wk-panel,#0b1828),var(--wk-bg,#050b14));
+  border:1px solid var(--wk-border,#806039);
+}
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-hero img,
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-hero picture{
+  width:100%;
+  height:auto;
+}

@@ -18,9 +18,17 @@ export function atlasHref(prefix, lang, zoneId, query = '') {
   return `${prefix}${page}?z=${encodeURIComponent(zoneId)}${q}`;
 }
 
-export function bestiaryHref(prefix, lang, anchor = '') {
-  const page = lang === 'fr' ? 'fr/creatures/bestiaire-kalimdor/' : 'en/creatures/bestiary-kalimdor/';
-  return `${prefix}${page}${anchor ? `#${anchor}` : ''}`;
+export const BESTIARY_PAGES = {
+  kalimdor: {fr: 'fr/creatures/bestiaire-kalimdor/', en: 'en/creatures/bestiary-kalimdor/'},
+  'eastern-kingdoms': {fr: 'fr/creatures/bestiaire-royaumes-de-lest/', en: 'en/creatures/bestiary-eastern-kingdoms/'},
+  'zephras-isle': {fr: 'fr/creatures/bestiaire-ile-de-zephras/', en: 'en/creatures/bestiary-zephras-isle/'},
+  shendralas: {fr: 'fr/creatures/bestiaire-shen-dralas/', en: 'en/creatures/bestiary-shen-dralas/'}
+};
+
+export function bestiaryHref(prefix, lang, anchor = '', continent = '') {
+  const pages = BESTIARY_PAGES[continent];
+  if (!pages) return '';
+  return `${prefix}${pages[lang]}${anchor ? `#${anchor}` : ''}`;
 }
 
 /**
@@ -28,7 +36,7 @@ export function bestiaryHref(prefix, lang, anchor = '') {
  * Priority: published sheet, in-page anchor, bestiary anchor, atlas (+query if a marker exists), search.
  */
 export function entityDestinations({
-  name, sheetHref, inPageId, bestiaryId, hasAtlasMarker, prefix, lang, zoneId
+  name, sheetHref, inPageId, bestiaryId, hasAtlasMarker, prefix, lang, zoneId, continent = ''
 }) {
   const dests = [];
   const add = (kind, href, label) => {
@@ -37,7 +45,7 @@ export function entityDestinations({
   };
   if (sheetHref) add('sheet', sheetHref, T(lang, 'Fiche', 'Sheet'));
   if (inPageId) add('page', `#${inPageId}`, T(lang, 'Sur cette page', 'On this page'));
-  if (bestiaryId) add('bestiary', bestiaryHref(prefix, lang, bestiaryId), T(lang, 'Bestiaire', 'Bestiary'));
+  if (bestiaryId) add('bestiary', bestiaryHref(prefix, lang, bestiaryId, continent), T(lang, 'Bestiaire', 'Bestiary'));
   if (hasAtlasMarker && zoneId) add('atlas', atlasHref(prefix, lang, zoneId, name), T(lang, 'Atlas', 'Atlas'));
   add('search', wikiSearchHref(prefix, lang, name), T(lang, 'Recherche', 'Search'));
   return dests;

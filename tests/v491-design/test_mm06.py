@@ -13,7 +13,7 @@ CSS = WIKI / "wk-design.css"
 
 class MM06Validation(unittest.TestCase):
     def test_viewport_fit_and_token(self):
-        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491mm6$")
+        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491mm7$")
         pages = list(WIKI.rglob("index.html"))
         self.assertEqual(len(pages), 483)
         for file in pages:
@@ -21,7 +21,7 @@ class MM06Validation(unittest.TestCase):
             self.assertIn('content="width=device-width,initial-scale=1,viewport-fit=cover"', text)
             links = re.findall(r'<link rel="stylesheet" href="([^"]+)">', text)
             self.assertTrue(any(hook.match(href) for href in links), file)
-            self.assertRegex(text, r"wk-header\.js\?v=491mm6")
+            self.assertRegex(text, r"wk-header\.js\?v=491mm7")
 
     def test_css_ios_and_a11y_hooks(self):
         css = CSS.read_text(encoding="utf-8")
@@ -64,12 +64,12 @@ class MM06Validation(unittest.TestCase):
         self.assertIn('aria-expanded="false"', html)
         self.assertIn("wk-pilot-panels", html)
 
-    def test_other_zones_unchanged_layout(self):
-        html = ELWYNN.read_text(encoding="utf-8")
+    def test_news_unchanged_layout(self):
+        html = (WIKI / "fr/actualites/calendrier-forever/index.html").read_text(encoding="utf-8")
         self.assertNotIn("wk-pilot-panels", html)
         self.assertNotIn("durotar-panorama", html)
         self.assertIn("viewport-fit=cover", html)
-        self.assertIn("491mm6", html)
+        self.assertIn("491mm7", html)
 
 
 if __name__ == "__main__":

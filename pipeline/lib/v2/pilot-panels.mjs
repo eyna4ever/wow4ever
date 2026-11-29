@@ -1,11 +1,16 @@
 /**
- * V49.1 MM04 — shared centre panels for a zone pilot page (Durotar first).
- * Gated by entry id so MM07 can reuse the same components on other zones.
- * Panels are omitted when the corresponding documented data is missing.
+ * V49.1 MM07 — shared centre panels and hero slot for zone sheets and
+ * the listed encyclopedia categories. Panels are omitted when the
+ * corresponding documented data is missing. No invented illustrations.
  */
+import {readFileSync} from 'node:fs';
 import {ART_LABEL} from '../pages.mjs';
+import {visualFor} from '../visuals.mjs';
 import {entryPath} from '../articles.mjs';
-import {entityDestinations, entityLinkHtml, atlasHref, wikiSearchHref, bestiaryHref, rewriteMissingHashes, PILOT_ASSOCIATED} from './relations.mjs';
+import {entityDestinations, entityLinkHtml, atlasHref, bestiaryHref, rewriteMissingHashes, PILOT_ASSOCIATED} from './relations.mjs';
+import {GROUP_LABELS} from '../v39/nav.mjs';
+
+const ZONE_IMAGES = JSON.parse(readFileSync(new URL('../../data/zone-images.json', import.meta.url), 'utf8'));
 
 const esc = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const T = (lang, fr, en) => lang === 'en' ? en : fr;
@@ -22,8 +27,13 @@ const ICO = {
 };
 const pill = lang => `<span class="status-pill is-draft">${T(lang, 'à confirmer', 'to be confirmed')}</span>`;
 
-export const PILOT_LAYOUT = new Set(['forever-zone-durotar']);
-export const isPilotEntry = entry => PILOT_LAYOUT.has(entry?.id);
+export const LAYOUT_CATEGORIES = new Set([
+  'zones', 'classes', 'races', 'creatures', 'quests', 'items', 'professions', 'instances', 'pvp', 'guides'
+]);
+export const isLayoutEntry = entry => LAYOUT_CATEGORIES.has(entry?.category);
+export const isZoneSheet = entry => entry?.category === 'zones' && String(entry?.id || '').startsWith('forever-zone-');
+/** Backward-compatible alias: MM07 applies the layout to every targeted category. */
+export const isPilotEntry = isLayoutEntry;
 
 export const PILOT_PANORAMA = {
   'forever-zone-durotar': {asset: 'durotar-panorama', widths: [640, 1024, 1280], width: 1280, height: 720}
@@ -36,14 +46,39 @@ export function setPilotContext(entries) {
 }
 const ctxOf = entry => PILOT_CTX.get(entry?.id) ?? null;
 
+export function zonesWithoutIllustration(entries) {
+  return (entries || []).filter(entry => isZoneSheet(entry) && !PILOT_PANORAMA[entry.id] && !ZONE_IMAGES[entry.id]);
+}
+
+const HERO_SIZES = '(min-width: 1221px) 760px, (min-width: 700px) 92vw, 100vw';
+
 export function pilotFigure(entry, prefix, lang) {
-  const img = PILOT_PANORAMA[entry?.id];
-  if (!img) return '';
-  const base = `${prefix}assets/${img.asset}`;
-  const sizes = '(min-width: 1221px) 760px, (min-width: 700px) 92vw, 100vw';
-  const srcset = kind => img.widths.map(w => `${base}-${w}.${kind} ${w}w`).join(', ');
-  const alt = T(lang, `Illustration d’ambiance de ${entry.title.fr} — ne constitue pas une source`, `Ambiance illustration of ${entry.title.en} — not a source`);
-  return `<figure class="v39-figure wk-pilot-pano"><picture><source type="image/avif" srcset="${srcset('avif')}" sizes="${sizes}"><img class="v2-img" src="${base}-1024.webp" srcset="${srcset('webp')}" sizes="${sizes}" width="${img.width}" height="${img.height}" alt="${esc(alt)}" fetchpriority="high" decoding="async"></picture><figcaption>${esc(ART_LABEL[lang])}</figcaption></figure>`;
+  return layoutFigure(entry, prefix, lang);
+}
+
+/** Hero for a layout page: authorised panorama, official game image, or a neutral fallback for zone sheets without art. Returns '' so the caller can use the entry's own article/category illustration. */
+export function layoutFigure(entry, prefix, lang) {
+  const pano = PILOT_PANORAMA[entry?.id];
+  if (pano) {
+    const base = `${prefix}assets/${pano.asset}`;
+    const srcset = kind => pano.widths.map(w => `${base}-${w}.${kind} ${w}w`).join(', ');
+    const alt = T(lang, `Illustration d’ambiance de ${entry.title.fr} — ne constitue pas une source`, `Ambiance illustration of ${entry.title.en} — not a source`);
+    return `<figure class="v39-figure wk-pilot-pano"><picture><source type="image/avif" srcset="${srcset('avif')}" sizes="${HERO_SIZES}"><img class="v2-img" src="${base}-1024.webp" srcset="${srcset('webp')}" sizes="${HERO_SIZES}" width="${pano.width}" height="${pano.height}" alt="${esc(alt)}" fetchpriority="high" decoding="async"></picture><figcaption>${esc(ART_LABEL[lang])}</figcaption></figure>`;
+  }
+  const img = ZONE_IMAGES[entry?.id];
+  if (img) {
+    const base = `${prefix}assets/${img.asset}`;
+    const name = entry.title?.[lang] ?? entry.title?.fr ?? '';
+    const alt = T(lang, `Image du jeu World of Warcraft: Forever — ${name}`, `World of Warcraft: Forever game image — ${name}`);
+    return `<figure class="v39-figure is-game wk-pilot-hero"><picture><source type="image/avif" srcset="${base}-640.avif 640w, ${base}-1024.avif 1024w" sizes="${HERO_SIZES}"><img class="v2-img" src="${base}-1024.webp" srcset="${base}-640.webp 640w, ${base}-1024.webp 1024w" sizes="${HERO_SIZES}" width="${img.width}" height="${img.height}" alt="${esc(alt)}" fetchpriority="high" decoding="async"></picture>`
+      + `<figcaption><span>${T(lang, 'Image du jeu © Blizzard Entertainment', 'Game image © Blizzard Entertainment')}</span> <span class="v39-credit"><a href="${esc(img.source)}" rel="noopener" target="_blank">${T(lang, 'source de l’image', 'image source')}</a></span></figcaption></figure>`;
+  }
+  if (visualFor(entry)) return '';
+  if (isZoneSheet(entry)) {
+    const cap = T(lang, 'Aucune illustration documentée pour cette zone', 'No documented illustration for this zone');
+    return `<figure class="v39-figure wk-pilot-fallback"><div class="wk-pilot-fallback-art" role="presentation"></div><figcaption>${esc(cap)}</figcaption></figure>`;
+  }
+  return '';
 }
 
 function extractById(html, id) {
@@ -115,8 +150,7 @@ function startQuests(quests) {
   return quests.filter(q => {
     const req = levelNum(q.required);
     const lvl = levelNum(q.level);
-    if (req !== 1 || lvl > 2) return false;
-    return none(q.prereq) || /^Cutting Teeth$/i.test(q.name) || /^Cutting Teeth/i.test(q.prereq);
+    return req === 1 && lvl <= 2;
   });
 }
 
@@ -160,13 +194,17 @@ function uniquePois(chunk) {
 
 function keyRows(entry, lang, facts) {
   const na = T(lang, 'non indiqué', 'not given');
-  const rows = [
-    {icon: 'continent', label: T(lang, 'Continent', 'Continent'), value: facts.continent, confirmed: true},
-    {icon: 'type', label: T(lang, 'Type', 'Type'), value: T(lang, 'Zone', 'Zone'), confirmed: true},
-    {icon: 'level', label: T(lang, 'Niveau de zone', 'Zone level'), value: na, confirmed: true, unknown: true},
-    {icon: 'flight', label: T(lang, 'Points de vol', 'Flight points'), value: na, confirmed: true, unknown: true},
-    {icon: 'faction', label: T(lang, 'Faction', 'Faction'), value: na, confirmed: true, unknown: true}
-  ];
+  const rows = [];
+  const add = row => { if (row.value) rows.push(row); };
+  if (facts.rows) {
+    for (const row of facts.rows) add(row);
+  } else {
+    add({icon: 'continent', label: T(lang, 'Continent', 'Continent'), value: facts.continent || (facts.hideUnknown ? '' : na), confirmed: true});
+    add({icon: 'type', label: T(lang, 'Type', 'Type'), value: facts.type || T(lang, 'Zone', 'Zone'), confirmed: true});
+    add({icon: 'level', label: T(lang, 'Niveau de zone', 'Zone level'), value: facts.level || (facts.hideUnknown ? '' : na), confirmed: true, unknown: !facts.level});
+    add({icon: 'flight', label: T(lang, 'Points de vol', 'Flight points'), value: facts.hideUnknown ? '' : na, confirmed: true, unknown: true});
+    add({icon: 'faction', label: T(lang, 'Faction', 'Faction'), value: facts.faction || (facts.hideUnknown ? '' : na), confirmed: true, unknown: !facts.faction});
+  }
   if (facts.npcShort || facts.npcFull) {
     const bits = [];
     if (facts.npcShort) bits.push(T(lang, `${facts.npcShort} (liste utile)`, `${facts.npcShort} (useful list)`));
@@ -195,10 +233,6 @@ function notableNpcs(pub, lang, start) {
     givers.push({name: clean, href: hit ? `#${hit.id}` : null, detail: extra || (hit?.cells ? hit.cells.slice(2, 4).filter(Boolean).join(' · ') : hit?.text || ''), thirdParty: true});
   };
   for (const q of start) if (q.giver) addName(q.giver, T(lang, `Quête : ${q.name}`, `Quest: ${q.name}`));
-  for (const id of ['r-innkeeper-grosk', 'r-master-gadrin']) {
-    const hit = pub.directory.get(id);
-    if (hit) addName(hit.cells?.[0] || textOf(hit.html).split('·')[0], hit.cells ? hit.cells.slice(1, 4).filter(x => x && x !== '—').join(' · ') : hit.text);
-  }
   return givers;
 }
 
@@ -210,7 +244,7 @@ function atlasNameSet(chunk) {
   }
   return names;
 }
-function destsFor(name, {inPageId, bestiaryIds, atlasNames, prefix, lang, zoneId, sheetHref}) {
+function destsFor(name, {inPageId, bestiaryIds, atlasNames, prefix, lang, zoneId, sheetHref, continent}) {
   const bestiaryId = bestiaryIds?.has(slugId(name)) ? slugId(name) : (inPageId && bestiaryIds?.has(inPageId) ? inPageId : '');
   return entityDestinations({
     name,
@@ -218,7 +252,7 @@ function destsFor(name, {inPageId, bestiaryIds, atlasNames, prefix, lang, zoneId
     inPageId,
     bestiaryId,
     hasAtlasMarker: atlasNames?.has(String(name).toLowerCase()) || false,
-    prefix, lang, zoneId
+    prefix, lang, zoneId, continent
   });
 }
 function panelList(items, lang) {
@@ -254,42 +288,129 @@ function zonePanel(id, title, inner, cls = '') {
   return `<section class="wk-pilot-card${cls ? ` ${cls}` : ''}" id="${id}" aria-labelledby="${id}-title"><h2 id="${id}-title">${esc(title)}</h2>${inner}</section>`;
 }
 
-export function renderPilotPanels(entry, lang, prefix, related = []) {
-  if (!isPilotEntry(entry)) return '';
-  const ctx = ctxOf(entry);
+function continentLabelOf(ctx, lang) {
+  const id = ctx?.atlas?.continent;
+  if (!id) return '';
+  return GROUP_LABELS[id]?.[lang] || '';
+}
+
+function zoneFacts(entry, lang, pub, ctx) {
+  const leveling = ctx?.leveling;
+  const official = leveling?.official;
+  const level = Array.isArray(official) && official.length === 2
+    ? `${official[0]}–${official[1]}`
+    : '';
+  const type = ctx?.atlas?.capital || leveling?.capital
+    ? T(lang, 'Capitale', 'Capital')
+    : T(lang, 'Zone', 'Zone');
+  const quests = pub.quests ?? [];
+  let questSplit = '';
+  if (quests.length) {
+    const fac = {a: 0, h: 0, b: 0};
+    for (const q of quests) {
+      const f = String(q.faction || '').trim().toLowerCase();
+      if (f === 'alliance' || f === 'a') fac.a += 1;
+      else if (f === 'horde' || f === 'h') fac.h += 1;
+      else fac.b += 1;
+    }
+    questSplit = T(
+      lang,
+      `${fac.a} Alliance, ${fac.h} Horde, ${fac.b} les deux (index bêta)`,
+      `${fac.a} Alliance, ${fac.h} Horde, ${fac.b} both (beta index)`
+    );
+  }
+  return {
+    continent: continentLabelOf(ctx, lang),
+    type,
+    level,
+    npcFull: pub.directory?.size || 0,
+    questCount: quests.length,
+    questSplit
+  };
+}
+
+function genericFacts(entry, lang, ctx) {
+  const rows = [];
+  const leveling = ctx?.leveling;
+  const cat = entry.category;
+  const typeLabel = {
+    classes: T(lang, 'Classe', 'Class'),
+    races: T(lang, 'Race', 'Race'),
+    creatures: T(lang, 'Créatures', 'Creatures'),
+    quests: T(lang, 'Quêtes', 'Quests'),
+    items: T(lang, 'Objets', 'Items'),
+    professions: T(lang, 'Métier', 'Profession'),
+    instances: T(lang, 'Donjon ou raid', 'Dungeon or raid'),
+    pvp: T(lang, 'JcJ', 'PvP'),
+    guides: T(lang, 'Guide', 'Guide'),
+    zones: T(lang, 'Zones', 'Zones')
+  }[cat];
+  if (typeLabel) rows.push({icon: 'type', label: T(lang, 'Type', 'Type'), value: typeLabel, confirmed: true});
+  if (leveling?.faction) {
+    const fac = String(leveling.faction);
+    const label = fac === 'horde' ? T(lang, 'Horde', 'Horde') : fac === 'alliance' ? T(lang, 'Alliance', 'Alliance') : fac;
+    rows.push({icon: 'faction', label: T(lang, 'Faction', 'Faction'), value: label, confirmed: true});
+  }
+  if (Array.isArray(leveling?.specs) && leveling.specs.length) {
+    rows.push({
+      icon: 'type',
+      label: T(lang, 'Spécialisations', 'Specializations'),
+      value: leveling.specs.map(s => lang === 'en' ? (s.e || s.f) : (s.f || s.e)).filter(Boolean).join(' · '),
+      confirmed: true
+    });
+  }
+  if (Array.isArray(leveling?.levels) && leveling.levels.length === 2) {
+    rows.push({icon: 'level', label: T(lang, 'Niveaux', 'Levels'), value: `${leveling.levels[0]}–${leveling.levels[1]}`, confirmed: true});
+  }
+  if (leveling?.players) rows.push({icon: 'npc', label: T(lang, 'Joueurs', 'Players'), value: String(leveling.players), confirmed: true});
+  if (leveling?.kind) {
+    const kinds = {
+      'primary-crafting': T(lang, 'Métier principal (artisanat)', 'Primary profession (crafting)'),
+      'primary-gathering': T(lang, 'Métier principal (récolte)', 'Primary profession (gathering)'),
+      secondary: T(lang, 'Métier secondaire', 'Secondary profession')
+    };
+    rows.push({icon: 'type', label: T(lang, 'Catégorie', 'Category'), value: kinds[leveling.kind] || leveling.kind, confirmed: true});
+  }
+  return {rows};
+}
+
+function renderZonePanels(entry, lang, prefix, related, ctx) {
   const pub = ctx?.published?.[lang] ?? ctx?.published?.fr ?? {directory: new Map(), quests: [], leadHtml: ''};
   const chunk = ctx?.chunk ?? null;
-  const zoneId = chunk?.zone || 'durotar';
-  const continent = T(lang, 'Kalimdor', 'Kalimdor');
-  const facts = {
-    continent,
-    npcShort: 90,
-    npcFull: 131,
-    questCount: 64,
-    questSplit: T(lang, '0 Alliance, 63 Horde, 1 les deux (index bêta)', '0 Alliance, 63 Horde, 1 both (beta index)')
-  };
+  const zoneId = ctx?.atlas?.id || chunk?.zone || '';
+  const continent = ctx?.atlas?.continent || '';
+  const facts = zoneFacts(entry, lang, pub, ctx);
   const start = startQuests(pub.quests ?? []);
   const pois = uniquePois(chunk);
   const npcs = notableNpcs(pub, lang, start);
   const bestiaryIds = ctx?.bestiaryIds?.[lang] ?? ctx?.bestiaryIds?.fr ?? new Set();
   const atlasNames = ctx?.atlasNames ?? atlasNameSet(chunk);
   const ids = pub.ids ?? new Set();
-  const relOpts = {bestiaryIds, atlasNames, prefix, lang, zoneId};
+  const relOpts = {bestiaryIds, atlasNames, prefix, lang, zoneId, continent};
+  const name = entry.title?.[lang] ?? entry.title?.fr ?? '';
 
   const presentationInner = `<div class="wk-pilot-lead">${pub.leadHtml || `<p>${esc(entry.description?.[lang] ?? '')}</p>`}</div>`;
-  const mapInner = `<div class="wk-pilot-map-slot"></div><p class="wk-pilot-map-link"><a class="wk-atlas-link" href="${esc(atlasHref(prefix, lang, zoneId))}">${T(lang, 'Ouvrir dans World Atlas', 'Open in World Atlas')} <span aria-hidden="true">→</span></a></p>`;
+  const mapInner = zoneId
+    ? `<div class="wk-pilot-map-slot"></div><p class="wk-pilot-map-link"><a class="wk-atlas-link" href="${esc(atlasHref(prefix, lang, zoneId))}">${T(lang, 'Ouvrir dans World Atlas', 'Open in World Atlas')} <span aria-hidden="true">→</span></a></p>`
+    : '';
   const poiNote = `<p class="wk-pilot-note">${T(lang, 'Objets et trésors recensés sur la carte de zone (noms en anglais : traduction française non indiquée). Positions estimées, base tierce.', 'Objects and treasures listed on the zone map (English names: no French translation given). Estimated positions, third-party data.')} ${pill(lang)}</p>`;
   const poiItems = pois.map(p => {
-    const name = p.nameFr || p.nameEn;
+    const label = p.nameFr || p.nameEn;
     return {
-      name,
-      nameHtml: entityLinkHtml(name, destsFor(p.nameEn, {...relOpts, inPageId: ''}), {thirdParty: p.thirdParty, lang}),
+      name: label,
+      nameHtml: entityLinkHtml(label, destsFor(p.nameEn, {...relOpts, inPageId: ''}), {thirdParty: p.thirdParty, lang}),
       detail: [p.nameFr ? p.nameEn : '', p.category === 'chest' ? T(lang, 'coffre', 'chest') : T(lang, 'objet', 'object'), (p.x != null && p.y != null) ? `${p.x}, ${p.y}` : ''].filter(Boolean).join(' · '),
       thirdParty: p.thirdParty
     };
   });
-  const bestiaryZone = bestiaryHref(prefix, lang, 'durotar');
-  const npcNote = `<p class="wk-pilot-note">${T(lang, 'Personnages présents dans le répertoire de la zone ou comme donneurs des quêtes de départ. Base non officielle. Liens vers cette page, le bestiaire Kalimdor, l’atlas ou la recherche quand la cible existe.', 'Characters listed in the zone directory or as givers of the starting quests. Unofficial database. Links go to this page, the Kalimdor bestiary, the atlas or search when the target exists.')} ${pill(lang)}</p><p class="wk-pilot-more"><a href="#pnj-ou-les-trouver">${T(lang, 'Voir le répertoire complet', 'See the full directory')}</a><span aria-hidden="true"> · </span><a href="${esc(bestiaryZone)}">${T(lang, 'Section Durotar du bestiaire', 'Durotar section of the bestiary')} <span aria-hidden="true">→</span></a></p>`;
+  const zoneAnchor = zoneId && bestiaryIds.has(zoneId) ? zoneId : '';
+  const bestiaryZone = zoneAnchor ? bestiaryHref(prefix, lang, zoneAnchor, continent) : bestiaryHref(prefix, lang, '', continent);
+  const npcMore = [
+    pub.directory?.size ? `<a href="#pnj-ou-les-trouver">${T(lang, 'Voir le répertoire complet', 'See the full directory')}</a>` : '',
+    bestiaryZone ? `<a href="${esc(bestiaryZone)}">${T(lang, 'Ouvrir le bestiaire de cette région', 'Open this region’s bestiary')} <span aria-hidden="true">→</span></a>` : ''
+  ].filter(Boolean).join('<span aria-hidden="true"> · </span>');
+  const npcNote = `<p class="wk-pilot-note">${T(lang, 'Donneurs des quêtes de départ recensées sur cette fiche. Base non officielle. Liens vers cette page, le bestiaire, l’atlas ou la recherche quand la cible existe.', 'Givers of the starting quests listed on this sheet. Unofficial database. Links go to this page, the bestiary, the atlas or search when the target exists.')} ${pill(lang)}</p>`
+    + (npcMore ? `<p class="wk-pilot-more">${npcMore}</p>` : '');
   const npcItems = npcs.map(n => {
     const inPageId = n.href?.startsWith('#') ? n.href.slice(1) : (findDirectory(pub.directory, n.name)?.id || '');
     return {
@@ -306,11 +427,13 @@ export function renderPilotPanels(entry, lang, prefix, related = []) {
       thirdParty: true
     };
   });
-  const questNote = `<p class="wk-pilot-note">${T(lang, 'Quêtes de niveau 1–2 et de niveau requis 1, d’après le tableau documenté de la page (index bêta, à confirmer). Noms en anglais. Le « niveau » indiqué ici est le niveau de personnage, pas un palier de métier.', 'Level 1–2 quests with required level 1, from the documented table on this page (beta index, to be confirmed). English names. The level shown here is character level, not a profession skill range.')} ${pill(lang)}</p><p class="wk-pilot-more"><a href="#quetes-liste">${T(lang, 'Voir toutes les quêtes recensées', 'See every listed quest')} <span aria-hidden="true">→</span></a></p>`;
+  const questNote = `<p class="wk-pilot-note">${T(lang, 'Quêtes de niveau 1–2 et de niveau requis 1, d’après le tableau documenté de la page (index bêta, à confirmer). Noms en anglais. Le « niveau » indiqué ici est le niveau de personnage, pas un palier de métier.', 'Level 1–2 quests with required level 1, from the documented table on this page (beta index, to be confirmed). English names. The level shown here is character level, not a profession skill range.')} ${pill(lang)}</p>`
+    + (ids.size ? `<p class="wk-pilot-more"><a href="#quetes-liste">${T(lang, 'Voir toutes les quêtes recensées', 'See every listed quest')} <span aria-hidden="true">→</span></a></p>` : '');
+
+  const objectItems = [];
   const furId = lang === 'en' ? 'r-durotar-tiger-fur' : 'r-fourrure-de-tigre-de-durotar';
   const furName = lang === 'en' ? 'Durotar Tiger Fur' : 'Fourrure de tigre de Durotar';
-  const objectItems = [];
-  if (ids.has(furId)) {
+  if (entry.id === 'forever-zone-durotar' && ids.has(furId)) {
     objectItems.push({
       name: furName,
       nameHtml: entityLinkHtml(furName, destsFor(furName, {...relOpts, inPageId: furId}), {thirdParty: true, lang}),
@@ -318,14 +441,10 @@ export function renderPilotPanels(entry, lang, prefix, related = []) {
       thirdParty: true
     });
   }
-  const matHref = `${prefix}${lang === 'fr' ? 'fr/metiers/materiaux/' : 'en/professions/materials/'}`;
-  objectItems.push({
-    name: T(lang, 'Matériaux de métier : où les trouver', 'Profession materials: where to find them'),
-    href: matHref,
-    detail: T(lang, 'Fiche des matériaux ; les vendeurs de Durotar y sont cités (à confirmer). Aucun palier de compétence de métier n’est documenté pour cette zone.', 'Materials sheet; Durotar vendors are listed there (to be confirmed). No profession skill range is documented for this zone.'),
-    thirdParty: false
-  });
-  const objectNote = `<p class="wk-pilot-note">${T(lang, 'Objets documentés sur cette fiche ou comme matériaux vendus dans la zone. Pas de recettes rattachées à Durotar dans le catalogue. Les gisements (herbes, minerais) sont absents de l’atlas.', 'Items documented on this sheet or as materials sold in the zone. No Durotar recipes in the catalog. Gathering nodes (herbs, ore) are absent from the atlas.')} ${pill(lang)}</p>`;
+  const objectNote = objectItems.length
+    ? `<p class="wk-pilot-note">${T(lang, 'Objets documentés sur cette fiche. Les gisements (herbes, minerais) ne sont ajoutés que s’ils figurent dans l’atlas.', 'Items documented on this sheet. Gathering nodes (herbs, ore) are added only when they appear in the atlas.')} ${pill(lang)}</p>`
+    : '';
+
   const links = [];
   const seenHref = new Set();
   const addLink = item => {
@@ -334,19 +453,48 @@ export function renderPilotPanels(entry, lang, prefix, related = []) {
     links.push(item);
   };
   for (const item of related) addLink({name: item.title[lang], href: item.href || `${prefix}${entryPath(item, lang)}`, thirdParty: false});
-  addLink({name: T(lang, 'Atlas mondial', 'World Atlas'), href: atlasHref(prefix, lang, zoneId), thirdParty: false});
-  addLink({name: T(lang, 'Bestiaire : Kalimdor — Durotar', 'Bestiary: Kalimdor — Durotar'), href: bestiaryZone, thirdParty: false});
+  if (zoneId) addLink({name: T(lang, 'Atlas mondial', 'World Atlas'), href: atlasHref(prefix, lang, zoneId), thirdParty: false});
+  if (bestiaryZone) addLink({name: T(lang, 'Bestiaire de cette région', 'This region’s bestiary'), href: bestiaryZone, thirdParty: false});
+
+  const showMap = Boolean(zoneId);
 
   return `<div class="wk-pilot-panels" data-pilot="${esc(entry.id)}">`
     + zonePanel('presentation', T(lang, 'Présentation', 'Overview'), presentationInner)
     + zonePanel('donnees-cles', T(lang, 'Données clés', 'Key facts'), keyRows(entry, lang, facts))
-    + zonePanel('carte-interactive', T(lang, 'Carte de Durotar', 'Map of Durotar'), mapInner, 'wk-panel-map')
+    + (showMap ? zonePanel('carte-interactive', T(lang, `Carte de ${name}`, `Map of ${name}`), mapInner, 'wk-panel-map') : '')
     + (poiItems.length ? zonePanel('points-d-interet', T(lang, 'Points d’intérêt', 'Points of interest'), poiNote + panelList(poiItems, lang)) : '')
     + (npcItems.length ? zonePanel('pnj-importants', T(lang, 'PNJ importants', 'Notable NPCs'), npcNote + panelList(npcItems, lang)) : '')
     + (questItems.length ? zonePanel('quetes-de-depart', T(lang, 'Quêtes de départ', 'Starting quests'), questNote + panelList(questItems, lang)) : '')
     + (objectItems.length ? zonePanel('objets', T(lang, 'Objets', 'Items'), objectNote + panelList(objectItems, lang)) : '')
     + (links.length ? zonePanel('liens-associes', T(lang, 'Liens associés', 'Related links'), panelList(links, lang)) : '')
     + `</div>`;
+}
+
+function renderGenericPanels(entry, lang, prefix, related, ctx) {
+  const pub = ctx?.published?.[lang] ?? ctx?.published?.fr ?? {leadHtml: ''};
+  const lead = pub.leadHtml || (entry.description?.[lang] ? `<p>${esc(entry.description[lang])}</p>` : '');
+  const facts = genericFacts(entry, lang, ctx);
+  const links = [];
+  const seen = new Set();
+  for (const item of related) {
+    const href = item.href || `${prefix}${entryPath(item, lang)}`;
+    if (!href || seen.has(href)) continue;
+    seen.add(href);
+    links.push({name: item.title[lang], href, thirdParty: false});
+  }
+  if (!lead && !facts.rows.length && !links.length) return '';
+  return `<div class="wk-pilot-panels" data-pilot="${esc(entry.id)}">`
+    + (lead ? zonePanel('presentation', T(lang, 'Présentation', 'Overview'), `<div class="wk-pilot-lead">${lead}</div>`) : '')
+    + (facts.rows.length ? zonePanel('donnees-cles', T(lang, 'Données clés', 'Key facts'), keyRows(entry, lang, facts)) : '')
+    + (links.length ? zonePanel('liens-associes', T(lang, 'Liens associés', 'Related links'), panelList(links, lang)) : '')
+    + `</div>`;
+}
+
+export function renderPilotPanels(entry, lang, prefix, related = []) {
+  if (!isLayoutEntry(entry)) return '';
+  const ctx = ctxOf(entry);
+  if (isZoneSheet(entry)) return renderZonePanels(entry, lang, prefix, related, ctx);
+  return renderGenericPanels(entry, lang, prefix, related, ctx);
 }
 
 /** After the published article is transplanted: drop the duplicated « En bref », move the existing interactive map into the Carte panel. */
