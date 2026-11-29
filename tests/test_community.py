@@ -79,7 +79,7 @@ class CommunityTest(unittest.TestCase):
         baseline=json.loads((ROOT/'tests/wiki-baseline.json').read_text())
         # v17 (ameliorations-v17, « Oui » de Mathieu t255u, 01/11/2026 17:16): home « Quoi de neuf », faster search, 9 beginner
         # guides published via review.mjs (18 new pages FR/EN). v16 format styles kept, v17 styles appended.
-        self.assertEqual(baseline['tarball_sha256'],'a3327238b2c1027df8a2a389dc2592469bedc3d137cad308e5ba17d9b6327cbb')  # v47 MM1 ; précédent = 9baac7d5d2910b683fc021b6b31dca3d057b87b9c77d0d04f8ae22543708bff5
+        self.assertEqual(baseline['tarball_sha256'],'43198aef1b66605cdc336b83c41e8992982e7d5550054860e3a2e88a1c7acdf2')  # v47 MM1 ; précédent = 1f220a7079280f92bbc569de357cc8008e3e22cfe8cee90f8e4c5e7dd31c6efb
         css=(ROOT/'wiki/v2.css').read_text()
         self.assertIn('.v16-analysis{',css); self.assertIn('.v16-tags{',css); self.assertIn('.v16-discussion{',css)
         self.assertIn('.v17-whatsnew',css); self.assertIn('.wk-result mark{',css)
@@ -98,7 +98,7 @@ class CommunityTest(unittest.TestCase):
         self.assertNotIn('@import', css)
         files={str(p.relative_to(WIKI_ROOT)) for p in WIKI_ROOT.rglob('*') if p.is_file()}
         self.assertEqual(files,set(baseline['files']))
-        self.assertEqual(sum(1 for f in files if f.endswith('.html')),477)  # v43c: +2 article Blackmaw FR+EN  # v43 (t418u): +2 Sources et licences FR+EN  # v42 (t407u): +22 pages (Collections FR+EN, 10 fiches Matériaux FR+EN)  # v39 (t391u): +52 pages (26 fiches de complétion, FR+EN)  # v38 (t361u): +96 pages (48 fiches de zones, FR+EN)  # v37 (t355u): +22 pages (10 bestiaire + 1 poissons, FR+EN)  # v36 (t351u): +30 pages  # v35 (t347u): +2 factions  # v33: +8 lot 2  # v32: +14 lot 1
+        self.assertEqual(sum(1 for f in files if f.endswith('.html')),479)  # v47 MM2 (t447u): +2 Générateur de leveling FR+EN ; v43c: +2 article Blackmaw FR+EN  # v43 (t418u): +2 Sources et licences FR+EN  # v42 (t407u): +22 pages (Collections FR+EN, 10 fiches Matériaux FR+EN)  # v39 (t391u): +52 pages (26 fiches de complétion, FR+EN)  # v38 (t361u): +96 pages (48 fiches de zones, FR+EN)  # v37 (t355u): +22 pages (10 bestiaire + 1 poissons, FR+EN)  # v36 (t351u): +30 pages  # v35 (t347u): +2 factions  # v33: +8 lot 2  # v32: +14 lot 1
         self.assertFalse(files&{'site.css','app.js','wiki-theme.css','assets/cinzel-latin.woff2','PROPOSITION-V2-LOCALE.txt'})
         for key in sorted(files):
             with self.subTest(path=key):
@@ -217,7 +217,7 @@ class CommunityTest(unittest.TestCase):
         self.assertTrue(redirects<=set(reference['pages']) and not redirects&set(current))
         self.assertTrue(self.V22_GOLIVE<=set(reference['pages']) and self.V22_GOLIVE<=set(current))
         self.assertEqual(set(reference['pages'])-set(current),redirects)
-        self.assertEqual(len(set(current)-set(reference['pages'])),336)  # v43c: +2 article Blackmaw FR+EN ;  # v43 (t418u): +2 Sources et licences FR+EN ;  # v42 (t407u): +22 (Collections et Matériaux FR+EN) ; v39 (t391u): +52 fiches de complétion FR+EN ; v38 (t361u): +96 zones FR+EN ; v37 (t355u): +22 bestiaire/poissons FR+EN ; v36 (t351u): +30 listes FR+EN ; v35 (t347u): +2 factions ; v33: +8 lot 2 ; v32: +14 lot 1 ; v31: +4 ; v30: +4 ; v23: + article 03 ; v10's 52 + v17's 18 + v22 Priest, launch notes, gamepad FR/EN
+        self.assertEqual(len(set(current)-set(reference['pages'])),338)  # v47 MM2 (t447u): +2 Générateur de leveling FR+EN ; v43c: +2 article Blackmaw FR+EN ;  # v43 (t418u): +2 Sources et licences FR+EN ;  # v42 (t407u): +22 (Collections et Matériaux FR+EN) ; v39 (t391u): +52 fiches de complétion FR+EN ; v38 (t361u): +96 zones FR+EN ; v37 (t355u): +22 bestiaire/poissons FR+EN ; v36 (t351u): +30 listes FR+EN ; v35 (t347u): +2 factions ; v33: +8 lot 2 ; v32: +14 lot 1 ; v31: +4 ; v30: +4 ; v23: + article 03 ; v10's 52 + v17's 18 + v22 Priest, launch notes, gamepad FR/EN
         self.assertTrue(self.V10_CORRECTED<=set(reference['pages']) and self.V15_KEPT<=set(reference['pages']))
         normalized={}
         for file in WIKI_ROOT.rglob('index.html'):
@@ -365,7 +365,7 @@ class CommunityTest(unittest.TestCase):
         fh=(ROOT/'community/templates/_v2_header.html').read_text(); self.assertIn('<span class="wk-wordmark">Wowkipedia</span>',fh); self.assertNotIn('v2-tagline',fh)
         # One shared header on every page: brand, menu, search overlay, FR/EN switch, Discord sign-in, no inline script/style.
         pages=list(WIKI_ROOT.rglob('index.html'))
-        self.assertEqual(len(pages),477)  # v43c: +2 article Blackmaw FR+EN  # v43 (t418u): +2 Sources et licences FR+EN  # v42 (t407u): +2 Collections FR+EN +20 Matériaux FR+EN ; v39 (t391u): +52 pages (26 fiches de complétion FR+EN) ; v38 (t361u): +96 zones FR+EN ; v37 (t355u): +22 bestiaire/poissons FR+EN ; v36 (t351u): +30 listes FR+EN ; v35 (t347u): +2 factions ; v33: +8 lot 2 ; v32: +14 lot 1
+        self.assertEqual(len(pages),479)  # v47 MM2 (t447u): +2 Générateur de leveling FR+EN ; v43c: +2 article Blackmaw FR+EN  # v43 (t418u): +2 Sources et licences FR+EN  # v42 (t407u): +2 Collections FR+EN +20 Matériaux FR+EN ; v39 (t391u): +52 pages (26 fiches de complétion FR+EN) ; v38 (t361u): +96 zones FR+EN ; v37 (t355u): +22 bestiaire/poissons FR+EN ; v36 (t351u): +30 listes FR+EN ; v35 (t347u): +2 factions ; v33: +8 lot 2 ; v32: +14 lot 1
         for file in pages:
             text=file.read_text()
             with self.subTest(path=str(file.relative_to(WIKI_ROOT))):
@@ -425,7 +425,7 @@ class CommunityTest(unittest.TestCase):
         self.assertNotIn('wk-theme-txt',js); self.assertIn("localStorage.removeItem('wk-theme')",js)  # v22: single WoW Forever theme, no switcher
         self.assertIn('localStorage',js); self.assertNotRegex(js,r'document\.cookie|fetch\(|XMLHttpRequest|https?://(?!www\.w3\.org/2000/svg)')
         pages=list(WIKI_ROOT.rglob('index.html'))
-        self.assertEqual(len(pages),477)  # v43c: +2 article Blackmaw FR+EN  # v43 (t418u): +2 Sources et licences FR+EN  # v42 (t407u): +2 Collections FR+EN +20 Matériaux FR+EN ; v39 (t391u): +52 pages (26 fiches de complétion FR+EN) ; v38 (t361u): +96 zones FR+EN ; v37 (t355u): +22 bestiaire/poissons FR+EN ; v36 (t351u): +30 listes FR+EN ; v35 (t347u): +2 factions ; v33: +8 lot 2 ; v32: +14 lot 1
+        self.assertEqual(len(pages),479)  # v47 MM2 (t447u): +2 Générateur de leveling FR+EN ; v43c: +2 article Blackmaw FR+EN  # v43 (t418u): +2 Sources et licences FR+EN  # v42 (t407u): +2 Collections FR+EN +20 Matériaux FR+EN ; v39 (t391u): +52 pages (26 fiches de complétion FR+EN) ; v38 (t361u): +96 zones FR+EN ; v37 (t355u): +22 bestiaire/poissons FR+EN ; v36 (t351u): +30 listes FR+EN ; v35 (t347u): +2 factions ; v33: +8 lot 2 ; v32: +14 lot 1
         for file in pages:
             text=file.read_text()
             with self.subTest(path=str(file.relative_to(WIKI_ROOT))):

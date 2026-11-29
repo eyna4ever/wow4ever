@@ -69,7 +69,7 @@ class LevelingMM1(unittest.TestCase):
         self.assertEqual(sorted(d['id'] for d in D['dungeons'] if d['levels'] is None), ['razorfen-downs', 'scholomance', 'stratholme', 'zul-farrak'])
 
     def test_gaps_declared_and_no_invented_fields_or_third_party_names(self):
-        self.assertEqual(set(D['gaps']), {'gear', 'craftables', 'consumables', 'components', 'parallel', 'spec', 'pvp', 'progress'})
+        self.assertEqual(set(D['gaps']), {'gear', 'craftables', 'consumables', 'components', 'parallel', 'spec', 'pvp'})
         self.assertEqual({k for k, g in D['gaps'].items() if g['status'] == 'non-indique'}, {'gear', 'craftables', 'consumables', 'parallel', 'spec', 'pvp'})
         self.assertEqual({p['kind'] for p in D['professions']}, {'primary-crafting', 'primary-gathering', 'secondary'}); self.assertEqual(len(D['professions']), 12)
         visible = json.dumps([D['note'], D['gaps'], D['messages']], ensure_ascii=False).lower()

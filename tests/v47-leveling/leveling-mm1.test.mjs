@@ -111,7 +111,7 @@ test('donjons : en groupe seulement, niveaux publiés seulement, triés ; jamais
 test('sections sans source : « non indiqué » ou « à venir », jamais de contenu inventé', () => {
   const r = recommend(data, {...base, orientation: 'pvp', mode: 'solo'});
   for (const key of ['gear', 'craftables', 'consumables', 'parallel', 'spec', 'pvp']) assert.equal(r.gaps[key].status, 'non-indique', key);
-  for (const key of ['components', 'progress']) assert.equal(r.gaps[key].status, 'a-venir', key);
+  assert.equal(r.gaps.components.status, 'lien');
   assert.equal(r.spec.id, 'arms'); assert.equal(r.specPaths.length, 3); assert.ok(!('advice' in r.spec));
   assert.ok(r.pvp.length >= 3 && r.pvp.every(p => p.u));
   assert.deepEqual(r.professions.map(p => p.id), ['blacksmithing', 'mining']);

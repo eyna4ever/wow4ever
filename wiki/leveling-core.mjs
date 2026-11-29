@@ -117,7 +117,7 @@ export function recommend(data, input) {
   const stages = planStages(data, profile);
   const zones = new Map(data.zones.map(z => [z.id, z]));
   const gaps = {...data.gaps};
-  if (!profile.professions.length) delete gaps.parallel;
+  if (!profile.professions.length) { delete gaps.parallel; delete gaps.components; }
   if (profile.orientation !== 'pvp') delete gaps.pvp;
   if (!profile.spec) delete gaps.spec;
   return {

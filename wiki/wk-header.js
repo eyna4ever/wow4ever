@@ -458,3 +458,19 @@ if (document.body?.classList.contains('v39')) {
 
 // v46 mm2 (t441u): component calculator + recipe filters on the profession recipe pages. No HTML change: the page path decides; the module checks it again against crafting-data.json.
 if (/\/(fr\/metiers\/recettes-(?!et-plans-avances)|en\/professions\/[a-z-]+-recipes\/)/.test(location.pathname) && document.querySelector('article.v2-article')) import('./wk-crafting.mjs?v=46mm3');
+
+// v47 mm2 (t447u): leveling builder (its own page only) + one extra link in the « Plus » menu. The page path decides; the module checks #wk-lvl-root again.
+if (/\/(fr\/guides\/generateur-de-leveling|en\/guides\/leveling-builder)\//.test(location.pathname) && document.getElementById('wk-lvl-root')) import('./wk-leveling.mjs?v=47mm2');
+{
+  const list = document.querySelector('#wk-panel-plus .v2-panel-list');
+  if (list && !list.querySelector('[data-wk-lvl]')) {
+    const en = document.documentElement.lang === 'en';
+    const guides = [...list.children].find(item => /\/guides\/$/.test(item.querySelector('a')?.getAttribute('href') || ''));
+    const li = document.createElement('li'), a = document.createElement('a'), label = document.createElement('span');
+    a.href = new URL(en ? 'en/guides/leveling-builder/' : 'fr/guides/generateur-de-leveling/', import.meta.url).pathname;
+    a.setAttribute('data-wk-lvl', '');
+    label.className = 'wk-label'; label.textContent = en ? 'Leveling builder' : 'Générateur de leveling';
+    a.append(label); li.append(a);
+    guides ? guides.after(li) : list.append(li);
+  }
+}

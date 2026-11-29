@@ -30,23 +30,21 @@ SPECS = {   # voies de talents, telles qu'écrites dans la description officiell
     'rogue': [('assassination', 'Assassinat', 'Assassination'), ('combat', 'Combat', 'Combat'), ('subtlety', 'Finesse', 'Subtlety')],
     'warlock': [('affliction', 'Affliction', 'Affliction'), ('demonology', 'Démonologie', 'Demonology'), ('destruction', 'Destruction', 'Destruction')],
 }
-GAPS = {   # sections du guide sans donnée sourcée dans le dépôt (affichées « non indiqué ») ou prévues pour la mission suivante (« a-venir »)
+GAPS = {   # sections du guide sans donnée sourcée dans le dépôt (« non-indique ») ou renvoyant au calculateur V46 (« lien »)
     'gear': ('non-indique', 'Équipement recommandé par niveau : non indiqué (aucune source de niveau d’objet ni de bonus d’objet dans le dépôt).',
              'Recommended gear per level: not given (no item-level or item-bonus source in the repository).'),
     'craftables': ('non-indique', 'Objets utiles à fabriquer : non indiqué (l’objet fabriqué par une recette n’est pas dans les données).',
                    'Useful craftable items: not given (the item a recipe makes is not in the data).'),
     'consumables': ('non-indique', 'Potions, élixirs et enchantements recommandés : non indiqué (aucun effet d’objet dans les données).',
                     'Recommended potions, elixirs and enchants: not given (no item effects in the data).'),
-    'components': ('a-venir', 'Composants et compétence requise des recettes : données V46 disponibles, affichage prévu à la mission suivante.',
-                   'Recipe components and required skill: V46 data available, display planned for the next micro-mission.'),
+    'components': ('lien', 'Composants et compétence requise des recettes : voir le calculateur de composants de chaque métier choisi (données du client).',
+                   'Recipe components and required skill: see the component calculator of each chosen profession (game-client data).'),
     'parallel': ('non-indique', 'Zones pour progresser en parallèle dans les métiers : non indiqué (aucun lieu de cueillette, de gisement ni de dépeçage sourcé).',
                  'Zones for levelling professions in parallel: not given (no sourced gathering, mining or skinning locations).'),
     'spec': ('non-indique', 'Conseils propres à la spécialisation : non indiqué (seuls les noms des voies de talents sont publiés officiellement).',
              'Specialisation advice: not given (only the talent-path names are officially published).'),
     'pvp': ('non-indique', 'Progression PvP : non indiquée (aucune donnée de leveling PvP sourcée) ; fiches PvP du wiki liées.',
             'PvP levelling: not given (no sourced PvP levelling data); related PvP wiki pages linked.'),
-    'progress': ('a-venir', 'Suivi de progression (localStorage) : prévu à la mission suivante.',
-                 'Progress tracking (localStorage): planned for the next micro-mission.'),
 }
 
 MESSAGES = {   # erreurs de validation et remarques du moteur, FR/EN (la page n'invente aucun texte)

@@ -23020,9 +23020,9 @@
    "e": "Recommended potions, elixirs and enchants: not given (no item effects in the data)."
   },
   "components": {
-   "status": "a-venir",
-   "f": "Composants et compétence requise des recettes : données V46 disponibles, affichage prévu à la mission suivante.",
-   "e": "Recipe components and required skill: V46 data available, display planned for the next micro-mission."
+   "status": "lien",
+   "f": "Composants et compétence requise des recettes : voir le calculateur de composants de chaque métier choisi (données du client).",
+   "e": "Recipe components and required skill: see the component calculator of each chosen profession (game-client data)."
   },
   "parallel": {
    "status": "non-indique",
@@ -23038,11 +23038,6 @@
    "status": "non-indique",
    "f": "Progression PvP : non indiquée (aucune donnée de leveling PvP sourcée) ; fiches PvP du wiki liées.",
    "e": "PvP levelling: not given (no sourced PvP levelling data); related PvP wiki pages linked."
-  },
-  "progress": {
-   "status": "a-venir",
-   "f": "Suivi de progression (localStorage) : prévu à la mission suivante.",
-   "e": "Progress tracking (localStorage): planned for the next micro-mission."
   }
  },
  "stats": {
