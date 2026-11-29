@@ -233,3 +233,174 @@ html[data-theme=wow] body.v39 .v2-article li{color:var(--wk-text)}
 html[data-theme=wow] body.v39 .v2-article a{color:var(--wk-blue)}
 html[data-theme=wow] body.v39 .v2-crumbs a{color:var(--wk-text)}
 html[data-theme=wow] body.v39 .v2-crumbs [aria-current]{color:var(--wk-gold2)}
+
+/* V49.1 MM02 — bandeau : nain à gauche, tauren à droite, titre central unique.
+   Illustrations originales générées pour Wowkipedia le 29/11/2026 (bannières de style faction).
+   Pas de médaillon W, pas de bandeau « Bienvenue ». Forum non restylé. */
+html[data-theme=wow] body.v2 .wk-header,
+html[data-theme=wow] body.v39 .wk-header{
+  position:sticky;
+  overflow-x:clip;
+  background:var(--wk-bg,#050b14);
+  border-bottom:2px solid var(--wk-border,#806039);
+}
+html[data-theme=wow] body.v2 .wk-heroes,
+html[data-theme=wow] body.v39 .wk-heroes{
+  display:none;
+  pointer-events:none;
+}
+html[data-theme=wow] body.v2 .wk-emblem,
+html[data-theme=wow] body.v39 .wk-emblem{display:none}
+html[data-theme=wow] body.v2 .wk-bar,
+html[data-theme=wow] body.v39 .wk-bar{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:8px;
+  min-height:64px;
+  max-width:none;
+  position:relative;
+  z-index:1;
+}
+html[data-theme=wow] body.v2 .wk-brand,
+html[data-theme=wow] body.v39 .v24-brand{
+  grid-column:2;
+  grid-row:1;
+  justify-self:center;
+  text-align:center;
+  gap:0;
+  flex-direction:column;
+  min-width:0;
+  max-width:100%;
+}
+html[data-theme=wow] body.v2 .v2-brandtext,
+html[data-theme=wow] body.v39 .v2-brandtext{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  min-width:0;
+}
+html[data-theme=wow] body.v2 .wk-wordmark,
+html[data-theme=wow] body.v39 .v24-brand .wk-wordmark{
+  font-size:clamp(1.15rem,5.2vw,2.05rem);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  line-height:1;
+  filter:drop-shadow(0 2px 0 #000) drop-shadow(0 0 18px #259dff55);
+}
+html[data-theme=wow] body.v2 .wk-subtitle,
+html[data-theme=wow] body.v39 .wk-subtitle{
+  display:block;
+  margin-top:4px;
+  max-width:100%;
+  color:#e5e9f2;
+  font:600 .55rem/1.25 var(--wk-sans,system-ui,sans-serif);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  -webkit-text-fill-color:#e5e9f2;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+html[data-theme=wow] body.v2 .wk-search-open,
+html[data-theme=wow] body.v39 .v39-search{
+  grid-column:1;
+  grid-row:1;
+  justify-self:start;
+  flex:none;
+  width:42px;
+  max-width:42px;
+  margin:0;
+  padding:0;
+}
+html[data-theme=wow] body.v2 .v39-search-ph,
+html[data-theme=wow] body.v2 .v39-kbd,
+html[data-theme=wow] body.v39 .v39-search-ph,
+html[data-theme=wow] body.v39 .v39-kbd{display:none}
+html[data-theme=wow] body.v2 .wk-tools,
+html[data-theme=wow] body.v39 .wk-tools{
+  grid-column:3;
+  grid-row:1;
+  justify-self:end;
+  margin:0;
+}
+html[data-theme=wow] body.v2 .wk-brand,
+html[data-theme=wow] body.v39 .v24-brand{overflow:hidden;z-index:1;padding:0 6px}
+html[data-theme=wow] body.v2 .wk-search-open,
+html[data-theme=wow] body.v39 .v39-search,
+html[data-theme=wow] body.v2 .wk-tools,
+html[data-theme=wow] body.v39 .wk-tools{z-index:2}
+@media(min-width:700px){
+  html[data-theme=wow] body.v39{--v39-head:180px}
+  html[data-theme=wow] body.v2 .wk-header,
+  html[data-theme=wow] body.v39 .wk-header{min-height:0}
+  html[data-theme=wow] body.v2 .wk-bar,
+  html[data-theme=wow] body.v39 .wk-bar,
+  html[data-theme=wow] body.v39 .wk-header>.wk-bar{min-height:180px;padding:10px 16px}
+  html[data-theme=wow] body.v2 .wk-heroes,
+  html[data-theme=wow] body.v39 .wk-heroes{
+    display:block;
+    position:absolute;
+    left:0;right:0;top:0;
+    height:180px;
+    z-index:0;
+    overflow:hidden;
+    pointer-events:none;
+  }
+  html[data-theme=wow] body.v2 .wk-hero,
+  html[data-theme=wow] body.v39 .wk-hero{
+    display:block;
+    position:absolute;
+    top:0;
+    height:180px;
+    width:min(28vw,300px);
+    overflow:hidden;
+  }
+  html[data-theme=wow] body.v2 .wk-hero-dwarf,
+  html[data-theme=wow] body.v39 .wk-hero-dwarf{
+    left:0;
+    -webkit-mask-image:linear-gradient(to right,#000 40%,transparent 92%);
+    mask-image:linear-gradient(to right,#000 40%,transparent 92%);
+  }
+  html[data-theme=wow] body.v2 .wk-hero-tauren,
+  html[data-theme=wow] body.v39 .wk-hero-tauren{
+    right:0;
+    -webkit-mask-image:linear-gradient(to left,#000 40%,transparent 92%);
+    mask-image:linear-gradient(to left,#000 40%,transparent 92%);
+  }
+  html[data-theme=wow] body.v2 .wk-hero-img,
+  html[data-theme=wow] body.v39 .wk-hero-img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:left 18%;
+  }
+  html[data-theme=wow] body.v2 .wk-hero-tauren .wk-hero-img,
+  html[data-theme=wow] body.v39 .wk-hero-tauren .wk-hero-img{object-position:right 18%}
+  html[data-theme=wow] body.v2 .wk-wordmark,
+  html[data-theme=wow] body.v39 .v24-brand .wk-wordmark{font-size:clamp(1.8rem,4.2vw,3.1rem);letter-spacing:.1em}
+  html[data-theme=wow] body.v2 .wk-subtitle,
+  html[data-theme=wow] body.v39 .wk-subtitle{font-size:clamp(.62rem,1.15vw,.8rem);letter-spacing:.14em;margin-top:8px}
+}
+@media(min-width:1221px){
+  html[data-theme=wow] body.v39{--v39-head:228px}
+  html:has(body.v39){scroll-padding-top:236px}
+}
+@media(max-width:699px){
+  html[data-theme=wow] body.v2 .wk-bar,
+  html[data-theme=wow] body.v39 .wk-bar{min-height:68px}
+  html[data-theme=wow] body.v2 .wk-wordmark,
+  html[data-theme=wow] body.v39 .v24-brand .wk-wordmark{font-size:clamp(1rem,4.6vw,1.25rem);letter-spacing:.06em}
+  html[data-theme=wow] body.v2 .wk-subtitle,
+  html[data-theme=wow] body.v39 .wk-subtitle{
+    white-space:normal;
+    letter-spacing:.03em;
+    font-size:.48rem;
+    line-height:1.2;
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+    overflow:hidden;
+  }
+}

@@ -79,7 +79,7 @@ class CommunityTest(unittest.TestCase):
         baseline=json.loads((ROOT/'tests/wiki-baseline.json').read_text())
         # v17 (ameliorations-v17, « Oui » de Mathieu t255u, 01/11/2026 17:16): home « Quoi de neuf », faster search, 9 beginner
         # guides published via review.mjs (18 new pages FR/EN). v16 format styles kept, v17 styles appended.
-        self.assertEqual(baseline['tarball_sha256'],'176aed9a4d386623ae19800b299b00d858529320e3cdf8fb1af89bceb6896f3a')  # v49.1 MM01 (+ catalogue de recherche désormais dans l'empreinte)
+        self.assertEqual(baseline['tarball_sha256'],'7da1bdc998d28850cbee1d80b95e542d3f6e0c7238814bc502828d81ebb4b112')  # v49.1 MM01 (+ catalogue de recherche désormais dans l'empreinte)
         css=(ROOT/'wiki/v2.css').read_text()
         self.assertIn('.v16-analysis{',css); self.assertIn('.v16-tags{',css); self.assertIn('.v16-discussion{',css)
         self.assertIn('.v17-whatsnew',css); self.assertIn('.wk-result mark{',css)
@@ -374,6 +374,10 @@ class CommunityTest(unittest.TestCase):
                 # v24: bandeau carte du monde + « WOWKIPEDIA » seul (majuscules en CSS), plus de slogan ni d'emblème dans le bandeau
                 self.assertIn('<a class="wk-brand v24-brand" href="',text); self.assertIn('<span class="wk-wordmark">Wowkipedia</span>',text)
                 self.assertNotIn('v2-tagline',text.split('</header>',1)[0])
+                head=text.split('</header>',1)[0]
+                self.assertIn('class="wk-subtitle"',head); self.assertIn('class="wk-heroes"',head)
+                self.assertNotIn('wk-emblem',head)  # v49.1 MM02: pas de médaillon W dans le bandeau
+                self.assertNotIn('Bienvenue',head)
                 main=text[text.find('<main'):]
                 if 'class="v2-banner' in main or 'class="v2-hero"' in main:
                     # v25: cadre sous le bandeau = suite de la carte, sans image de démonstration ni légende
@@ -383,7 +387,7 @@ class CommunityTest(unittest.TestCase):
                 self.assertIn('id="wk-search" role="dialog" aria-modal="true"',text)
                 self.assertRegex(text,r'<a class="wk-lang" href="[^"]+" hreflang="(fr|en)"')
                 self.assertEqual(len(re.findall(r'<a class="wk-discord" href="/account/" data-community-link>',text)),2)
-                self.assertRegex(text,r'<script type="module" src="(\./|(\.\./)+)wk-header\.js\?v=42c"></script>')  # v42c (t412u/t413u): versioned URL
+                self.assertRegex(text,r'<script type="module" src="(\./|(\.\./)+)wk-header\.js\?v=491mm2"></script>')  # v49.1 MM02
                 self.assertIsNone(re.search(r'<script(?![^>]*(\bsrc="|type="application/json"))[^>]*>',text))
                 self.assertNotIn(' style="',text)
                 self.assertNotIn('<style',text)
@@ -413,12 +417,15 @@ class CommunityTest(unittest.TestCase):
             self.assertEqual(self.get(p).status_code,404,p)
         for name in ('wk-header.js','ui-core.mjs','v2.css'):  # v42c (t412u/t413u): versioned asset URLs are served
             self.assertEqual(self.get(f'/{name}?v=42c').status_code,200)
+        self.assertEqual(self.get('/wk-header.js?v=491mm2').status_code,200)
+        self.assertEqual(self.get('/wk-design.css?v=491mm2').status_code,200)
+        self.assertEqual(self.get('/wk-design.css?v=491mm1').status_code,200)  # ancien jeton toujours servi
         self.assertEqual(self.get('/wk-header.js').mimetype,'text/javascript')
 
     def test_v2_stylesheet_and_notice(self):
         # Every page loads exactly one self-hosted stylesheet (v2.css, same relative prefix as the header script),
         # never an external resource, and carries the mandatory Blizzard notice.
-        for name in ('v2.css','theme-wow.css'):
+        for name in ('v2.css','theme-wow.css','wk-design.css'):
             self.assertNotRegex((WIKI_ROOT/name).read_text(),r'(?i)@import|https?:|url\(\s*["\']?//|expression\(')
         theme=(WIKI_ROOT/'theme-wow.css').read_text()
         for rule in re.findall(r'(?m)^([^@/\s][^{]*)\{',theme):
@@ -433,7 +440,7 @@ class CommunityTest(unittest.TestCase):
             text=file.read_text()
             with self.subTest(path=str(file.relative_to(WIKI_ROOT))):
                 links=re.findall(r'<link rel="stylesheet" href="([^"]+)">',text)
-                # v20: v2.css, then theme-wow.css, then wk-design.css?v=491mm1 (V49.1 tokens, wiki only) and the
+                # v20: v2.css, then theme-wow.css, then wk-design.css?v=491mm2 (V49.1 tokens + bandeau, wiki only) and the
                 # self-hosted theme.js (classic script, CSP script-src 'self'; localStorage only).
                 rel='/'+str(file.relative_to(WIKI_ROOT))
                 zone_map='wk-map.css?v=43' in text and '/zones/' in rel  # v43 (t418u): zone pages load the map stylesheet
@@ -445,7 +452,7 @@ class CommunityTest(unittest.TestCase):
                 elif zone_map: self.assertRegex(links[3],r'^(\.\./)+wk-map\.css\?v=43$')
                 self.assertRegex(links[0],r'^(\./|(\.\./)+)v2\.css\?v=42c$')  # v42c (t412u/t413u): versioned URL
                 self.assertRegex(links[1],r'^(\./|(\.\./)+)theme-wow\.css$')
-                self.assertRegex(links[2],r'^(\./|(\.\./)+)wk-design\.css\?v=491mm1$')  # v49.1 MM01
+                self.assertRegex(links[2],r'^(\./|(\.\./)+)wk-design\.css\?v=491mm2$')  # v49.1 MM02
                 self.assertRegex(text,r'<script src="(\./|(\.\./)+)theme\.js"></script>')
                 self.assertNotRegex(text,r'(?i)\b(src|srcset)="(https?:)?//|<link[^>]+href="(https?:)?//')  # no external resource (source links stay)
                 self.assertIn('Site indépendant et non officiel de Blizzard Entertainment.',text)
@@ -458,7 +465,7 @@ class CommunityTest(unittest.TestCase):
         # v11: AVIF variants of every illustration, each referenced by a page, served as image/avif
         avif={str(p.relative_to(WIKI_ROOT)) for p in (WIKI_ROOT/'assets').glob('*.avif')}
         # t390u : +28 AVIF (14 images du jeu © Blizzard × 640/1024 ; les 102 photos Wikimedia de t389u sont retirées), toutes référencées par une page de zone
-        self.assertEqual(len(avif),115)
+        self.assertEqual(len(avif),119)  # v49.1 MM02: +4 illustrations de bandeau (nain/tauren 480 et 800)
         referenced=set()
         for file in pages:
             referenced|=set(re.findall(r'assets/([a-z0-9-]+\.avif)',file.read_text()))

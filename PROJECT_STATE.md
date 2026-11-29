@@ -6,7 +6,7 @@ Journal unique de progression Wowkipedia (protocole V44). Point d’entrée des 
 
 Production : **V49-npc** (recherche catalogue, 59 720 entrées), release `20261129T030241`, branche `search/v49-npc` (`0efb606`), en ligne le 29/11/2026 (Europe/Paris). Retour arrière : `bash /root/wow4ever-rollback-v49-npc.sh` (-> V49, release `20261129T022314`).
 
-En cours (non déployé) : **Design system V49.1 MM01** sur `design/v491-mm01` (t462u). Ressources graphiques : `/workspace/wowkipedia-v21-elite/design-v49.1/` (zip + maquette Durotar) ; décompression unique dans `design-v49.1/extracted/` ; protocole `docs/MASTER_PROMPT_V49.1.md`.
+En cours (non déployé) : **Design system V49.1 MM02** sur `design/v491-mm02` (de `design/v491-mm01` `891251c`, t463u). Bandeau nain/tauren, titre central. Ressources : `/workspace/wowkipedia-v21-elite/design-v49.1/` ; protocole `docs/MASTER_PROMPT_V49.1.md`.
 
 Précédent : **V47** (Leveling Builder MM1–MM2), release `20261129T004522`, branche `leveling/v47-mm2` (`b8dd4d7`). Retour arrière V47 : `bash /root/wow4ever-rollback-v47.sh` (-> V46b, release `20261129T000425`).
 
@@ -186,7 +186,9 @@ Paquet : `/workspace/wowkipedia-v21-elite/v49-npc-test/` ; base attendue release
 
 Ressources persistantes (hors git) : `/workspace/wowkipedia-v21-elite/design-v49.1/` (`Wowkipedia_V49.1_Full_Design_System.zip`, `Wowkipedia_Durotar_Reference_V49.1.webp`) ; décompression unique : `design-v49.1/extracted/wowkipedia-v491-full/`. Protocole : `docs/MASTER_PROMPT_V49.1.md`.
 
-**MM01** (branche `design/v491-mm01`, de `search/v49-npc` `0efb606`) : jetons et composants centralisés dans `wiki/wk-design.css` (repris de `assets/design.css` du zip), liés sur les 483 pages (`?v=491mm1`), liste blanche `community/app.py`. Thème wiki (body.v2) rapproché de la maquette (navy, bordures or, accents bleus) ; forum, URL, CSP et Caddyfile inchangés. **Non déployé**, aucune PR.
+**MM01** (branche `design/v491-mm01`, de `search/v49-npc` `0efb606`, `891251c`) : jetons et composants centralisés dans `wiki/wk-design.css`, liés sur les 483 pages. Thème wiki rapproché de la maquette ; forum, URL, CSP et Caddyfile inchangés. **Non déployé**, aucune PR.
+
+**MM02** (branche `design/v491-mm02`, t463u) : bandeau avec nain à gauche et tauren à droite (fondu CSS vers le fond navy), titre unique central « Wowkipedia » + sous-titre FR/EN, sans médaillon W ni bandeau « Bienvenue ». Recherche, FR/EN et connexion conservés. Jeton `?v=491mm2`. Illustrations originales générées pour Wowkipedia le 29/11/2026 (bannières de style faction) ; sources `/workspace/wowkipedia-v21-elite/design-v49.1/art/`, exports `wiki/assets/header-{dwarf,tauren}-*.{webp,avif}`. Forum, CSP, Caddyfile inchangés. **Non déployé**, aucune PR.
 
 Lacunes d’assets : le zip n’a pas de fichiers distincts nain / tauren / panorama de Durotar (seulement `panorama.svg` générique et des captures de maquette). Les gabarits du zip sont des prototypes et contiennent des données fictives (ex. « V49.1 il y a 3 j », « Communauté active ») : ne pas les publier. Ne pas utiliser la capture Durotar comme fond.
 
@@ -210,7 +212,8 @@ Lacunes d’assets : le zip n’a pas de fichiers distincts nain / tauren / pano
 
 ## Fichiers concernés
 
-- V49.1 MM01 (t462u) : `docs/MASTER_PROMPT_V49.1.md`, `wiki/wk-design.css`, 483 pages (`wk-design.css?v=491mm1`), `community/app.py`, `tests/v491-design/test_mm01.py`, `tests/test_community.py`, `tests/wiki-baseline.json`. Ressources hors git : `/workspace/wowkipedia-v21-elite/design-v49.1/`.
+- V49.1 MM02 (t463u) : `wiki/wk-design.css`, 483 pages (`?v=491mm2`), `wiki/assets/header-dwarf-*` et `header-tauren-*` (WebP/AVIF), `tests/v491-design/test_mm02.py`, `tests/test_community.py`, `tests/wiki-baseline.json`. Art source (hors git) : `/workspace/wowkipedia-v21-elite/design-v49.1/art/` (original, 29/11/2026, bannières de style faction).
+- V49.1 MM01 (t462u) : `docs/MASTER_PROMPT_V49.1.md`, `wiki/wk-design.css`, `community/app.py`, `tests/v491-design/test_mm01.py`. Ressources hors git : `/workspace/wowkipedia-v21-elite/design-v49.1/`.
 - Recherche V49 (t459u/t460u) : `outils/v49/{build_search_catalog.py,browser49_search.py}`, `wiki/wk-search-catalog.mjs`, `wiki/wk-header.js`, `wiki/assets/search/`, `community/app.py`, `tests/v49-search/test_catalog_npc.py`.
 - V49 MM2 : `outils/v49/{publish_atlas.py,make_pages_mm2.py,browser49_mm2.py}`, `wiki/{wk-atlas.mjs,wk-atlas.css,atlas-data.json,wk-map.js,wk-header.js}`, `wiki/assets/atlas/`, `wiki/fr/guides/atlas-mondial/index.html`, `wiki/en/guides/world-atlas/index.html`, `community/app.py`, `tests/v49-atlas/test_pages_mm2.py`, `tests/wiki-baseline.json`, `tests/test_community.py`.
 - V49 MM2 : cinq catégories toujours vides (intendants, pêche, dépeçables, composants, événements) — affichées « non documenté », rien d’inventé. Quasi aucun nom FR de PNJ. Hyjal / Rives Claires sans repère. Pas d’essai sur Android réel. V48+V49 déployés en production (release `20261129T022314`).
@@ -256,4 +259,4 @@ MM3 : 22/22 contrôles (filtre catégorie pages et détail, comptes, suggestions
 
 ## Prochaine mission prioritaire
 
-MM02 — bandeau supérieur V49.1 (nain à gauche, tauren à droite, titre unique central, navigation en pastilles). Les assets distincts nain/tauren sont absents du zip : signaler le manque et n’utiliser que des ressources déjà autorisées, sans générer d’image sans Oui. Durotar (MM04) seulement après MM02–MM03. Pas de déploiement sans Oui. Production actuelle : V49-npc, release `20261129T030241`.
+MM03 — architecture encyclopédique à trois colonnes (responsive, colonnes latérales repliables sur mobile), après le bandeau MM02. Pas de déploiement sans Oui. Production actuelle : V49-npc, release `20261129T030241`.
