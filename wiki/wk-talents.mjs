@@ -1,0 +1,283 @@
+// V48 MM2 — simulateur de talents (page « Simulateur de talents » / « Talent builder »). Vanilla, sans dépendance, sans réseau hors lecture de talents-data.json (même origine).
+// Données : fichiers du client Forever (talents-data.json) ; règles et validation : talent-core.mjs (déterministe). Rien n'est inventé : « non indiqué » là où le client ne dit rien ;
+// la règle « points requis par ligne » est affichée « à confirmer ». Configurations en localStorage seulement, partage par lien (?b=…&l=…).
+import * as C from './talent-core.mjs?v=48mm2';
+
+const ROOT = new URL('./', import.meta.url);
+const STORE = 'wk-tal-v1', MAX_CFG = 20, LONG_MS = 500;
+const lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
+const LEVELS = [10, 20, 30, 40, 50, 60];
+const T = {
+  fr: {
+    loading: 'Chargement des talents…', error: 'Données indisponibles.', pickClass: 'Choisis une classe pour afficher ses trois arbres.',
+    klass: 'Classe', level: 'Niveau', levelExact: 'Niveau exact (1–%max%)', levelNote: 'Niveau maximal %max% : à confirmer (déduit des donjons officiels).',
+    points: (s, a, t) => `Points : ${s} dépensés · ${a} restants (sur ${t})`, over: 'Trop de points dépensés pour ce niveau : retire des points ou monte le niveau.',
+    row: (n, pts) => `Ligne ${n} · ${pts} pts requis*`, ruleNote: '* Règle « points requis par ligne » : à confirmer (elle n’est pas dans les fichiers du client). Un talent demande aussi le dernier rang de son prérequis, comme indiqué par le client.',
+    tree: 'Arbre', spent: n => `${n} pt${n > 1 ? 's' : ''}`, resetTree: 'Remettre l’arbre à zéro', reset: 'Tout réinitialiser', share: 'Partager par lien', save: 'Enregistrer', saveName: 'Nom de la configuration',
+    saved: 'Configurations enregistrées', savedNone: 'Aucune configuration enregistrée dans ce navigateur.', load: 'Charger', del: 'Supprimer', defName: c => `${c} — build`,
+    saveFull: `Maximum ${MAX_CFG} configurations : supprime-en une.`, savedOk: 'Configuration enregistrée dans ce navigateur.', loaded: 'Configuration chargée.', deleted: 'Configuration supprimée.',
+    linkReady: 'Lien prêt (copie-le) :', copied: 'Lien copié.', 
+    hint: 'Touche un talent pour ajouter un point. Appui long (ou bouton −) pour en retirer un.', panelEmpty: 'Touche un talent pour lire son effet.',
+    unnamed: id => `Talent n° ${id} (nom non indiqué)`, rankLine: (i, m) => `Rang ${i}/${m}`, rankMissing: 'non indiqué', ranksNote: 'Les sorts des rangs « non indiqué » sont absents des données du client.',
+    partial: 'Description incomplète : les valeurs marquées « non indiqué » ne figurent pas dans les données du client.',
+    pos: (t, c) => `Ligne ${t + 1} · colonne ${c + 1}`, plus: 'Ajouter un point', minus: 'Retirer un point', rank: 'Rang',
+    reqs: 'Conditions', reqTier: (n, pts, have) => `Ligne ${n} : ${pts} points dans cet arbre* (tu en as ${have}) — règle à confirmer`, reqPrereq: (nm, r, m, have) => `Requiert « ${nm} » au rang ${r}/${m} (actuel : ${have})`,
+    reqSpell: id => `Sort requis n° ${id} : non vérifié ici`, none: 'aucune',
+    why: {max_rank: 'Rang maximal atteint.', no_points: 'Plus de point disponible à ce niveau.', tier: 'Pas assez de points dans les lignes précédentes de cet arbre.', prereq: 'Le talent prérequis n’est pas au rang requis.',
+      required_spell: 'Sort requis non connu.', unknown_talent: 'Talent inconnu.', no_rank: 'Aucun point à retirer.', tree_version: 'Version des données différente.', version: 'Format du lien non reconnu.',
+      format: 'Lien invalide.', rank: 'Rang invalide dans le lien.', class: 'Classe inconnue.', points: 'Plus de points que le niveau n’en permet.'},
+    removeBlocked: 'Retrait impossible : un autre talent en dépend (ligne ou prérequis).', badLink: 'Lien de build refusé : ', badSaved: 'Configuration illisible : ',
+    recoTitle: 'Builds recommandés', recoText: 'Non indiqué. Aucune source officielle ni fichier du client ne fournit de build recommandé (leveling, JcE, JcJ) : aucun n’est affiché.',
+    verTitle: 'Données', ver: (d, c) => `Client Forever ${d.client_build} · version des arbres ${d.tree_version} · ${c.classes} classes, ${c.trees} arbres, ${c.talents} talents. Les liens de partage ne valent que pour cette version.`,
+    leveling: 'Générateur de leveling', levelingNote: 'Guide de leveling pour la même classe :',
+  },
+  en: {
+    loading: 'Loading talents…', error: 'Data unavailable.', pickClass: 'Pick a class to show its three trees.',
+    klass: 'Class', level: 'Level', levelExact: 'Exact level (1–%max%)', levelNote: 'Maximum level %max%: to be confirmed (deduced from the official dungeons).',
+    points: (s, a, t) => `Points: ${s} spent · ${a} left (of ${t})`, over: 'Too many points spent for this level: remove points or raise the level.',
+    row: (n, pts) => `Row ${n} · ${pts} pts required*`, ruleNote: '* The “points required per row” rule is to be confirmed (it is not in the client files). A talent also needs the last rank of its prerequisite, as given by the client.',
+    tree: 'Tree', spent: n => `${n} pt${n === 1 ? '' : 's'}`, resetTree: 'Reset this tree', reset: 'Reset everything', share: 'Share by link', save: 'Save', saveName: 'Configuration name',
+    saved: 'Saved configurations', savedNone: 'No configuration saved in this browser.', load: 'Load', del: 'Delete', defName: c => `${c} — build`,
+    saveFull: `Maximum ${MAX_CFG} configurations: delete one first.`, savedOk: 'Configuration saved in this browser.', loaded: 'Configuration loaded.', deleted: 'Configuration deleted.',
+    linkReady: 'Link ready (copy it):', copied: 'Link copied.',
+    hint: 'Tap a talent to add a point. Long-press (or the − button) to remove one.', panelEmpty: 'Tap a talent to read its effect.',
+    unnamed: id => `Talent #${id} (name not specified)`, rankLine: (i, m) => `Rank ${i}/${m}`, rankMissing: 'not specified', ranksNote: 'The spells of the “not specified” ranks are missing from the client data.',
+    partial: 'Incomplete description: values marked “not specified” are not in the client data.',
+    pos: (t, c) => `Row ${t + 1} · column ${c + 1}`, plus: 'Add a point', minus: 'Remove a point', rank: 'Rank',
+    reqs: 'Requirements', reqTier: (n, pts, have) => `Row ${n}: ${pts} points in this tree* (you have ${have}) — rule to be confirmed`, reqPrereq: (nm, r, m, have) => `Requires “${nm}” at rank ${r}/${m} (current: ${have})`,
+    reqSpell: id => `Required spell #${id}: not checked here`, none: 'none',
+    why: {max_rank: 'Maximum rank reached.', no_points: 'No point left at this level.', tier: 'Not enough points in the earlier rows of this tree.', prereq: 'The prerequisite talent is not at the required rank.',
+      required_spell: 'Required spell not known.', unknown_talent: 'Unknown talent.', no_rank: 'No point to remove.', tree_version: 'Different data version.', version: 'Link format not recognised.',
+      format: 'Invalid link.', rank: 'Invalid rank in the link.', class: 'Unknown class.', points: 'More points than this level allows.'},
+    removeBlocked: 'Cannot remove: another talent depends on it (row or prerequisite).', badLink: 'Build link rejected: ', badSaved: 'Unreadable configuration: ',
+    recoTitle: 'Recommended builds', recoText: 'Not specified. No official source or client file provides a recommended build (leveling, PvE, PvP): none is shown.',
+    verTitle: 'Data', ver: (d, c) => `Forever client ${d.client_build} · tree version ${d.tree_version} · ${c.classes} classes, ${c.trees} trees, ${c.talents} talents. Share links are only valid for this version.`,
+    leveling: 'Leveling builder', levelingNote: 'Leveling guide for the same class:',
+  },
+}[lang];
+
+function h(tag, attrs = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (v === false || v == null) continue; if (k === 'text') el.textContent = v; else el.setAttribute(k, v === true ? '' : v); }
+  for (const kid of kids.flat()) if (kid != null) el.append(kid);
+  return el;
+}
+const nm = o => (o && (o[lang] || o.en)) || '';
+const chip = (label, key, pressed, extra = {}) => h('button', {type: 'button', class: 'wk-dfilter', 'data-key': key, 'aria-pressed': String(!!pressed), text: label, ...extra});
+const btn = (label, key, extra = {}) => h('button', {type: 'button', class: 'wk-tal-btn', 'data-act': key, text: label, ...extra});
+
+async function start() {
+  const rootEl = document.getElementById('wk-tal-root');
+  if (!rootEl || rootEl.dataset.ready) return;
+  rootEl.dataset.ready = '1';
+  document.head.append(h('link', {rel: 'stylesheet', href: new URL('wk-talents.css?v=48mm2', import.meta.url).href}));
+  rootEl.classList.add('wk-tal');
+  rootEl.textContent = T.loading;
+  let data;
+  try { data = await (await fetch(new URL('talents-data.json?v=48mm2', ROOT))).json(); } catch { rootEl.textContent = T.error; return; }
+  const idx = C.buildIndex(data), cap = data.rules.level_cap.value || data.rules.points_by_level.length;
+  const classList = data.classes;
+  const byKey = new Map(classList.map(c => [c.key.toLowerCase(), c]));
+  const state = {cls: null, level: cap, builds: new Map(), sel: null, msg: '', msgKind: 'note', shareUrl: ''};
+  let store = {v: 1, cfgs: []};
+  try { const s = JSON.parse(localStorage.getItem(STORE) || 'null'); if (s && s.v === 1 && Array.isArray(s.cfgs)) store = {v: 1, cfgs: s.cfgs.filter(x => x && typeof x.n === 'string' && typeof x.code === 'string' && Number.isInteger(x.l)).slice(0, MAX_CFG), cur: s.cur}; } catch { /* stockage corrompu ignoré */ }
+  const persist = () => { try { localStorage.setItem(STORE, JSON.stringify({v: 1, cfgs: store.cfgs, cur: state.cls ? {code: C.encode(idx, curBuild()), l: state.level} : null})); } catch { /* ignoré */ } };
+  const curBuild = () => state.builds.get(state.cls);
+  const lvlOk = n => Number.isInteger(n) && n >= 1 && n <= cap;
+  const say = (msg, kind = 'note') => { state.msg = msg; state.msgKind = kind; };
+  const why = code => T.why[code] || code;
+
+  // ---- état initial : lien ?b=…&l=… / ?c=… sinon dernier état local
+  const q = new URLSearchParams(location.search);
+  const ql = parseInt(q.get('l'), 10);
+  if (lvlOk(ql)) state.level = ql;
+  const adopt = (code, level, errPrefix) => {
+    const r = C.decode(idx, code, level);
+    if (r.build) { state.builds.set(r.build.class, r.build); state.cls = r.build.class; state.level = level; }
+    if (!r.ok) say(errPrefix + why(r.reason) + (r.build ? '' : ''), 'warn');
+    return r.ok;
+  };
+  if (q.get('b')) adopt(q.get('b'), state.level, T.badLink);
+  else if (q.get('c') && byKey.get(q.get('c').toLowerCase())) { state.cls = byKey.get(q.get('c').toLowerCase()).id; state.builds.set(state.cls, C.newBuild(idx, state.cls)); }
+  else if (store.cur && typeof store.cur.code === 'string' && lvlOk(store.cur.l)) { const r = C.decode(idx, store.cur.code, store.cur.l); if (r.ok) { state.builds.set(r.build.class, r.build); state.cls = r.build.class; state.level = store.cur.l; } }
+
+  // ---- squelette
+  const controls = h('div', {class: 'wk-tal-controls'}), summary = h('div', {class: 'wk-tal-card wk-tal-summary'}), live = h('p', {class: 'wk-tal-note', role: 'status', 'aria-live': 'polite'});
+  const trees = h('div', {class: 'wk-tal-trees'}), panel = h('section', {class: 'wk-tal-panel', 'aria-label': T.rank}), saved = h('section', {class: 'wk-tal-card', 'aria-labelledby': 'wk-tal-saved-t'});
+  const reco = h('section', {class: 'wk-tal-card', 'aria-labelledby': 'wk-tal-reco-t'}, h('h3', {id: 'wk-tal-reco-t', text: T.recoTitle}), h('p', {class: 'wk-tal-note', 'data-reco': data.recommended_builds.status, text: T.recoText}));
+  const cov = data.coverage;
+  const ver = h('section', {class: 'wk-tal-card', 'aria-labelledby': 'wk-tal-ver-t'}, h('h3', {id: 'wk-tal-ver-t', text: T.verTitle}), h('p', {class: 'wk-tal-ver', text: T.ver(data, cov)}));
+  rootEl.textContent = '';
+  rootEl.append(controls, live, summary, trees, panel, saved, reco, ver);
+
+  const classChips = () => h('div', {class: 'wk-dfilters'}, ...classList.map(c => chip(nm(c.name), `class:${c.id}`, state.cls === c.id, {class: 'wk-dfilter wk-tal-cls', 'data-class': c.key.toLowerCase()})));
+  function renderControls() {
+    controls.textContent = '';
+    const exact = h('div', {class: 'wk-tal-exact'}, h('label', {for: 'wk-tal-lvl', text: T.levelExact.replace('%max%', cap)}),
+      h('input', {type: 'number', inputmode: 'numeric', id: 'wk-tal-lvl', class: 'wk-tal-input', min: '1', max: String(cap), step: '1', value: String(state.level)}));
+    controls.append(
+      h('fieldset', {class: 'wk-tal-group'}, h('legend', {text: T.klass}), classChips()),
+      h('fieldset', {class: 'wk-tal-group'}, h('legend', {text: T.level}), h('div', {class: 'wk-dfilters'}, ...LEVELS.filter(l => l <= cap).map(l => chip(String(l), `lvl:${l}`, state.level === l))), exact,
+        h('p', {class: 'wk-tal-hint', text: T.levelNote.replace('%max%', cap)})));
+  }
+
+  function renderSummary() {
+    summary.textContent = '';
+    if (state.cls == null) { summary.append(h('p', {class: 'wk-tal-hint', text: T.pickClass})); return; }
+    const b = curBuild(), v = C.validate(idx, b, state.level), total = C.pointsAtLevel(idx, state.level), left = total - v.spent;
+    summary.append(h('p', {class: 'wk-tal-sumline', text: `${nm(idx.classes.get(state.cls).name)} — ${T.level} ${state.level}`}),
+      h('p', {class: 'wk-tal-sumline', 'data-points-left': String(left), text: T.points(v.spent, left, total)}),
+      h('progress', {class: 'wk-tal-bar', max: String(Math.max(total, 1)), value: String(Math.min(v.spent, Math.max(total, 1))), 'aria-label': T.points(v.spent, left, total)}));
+    if (left < 0) summary.append(h('p', {class: 'wk-tal-warn', text: T.over}));
+    const share = h('div', {class: 'wk-tal-actions'}, btn(T.share, 'share', {class: 'wk-tal-btn is-gold'}), btn(T.reset, 'reset'));
+    summary.append(share);
+    if (state.shareUrl) summary.append(h('p', {class: 'wk-tal-hint', text: T.linkReady}), h('input', {class: 'wk-tal-share', type: 'text', readonly: true, value: state.shareUrl, 'aria-label': T.share, 'data-share': ''}));
+    summary.append(h('p', {class: 'wk-tal-hint', text: T.hint}));
+  }
+
+  function talentState(t, b) {
+    const r = C.rankOf(b, t.id), a = C.allocate(idx, b, t.id, state.level);
+    return {r, a, cls: ['wk-tal-node', r ? 'is-on' : '', r === t.max ? 'is-max' : '', a.ok ? 'is-open' : '', !a.ok && !r && (a.reason === 'tier' || a.reason === 'prereq') ? 'is-locked' : '', a.reason === 'no_points' ? 'is-nopts' : '',
+      state.sel === t.id ? 'is-sel' : '', state.sel && idx.talents.get(state.sel).prereq?.talent === t.id ? 'is-link' : ''].filter(Boolean).join(' ')};
+  }
+  const talentName = t => (t.name && nm(t.name)) || T.unnamed(t.id);
+
+  function renderTrees() {
+    trees.textContent = '';
+    if (state.cls == null) return;
+    const b = curBuild();
+    for (const tr of idx.classTrees.get(state.cls)) {
+      const list = idx.byTree.get(tr.id), grid = h('div', {class: 'wk-tal-grid'});
+      const at = new Map(list.map(t => [t.tier * 4 + t.col, t])), tiers = [...new Set(list.map(t => t.tier))].sort((x, y) => x - y);
+      for (const tier of tiers) {
+        grid.append(h('p', {class: 'wk-tal-row', text: T.row(tier + 1, tier * idx.tierPoints)}));
+        for (let col = 0; col < 4; col++) {
+          const t = at.get(tier * 4 + col);
+          if (!t) { grid.append(h('div', {class: 'wk-tal-cell', 'aria-hidden': 'true'})); continue; }
+          const s = talentState(t, b);
+          grid.append(h('div', {class: 'wk-tal-cell'}, h('button', {type: 'button', class: s.cls, 'data-id': String(t.id), 'aria-label': `${talentName(t)} — ${T.rankLine(s.r, t.max)}`}, h('span', {class: 'wk-tal-nm', text: talentName(t)}), h('span', {class: 'wk-tal-rk', text: `${s.r}/${t.max}`}))));
+        }
+      }
+      trees.append(h('section', {class: 'wk-tal-tree', 'data-tree': String(tr.id), 'aria-label': nm(tr.name)},
+        h('div', {class: 'wk-tal-treehead'}, h('h4', {text: nm(tr.name)}), h('small', {text: T.spent(C.spentInTree(idx, b, tr.id))}), btn('↺', 'resettree', {'data-tree': String(tr.id), 'aria-label': `${T.resetTree} — ${nm(tr.name)}`, title: T.resetTree})), grid));
+    }
+    trees.append(h('p', {class: 'wk-tal-hint', text: T.ruleNote}));
+  }
+
+  function renderPanel() {
+    panel.textContent = '';
+    if (state.cls == null || state.sel == null) { panel.hidden = state.cls == null; panel.append(h('p', {class: 'wk-tal-hint', text: T.panelEmpty})); return; }
+    panel.hidden = false;
+    const t = idx.talents.get(state.sel), b = curBuild(), r = C.rankOf(b, t.id), add = C.allocate(idx, b, t.id, state.level), rem = C.remove(idx, b, t.id);
+    const have = C.spentInTree(idx, b, t.tree, t.tier), need = t.tier * idx.tierPoints;
+    const ranks = h('ol', {class: 'wk-tal-ranks'});
+    t.ranks.forEach((rk, i) => {
+      const li = h('li', {class: i + 1 === r ? 'is-cur' : ''}, h('strong', {text: T.rankLine(i + 1, t.max) + ' : '}));
+      const text = rk.desc && rk.desc[lang];
+      li.append(text ? h('span', {text}) : h('span', {class: 'wk-tal-miss', text: T.rankMissing}));
+      ranks.append(li);
+    });
+    const req = h('ul', {class: 'wk-tal-req'});
+    if (t.tier > 0) req.append(h('li', {class: have < need ? 'is-bad' : '', text: T.reqTier(t.tier + 1, need, have)}));
+    if (t.prereq) { const p = idx.talents.get(t.prereq.talent), pr = C.rankOf(b, p.id); req.append(h('li', {class: pr < t.prereq.rank ? 'is-bad' : '', text: T.reqPrereq(talentName(p), t.prereq.rank, p.max, pr)})); }
+    if (t.requires_spell) req.append(h('li', {text: T.reqSpell(t.requires_spell)}));
+    if (!req.children.length) req.append(h('li', {text: T.none}));
+    const partial = t.ranks.some(rk => rk.status === 'partial');
+    panel.append(...[h('h4', {text: talentName(t)}), h('p', {class: 'wk-tal-meta wk-tal-hint', text: `${nm(idx.trees.get(t.tree).name)} · ${T.pos(t.tier, t.col)}`}), ranks,
+      t.ranks.some(rk => !(rk.desc && rk.desc[lang])) ? h('p', {class: 'wk-tal-hint', text: T.ranksNote}) : null, partial ? h('p', {class: 'wk-tal-hint', text: T.partial}) : null, h('h4', {text: T.reqs}), req,
+      h('div', {class: 'wk-tal-ctr'}, btn('−', 'minus', {'aria-label': T.minus, disabled: r === 0}), h('output', {text: `${r}/${t.max}`, 'aria-live': 'polite'}), btn('+', 'plus', {'aria-label': T.plus, disabled: !add.ok})),
+      !add.ok && r < t.max ? h('p', {class: 'wk-tal-hint', text: why(add.reason)}) : null, r > 0 && !rem.ok ? h('p', {class: 'wk-tal-hint', text: T.removeBlocked}) : null].filter(Boolean));
+  }
+
+  const cfgInfo = x => { const r = C.decode(idx, x.code, x.l); return r.build ? {cls: idx.classes.get(r.build.class), spent: C.spentTotal(idx, r.build), ok: r.ok, why: r.ok ? '' : why(r.reason)} : {cls: null, spent: 0, ok: false, why: why(r.reason)}; };
+  function renderSaved() {
+    saved.textContent = '';
+    const input = h('input', {type: 'text', class: 'wk-tal-input wk-tal-name-in', id: 'wk-tal-cfgname', maxlength: '40', 'aria-label': T.saveName, placeholder: T.saveName});
+    saved.append(h('h3', {id: 'wk-tal-saved-t', text: T.saved}), h('div', {class: 'wk-tal-actions'}, input, btn(T.save, 'save', {disabled: state.cls == null, class: 'wk-tal-btn is-gold'})));
+    if (!store.cfgs.length) { saved.append(h('p', {class: 'wk-tal-hint', text: T.savedNone})); return; }
+    const ul = h('ul', {class: 'wk-tal-saved'});
+    store.cfgs.forEach((x, i) => {
+      const info = cfgInfo(x);
+      ul.append(h('li', {}, h('span', {class: 'wk-tal-sname'}, x.n, h('small', {text: info.cls ? `${nm(info.cls.name)} · ${T.level} ${x.l} · ${T.spent(info.spent)}${info.ok ? '' : ' · ' + info.why}` : info.why})),
+        btn(T.load, 'load', {'data-i': String(i), disabled: !info.cls}), btn(T.del, 'del', {'data-i': String(i)})));
+    });
+    saved.append(ul);
+  }
+
+  const paint = () => { live.textContent = state.msg; live.className = state.msgKind === 'warn' ? 'wk-tal-warn' : 'wk-tal-note'; renderSummary(); renderTrees(); renderPanel(); };
+  const refocus = id => { if (id != null) trees.querySelector(`.wk-tal-node[data-id="${id}"]`)?.focus({preventScroll: true}); };
+  const full = () => { renderControls(); renderSaved(); paint(); persist(); };
+
+  function tap(id) {
+    state.sel = id; const r = C.allocate(idx, curBuild(), id, state.level);
+    if (r.ok) { state.builds.set(state.cls, r.build); say(''); } else say(why(r.reason), 'warn');
+    state.shareUrl = ''; paint(); persist(); refocus(id);
+  }
+  function untap(id) {
+    state.sel = id; const r = C.remove(idx, curBuild(), id);
+    if (r.ok) { state.builds.set(state.cls, r.build); say(''); } else say(r.reason === 'no_rank' ? why('no_rank') : T.removeBlocked, 'warn');
+    state.shareUrl = ''; paint(); persist(); refocus(id);
+  }
+  function setClass(id) {
+    state.cls = id; if (!state.builds.has(id)) state.builds.set(id, C.newBuild(idx, id)); state.sel = null; say(''); state.shareUrl = ''; full();
+  }
+  function setLevel(n) { if (!lvlOk(n)) return; state.level = n; state.shareUrl = ''; say(''); full(); }
+
+  // ---- événements : délégation (les nœuds sont recréés à chaque changement)
+  let timer = 0, longFired = false;
+  trees.addEventListener('pointerdown', e => {
+    const n = e.target.closest('.wk-tal-node'); if (!n || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    clearTimeout(timer); longFired = false; timer = setTimeout(() => { longFired = true; untap(+n.dataset.id); navigator.vibrate?.(15); }, LONG_MS);
+  });
+  // le clic qui suit un appui long est ignoré (il pourrait retomber sur un nœud recréé) ; sans clic, le drapeau retombe 600 ms après le relâchement
+  for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) trees.addEventListener(ev, () => { clearTimeout(timer); if (longFired) setTimeout(() => { longFired = false; }, 600); });
+  trees.addEventListener('contextmenu', e => { if (e.target.closest('.wk-tal-node')) e.preventDefault(); });
+  trees.addEventListener('click', e => {
+    const n = e.target.closest('.wk-tal-node');
+    if (n) { if (longFired) { longFired = false; return; } tap(+n.dataset.id); return; }
+    const b = e.target.closest('[data-act="resettree"]');
+    if (b) { state.builds.set(state.cls, C.resetTree(idx, curBuild(), +b.dataset.tree)); state.sel = null; say(''); state.shareUrl = ''; paint(); persist(); }
+  });
+  panel.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b || state.sel == null) return;
+    if (b.dataset.act === 'plus') tap(state.sel); else if (b.dataset.act === 'minus') untap(state.sel);
+  });
+  controls.addEventListener('click', e => {
+    const b = e.target.closest('button[data-key]'); if (!b) return;
+    const [k, v] = b.dataset.key.split(':');
+    if (k === 'class') setClass(+v); else if (k === 'lvl') setLevel(+v);
+  });
+  controls.addEventListener('change', e => { if (e.target.id === 'wk-tal-lvl') { const n = parseInt(e.target.value, 10); if (lvlOk(n)) setLevel(n); else e.target.value = String(state.level); } });
+  summary.addEventListener('click', async e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    if (b.dataset.act === 'reset') { state.builds.set(state.cls, C.reset(idx, curBuild())); state.sel = null; say(''); state.shareUrl = ''; paint(); persist(); }
+    if (b.dataset.act === 'share') {
+      state.shareUrl = `${location.origin}${location.pathname}?b=${C.encode(idx, curBuild())}&l=${state.level}`; say('');
+      try { await navigator.clipboard.writeText(state.shareUrl); say(T.copied); } catch { /* copie manuelle : le lien est affiché */ }
+      paint(); summary.querySelector('[data-share]')?.select?.();
+    }
+  });
+  saved.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    if (b.dataset.act === 'save') {
+      if (state.cls == null) return;
+      if (store.cfgs.length >= MAX_CFG) { say(T.saveFull, 'warn'); paint(); return; }
+      const raw = saved.querySelector('#wk-tal-cfgname').value.trim().slice(0, 40);
+      store.cfgs.push({n: raw || T.defName(nm(idx.classes.get(state.cls).name)), code: C.encode(idx, curBuild()), l: state.level}); say(T.savedOk); renderSaved(); paint(); persist();
+    } else if (b.dataset.act === 'del') { store.cfgs.splice(+b.dataset.i, 1); say(T.deleted); renderSaved(); paint(); persist(); }
+    else if (b.dataset.act === 'load') {
+      const x = store.cfgs[+b.dataset.i]; if (!x) return;
+      const r = C.decode(idx, x.code, x.l);
+      if (r.build) { state.builds.set(r.build.class, r.build); state.cls = r.build.class; state.level = x.l; state.sel = null; state.shareUrl = ''; say(r.ok ? T.loaded : T.badSaved + why(r.reason), r.ok ? 'note' : 'warn'); full(); }
+      else { say(T.badSaved + why(r.reason), 'warn'); paint(); }
+    }
+  });
+
+  // lien vers le générateur de leveling (même classe)
+  const lvlLink = h('p', {class: 'wk-tal-links'}, h('span', {class: 'wk-tal-hint', text: T.levelingNote}), h('a', {class: 'wk-tal-link', 'data-wk-lvl-link': '', href: new URL(`${lang === 'en' ? 'en/guides/leveling-builder' : 'fr/guides/generateur-de-leveling'}/`, ROOT).href, text: T.leveling}));
+  ver.append(lvlLink);
+
+  full();
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

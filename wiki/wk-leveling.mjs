@@ -21,6 +21,7 @@ const T = {
     dungeons: 'Donjons (5 joueurs)', dungeonsSolo: 'Les donjons sont des instances de 5 joueurs : choisis « En groupe » pour les afficher.', dungeonsNone: 'Aucun donjon avec niveaux publiés ne correspond à ces niveaux.',
     dOfficial: 'Officiel', dConfirm: 'À confirmer', dBosses: 'niveaux des boss', dNoLevel: 'Niveau non indiqué (jamais proposés) : ',
     profs: 'Métiers choisis', recipes: 'Recettes et composants', calc: 'Calculateur de composants', kinds: {'primary-crafting': 'principal (fabrication)', 'primary-gathering': 'principal (récolte)', secondary: 'secondaire'},
+    talentLink: 'Simulateur de talents', talentFor: c => `Simule les talents de ta classe (${c}).`,
     spec2: 'Voie choisie', pvpRel: 'Pages JcJ du wiki', notGivenTitle: 'Non indiqué dans les données', notes: 'Remarques',
     thirdParty: 'Les quêtes viennent d’une base de données tierce : elles restent « à confirmer ». Classes par race, voies de talents, niveaux des 9 nouveaux donjons : sources officielles Blizzard.',
     rule: 'Règle du guide (déterministe, sans IA) : à chaque niveau, la zone qui a le plus de quêtes adaptées à ta faction ; une quête convient si son niveau minimal est atteint et si son niveau est à 3 niveaux ou moins du tien.',
@@ -39,6 +40,7 @@ const T = {
     dungeons: 'Dungeons (5-player)', dungeonsSolo: 'Dungeons are 5-player instances: choose “In a group” to show them.', dungeonsNone: 'No dungeon with published levels matches these levels.',
     dOfficial: 'Official', dConfirm: 'To be confirmed', dBosses: 'boss levels', dNoLevel: 'Level not given (never suggested): ',
     profs: 'Chosen professions', recipes: 'Recipes and components', calc: 'Component calculator', kinds: {'primary-crafting': 'primary (crafting)', 'primary-gathering': 'primary (gathering)', secondary: 'secondary'},
+    talentLink: 'Talent builder', talentFor: c => `Try the talents of your class (${c}).`,
     spec2: 'Chosen path', pvpRel: 'PvP pages of the wiki', notGivenTitle: 'Not given in the data', notes: 'Notes',
     thirdParty: 'Quests come from a third-party database: they stay “to be confirmed”. Classes per race, talent paths and the levels of the 9 new dungeons: official Blizzard sources.',
     rule: 'Guide rule (deterministic, no AI): at each level, the zone with the most quests fitting your faction; a quest fits if its minimum level is reached and its level is within 3 levels of yours.',
@@ -207,6 +209,10 @@ async function start() {
     }
     if (rec.pvp.length) guide.append(h('section', {class: 'wk-lvl-card'}, h('h3', {text: T.pvpRel}), h('ul', {class: 'wk-lvl-list'}, ...rec.pvp.map(x => h('li', {}, h('a', {class: 'wk-lvl-link', href: href(x.u[lang === 'en' ? 'en' : 'fr']), text: name(x, lang)}))))));
     if (rec.spec) guide.append(h('section', {class: 'wk-lvl-card'}, h('h3', {text: T.spec2}), h('p', {class: 'wk-lvl-sumline', text: `${name(cls, lang)} — ${name(rec.spec, lang)}`})));
+
+    // V48 : lien vers le simulateur de talents pour la classe choisie (aucune donnée ajoutée ici)
+    if (cls) guide.append(h('section', {class: 'wk-lvl-card'}, h('h3', {text: T.talentLink}), h('p', {class: 'wk-lvl-meta', text: T.talentFor(name(cls, lang))}),
+      h('a', {class: 'wk-lvl-tlink', 'data-wk-tal-link': cls.id, href: href(`${lang === 'en' ? 'en/guides/talent-builder' : 'fr/guides/simulateur-de-talents'}/?c=${encodeURIComponent(cls.id)}`), text: T.talentLink})));
 
     // ce que le guide ne peut pas dire
     const gaps = Object.entries(rec.gaps).filter(([k, g]) => g.status === 'non-indique');

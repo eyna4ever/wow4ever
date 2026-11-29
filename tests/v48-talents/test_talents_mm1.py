@@ -5,6 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = (ROOT / 'pipeline/data/talents/talents-v48.json').read_text('utf-8')
+assert RAW == (ROOT / 'wiki/talents-data.json').read_text('utf-8'), 'copie runtime différente'
 D = json.loads(RAW)
 TAL = {t['id']: t for t in D['talents']}; TREE = {t['id']: t for t in D['trees']}; CLS = {c['id']: c for c in D['classes']}
 LEVELING = json.loads((ROOT / 'pipeline/data/leveling/leveling-v47.json').read_text('utf-8'))
@@ -12,10 +13,10 @@ LEVELING = json.loads((ROOT / 'pipeline/data/leveling/leveling-v47.json').read_t
 
 class TalentsMM1(unittest.TestCase):
     def test_model_and_versioning(self):
-        self.assertEqual(D['schema'], 'wk-talents/1'); self.assertEqual(D['client_build'], '1.60.1.70862'); self.assertTrue(D['tree_version'].startswith('forever-70862-'))
+        self.assertEqual(D['schema'], 'wk-talents/1'); self.assertEqual(D['client_build'], '1.60.1.70862'); self.assertEqual(D['tree_version'], 'forever-70862-2')
         self.assertEqual((len(D['classes']), len(D['trees']), len(D['talents'])), (9, 27, 432))
         self.assertEqual(D['recommended_builds']['status'], 'non indiqué'); self.assertEqual(D['coverage']['recommended_builds'], 0)
-        self.assertEqual(D['rules']['tier_points']['status'], 'à confirmer'); self.assertEqual(D['rules']['level_cap']['status'], 'non indiqué')
+        self.assertEqual(D['rules']['tier_points']['status'], 'à confirmer'); self.assertEqual((D['rules']['level_cap']['value'], D['rules']['level_cap']['status']), (60, 'à confirmer'))
 
     def test_classes_trees_match_v47_official_tables(self):
         v47 = {c['id']: c for c in LEVELING['classes']}
@@ -50,6 +51,7 @@ class TalentsMM1(unittest.TestCase):
         self.assertEqual(c['ranks_with_description'], sum(1 for t in T for r in t['ranks'] if r['desc']))
         self.assertEqual((c['classes'], c['trees'], c['talents']), (9, 27, 432))
         self.assertEqual(len(D['gaps']), 4)
+        self.assertEqual(c['descriptions_complete'] + c['descriptions_partial'], c['ranks_with_description'])
 
     def test_no_invention_and_no_third_party_text(self):
         for t in D['talents']:

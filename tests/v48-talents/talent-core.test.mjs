@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import * as C from '../../pipeline/talents/talent-core.mjs';
+import * as C from '../../wiki/talent-core.mjs';
 
 const data = JSON.parse(readFileSync(new URL('../../pipeline/data/talents/talents-v48.json', import.meta.url), 'utf8'));
 const idx = C.buildIndex(data);

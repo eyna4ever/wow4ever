@@ -460,7 +460,7 @@ if (document.body?.classList.contains('v39')) {
 if (/\/(fr\/metiers\/recettes-(?!et-plans-avances)|en\/professions\/[a-z-]+-recipes\/)/.test(location.pathname) && document.querySelector('article.v2-article')) import('./wk-crafting.mjs?v=46mm3');
 
 // v47 mm2 (t447u): leveling builder (its own page only) + one extra link in the « Plus » menu. The page path decides; the module checks #wk-lvl-root again.
-if (/\/(fr\/guides\/generateur-de-leveling|en\/guides\/leveling-builder)\//.test(location.pathname) && document.getElementById('wk-lvl-root')) import('./wk-leveling.mjs?v=47mm2');
+if (/\/(fr\/guides\/generateur-de-leveling|en\/guides\/leveling-builder)\//.test(location.pathname) && document.getElementById('wk-lvl-root')) import('./wk-leveling.mjs?v=48mm2');
 {
   const list = document.querySelector('#wk-panel-plus .v2-panel-list');
   if (list && !list.querySelector('[data-wk-lvl]')) {
@@ -472,5 +472,21 @@ if (/\/(fr\/guides\/generateur-de-leveling|en\/guides\/leveling-builder)\//.test
     label.className = 'wk-label'; label.textContent = en ? 'Leveling builder' : 'Générateur de leveling';
     a.append(label); li.append(a);
     guides ? guides.after(li) : list.append(li);
+  }
+}
+
+// v48 mm2 (t450u): talent builder (its own page only) + one extra link in the « Plus » menu, after the leveling link.
+if (/\/(fr\/guides\/simulateur-de-talents|en\/guides\/talent-builder)\//.test(location.pathname) && document.getElementById('wk-tal-root')) import('./wk-talents.mjs?v=48mm2');
+{
+  const list = document.querySelector('#wk-panel-plus .v2-panel-list');
+  if (list && !list.querySelector('[data-wk-tal]')) {
+    const en = document.documentElement.lang === 'en';
+    const anchor = list.querySelector('[data-wk-lvl]')?.closest('li') || [...list.children].find(item => /\/guides\/$/.test(item.querySelector('a')?.getAttribute('href') || ''));
+    const li = document.createElement('li'), a = document.createElement('a'), label = document.createElement('span');
+    a.href = new URL(en ? 'en/guides/talent-builder/' : 'fr/guides/simulateur-de-talents/', import.meta.url).pathname;
+    a.setAttribute('data-wk-tal', '');
+    label.className = 'wk-label'; label.textContent = en ? 'Talent builder' : 'Simulateur de talents';
+    a.append(label); li.append(a);
+    anchor ? anchor.after(li) : list.append(li);
   }
 }

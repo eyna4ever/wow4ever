@@ -39,7 +39,7 @@
 .wk-lvl-qlist .wk-lvl-quest{border-top:1px dotted #b8955a}
 .wk-lvl-prof{margin:0 0 10px;overflow-wrap:anywhere}
 .wk-lvl-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:2px}
-.wk-lvl a.wk-lvl-link{display:inline-flex;align-items:center;min-height:40px;padding:0 4px}
+.wk-lvl a.wk-lvl-link,.wk-lvl a.wk-lvl-tlink{display:inline-flex;align-items:center;min-height:40px;padding:0 4px}
 .wk-lvl-list li{margin:0 0 6px;line-height:1.5}
 .wk-lvl-gap{font-size:14px;color:var(--ink2);overflow-wrap:anywhere}
 .wk-lvl-gap strong{color:#7a3d00}

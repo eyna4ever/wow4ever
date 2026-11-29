@@ -69,7 +69,7 @@ class PagesMM2(unittest.TestCase):
         self.assertNotRegex(CSS, r'@import|url\(|expression\(')
 
     def test_header_hook_and_whitelist(self):
-        self.assertIn("wk-leveling.mjs?v=47mm2", HEADER); self.assertIn("document.getElementById('wk-lvl-root')", HEADER)
+        self.assertIn("wk-leveling.mjs?v=48mm2", HEADER); self.assertIn("document.getElementById('wk-lvl-root')", HEADER)
         self.assertIn('data-wk-lvl', HEADER); self.assertIn('wk-crafting.mjs?v=46mm3', HEADER)   # V46 intact
         for f in ('wk-leveling.mjs', 'wk-leveling.css', 'leveling-core.mjs', 'leveling-data.json'): self.assertIn(f"'{f}'", APP)
 
