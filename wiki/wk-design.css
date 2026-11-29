@@ -308,8 +308,11 @@ html[data-theme=wow] body.v39 .v39-search{
   grid-row:1;
   justify-self:start;
   flex:none;
-  width:42px;
-  max-width:42px;
+  width:44px;
+  max-width:44px;
+  min-width:44px;
+  min-height:44px;
+  height:44px;
   margin:0;
   padding:0;
 }
@@ -396,8 +399,8 @@ html[data-theme=wow] body.v39 .wk-tools{z-index:2}
   html[data-theme=wow] body.v39 .wk-subtitle{
     white-space:normal;
     letter-spacing:.03em;
-    font-size:.48rem;
-    line-height:1.2;
+    font-size:.75rem;
+    line-height:1.25;
     display:-webkit-box;
     -webkit-box-orient:vertical;
     -webkit-line-clamp:2;
@@ -752,4 +755,175 @@ html[data-theme=wow] body.wk-pilot-zone .wk-rel-alts a{
   min-height:44px;
   padding:0 6px;
   font-size:.85rem;
+}
+
+/* V49.1 MM06 — validation iPhone/Android, zones sûres, cibles 44px, perf (wiki only, forum inchangé). */
+html[data-theme=wow]{
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+html[data-theme=wow] body.v2,
+html[data-theme=wow] body.v39{
+  -webkit-tap-highlight-color:rgba(37,157,255,.22);
+}
+html[data-theme=wow] body.v2 input:not([type=checkbox]):not([type=radio]),
+html[data-theme=wow] body.v2 textarea,
+html[data-theme=wow] body.v2 select,
+html[data-theme=wow] body.v39 input:not([type=checkbox]):not([type=radio]),
+html[data-theme=wow] body.v39 textarea,
+html[data-theme=wow] body.v39 select{
+  font-size:16px;
+}
+html[data-theme=wow] body.v2 .wk-header,
+html[data-theme=wow] body.v39 .wk-header{
+  position:sticky;
+  top:0;
+  z-index:60;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-left:env(safe-area-inset-left,0px);
+  padding-right:env(safe-area-inset-right,0px);
+  -webkit-backdrop-filter:saturate(1.1) blur(8px);
+  backdrop-filter:saturate(1.1) blur(8px);
+}
+html[data-theme=wow] body.v2 .wk-icon,
+html[data-theme=wow] body.v39 .wk-icon,
+html[data-theme=wow] body.v2 .wk-burger,
+html[data-theme=wow] body.v39 .wk-burger,
+html[data-theme=wow] body.v39 .v39-side-close{
+  width:44px;
+  height:44px;
+  min-width:44px;
+  min-height:44px;
+  box-sizing:border-box;
+}
+html[data-theme=wow] body.v2 .wk-lang,
+html[data-theme=wow] body.v39 .wk-lang,
+html[data-theme=wow] body.v2 .wk-theme,
+html[data-theme=wow] body.v39 .wk-theme{
+  min-height:44px;
+  min-width:44px;
+  box-sizing:border-box;
+}
+html[data-theme=wow] body.v39 .v39-tree-cat{
+  min-height:44px;
+}
+html[data-theme=wow] body.v39 .v2-crumbs a,
+html[data-theme=wow] body.v39 .v2-crumbs [aria-current]{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+}
+html[data-theme=wow] body.v39 .wk-search-box{
+  max-height:calc(100vh - min(12vh,110px) - 16px);
+  max-height:calc(100dvh - min(12dvh,110px) - 16px);
+}
+html[data-theme=wow] body.v39 .v39-sticky,
+html[data-theme=wow] body.v39 .v39-side{
+  max-height:calc(100vh - 150px);
+  max-height:calc(100dvh - 150px);
+}
+html[data-theme=wow] body.v2 .v2-footer .independence{
+  padding-bottom:max(26px,env(safe-area-inset-bottom,0px));
+  padding-left:max(24px,env(safe-area-inset-left,0px));
+  padding-right:max(24px,env(safe-area-inset-right,0px));
+}
+html[data-theme=wow] body.v39 .cite a{
+  position:relative;
+}
+html[data-theme=wow] body.v39 .cite a::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:44px;
+  height:44px;
+  transform:translate(-50%,-50%);
+}
+html[data-theme=wow] body.v39 .wk-map-table>summary{
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  cursor:pointer;
+}
+
+@media(min-width:700px){
+  html[data-theme=wow] body.v39{--v39-head:calc(180px + env(safe-area-inset-top,0px))}
+  html[data-theme=wow] body.v2 .wk-heroes,
+  html[data-theme=wow] body.v39 .wk-heroes,
+  html[data-theme=wow] body.v2 .wk-hero,
+  html[data-theme=wow] body.v39 .wk-hero{
+    height:calc(180px + env(safe-area-inset-top,0px));
+  }
+  html[data-theme=wow] body.v2 .wk-bar,
+  html[data-theme=wow] body.v39 .wk-bar,
+  html[data-theme=wow] body.v39 .wk-header>.wk-bar{
+    min-height:calc(180px + env(safe-area-inset-top,0px));
+  }
+}
+@media(min-width:1221px){
+  html[data-theme=wow] body.v39{--v39-head:calc(228px + env(safe-area-inset-top,0px))}
+  html:has(body.v39){scroll-padding-top:calc(236px + env(safe-area-inset-top,0px))}
+}
+
+@media(max-width:1220px) and (scripting:enabled){
+  html[data-theme=wow] body.v39 .v2-rail{
+    top:0;
+    right:0;
+    bottom:0;
+    height:100vh;
+    height:100dvh;
+    padding-top:max(12px,env(safe-area-inset-top,0px));
+    padding-right:max(12px,env(safe-area-inset-right,0px));
+    padding-bottom:max(20px,env(safe-area-inset-bottom,0px));
+    -webkit-backdrop-filter:saturate(1.1) blur(8px);
+    backdrop-filter:saturate(1.1) blur(8px);
+  }
+  html[data-theme=wow] body.v39 .v39-side{
+    top:0;
+    bottom:0;
+    height:100vh;
+    height:100dvh;
+    max-height:none;
+    padding-top:max(12px,env(safe-area-inset-top,0px));
+    padding-left:max(8px,env(safe-area-inset-left,0px));
+    padding-bottom:max(16px,env(safe-area-inset-bottom,0px));
+    -webkit-backdrop-filter:saturate(1.1) blur(8px);
+    backdrop-filter:saturate(1.1) blur(8px);
+  }
+  html[data-theme=wow] body.v39 .wk-rail-head,
+  html[data-theme=wow] body.v39 .v39-side-head{
+    padding-top:max(14px,env(safe-area-inset-top,0px));
+  }
+}
+
+html[data-theme=wow] body.wk-pilot-zone .wk-rel-primary,
+html[data-theme=wow] body.wk-pilot-zone .wk-key-value a,
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-name a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  min-width:44px;
+}
+html[data-theme=wow] body.wk-pilot-zone .wk-rel-alts a{
+  min-width:44px;
+}
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-pano picture,
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-pano img{
+  width:100%;
+  height:auto;
+  aspect-ratio:1280/720;
+}
+
+@media(prefers-reduced-motion:reduce){
+  html[data-theme=wow] body.v2,
+  html[data-theme=wow] body.v39,
+  html[data-theme=wow] body.v39 .v2-rail,
+  html[data-theme=wow] body.v39 .v39-side,
+  html[data-theme=wow] body.v2 .wk-header,
+  html[data-theme=wow] body.v39 .wk-header{
+    scroll-behavior:auto;
+    transition:none!important;
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
 }

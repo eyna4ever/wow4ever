@@ -84,7 +84,7 @@ const catHref = (cat, lang, prefix) => cat === 'community' ? '/community/' : `${
 const sectionHref = (id, lang, prefix) => id === 'actualites' ? `${prefix}${categoryPath('news', lang)}` : id === 'jeu' ? `${prefix}${gamePath(lang)}` : id === 'guides' ? `${prefix}${categoryPath('guides', lang)}` : '/community/';
 
 /* V49.1 MM03 — cache token for wk-design.css and wk-header.js (wiki only). */
-const WK_CACHE = '491mm5';
+const WK_CACHE = '491mm6';
 let ATLAS_ZONES = new Set();
 let ATLAS_BY_PATH = new Map();
 export function setAtlasZones(zones = []) {
@@ -160,7 +160,7 @@ ${searchOverlay({lang, target: `${prefix}${wikiIndexPath(lang)}`})}`;
 }
 
 function page({lang, prefix, title, description, switchHref, current, self = false, body, bodyClass = '', head = '', tail = ''}) {
-  return `<!doctype html><html lang="${lang}" data-theme="wow"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0d1118"><link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml"><title>${esc(title)} — ${SITE_NAME}</title><meta name="description" content="${esc(description)}">${switchHref ? `<link rel="alternate" hreflang="${other(lang)}" href="${esc(switchHref)}">` : ''}<link rel="stylesheet" href="${prefix}v2.css?v=42c"><link rel="stylesheet" href="${prefix}theme-wow.css"><link rel="stylesheet" href="${prefix}wk-design.css?v=${WK_CACHE}"><script src="${prefix}theme.js"></script><link rel="modulepreload" href="${prefix}wk-header.js?v=${WK_CACHE}"><link rel="modulepreload" href="${prefix}ui-core.mjs?v=42c">${head}</head><body class="v2 v39${bodyClass ? ` ${bodyClass}` : ''}">
+  return `<!doctype html><html lang="${lang}" data-theme="wow"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0d1118"><link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml"><title>${esc(title)} — ${SITE_NAME}</title><meta name="description" content="${esc(description)}">${switchHref ? `<link rel="alternate" hreflang="${other(lang)}" href="${esc(switchHref)}">` : ''}<link rel="stylesheet" href="${prefix}v2.css?v=42c"><link rel="stylesheet" href="${prefix}theme-wow.css"><link rel="stylesheet" href="${prefix}wk-design.css?v=${WK_CACHE}"><script src="${prefix}theme.js"></script><link rel="modulepreload" href="${prefix}wk-header.js?v=${WK_CACHE}"><link rel="modulepreload" href="${prefix}ui-core.mjs?v=42c">${head}</head><body class="v2 v39${bodyClass ? ` ${bodyClass}` : ''}">
 <a href="#main-content" class="skip-link">${T(lang, 'Aller au contenu', 'Skip to content')}</a>
 ${header({lang, prefix, switchHref, current, self})}
 <main id="main-content" tabindex="-1">${body}</main>

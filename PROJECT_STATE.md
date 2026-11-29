@@ -6,7 +6,7 @@ Journal unique de progression Wowkipedia (protocole V44). Point d’entrée des 
 
 Production : **V49-npc** (recherche catalogue, 59 720 entrées), release `20261129T030241`, branche `search/v49-npc` (`0efb606`), en ligne le 29/11/2026 (Europe/Paris). Retour arrière : `bash /root/wow4ever-rollback-v49-npc.sh` (-> V49, release `20261129T022314`).
 
-En cours (non déployé) : **Design system V49.1 MM05** sur `design/v491-mm05` (de `design/v491-mm04` `c19f6e8`, t466u). Relations encyclopédiques du pilote Durotar. Ressources : `/workspace/wowkipedia-v21-elite/design-v49.1/` ; protocole `docs/MASTER_PROMPT_V49.1.md`.
+En cours (non déployé) : **Design system V49.1 MM06** sur `design/v491-mm06` (de `design/v491-mm05` `c387d71`, t467u). Validation et performance du pilote Durotar, bandeau et gabarit partagés (iPhone Safari WebKit inclus). Ressources : `/workspace/wowkipedia-v21-elite/design-v49.1/` ; protocole `docs/MASTER_PROMPT_V49.1.md`.
 
 Précédent : **V47** (Leveling Builder MM1–MM2), release `20261129T004522`, branche `leveling/v47-mm2` (`b8dd4d7`). Retour arrière V47 : `bash /root/wow4ever-rollback-v47.sh` (-> V46b, release `20261129T000425`).
 
@@ -196,6 +196,8 @@ Ressources persistantes (hors git) : `/workspace/wowkipedia-v21-elite/design-v49
 
 **MM05** (branche `design/v491-mm05`, t466u, de `c19f6e8`) : relations du pilote Durotar via composants réutilisables (`pipeline/lib/v2/relations.mjs`). Liens PNJ / quêtes / POI / objets vers la fiche, le bestiaire Kalimdor, l’atlas (`?z=durotar&q=`) ou la recherche, seulement si la cible existe. Fiches associées (colonne droite) enrichies des pages documentées : Bestiaire Kalimdor (`#durotar`), Orgrimmar (capitale orc mentionnée dans l’annexe histoire Horde ; `capital:true` dans leveling-data), annexe histoire Horde. Jeton `?v=491mm5`. Omises faute de données : Zones liées (pas d’adjacence), Ressources (pas de nœuds herbe/minerai dans l’atlas), paliers de métier distincts du niveau de personnage, fiche de faction, fiche de continent, fiches de race orc/troll (existantes mais sans mention de Durotar), recettes. Autres fiches de zone inchangées (jeton seul). Forum, URL, moteurs, FR/EN, CSP et Caddyfile inchangés. **Non déployé**, aucune PR.
 
+**MM06** (branche `design/v491-mm06`, t467u, de `c387d71`) : validation et performance du pilote Durotar + bandeau/gabarit partagés. `viewport-fit=cover`, `env(safe-area-inset-*)` sur bandeau, tiroirs et pied de page, `100dvh`, préfixes `-webkit-` (backdrop-filter, mask, tap-highlight), sous-titre mobile lisible (12 px), cibles 44 px du chrome et des listes pilotes, champs à 16 px (pas de zoom iOS), images déjà en WebP/AVIF+srcset+width/height+lazy (héros `fetchpriority`). Contraste AA+, `aria` des tiroirs, `:focus-visible`, `prefers-reduced-motion`. Mesures Playwright (pas de Lighthouse hors-ligne) : pas de débordement (320–1440 px), CLS 0 (0,035 tablette 768), poids transféré 504–805 Ko selon le viewport. Jeton `?v=491mm6`. Écarts restants vs maquette : pas de Zones liées / Ressources / méta fictives (Thrall, Sauranok, dates « V49.1 ») ; POI en listes et non en cartes-images ; premier écran desktop dominé par le panorama ; repères de carte laissés à 26 px (107 points trop denses pour 44 px). Forum, URL, moteurs, FR/EN, CSP et Caddyfile inchangés. **Non déployé**, aucune PR.
+
 
 
 Lacunes d’assets : le zip n’a pas de fichiers distincts nain / tauren / panorama de Durotar (seulement `panorama.svg` générique et des captures de maquette). Les gabarits du zip sont des prototypes et contiennent des données fictives (ex. « V49.1 il y a 3 j », « Communauté active ») : ne pas les publier. Ne pas utiliser la capture Durotar comme fond.
@@ -220,6 +222,7 @@ Lacunes d’assets : le zip n’a pas de fichiers distincts nain / tauren / pano
 
 ## Fichiers concernés
 
+- V49.1 MM06 (t467u) : `pipeline/lib/v2/render.mjs`, `pipeline/scripts/rebuild-wiki-html.mjs`, `wiki/wk-design.css`, 483 pages (`?v=491mm6`, `viewport-fit=cover`), `tests/v491-design/test_mm06.py`, `tests/test_community.py`, `tests/wiki-baseline.json`. Captures (hors git) : `/workspace/wowkipedia-v21-elite/design-v49.1/captures/mm06-*.png`.
 - V49.1 MM05 (t466u) : `pipeline/lib/v2/relations.mjs`, `pipeline/lib/v2/pilot-panels.mjs`, `pipeline/lib/v2/render.mjs`, `pipeline/scripts/rebuild-wiki-html.mjs`, `wiki/wk-design.css`, 483 pages (`?v=491mm5`), `tests/v491-design/test_mm05.py`, `tests/test_community.py`, `tests/wiki-baseline.json`. Captures (hors git) : `/workspace/wowkipedia-v21-elite/design-v49.1/captures/mm05-*.png`.
 - V49.1 MM04 (t465u) : `pipeline/lib/v2/pilot-panels.mjs`, `pipeline/lib/v2/render.mjs`, `pipeline/scripts/rebuild-wiki-html.mjs`, `wiki/wk-design.css`, 483 pages (`?v=491mm4`), `wiki/assets/durotar-panorama-*` (WebP/AVIF), `tests/v491-design/test_mm04.py`, `tests/test_community.py`, `tests/wiki-baseline.json`. Panorama source (hors git, original, 29/11/2026, 1280×720) : `/workspace/wowkipedia-v21-elite/design-v49.1/art/durotar-panorama-src.jpg`. Captures (hors git) : `/workspace/wowkipedia-v21-elite/design-v49.1/captures/mm04-*.png`.
 - V49.1 MM03 (t464u) : `pipeline/lib/v2/render.mjs`, `pipeline/lib/pages.mjs`, `pipeline/scripts/rebuild-wiki-html.mjs`, `wiki/wk-design.css`, `wiki/wk-header.js`, 483 pages (`?v=491mm3`), `tests/v491-design/test_mm03.py`, `tests/test_community.py`, `tests/wiki-baseline.json`. Captures (hors git) : `/workspace/wowkipedia-v21-elite/design-v49.1/captures/mm03-*.png`.
@@ -270,4 +273,4 @@ MM3 : 22/22 contrôles (filtre catégorie pages et détail, comptes, suggestions
 
 ## Prochaine mission prioritaire
 
-MM06 selon la feuille de route V49.1, après validation visuelle de MM05 (relations Durotar). Pas de déploiement sans Oui. Production actuelle : V49-npc, release `20261129T030241`.
+MM07 selon la feuille de route V49.1, après validation visuelle de MM06 (validation et performance). Pas de déploiement sans Oui. Production actuelle : V49-npc, release `20261129T030241`.

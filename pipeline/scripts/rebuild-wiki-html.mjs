@@ -17,8 +17,8 @@ const pipeline = resolve(here, '..');
 const repo = resolve(pipeline, '..');
 const wiki = resolve(repo, 'wiki');
 const mm02 = resolve('/tmp/wiki-mm02/wiki');
-const TOKEN = '491mm5';
-const PREV = '491mm4';
+const TOKEN = '491mm6';
+const PREV = '491mm5';
 const SKIP = new Set([
   'fr/guides/atlas-mondial',
   'en/guides/world-atlas',
@@ -101,7 +101,9 @@ function attachMapAssets(oldHtml, html) {
 }
 
 function bumpTokens(html) {
-  return html.replaceAll(`?v=${PREV}`, `?v=${TOKEN}`);
+  return html
+    .replaceAll(`?v=${PREV}`, `?v=${TOKEN}`)
+    .replaceAll('content="width=device-width,initial-scale=1"', 'content="width=device-width,initial-scale=1,viewport-fit=cover"');
 }
 
 function replaceSide(html, lang, prefix, cat = '', id = '') {
