@@ -6,7 +6,7 @@ Journal unique de progression Wowkipedia (protocole V44). Point d’entrée des 
 
 Production : **V49-npc** (recherche catalogue, 59 720 entrées), release `20261129T030241`, branche `search/v49-npc` (`0efb606`), en ligne le 29/11/2026 (Europe/Paris). Retour arrière : `bash /root/wow4ever-rollback-v49-npc.sh` (-> V49, release `20261129T022314`).
 
-En cours (non déployé) : **Design system V49.1 MM07** sur `design/v491-mm07` (de `design/v491-mm06` `a45c99e`, t468u). Généralisation automatique du gabarit Durotar aux autres zones et aux catégories, via le générateur seulement. Ressources : `/workspace/wowkipedia-v21-elite/design-v49.1/` ; protocole `docs/MASTER_PROMPT_V49.1.md`.
+En cours (non déployé) : **Design system V49.1 MM07b** sur `design/v491-mm07` (de `22dc445`, t469u). Correctifs : bande décorative CSS compacte pour les 36 zones sans illustration, alignement du fil d’Ariane. Ressources : `/workspace/wowkipedia-v21-elite/design-v49.1/` ; protocole `docs/MASTER_PROMPT_V49.1.md`.
 
 Précédent : **V47** (Leveling Builder MM1–MM2), release `20261129T004522`, branche `leveling/v47-mm2` (`b8dd4d7`). Retour arrière V47 : `bash /root/wow4ever-rollback-v47.sh` (-> V46b, release `20261129T000425`).
 
@@ -200,6 +200,8 @@ Ressources persistantes (hors git) : `/workspace/wowkipedia-v21-elite/design-v49
 
 **MM07** (branche `design/v491-mm07`, t468u, de `a45c99e`) : généralisation automatique du gabarit et des composants validés sur Durotar aux autres fiches de zone, puis aux catégories classes, races, créatures, quêtes, objets, métiers, donjons et raids, JCj et guides, uniquement via le générateur et les gabarits partagés (`isLayoutEntry` = ces dix catégories ; actualités et glossaire exclus). Chaque page n’affiche que les panneaux que ses données réelles permettent. Aucune image nouvelle : héros = panorama Durotar, sinon image officielle `zone-images.json` (14 zones), sinon visuel d’article déjà autorisé ; 36 fiches de zone sans illustration reçoivent un repli CSS neutre (légende « Aucune illustration documentée pour cette zone »), sans art générique. 396 pages converties (198 fiches × FR/EN). Jeton `?v=491mm7`. Forum, URL, moteurs (talents, leveling, atlas, recherche) et leurs pages, FR/EN, noindex, CSP et Caddyfile inchangés. **Non déployé**, aucune PR.
 
+**MM07b** (même branche `design/v491-mm07`, t469u, de `22dc445`) : le grand cadre vide des 36 zones sans illustration est remplacé par une bande décorative CSS compacte (84 px, dégradé navy et filets or, sans image ni légende d’illustration manquante). Fil d’Ariane : dernier élément aligné sur la même ligne que les autres, visible et retournable sur mobile (plus masqué sous 640 px). Jeton `?v=491mm7b`. Forum, URL, moteurs, FR/EN, noindex, CSP et Caddyfile inchangés. **Non déployé**, aucune PR.
+
 
 
 Lacunes d’assets : le zip n’a pas de fichiers distincts nain / tauren / panorama de Durotar (seulement `panorama.svg` générique et des captures de maquette). Les gabarits du zip sont des prototypes et contiennent des données fictives (ex. « V49.1 il y a 3 j », « Communauté active ») : ne pas les publier. Ne pas utiliser la capture Durotar comme fond.
@@ -224,6 +226,7 @@ Lacunes d’assets : le zip n’a pas de fichiers distincts nain / tauren / pano
 
 ## Fichiers concernés
 
+- V49.1 MM07b (t469u) : `pipeline/lib/v2/pilot-panels.mjs`, `pipeline/lib/v2/render.mjs`, `pipeline/scripts/rebuild-wiki-html.mjs`, `wiki/wk-design.css`, 483 pages (`?v=491mm7b`), `tests/v491-design/test_mm07.py`, `tests/test_community.py`, `tests/wiki-baseline.json` (empreinte dépôt `cda83c5ac7034dfbf761d19be85779b3a9ddf0fbfb9d5685cdf0028187f441fa`). Captures (hors git) : `/workspace/wowkipedia-v21-elite/design-v49.1/captures/mm07b-*.png`.
 - V49.1 MM07 (t468u) : `pipeline/lib/v2/{pilot-panels,relations,render}.mjs`, `pipeline/scripts/rebuild-wiki-html.mjs`, `wiki/wk-design.css`, 483 pages (`?v=491mm7`, 396 converties), `tests/v491-design/test_mm07.py`, `tests/test_community.py`, `tests/wiki-baseline.json` (empreinte `01a0bf77713522a709f5fe68f837199f02440678ed4d193b3a737e035dba0f54`). Captures (hors git) : `/workspace/wowkipedia-v21-elite/design-v49.1/captures/mm07-*.png`. 36 zones sans illustration : Azshara, Berceau-de-l’Hiver, Bois de la Pénombre, Contreforts de Hautebrande, Cratère d'Un'Goro, Dun Morogh, Désolace, Feralas, Forgefer, Forêt d'Elwynn, Forêt des Pins argentés, Fossoyeuse, Gorge des Vents brûlants, Hautes-terres Arathies, Hurlevent, Les Carmines, Les Hinterlands, Les Paluns, Les Serres-Rocheuses, Loch Modan, Maleterres de l'est, Maleterres de l’ouest, Marais des Chagrins, Marche de l'Ouest, Mille pointes, Mont Rochenoire, Reflet-de-Lune, Silithus, Steppes ardentes, Tanaris, Teldrassil, Terres foudroyées, Terres ingrates, Thunder Bluff, Vallée d'Alterac, Vallée de Strangleronce.
 - V49.1 MM06 (t467u) : `pipeline/lib/v2/render.mjs`, `pipeline/scripts/rebuild-wiki-html.mjs`, `wiki/wk-design.css`, 483 pages (`?v=491mm6`, `viewport-fit=cover`), `tests/v491-design/test_mm06.py`, `tests/test_community.py`, `tests/wiki-baseline.json`. Captures (hors git) : `/workspace/wowkipedia-v21-elite/design-v49.1/captures/mm06-*.png`.
 - V49.1 MM05 (t466u) : `pipeline/lib/v2/relations.mjs`, `pipeline/lib/v2/pilot-panels.mjs`, `pipeline/lib/v2/render.mjs`, `pipeline/scripts/rebuild-wiki-html.mjs`, `wiki/wk-design.css`, 483 pages (`?v=491mm5`), `tests/v491-design/test_mm05.py`, `tests/test_community.py`, `tests/wiki-baseline.json`. Captures (hors git) : `/workspace/wowkipedia-v21-elite/design-v49.1/captures/mm05-*.png`.
@@ -276,4 +279,4 @@ MM3 : 22/22 contrôles (filtre catégorie pages et détail, comptes, suggestions
 
 ## Prochaine mission prioritaire
 
-Validation visuelle de MM07 (généralisation automatique) par Mathieu. Pas de déploiement sans Oui. Production actuelle : V49-npc, release `20261129T030241`.
+Validation visuelle de MM07b (bande compacte et fil d’Ariane) par Mathieu. Pas de déploiement sans Oui. Production actuelle : V49-npc, release `20261129T030241`.

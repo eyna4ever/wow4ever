@@ -38,7 +38,7 @@ class MM07Generalisation(unittest.TestCase):
         self.assertIn("Données clés", html)
         self.assertNotIn("durotar-panorama", html)
         self.assertNotIn("Thrall", html)
-        self.assertIn("491mm7", html)
+        self.assertIn("491mm7b", html)
 
     def test_zone_with_official_image(self):
         html = MULGORE.read_text(encoding="utf-8")
@@ -51,11 +51,27 @@ class MM07Generalisation(unittest.TestCase):
         html = DUN.read_text(encoding="utf-8")
         self.assertIn("wk-pilot-panels", html)
         self.assertIn("wk-pilot-fallback", html)
-        self.assertIn("Aucune illustration documentée", html)
+        self.assertIn("wk-pilot-fallback-art", html)
+        self.assertNotIn("Aucune illustration documentée", html)
+        self.assertNotIn("No documented illustration", html)
+        self.assertNotIn("<figcaption>", html.split("wk-pilot-fallback",1)[1][:400] if "wk-pilot-fallback" in html else "")
         self.assertNotIn("durotar-panorama", html)
         self.assertNotIn("art-zones-1024", html)
 
+    def test_compact_fallback_and_crumb_alignment(self):
+        css = (WIKI / "wk-design.css").read_text(encoding="utf-8")
+        self.assertIn(".wk-pilot-fallback-art", css)
+        self.assertIn("height:84px", css)
+        self.assertNotIn("Aucune illustration documentée", css)
+        self.assertIn("li:last-child", css)
+        html = FR_ELW.read_text(encoding="utf-8")
+        self.assertIn('aria-current="page"', html)
+        self.assertIn("Forêt d'Elwynn", html)
+        self.assertIn("wk-pilot-fallback", html)
+        self.assertNotIn("Aucune illustration documentée", html)
+
     def test_class_or_race_converted(self):
+
         for path in (ORC, HUNTER):
             html = path.read_text(encoding="utf-8")
             self.assertIn("wk-pilot-panels", html, path)
@@ -72,7 +88,7 @@ class MM07Generalisation(unittest.TestCase):
             html = path.read_text(encoding="utf-8")
             self.assertNotIn("wk-pilot-panels", html, path)
             self.assertNotIn("wk-pilot-zone", html, path)
-            self.assertIn("491mm7", html)
+            self.assertIn("491mm7b", html)
 
     def test_zones_without_illustration_list(self):
         self.assertGreaterEqual(len(WITHOUT_ART), 30)
@@ -84,14 +100,14 @@ class MM07Generalisation(unittest.TestCase):
         self.assertNotRegex(html, r"compétence de métier[^.<]{0,40}1\s*[–-]\s*75")
 
     def test_token(self):
-        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491mm7$")
+        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491mm7b$")
         pages = list(WIKI.rglob("index.html"))
         self.assertEqual(len(pages), 483)
         for file in pages:
             text = file.read_text(encoding="utf-8")
             links = re.findall(r'<link rel="stylesheet" href="([^"]+)">', text)
             self.assertTrue(any(hook.match(href) for href in links), file)
-            self.assertRegex(text, r"wk-header\.js\?v=491mm7")
+            self.assertRegex(text, r"wk-header\.js\?v=491mm7b")
 
 
 if __name__ == "__main__":

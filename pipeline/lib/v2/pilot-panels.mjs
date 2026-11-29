@@ -75,8 +75,7 @@ export function layoutFigure(entry, prefix, lang) {
   }
   if (visualFor(entry)) return '';
   if (isZoneSheet(entry)) {
-    const cap = T(lang, 'Aucune illustration documentée pour cette zone', 'No documented illustration for this zone');
-    return `<figure class="v39-figure wk-pilot-fallback"><div class="wk-pilot-fallback-art" role="presentation"></div><figcaption>${esc(cap)}</figcaption></figure>`;
+    return `<figure class="v39-figure wk-pilot-fallback" aria-hidden="true"><div class="wk-pilot-fallback-art" role="presentation"></div></figure>`;
   }
   return '';
 }

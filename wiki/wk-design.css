@@ -928,21 +928,73 @@ html[data-theme=wow] body.wk-pilot-zone .wk-pilot-pano img{
   }
 }
 
-/* V49.1 MM07 — hero neutre pour les zones sans illustration documentée (pas de visuel inventé). */
+/* V49.1 MM07 — bande décorative compacte (CSS seul) pour les zones sans illustration. */
 html[data-theme=wow] body.wk-pilot-zone .wk-pilot-fallback{
   margin:0;
 }
 html[data-theme=wow] body.wk-pilot-zone .wk-pilot-fallback-art{
+  position:relative;
   width:100%;
-  aspect-ratio:16/9;
+  height:84px;
+  overflow:hidden;
   border-radius:6px;
-  background:
-    radial-gradient(900px 320px at 50% 0%,#259dff22,transparent 62%),
-    linear-gradient(180deg,var(--wk-panel,#0b1828),var(--wk-bg,#050b14));
   border:1px solid var(--wk-border,#806039);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 27px, #c9b56a12 27px 28px),
+    linear-gradient(180deg, #1a2740 0%, #0b1828 48%, #071018 100%);
+  box-shadow:inset 0 1px 0 #c9b56a33, inset 0 -1px 0 #0008;
 }
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-fallback-art::before,
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-fallback-art::after{
+  content:"";
+  position:absolute;
+  left:6%;
+  right:6%;
+  height:1px;
+  pointer-events:none;
+  background:linear-gradient(90deg, transparent, #806039 18%, #c9b56a 50%, #806039 82%, transparent);
+}
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-fallback-art::before{top:11px}
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-fallback-art::after{bottom:11px}
 html[data-theme=wow] body.wk-pilot-zone .wk-pilot-hero img,
 html[data-theme=wow] body.wk-pilot-zone .wk-pilot-hero picture{
   width:100%;
   height:auto;
+}
+
+/* V49.1 MM07b — fil d’Ariane : dernier élément aligné, visible et retournable sur mobile. */
+html[data-theme=wow] body.v39 .v2-crumbs ol{
+  align-items:center;
+}
+html[data-theme=wow] body.v39 .v2-crumbs li{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  max-width:100%;
+  line-height:1.35;
+}
+html[data-theme=wow] body.v39 .v2-crumbs li+li::before{
+  margin:0 8px;
+  line-height:1;
+  align-self:center;
+}
+html[data-theme=wow] body.v39 .v2-crumbs a,
+html[data-theme=wow] body.v39 .v2-crumbs [aria-current]{
+  display:inline;
+  padding:0;
+  margin:0;
+  min-height:0;
+  line-height:inherit;
+  vertical-align:baseline;
+  overflow-wrap:anywhere;
+}
+@media(max-width:640px){
+  html[data-theme=wow] body.v39 .v2-crumbs li:last-child{
+    display:inline-flex;
+    flex:1 1 10rem;
+    min-width:0;
+  }
+  html[data-theme=wow] body.v39 .v2-crumbs li:nth-last-child(2)::after{
+    content:none;
+  }
 }

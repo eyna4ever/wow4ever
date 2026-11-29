@@ -17,8 +17,8 @@ const pipeline = resolve(here, '..');
 const repo = resolve(pipeline, '..');
 const wiki = resolve(repo, 'wiki');
 const mm02 = resolve('/tmp/wiki-mm02/wiki');
-const TOKEN = '491mm7';
-const PREV = '491mm6';
+const TOKEN = '491mm7b';
+const PREV = '491mm7';
 const SKIP = new Set([
   'fr/guides/atlas-mondial',
   'en/guides/world-atlas',
@@ -148,10 +148,10 @@ function attachMapAssets(oldHtml, html) {
   return html;
 }
 
+const PREV_TOKENS = [PREV, '491mm6', '49npc'];
 function bumpTokens(html) {
-  return html
-    .replaceAll(`?v=${PREV}`, `?v=${TOKEN}`)
-    .replaceAll('content="width=device-width,initial-scale=1"', 'content="width=device-width,initial-scale=1,viewport-fit=cover"');
+  for (const prev of PREV_TOKENS) html = html.replaceAll(`?v=${prev}`, `?v=${TOKEN}`);
+  return html.replaceAll('content="width=device-width,initial-scale=1"', 'content="width=device-width,initial-scale=1,viewport-fit=cover"');
 }
 
 function replaceSide(html, lang, prefix, cat = '', id = '') {
@@ -241,7 +241,7 @@ async function walk(dir, rel = '') {
           }
         );
       }
-      if (html.includes(`?v=${PREV}`)) html = bumpTokens(html);
+      if (PREV_TOKENS.some(tok => html.includes(`?v=${tok}`))) html = bumpTokens(html);
       await writeFile(file, html);
     }
   }
