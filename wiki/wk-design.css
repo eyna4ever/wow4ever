@@ -1272,3 +1272,189 @@ html[data-theme=wow] body.v39 .wk-ency-list a:hover{text-decoration:underline;co
     white-space:nowrap;
   }
 }
+
+/* V49.1 elite-02 — contrast AA: remap leftover parchment ink/surfaces to the
+   navy/gold tokens already used by the design system. Look unchanged; only
+   unreadable pairs are corrected. */
+html[data-theme=wow] body.v2,
+html[data-theme=wow] body.v39{
+  --c-ink:var(--wk-text);
+  --c-ink2:var(--wk-muted);
+  --c-parch:var(--wk-panel);
+  --c-parch2:var(--wk-panel2);
+  --c-parch3:var(--wk-panel2);
+  --v41-q:var(--wk-title);
+}
+html[data-theme=wow] body.v2 a.skip-link,
+html[data-theme=wow] body.v2 a.skip-link:focus{
+  color:var(--wk-ink-on-gold);
+  background:var(--wk-gold);
+}
+html[data-theme=wow] body.v2 .v2-btn.is-gold-outline,
+html[data-theme=wow] body.v2 a.v2-btn.is-gold-outline,
+html[data-theme=wow] body.v39 .v2-btn.is-gold-outline{
+  color:var(--wk-ink-on-gold);
+  background:linear-gradient(#E8C984,#D4AF67);
+  border-color:var(--wk-gold);
+}
+html[data-theme=wow] body.v2 .v2-btn.is-gold-outline:hover,
+html[data-theme=wow] body.v2 a.v2-btn.is-gold-outline:hover{
+  color:var(--wk-ink-on-gold);
+  background:linear-gradient(#F5E1A8,#E8C984);
+  border-color:var(--wk-gold2);
+}
+/* Right rail / sommaire / en résumé: parchment child colors were kept on dark panels. */
+html[data-theme=wow] body.v39 .v39-box-title,
+html[data-theme=wow] body.v39 .v2-toc .v39-box-title,
+html[data-theme=wow] body.v39 .v39-infobox .v39-box-title,
+html[data-theme=wow] body.v39 .v39-toc .v39-box-title{
+  color:var(--wk-gold);
+}
+html[data-theme=wow] body.v39 .v39-infobox,
+html[data-theme=wow] body.v39 .v39-toc,
+html[data-theme=wow] body.v39 .v39-related,
+html[data-theme=wow] body.v39 .v2-infocard,
+html[data-theme=wow] body.v39 .v2-toc{
+  color:var(--wk-text);
+}
+html[data-theme=wow] body.v39 .v39-infobox .v2-info dt,
+html[data-theme=wow] body.v39 .v2-infocard .v2-info dt,
+html[data-theme=wow] body.v39 .v2-info dt{
+  color:var(--wk-muted);
+}
+html[data-theme=wow] body.v39 .v39-infobox .v2-info dd,
+html[data-theme=wow] body.v39 .v2-infocard .v2-info dd,
+html[data-theme=wow] body.v39 .v2-info dd,
+html[data-theme=wow] body.v39 .v2-info-desc,
+html[data-theme=wow] body.v39 p.v2-info-desc{
+  color:var(--wk-text);
+}
+html[data-theme=wow] body.v39 .v39-infobox a,
+html[data-theme=wow] body.v39 .v39-toc a,
+html[data-theme=wow] body.v39 .v39-related a,
+html[data-theme=wow] body.v39 .v2-infocard a,
+html[data-theme=wow] body.v39 .v2-toc a{
+  color:var(--wk-blue);
+}
+/* Leftover hardcoded parchment surfaces (lists, tables, cards, tabs, meta). */
+html[data-theme=wow] body.v39 .v2-article table,
+html[data-theme=wow] body.v39 .table-wrap,
+html[data-theme=wow] body.v39 .status-col,
+html[data-theme=wow] body.v39 [class*="v39-row"],
+html[data-theme=wow] body.v39 .v39-rows,
+html[data-theme=wow] body.v39 .v39-rows li,
+html[data-theme=wow] body.v39 .v2-card,
+html[data-theme=wow] body.v39 .v2-list-item,
+html[data-theme=wow] body.v39 .v39-group,
+html[data-theme=wow] body.v39 .wk-panel{
+  background-color:transparent;
+  color:var(--wk-text);
+}
+html[data-theme=wow] body.v39 .v2-article thead th,
+html[data-theme=wow] body.v39 table thead th,
+html[data-theme=wow] body.v2 .wk-loot th{
+  background:var(--wk-panel2);
+  color:var(--wk-title);
+}
+html[data-theme=wow] body.v39 .v2-article th,
+html[data-theme=wow] body.v39 .v2-article td,
+html[data-theme=wow] body.v39 .v2-article p,
+html[data-theme=wow] body.v39 .v2-article li,
+html[data-theme=wow] body.v39 .v2-article h3,
+html[data-theme=wow] body.v39 .v39-row-text,
+html[data-theme=wow] body.v39 .v2-card-meta,
+html[data-theme=wow] body.v39 .v2-list-meta,
+html[data-theme=wow] body.v39 .v2-art-note,
+html[data-theme=wow] body.v39 .article-version,
+html[data-theme=wow] body.v39 .rights-note,
+html[data-theme=wow] body.v39 .v2-card-text,
+html[data-theme=wow] body.v39 .v41-na,
+html[data-theme=wow] body.v39 .v41-loc,
+html[data-theme=wow] body.v39 .v41-name{
+  color:var(--wk-text);
+}
+html[data-theme=wow] body.v39 .v2-card-meta,
+html[data-theme=wow] body.v39 .v2-list-meta,
+html[data-theme=wow] body.v39 .v41-na,
+html[data-theme=wow] body.v39 time{
+  color:var(--wk-muted);
+}
+html[data-theme=wow] body.v39 .v39-tabs a.is-active,
+html[data-theme=wow] body.v39 .v39-tabs a{
+  color:var(--wk-blue);
+}
+html[data-theme=wow] body.v39 .v39-tabs a.is-active{
+  color:var(--wk-title);
+  background:var(--wk-panel2);
+}
+html[data-theme=wow] body.v2 select,
+html[data-theme=wow] body.v2 option,
+html[data-theme=wow] body.v2 optgroup,
+html[data-theme=wow] body.v39 select,
+html[data-theme=wow] body.v39 option{
+  background-color:var(--wk-panel);
+  color:var(--wk-text);
+  color-scheme:dark;
+}
+/* map pins keep #2b1d0e on their yellow/green badges (wk-map.css). */
+html[data-theme=wow] body.v39 .v16-tag,
+html[data-theme=wow] body.v2 .v16-tag,
+html[data-theme=wow] body.v2 .wk-loot-rarity{
+  /* label already has its own rarity colour; keep AA vs dark panel */
+  text-shadow:0 0 0 transparent;
+}
+
+/* elite-02 contrast, second pass: beat more-specific parchment leftovers in v2.css */
+html[data-theme=wow] body.v39 .v2-lead .v2-chip,
+html[data-theme=wow] body.v39 .v2-lead .v2-chips li,
+html[data-theme=wow] body.v2 .v2-chip,
+html[data-theme=wow] body.v39 .v2-chip{
+  background:var(--wk-panel2);
+  border:1px solid var(--wk-border);
+  color:var(--wk-text);
+}
+html[data-theme=wow] body.v39 .v2-lead .v2-btn.is-gold-outline,
+html[data-theme=wow] body.v39 a.v2-btn.is-gold-outline.is-big,
+html[data-theme=wow] body.v39 .v2-lead .v2-btn.is-gold-outline.is-big{
+  color:var(--wk-ink-on-gold);
+  border-color:var(--wk-gold);
+  background:linear-gradient(#E8C984,#D4AF67);
+}
+html[data-theme=wow] body.v39 .v2-lead .v2-btn.is-gold-outline:hover,
+html[data-theme=wow] body.v39 a.v2-btn.is-gold-outline.is-big:hover{
+  color:var(--wk-ink-on-gold);
+  background:linear-gradient(#F5E1A8,#E8C984);
+}
+html[data-theme=wow] body.v39 .v39-row,
+html[data-theme=wow] body.v39 a.v39-row{
+  background:var(--wk-panel-bg);
+  color:var(--wk-text);
+  border-color:var(--wk-border);
+  box-shadow:none;
+}
+html[data-theme=wow] body.v39 .v2-article .v42-npcs li,
+html[data-theme=wow] body.v39 .v42-npcs li,
+html[data-theme=wow] body.v39 .v42-vendor,
+html[data-theme=wow] body.v39 .v42-chip{
+  background:var(--wk-panel-bg);
+  background-image:none;
+  color:var(--wk-text);
+  border-color:var(--wk-border);
+}
+html[data-theme=wow] body.v39 .v2-article h3.v42-h3,
+html[data-theme=wow] body.v39 .v42-quete .v42-h3{
+  background:var(--wk-panel2);
+  background-image:none;
+  color:var(--wk-title);
+  border-color:var(--wk-border);
+  box-shadow:none;
+}
+html[data-theme=wow] body.v39 .v42-xy{color:var(--wk-muted)}
+html[data-theme=wow] body.v39 .v39-toc a.is-active,
+html[data-theme=wow] body.v39 .v2-toc a.is-active{
+  background:var(--wk-panel2);
+  color:var(--wk-title);
+}
+html[data-theme=wow] body.v39 .v2-lead-copy p{color:var(--wk-text)}
+html[data-theme=wow] body.v39 .v42-pill.is-draft{background:var(--wk-panel2);border-color:var(--wk-border);color:var(--wk-gold)}
+html[data-theme=wow] body.v39 .v42-pill.is-game{background:var(--wk-panel2);border-color:var(--wk-border);color:var(--wk-text)}

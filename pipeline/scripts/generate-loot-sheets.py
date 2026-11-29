@@ -13,7 +13,7 @@ INTERNAL = ROOT / "pipeline/data/internal/loot"
 DB = Path("/workspace/loot-caches/forever-loot.sqlite")
 CONV = Path("/workspace/loot-caches/questiedb/conversion.json")
 RUNTIME = ROOT / "pipeline/data/entries-runtime-v43e.json"
-TOKEN = "491e01"
+TOKEN = "491e03"
 RANK = {
     0: ("creature", "Créature", "Creature"),
     1: ("elite", "Élite", "Elite"),

@@ -71,12 +71,33 @@ export function setV2Catalog(entries) {
   const published = entries.filter(entry => entry.status === 'published');
   CTX = {entries: published, byId: new Map(published.map(entry => [entry.id, entry]))};
 }
-const count = cat => inListing(CTX.entries, cat).length;
+let EXTRA_COUNTS = Object.create(null);
+export function setExtraCounts(map = {}) {
+  EXTRA_COUNTS = { ...map };
+}
+export function applyLootSheetCounts(payloads = []) {
+  const existing = new Set();
+  for (const entry of CTX.entries || []) {
+    existing.add(entryPath(entry, 'fr').replace(/\/$/, ''));
+    existing.add(entryPath(entry, 'en').replace(/\/$/, ''));
+  }
+  const extra = {};
+  for (const rec of payloads) {
+    const fr = String(rec.urls?.fr || '').replace(/\/$/, '');
+    if (fr && existing.has(fr)) continue;
+    const cat = rec.cat;
+    if (!cat) continue;
+    extra[cat] = (extra[cat] || 0) + 1;
+  }
+  setExtraCounts(extra);
+  return extra;
+}
+const count = cat => inListing(CTX.entries, cat).length + (EXTRA_COUNTS[cat] || 0);
 const catHref = (cat, lang, prefix) => cat === 'community' ? '/community/' : `${prefix}${categoryPath(cat, lang)}`;
 const sectionHref = (id, lang, prefix) => id === 'actualites' ? `${prefix}${categoryPath('news', lang)}` : id === 'jeu' ? `${prefix}${gamePath(lang)}` : id === 'guides' ? `${prefix}${categoryPath('guides', lang)}` : '/community/';
 
 /* V49.1 MM03 — cache token for wk-design.css and wk-header.js (wiki only). */
-const WK_CACHE = '491e01';
+const WK_CACHE = '491e03';
 let ATLAS_ZONES = new Set();
 let ATLAS_BY_PATH = new Map();
 export function setAtlasZones(zones = []) {
@@ -160,7 +181,7 @@ ${searchOverlay({lang, target: `${prefix}${wikiIndexPath(lang)}`})}`;
 export function renderHeader(opts) { return header(opts); }
 
 function page({lang, prefix, title, description, switchHref, current, self = false, body, bodyClass = '', head = '', tail = ''}) {
-  return `<!doctype html><html lang="${lang}" data-theme="wow"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0D1117"><link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml"><title>${esc(title)} — ${SITE_NAME}</title><meta name="description" content="${esc(description)}">${switchHref ? `<link rel="alternate" hreflang="${other(lang)}" href="${esc(switchHref)}">` : ''}<link rel="stylesheet" href="${prefix}v2.css?v=42c"><link rel="stylesheet" href="${prefix}theme-wow.css"><link rel="stylesheet" href="${prefix}wk-design.css?v=${WK_CACHE}"><script src="${prefix}theme.js"></script><link rel="modulepreload" href="${prefix}wk-header.js?v=${WK_CACHE}"><link rel="modulepreload" href="${prefix}ui-core.mjs?v=491e01">${head}</head><body class="v2 v39${bodyClass ? ` ${bodyClass}` : ''}">
+  return `<!doctype html><html lang="${lang}" data-theme="wow"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0D1117"><link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml"><title>${esc(title)} — ${SITE_NAME}</title><meta name="description" content="${esc(description)}">${switchHref ? `<link rel="alternate" hreflang="${other(lang)}" href="${esc(switchHref)}">` : ''}<link rel="stylesheet" href="${prefix}v2.css?v=42c"><link rel="stylesheet" href="${prefix}theme-wow.css"><link rel="stylesheet" href="${prefix}wk-design.css?v=${WK_CACHE}"><script src="${prefix}theme.js"></script><link rel="modulepreload" href="${prefix}wk-header.js?v=${WK_CACHE}"><link rel="modulepreload" href="${prefix}ui-core.mjs?v=491e03">${head}</head><body class="v2 v39${bodyClass ? ` ${bodyClass}` : ''}">
 <a href="#main-content" class="skip-link">${T(lang, 'Aller au contenu', 'Skip to content')}</a>
 ${header({lang, prefix, switchHref, current, self})}
 <main id="main-content" tabindex="-1">${body}</main>

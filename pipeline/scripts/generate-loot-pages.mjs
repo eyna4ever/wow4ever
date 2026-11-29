@@ -3,7 +3,7 @@ import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import {dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {setCategoryNames, setVisualLinks} from '../lib/pages.mjs';
-import {setV2Catalog, renderWikiPage, renderCrumbs, renderPageHead, menuCurrent, encyPath} from '../lib/v2/render.mjs';
+import {setV2Catalog, setExtraCounts, applyLootSheetCounts, renderWikiPage, renderCrumbs, renderPageHead, menuCurrent, encyPath} from '../lib/v2/render.mjs';
 import {categoryPath} from '../lib/articles.mjs';
 import {CATEGORY_LABELS} from '../lib/v2/structure.mjs';
 
@@ -102,6 +102,7 @@ async function main() {
   setCategoryNames(Object.entries(CATEGORY_LABELS).map(([id, labels]) => [id, labels.fr, labels.en]));
   setVisualLinks(entries);
   setV2Catalog(entries);
+  applyLootSheetCounts(payloads);
 
   const payloads = JSON.parse(await readFile(resolve(repo, 'pipeline/data/internal/loot/sheet-payloads.json'), 'utf8'));
   let n = 0;

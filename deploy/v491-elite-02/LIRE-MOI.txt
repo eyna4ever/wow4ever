@@ -1,0 +1,25 @@
+Paquet V49.1 elite-02 (design/elite-02, 29/11/2026, Europe/Paris)
+Passe de polish : contrastes WCAG AA (jetons navy/or, pas de nouvelle image),
+comptes de l’encadré Encyclopédie mis à jour (Créatures 1032, Objets 1899),
+jeton de cache ?v=491e03.
+Correctif chemins : même disposition que update-v491.sh (/srv/wow4ever-app, /etc/caddy/Caddyfile, /etc/wow4ever-community.env existence seulement, wow4ever-community.service, DB /var/lib/wow4ever-community/community.sqlite3).
+Base attendue : release 20261129T222328 (surcharge $W491_EXPECT_OLD).
+Le script refuse d’agir si current n’est pas releases/20261129T222328, puis sauvegarde intégralement cette release avant d’écrire.
+
+Archive : wow4ever-wiki-v491-elite-02.tar.gz
+  SHA-256 b3181fee56c6f2d3c6c6ce72e210eb566d6f023a8302652b678e3b8b9598290c
+  6304 fichiers (wiki modifié ou nouveau, + tests/wiki-baseline.json)
+Script de mise à jour : update-v491-elite-02.sh
+  SHA-256 6bb4f6be15ed60a48661c7dd3af192a83c8fe19555f81ff11a77ebbb4d0a2376
+Script de retour arrière (modèle) : rollback-v491-elite-02.sh
+  SHA-256 299f4a0f64f00030f49a5a50cba4b1fae391b39ac2c9a880dfc4482b56b54b8f
+Empreinte wiki attendue après application : c2f86ae5dd7c7e24b3f45ea1d593fffa2ad35225a2b274f6f743f43615747155
+  11137 fichiers wiki, 6301 pages HTML, jeton global ?v=491e03
+Succès : V491_ELITE02_READY
+Retour arrière : bash /root/wow4ever-rollback-v491-elite-02.sh
+  (-> WOW4EVER_ROLLBACK_V491_ELITE02_DONE, release 20261129T222328)
+Caddyfile, CSP, Raveforge, sitemap 404 : inchangés.
+
+NE PAS téléverser ni lancer send.py / l’expéditeur. Attendre le « Oui » de Mathieu.
+
+Dry-run fidèle (W491_TEST=1, current=releases/20261129T222328) : V491_ELITE02_READY, aucune bascule, aucun envoi.
