@@ -13,6 +13,8 @@ import {readFileSync} from 'node:fs';
 /** t390u: official in-game images (© Blizzard Entertainment) for zone pages — self-hosted, resized only (no crop, no filter), source linked in the caption. */
 const ZONE_IMAGES = JSON.parse(readFileSync(new URL('../../data/zone-images.json', import.meta.url), 'utf8'));
 function zoneFigure(entry, prefix, lang) {
+  const pilot = pilotFigure(entry, prefix, lang);
+  if (pilot) return pilot;
   const img = ZONE_IMAGES[entry.id];
   if (!img) return '';
   const base = `${prefix}assets/${img.asset}`, sizes = '(min-width: 1221px) 760px, (min-width: 700px) 92vw, 100vw';
@@ -24,6 +26,7 @@ function zoneFigure(entry, prefix, lang) {
 import {gameDataGroupKeys, unofficialGroupKeys, VERIFICATION} from '../source-policy.mjs';
 import {SECTIONS, CATEGORY_LABELS, PLACEMENT, listingCategory, sectionOf, inListing} from './structure.mjs';
 import {MENU, MORE, TREE_ORDER, groupsFor, continentLabel} from '../v39/nav.mjs';
+import {isPilotEntry, pilotFigure, renderPilotPanels} from './pilot-panels.mjs';
 
 const esc = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const T = (lang, fr, en) => lang === 'en' ? en : fr;
@@ -81,7 +84,7 @@ const catHref = (cat, lang, prefix) => cat === 'community' ? '/community/' : `${
 const sectionHref = (id, lang, prefix) => id === 'actualites' ? `${prefix}${categoryPath('news', lang)}` : id === 'jeu' ? `${prefix}${gamePath(lang)}` : id === 'guides' ? `${prefix}${categoryPath('guides', lang)}` : '/community/';
 
 /* V49.1 MM03 — cache token for wk-design.css and wk-header.js (wiki only). */
-const WK_CACHE = '491mm3';
+const WK_CACHE = '491mm4';
 let ATLAS_ZONES = new Set();
 let ATLAS_BY_PATH = new Map();
 export function setAtlasZones(zones = []) {
@@ -452,11 +455,12 @@ export function renderEntry(entry, lang) {
   const links = related.length ? `<nav class="v2-related v39-related" aria-labelledby="related-title"><p id="related-title" class="v39-box-title">${icon('link')}${T(lang, 'Fiches associées', 'Related entries')}</p><ul class="v39-linklist">${related.map(item => `<li><a href="${prefix}${entryPath(item, lang)}">${catIcon(listingCategory(item))}<span>${esc(item.title[lang])}</span></a></li>`).join('')}</ul>${cat === 'community' ? '' : `<a class="v39-more-link" href="${catHref(cat, lang, prefix)}">${T(lang, 'Toute la rubrique', 'Whole section')} · ${esc(rubrique)} <span aria-hidden="true">→</span></a>`}</nav>` : '';
   const figure = zoneFigure(entry, prefix, lang) || `<figure class="v39-figure">${entryPicture(entry, prefix, lang, {eager: true, sizes: '(min-width: 1221px) 760px, (min-width: 700px) 92vw, 100vw', cls: 'v2-img'})}<figcaption>${esc(ART_LABEL[lang])}</figcaption></figure>`;
   const titleBlock = `<div class="wk-title-panel">${pageHead(entry.title[lang], '', rubrique, titleChips(entry, lang))}${figure}</div>`;
-  const main = crumbs(lang, trail) + titleBlock + sectionTabs(lang, toc)
+  const panels = isPilotEntry(entry) ? renderPilotPanels(entry, lang, prefix, own) : '';
+  const main = crumbs(lang, trail) + titleBlock + panels + sectionTabs(lang, toc)
     + `<article class="v2-article" aria-labelledby="page-title">${content}${path}${sources}${v16 ? discussionBlock(lang, entry.category) : ''}<p class="article-version">${T(lang, 'Version documentaire', 'Documentary version')} : ${esc(entry.gameVersion)} · ${T(lang, 'révision', 'revision')} ${entry.version}</p></article>`;
   const railHead = `<div class="wk-rail-head"><p class="v39-side-title" id="wk-rail-title">${T(lang, 'Sommaire et fiche', 'Contents and entry')}</p><button type="button" class="wk-rail-close" hidden>${X_ICON}<span class="visually-hidden">${T(lang, 'Fermer le sommaire', 'Close contents')}</span></button></div>`;
   const rail = `<aside class="v2-rail" id="wk-rail">${railHead}${tocNav}${infocard}${links}${sourceRail(groups, lang)}${historyRail(entry, lang, toc)}${atlasCard(entry, lang, prefix)}</aside>`;
-  return page({lang, prefix, title: entry.title[lang], description: entry.description[lang], switchHref: `${prefix}${entryPath(entry, other(lang))}`, current: menuCurrent(cat), body: layout({lang, prefix, cat, id: entry.id, main, rail, cls: 'is-entry'})});
+  return page({lang, prefix, title: entry.title[lang], description: entry.description[lang], switchHref: `${prefix}${entryPath(entry, other(lang))}`, current: menuCurrent(cat), bodyClass: isPilotEntry(entry) ? 'wk-pilot-zone' : '', body: layout({lang, prefix, cat, id: entry.id, main, rail, cls: 'is-entry'})});
 }
 
 /** "Tout le wiki" A–Z: every published entry, grouped by section and category (static, no script needed). */

@@ -6,7 +6,7 @@ Journal unique de progression Wowkipedia (protocole V44). Point d’entrée des 
 
 Production : **V49-npc** (recherche catalogue, 59 720 entrées), release `20261129T030241`, branche `search/v49-npc` (`0efb606`), en ligne le 29/11/2026 (Europe/Paris). Retour arrière : `bash /root/wow4ever-rollback-v49-npc.sh` (-> V49, release `20261129T022314`).
 
-En cours (non déployé) : **Design system V49.1 MM03** sur `design/v491-mm03` (de `design/v491-mm02` `51d7819`, t464u). Gabarit encyclopédie 3 colonnes. Ressources : `/workspace/wowkipedia-v21-elite/design-v49.1/` ; protocole `docs/MASTER_PROMPT_V49.1.md`.
+En cours (non déployé) : **Design system V49.1 MM04** sur `design/v491-mm04` (de `design/v491-mm03` `c2d4308`, t465u). Fiche pilote Durotar. Ressources : `/workspace/wowkipedia-v21-elite/design-v49.1/` ; protocole `docs/MASTER_PROMPT_V49.1.md`.
 
 Précédent : **V47** (Leveling Builder MM1–MM2), release `20261129T004522`, branche `leveling/v47-mm2` (`b8dd4d7`). Retour arrière V47 : `bash /root/wow4ever-rollback-v47.sh` (-> V46b, release `20261129T000425`).
 
@@ -192,6 +192,9 @@ Ressources persistantes (hors git) : `/workspace/wowkipedia-v21-elite/design-v49
 
 **MM03** (branche `design/v491-mm03`, t464u) : gabarit encyclopédie 3 colonnes via le générateur partagé (`pipeline/lib/v2/render.mjs`, `pipeline/scripts/rebuild-wiki-html.mjs`, jetons `wk-design.css`). Colonne gauche « Encyclopédie » (recherche + catégories existantes). Centre : fil d’Ariane, bloc titre (puces documentées + panorama) aux bords complets. Droite : Sommaire, fiche, sources, historique réel s’il existe, carte Atlas mondial. Mobile : colonnes en tiroirs (cibles 44 px), pas de débordement à 360 px. Jeton `?v=491mm3`. Catégories demandées sans page réelle, donc omises : PNJ, Sorts et compétences, Factions. Forum, URL, moteurs, FR/EN, CSP et Caddyfile inchangés. **Non déployé**, aucune PR.
 
+**MM04** (branche `design/v491-mm04`, t465u, de `c2d4308`) : fiche pilote Durotar FR/EN derrière un drapeau par page (`forever-zone-durotar`), composants partagés `pipeline/lib/v2/pilot-panels.mjs`. Panorama original généré pour Wowkipedia le 29/11/2026 (source JPEG 1280×720, pas 1024×576) : `/workspace/wowkipedia-v21-elite/design-v49.1/art/durotar-panorama-src.jpg`, exports `wiki/assets/durotar-panorama-{640,1024,1280}.{webp,avif}`, légende « Illustration d’ambiance — ne constitue pas une source ». Panneaux centraux (données déjà détenues seulement) : Présentation, Données clés, carte interactive `wk-map.js` + lien Atlas, Points d’intérêt, PNJ importants, Quêtes de départ, Liens associés (relations publiées + Atlas). Omises faute de données : Ressources (aucun nœud de récolte), Zones liées (aucune adjacence documentée), entrées fictives de maquette (Thrall « Chef de guerre », Sauranok, historique « V49.1 il y a 3 j »). Autres fiches de zone inchangées (jeton seul). Jeton `?v=491mm4`. Forum, URL, moteurs, FR/EN, CSP et Caddyfile inchangés. **Non déployé**, aucune PR.
+
+
 Lacunes d’assets : le zip n’a pas de fichiers distincts nain / tauren / panorama de Durotar (seulement `panorama.svg` générique et des captures de maquette). Les gabarits du zip sont des prototypes et contiennent des données fictives (ex. « V49.1 il y a 3 j », « Communauté active ») : ne pas les publier. Ne pas utiliser la capture Durotar comme fond.
 
 ## Décisions techniques importantes
@@ -214,6 +217,7 @@ Lacunes d’assets : le zip n’a pas de fichiers distincts nain / tauren / pano
 
 ## Fichiers concernés
 
+- V49.1 MM04 (t465u) : `pipeline/lib/v2/pilot-panels.mjs`, `pipeline/lib/v2/render.mjs`, `pipeline/scripts/rebuild-wiki-html.mjs`, `wiki/wk-design.css`, 483 pages (`?v=491mm4`), `wiki/assets/durotar-panorama-*` (WebP/AVIF), `tests/v491-design/test_mm04.py`, `tests/test_community.py`, `tests/wiki-baseline.json`. Panorama source (hors git, original, 29/11/2026, 1280×720) : `/workspace/wowkipedia-v21-elite/design-v49.1/art/durotar-panorama-src.jpg`. Captures (hors git) : `/workspace/wowkipedia-v21-elite/design-v49.1/captures/mm04-*.png`.
 - V49.1 MM03 (t464u) : `pipeline/lib/v2/render.mjs`, `pipeline/lib/pages.mjs`, `pipeline/scripts/rebuild-wiki-html.mjs`, `wiki/wk-design.css`, `wiki/wk-header.js`, 483 pages (`?v=491mm3`), `tests/v491-design/test_mm03.py`, `tests/test_community.py`, `tests/wiki-baseline.json`. Captures (hors git) : `/workspace/wowkipedia-v21-elite/design-v49.1/captures/mm03-*.png`.
 - V49.1 MM02 (t463u) : `wiki/wk-design.css`, 483 pages (`?v=491mm2`), `wiki/assets/header-dwarf-*` et `header-tauren-*` (WebP/AVIF), `tests/v491-design/test_mm02.py`, `tests/test_community.py`, `tests/wiki-baseline.json`. Art source (hors git) : `/workspace/wowkipedia-v21-elite/design-v49.1/art/` (original, 29/11/2026, bannières de style faction).
 - V49.1 MM01 (t462u) : `docs/MASTER_PROMPT_V49.1.md`, `wiki/wk-design.css`, `community/app.py`, `tests/v491-design/test_mm01.py`. Ressources hors git : `/workspace/wowkipedia-v21-elite/design-v49.1/`.
@@ -262,4 +266,4 @@ MM3 : 22/22 contrôles (filtre catégorie pages et détail, comptes, suggestions
 
 ## Prochaine mission prioritaire
 
-MM04 selon la feuille de route V49.1, après validation visuelle de MM03 (Durotar). Pas de déploiement sans Oui. Production actuelle : V49-npc, release `20261129T030241`.
+MM05 selon la feuille de route V49.1, après validation visuelle de MM04 (fiche pilote Durotar). Pas de déploiement sans Oui. Production actuelle : V49-npc, release `20261129T030241`.

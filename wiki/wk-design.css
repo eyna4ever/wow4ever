@@ -628,8 +628,112 @@ html[data-theme=wow] body.v39 .wk-rail-close{
 html[data-theme=wow] body.v39 .v39-main>.wk-col-toggles{order:0!important}
 html[data-theme=wow] body.v39 .v39-main>.v2-crumbs{order:1!important}
 html[data-theme=wow] body.v39 .v39-main>.wk-title-panel{order:2!important}
+html[data-theme=wow] body.v39 .v39-main>.wk-pilot-panels{order:3!important}
 html[data-theme=wow] body.v39 .v39-main>.v39-tabs{order:5!important}
 html[data-theme=wow] body.v39 .v39-main>.v2-article{order:6!important}
 @media(min-width:1221px){
   html[data-theme=wow] body.v39 .v2-rail > *{order:0}
+}
+
+/* V49.1 MM04 — Durotar pilot centre panels (flagged pages only) */
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-panels{
+  display:grid;
+  gap:16px;
+  margin:0 0 4px;
+  min-width:0;
+  width:100%;
+}
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-card{
+  position:relative;
+  padding:16px;
+  border:1px solid var(--wk-border,#806039);
+  border-radius:var(--wk-radius,8px);
+  background:linear-gradient(155deg,var(--wk-panel2,#102238),var(--wk-panel,#0b1828) 65%);
+  box-shadow:inset 0 1px 0 #f7ce7820;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-card>h2{
+  margin:0 0 12px;
+  padding-bottom:10px;
+  border-bottom:1px solid #80603988;
+  color:var(--wk-gold,#ffda8b);
+  font-size:1.13rem;
+  line-height:1.2;
+}
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-lead,
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-note,
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-map-intro{
+  min-width:0;
+}
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-note,
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-more{
+  margin:0 0 10px;
+  color:var(--wk-muted,#b1c1d3);
+  font-size:.9rem;
+}
+html[data-theme=wow] body.wk-pilot-zone .wk-key-rows,
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:8px;
+}
+html[data-theme=wow] body.wk-pilot-zone .wk-key-rows>li,
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-list>li{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  min-height:44px;
+  min-width:0;
+  padding:8px 10px;
+  background:#081521;
+  border:1px solid #324a60;
+  border-radius:5px;
+}
+html[data-theme=wow] body.wk-pilot-zone .wk-key-ico{
+  width:24px;
+  height:24px;
+  flex:none;
+  margin-top:2px;
+  color:var(--wk-gold,#ffda8b);
+}
+html[data-theme=wow] body.wk-pilot-zone .wk-key-body,
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-item{
+  min-width:0;
+  flex:1 1 auto;
+}
+html[data-theme=wow] body.wk-pilot-zone .wk-key-label,
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-meta{
+  margin:0;
+  color:var(--wk-muted,#b1c1d3);
+  font-size:.8rem;
+}
+html[data-theme=wow] body.wk-pilot-zone .wk-key-value,
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-name{
+  margin:0;
+}
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-map-slot{
+  min-width:0;
+  max-width:100%;
+  overflow:auto;
+}
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-map-slot .wk-map-frame{
+  max-height:22rem;
+}
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-map-link{
+  margin:12px 0 0;
+}
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-map-link a,
+html[data-theme=wow] body.wk-pilot-zone .wk-pilot-more a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+}
+@media(max-width:360px){
+  html[data-theme=wow] body.wk-pilot-zone .wk-pilot-panels,
+  html[data-theme=wow] body.wk-pilot-zone .wk-pilot-card,
+  html[data-theme=wow] body.wk-pilot-zone .wk-key-rows>li,
+  html[data-theme=wow] body.wk-pilot-zone .wk-pilot-list>li{max-width:100%}
 }

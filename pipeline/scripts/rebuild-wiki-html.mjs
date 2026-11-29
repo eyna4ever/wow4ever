@@ -1,7 +1,7 @@
-// V49.1 MM03 — apply the shared encyclopedia template to wiki HTML.
-// Entry pages: render via lib/v2/render.mjs, then keep the already published
-// <article> (maps and later documentary edits). Other pages keep their later
-// layouts (v40 home, tool pages) and only receive the shared chrome (nav, tokens).
+// V49.1 MM04 — Durotar pilot panels + token bump. Entry pages: render via
+// lib/v2/render.mjs, then keep the already published <article> (maps and later
+// documentary edits). Only the flagged Durotar entry switches to the new centre
+// panels. Other pages keep their later layouts and only receive chrome/tokens.
 import {readFile, writeFile, readdir} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {resolve, dirname} from 'node:path';
@@ -9,6 +9,7 @@ import {fileURLToPath} from 'node:url';
 import {setCategoryNames, setVisualLinks} from '../lib/pages.mjs';
 import {entryPath, categoryPath} from '../lib/articles.mjs';
 import {setV2Catalog, setAtlasZones, renderEntry, sideTree, gamePath, wikiIndexPath} from '../lib/v2/render.mjs';
+import {setPilotContext, parsePublishedZone, applyPilotPostprocess, isPilotEntry} from '../lib/v2/pilot-panels.mjs';
 import {SECTIONS, CATEGORY_LABELS, inListing, listingCategory} from '../lib/v2/structure.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -16,8 +17,8 @@ const pipeline = resolve(here, '..');
 const repo = resolve(pipeline, '..');
 const wiki = resolve(repo, 'wiki');
 const mm02 = resolve('/tmp/wiki-mm02/wiki');
-const TOKEN = '491mm3';
-const PREV = '491mm2';
+const TOKEN = '491mm4';
+const PREV = '491mm3';
 const SKIP = new Set([
   'fr/guides/atlas-mondial',
   'en/guides/world-atlas',
@@ -34,6 +35,15 @@ setAtlasZones(atlas.zones ?? []);
 setCategoryNames(Object.entries(CATEGORY_LABELS).map(([id, labels]) => [id, labels.fr, labels.en]));
 setVisualLinks(entries);
 setV2Catalog(entries);
+{
+  const chunk = JSON.parse(await readFile(resolve(wiki, 'assets/atlas/zones/1411.json'), 'utf8'));
+  const published = {};
+  for (const lang of ['fr', 'en']) {
+    const dest = resolve(wiki, lang, 'zones/durotar/index.html');
+    if (existsSync(dest)) published[lang] = parsePublishedZone(await readFile(dest, 'utf8'));
+  }
+  setPilotContext({'forever-zone-durotar': {chunk, published}});
+}
 
 const entryPaths = new Set();
 for (const lang of ['fr', 'en']) {
@@ -52,8 +62,9 @@ function extract(html, re) {
 function syncOutline(html) {
   const article = extract(html, /<article class="v2-article"[\s\S]*?<\/article>/);
   if (!article) return html;
-  const items = [...article.matchAll(/<section\b[^>]*\bid="([^"]+)"[\s\S]*?<h2\b[^>]*>([^<]+)<\/h2>/g)]
-    .map(match => [match[1], match[2]]);
+  const area = extract(html, /<div class="wk-pilot-panels"[\s\S]*?<article class="v2-article"[\s\S]*?<\/article>/) || article;
+  const items = [...area.matchAll(/<section\b[^>]*\bid="([^"]+)"[\s\S]*?<h2\b[^>]*>([^<]+)<\/h2>/g)]
+    .map(match => [match[1], match[2].replace(/<[^>]+>/g, '').trim()]).filter((item, i, all) => all.findIndex(x => x[0] === item[0]) === i);
   if (!items.length) return html;
   const tabLabel = html.includes('lang="en"') ? 'Page sections' : 'Sections de la page';
   const tabs = items.length > 1
@@ -118,6 +129,7 @@ for (const lang of ['fr', 'en']) {
     if (oldTitle) html = html.replace(/<title>[^<]*<\/title>/, oldTitle);
     if (oldDesc) html = html.replace(/<meta name="description" content="[^"]*">/, oldDesc);
     if (oldH1) html = html.replace(/<h1 id="page-title"[^>]*>[^<]*<\/h1>/, oldH1);
+    if (isPilotEntry(entry)) html = applyPilotPostprocess(html);
     html = syncOutline(html);
     html = attachMapAssets(old, html);
     await writeFile(dest, html);

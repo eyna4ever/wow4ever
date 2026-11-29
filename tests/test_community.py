@@ -79,7 +79,7 @@ class CommunityTest(unittest.TestCase):
         baseline=json.loads((ROOT/'tests/wiki-baseline.json').read_text())
         # v17 (ameliorations-v17, « Oui » de Mathieu t255u, 01/11/2026 17:16): home « Quoi de neuf », faster search, 9 beginner
         # guides published via review.mjs (18 new pages FR/EN). v16 format styles kept, v17 styles appended.
-        self.assertEqual(baseline['tarball_sha256'],'c32fc0fa3bbb7d682b5891c018a0377a4c3d1229cd5af3d15be354f0793b5672')  # v49.1 MM03
+        self.assertEqual(baseline['tarball_sha256'],'80a98da9efe6e6122d00713a16ea0d6cbbb96c1388060878c344512327048fad')  # v49.1 MM04
         css=(ROOT/'wiki/v2.css').read_text()
         self.assertIn('.v16-analysis{',css); self.assertIn('.v16-tags{',css); self.assertIn('.v16-discussion{',css)
         self.assertIn('.v17-whatsnew',css); self.assertIn('.wk-result mark{',css)
@@ -387,7 +387,7 @@ class CommunityTest(unittest.TestCase):
                 self.assertIn('id="wk-search" role="dialog" aria-modal="true"',text)
                 self.assertRegex(text,r'<a class="wk-lang" href="[^"]+" hreflang="(fr|en)"')
                 self.assertEqual(len(re.findall(r'<a class="wk-discord" href="/account/" data-community-link>',text)),2)
-                self.assertRegex(text,r'<script type="module" src="(\./|(\.\./)+)wk-header\.js\?v=491mm3"></script>')  # v49.1 MM03
+                self.assertRegex(text,r'<script type="module" src="(\./|(\.\./)+)wk-header\.js\?v=491mm4"></script>')  # v49.1 MM03
                 self.assertIsNone(re.search(r'<script(?![^>]*(\bsrc="|type="application/json"))[^>]*>',text))
                 self.assertNotIn(' style="',text)
                 self.assertNotIn('<style',text)
@@ -419,8 +419,8 @@ class CommunityTest(unittest.TestCase):
             self.assertEqual(self.get(f'/{name}?v=42c').status_code,200)
         self.assertEqual(self.get('/wk-header.js?v=491mm2').status_code,200)
         self.assertEqual(self.get('/wk-design.css?v=491mm2').status_code,200)
-        self.assertEqual(self.get('/wk-header.js?v=491mm3').status_code,200)
-        self.assertEqual(self.get('/wk-design.css?v=491mm3').status_code,200)
+        self.assertEqual(self.get('/wk-header.js?v=491mm4').status_code,200)
+        self.assertEqual(self.get('/wk-design.css?v=491mm4').status_code,200)
         self.assertEqual(self.get('/wk-design.css?v=491mm1').status_code,200)  # ancien jeton toujours servi
         self.assertEqual(self.get('/wk-header.js').mimetype,'text/javascript')
 
@@ -442,7 +442,7 @@ class CommunityTest(unittest.TestCase):
             text=file.read_text()
             with self.subTest(path=str(file.relative_to(WIKI_ROOT))):
                 links=re.findall(r'<link rel="stylesheet" href="([^"]+)">',text)
-                # v20: v2.css, then theme-wow.css, then wk-design.css?v=491mm3 (V49.1 tokens + bandeau + gabarit 3 col, wiki only) and the
+                # v20: v2.css, then theme-wow.css, then wk-design.css?v=491mm4 (V49.1 tokens + bandeau + gabarit 3 col, wiki only) and the
                 # self-hosted theme.js (classic script, CSP script-src 'self'; localStorage only).
                 rel='/'+str(file.relative_to(WIKI_ROOT))
                 zone_map='wk-map.css?v=43' in text and '/zones/' in rel  # v43 (t418u): zone pages load the map stylesheet
@@ -454,7 +454,7 @@ class CommunityTest(unittest.TestCase):
                 elif zone_map: self.assertRegex(links[3],r'^(\.\./)+wk-map\.css\?v=43$')
                 self.assertRegex(links[0],r'^(\./|(\.\./)+)v2\.css\?v=42c$')  # v42c (t412u/t413u): versioned URL
                 self.assertRegex(links[1],r'^(\./|(\.\./)+)theme-wow\.css$')
-                self.assertRegex(links[2],r'^(\./|(\.\./)+)wk-design\.css\?v=491mm3$')  # v49.1 MM03
+                self.assertRegex(links[2],r'^(\./|(\.\./)+)wk-design\.css\?v=491mm4$')  # v49.1 MM03
                 self.assertRegex(text,r'<script src="(\./|(\.\./)+)theme\.js"></script>')
                 self.assertNotRegex(text,r'(?i)\b(src|srcset)="(https?:)?//|<link[^>]+href="(https?:)?//')  # no external resource (source links stay)
                 self.assertIn('Site indépendant et non officiel de Blizzard Entertainment.',text)
@@ -467,7 +467,7 @@ class CommunityTest(unittest.TestCase):
         # v11: AVIF variants of every illustration, each referenced by a page, served as image/avif
         avif={str(p.relative_to(WIKI_ROOT)) for p in (WIKI_ROOT/'assets').glob('*.avif')}
         # t390u : +28 AVIF (14 images du jeu © Blizzard × 640/1024 ; les 102 photos Wikimedia de t389u sont retirées), toutes référencées par une page de zone
-        self.assertEqual(len(avif),119)  # v49.1 MM02: +4 illustrations de bandeau (nain/tauren 480 et 800)
+        self.assertEqual(len(avif),122)  # v49.1 MM04: +3 panoramas Durotar (640/1024/1280)
         referenced=set()
         for file in pages:
             referenced|=set(re.findall(r'assets/([a-z0-9-]+\.avif)',file.read_text()))
