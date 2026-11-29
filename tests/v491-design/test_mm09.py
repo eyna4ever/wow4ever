@@ -160,8 +160,8 @@ class MM09Restructure(unittest.TestCase):
 
     def test_main_nav_is_light(self):
         for path, labels in (
-            (HOME_FR, ("Accueil", "Encyclopédie", "Guides", "Outils", "Actualités")),
-            (HOME_EN, ("Home", "Encyclopedia", "Guides", "Tools", "News")),
+            (HOME_FR, ("Accueil", "Actualités", "Encyclopédie", "Guides", "Outils")),
+            (HOME_EN, ("Home", "News", "Encyclopedia", "Guides", "Tools")),
         ):
             html = path.read_text(encoding="utf-8")
             menu = re.search(r'<ul class="wk-menu">(.*)</ul>\s*<div class="wk-drawer-extra">', html, re.S).group(1)
@@ -172,6 +172,8 @@ class MM09Restructure(unittest.TestCase):
             self.assertEqual(len(re.findall(r'<li class="wk-item\b', top_only)), 5, path)
             for label in labels:
                 self.assertIn(f">{label}</span>", top_only)
+            found = re.findall(r"<span>(Accueil|Actualités|Encyclopédie|Guides|Outils|Home|News|Encyclopedia|Tools)</span>", top_only)
+            self.assertEqual(tuple(found), labels)
             self.assertIn("wk-panel-ency", html)
             self.assertIn("wk-panel-tools", html)
             self.assertNotIn("wk-panel-plus", html)

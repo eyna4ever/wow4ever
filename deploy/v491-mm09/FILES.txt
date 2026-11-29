@@ -54,6 +54,7 @@ wiki/en/dungeons-raids/the-drowned-city/index.html
 wiki/en/dungeons-raids/the-stockade/index.html
 wiki/en/dungeons-raids/wailing-caverns/index.html
 wiki/en/dungeons-raids/zul-farrak/index.html
+wiki/en/encyclopedia/index.html
 wiki/en/glossary/index.html
 wiki/en/glossary/legacy-and-ruleset-glossary/index.html
 wiki/en/glossary/legacy-points/index.html
@@ -317,6 +318,7 @@ wiki/fr/donjons-raids/sommet-d-hyjal/index.html
 wiki/fr/donjons-raids/souilles-de-tranchebauge/index.html
 wiki/fr/donjons-raids/stratholme/index.html
 wiki/fr/donjons-raids/zul-farrak/index.html
+wiki/fr/encyclopedie/index.html
 wiki/fr/glossaire/index.html
 wiki/fr/glossaire/lexique-heritage-et-ensembles/index.html
 wiki/fr/glossaire/points-d-heritage/index.html
@@ -487,5 +489,3 @@ wiki/search-index.json
 wiki/ui-core.mjs
 wiki/wk-design.css
 wiki/wk-header.js
-wiki/fr/encyclopedie/index.html
-wiki/en/encyclopedia/index.html

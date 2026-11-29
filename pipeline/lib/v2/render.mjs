@@ -150,7 +150,7 @@ ${discord}
 </div>
 </div>
 <nav class="wk-nav v39-nav" id="wk-nav" aria-label="${T(lang, 'Navigation principale', 'Main navigation')}">
-<ul class="wk-menu">${top('home', home, T(lang, 'Accueil', 'Home'), 'home')}${ency}${top('guides', guidesHref, T(lang, 'Guides', 'Guides'), 'guides')}${tools}${top('actualites', newsHref, T(lang, 'Actualités', 'News'), 'news')}</ul>
+<ul class="wk-menu">${top('home', home, T(lang, 'Accueil', 'Home'), 'home')}${top('actualites', newsHref, T(lang, 'Actualités', 'News'), 'news')}${ency}${top('guides', guidesHref, T(lang, 'Guides', 'Guides'), 'guides')}${tools}</ul>
 <div class="wk-drawer-extra">${all}${discord}</div>
 </nav>
 </header>
