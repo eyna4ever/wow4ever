@@ -97,7 +97,7 @@ const catHref = (cat, lang, prefix) => cat === 'community' ? '/community/' : `${
 const sectionHref = (id, lang, prefix) => id === 'actualites' ? `${prefix}${categoryPath('news', lang)}` : id === 'jeu' ? `${prefix}${gamePath(lang)}` : id === 'guides' ? `${prefix}${categoryPath('guides', lang)}` : '/community/';
 
 /* V49.1 MM03 — cache token for wk-design.css and wk-header.js (wiki only). */
-const WK_CACHE = '491e03';
+const WK_CACHE = '491e04';
 let ATLAS_ZONES = new Set();
 let ATLAS_BY_PATH = new Map();
 export function setAtlasZones(zones = []) {
@@ -180,8 +180,31 @@ ${searchOverlay({lang, target: `${prefix}${wikiIndexPath(lang)}`})}`;
 
 export function renderHeader(opts) { return header(opts); }
 
-function page({lang, prefix, title, description, switchHref, current, self = false, body, bodyClass = '', head = '', tail = ''}) {
-  return `<!doctype html><html lang="${lang}" data-theme="wow"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0D1117"><link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml"><title>${esc(title)} — ${SITE_NAME}</title><meta name="description" content="${esc(description)}">${switchHref ? `<link rel="alternate" hreflang="${other(lang)}" href="${esc(switchHref)}">` : ''}<link rel="stylesheet" href="${prefix}v2.css?v=42c"><link rel="stylesheet" href="${prefix}theme-wow.css"><link rel="stylesheet" href="${prefix}wk-design.css?v=${WK_CACHE}"><script src="${prefix}theme.js"></script><link rel="modulepreload" href="${prefix}wk-header.js?v=${WK_CACHE}"><link rel="modulepreload" href="${prefix}ui-core.mjs?v=491e03">${head}</head><body class="v2 v39${bodyClass ? ` ${bodyClass}` : ''}">
+const SITE_ORIGIN = 'https://wowkipedia.com';
+function seoLinks(lang, path, switchHref, noindex = false) {
+  const robots = noindex ? '<meta name="robots" content="noindex,nofollow">' : '';
+  const self = path ? `${SITE_ORIGIN}/${String(path).replace(/^\//, '').replace(/index\.html$/, '').replace(/\/?$/, '/')}` : '';
+  let otherUrl = '';
+  if (switchHref && self) {
+    try { otherUrl = new URL(switchHref, self).href; } catch (e) { otherUrl = ''; }
+  } else if (switchHref && /^https?:/.test(switchHref)) {
+    otherUrl = switchHref;
+  }
+  const pathPart = self.slice(SITE_ORIGIN.length);
+  const isEn = pathPart === '/en' || pathPart.startsWith('/en/');
+  const frUrl = isEn ? otherUrl : self;
+  const enUrl = isEn ? self : otherUrl;
+  const xdef = frUrl || self;
+  const tags = [robots];
+  if (self) tags.push(`<link rel="canonical" href="${esc(self)}">`);
+  if (frUrl) tags.push(`<link rel="alternate" hreflang="fr" href="${esc(frUrl)}">`);
+  if (enUrl) tags.push(`<link rel="alternate" hreflang="en" href="${esc(enUrl)}">`);
+  if (xdef) tags.push(`<link rel="alternate" hreflang="x-default" href="${esc(xdef)}">`);
+  return tags.join('');
+}
+
+function page({lang, prefix, title, description, switchHref, current, self = false, body, bodyClass = '', head = '', tail = '', path = '', noindex = false}) {
+  return `<!doctype html><html lang="${lang}" data-theme="wow"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">${seoLinks(lang, path, switchHref, noindex)}<meta name="theme-color" content="#0D1117"><link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml"><title>${esc(title)} — ${SITE_NAME}</title><meta name="description" content="${esc(description)}"><link rel="stylesheet" href="${prefix}v2.css?v=42c"><link rel="stylesheet" href="${prefix}theme-wow.css"><link rel="stylesheet" href="${prefix}wk-design.css?v=${WK_CACHE}"><script src="${prefix}theme.js"></script><link rel="modulepreload" href="${prefix}wk-header.js?v=${WK_CACHE}"><link rel="modulepreload" href="${prefix}ui-core.mjs?v=491e04">${head}</head><body class="v2 v39${bodyClass ? ` ${bodyClass}` : ''}">
 <a href="#main-content" class="skip-link">${T(lang, 'Aller au contenu', 'Skip to content')}</a>
 ${header({lang, prefix, switchHref, current, self})}
 <main id="main-content" tabindex="-1">${body}</main>
@@ -535,7 +558,7 @@ export function renderMoved(retired, target, lang, mergedAt) {
   const head = `<meta http-equiv="refresh" content="0; url=${esc(href)}"><link rel="canonical" href="${esc(href)}">`;
   const when = mergedAt ? ` ${T(lang, 'le', 'on')} ${date(mergedAt, lang)}` : '';
   const body = `<div class="v2-wrap v2-moved">${crumbs(lang, [[T(lang, 'Accueil', 'Home'), `${prefix}${lang}/`], [T(lang, 'Page fusionnée', 'Merged page'), '']])}<h1 id="page-title" class="v2-h1">${T(lang, 'Cette page a été fusionnée', 'This page has been merged')}</h1><p class="v2-lede">${T(lang, `« ${esc(retired.title[lang])} » a été réunie${when} avec « ${esc(target.title[lang])} », qui regroupe désormais tous les faits et toutes les sources officielles des deux pages.`, `“${esc(retired.title[lang])}” was merged${when} into “${esc(target.title[lang])}”, which now gathers all the facts and all the official sources of both pages.`)}</p><p><a class="v2-btn is-gold" href="${esc(href)}">${T(lang, 'Lire la page', 'Read the page')} « ${esc(target.title[lang])} » <span aria-hidden="true">→</span></a></p></div>`;
-  return page({lang, prefix, title: T(lang, 'Page fusionnée', 'Merged page'), description: T(lang, `Page fusionnée avec « ${target.title[lang]} ».`, `Page merged into “${target.title[lang]}”.`), switchHref: `${prefix}${entryPath(target, other(lang))}`, current: '', body, head});
+  return page({lang, prefix, title: T(lang, 'Page fusionnée', 'Merged page'), description: T(lang, `Page fusionnée avec « ${target.title[lang]} ».`, `Page merged into “${target.title[lang]}`.`), switchHref: `${prefix}${entryPath(target, other(lang))}`, current: '', body, head, noindex: true});
 }
 
 

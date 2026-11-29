@@ -19,7 +19,7 @@ class PagesMM2(unittest.TestCase):
     def test_pages_noindex_no_inline_and_hooks(self):
         for lang, path in PAGES.items():
             h = path.read_text('utf-8')
-            self.assertIn(f'<html lang="{lang}"', h); self.assertIn('<meta name="robots" content="noindex,nofollow">', h)
+            self.assertIn(f'<html lang="{lang}"', h); self.assertNotIn('<meta name="robots" content="noindex,nofollow">', h)
             self.assertEqual(re.findall(r'<script(?![^>]*\bsrc=)[^>]*>', h), [], f'{lang}: script en ligne')
             self.assertNotRegex(h, r'<style\b'); self.assertNotRegex(h, r'\sstyle="'); self.assertNotRegex(h, r'\son[a-z]+="')
             self.assertEqual(h.count('id="wk-tal-root"'), 1); self.assertIn('<noscript>', h); self.assertEqual(h.count('<h1'), 1)

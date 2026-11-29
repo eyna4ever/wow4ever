@@ -1,0 +1,135 @@
+{
+  "search": {
+    "rows": 62911,
+    "filled_before": 4132,
+    "empty_before": 58779,
+    "empty_before_by_type": {
+      "object": 9794,
+      "item": 26274,
+      "quest": 6316,
+      "creature": 2668,
+      "npc": 12603,
+      "poi": 464,
+      "vendor": 106,
+      "pet": 113,
+      "treasure": 58,
+      "trainer": 30,
+      "mount": 271,
+      "herb": 17,
+      "toy": 17,
+      "ore": 21,
+      "transport": 2,
+      "service": 25
+    },
+    "filled_after": 24837,
+    "empty_after": 38074,
+    "empty_after_by_type": {
+      "object": 3672,
+      "item": 24384,
+      "quest": 5284,
+      "npc": 4357,
+      "pet": 89,
+      "mount": 271,
+      "toy": 17
+    },
+    "dest_after": {
+      "none": 38074,
+      "sheet": 7040,
+      "zone": 14333,
+      "atlas": 3464
+    },
+    "dest_after_by_type": {
+      "object": {
+        "none": 3672,
+        "zone": 6122
+      },
+      "item": {
+        "none": 24384,
+        "sheet": 1890
+      },
+      "quest": {
+        "none": 5284,
+        "zone": 1032
+      },
+      "creature": {
+        "sheet": 591,
+        "zone": 1999,
+        "atlas": 78
+      },
+      "recipe": {
+        "sheet": 4011
+      },
+      "npc": {
+        "none": 4357,
+        "atlas": 3254,
+        "zone": 4565,
+        "sheet": 427
+      },
+      "poi": {
+        "zone": 464
+      },
+      "vendor": {
+        "atlas": 100,
+        "zone": 6
+      },
+      "pet": {
+        "none": 89,
+        "zone": 24
+      },
+      "instance": {
+        "sheet": 37
+      },
+      "treasure": {
+        "zone": 58
+      },
+      "trainer": {
+        "atlas": 20,
+        "zone": 10
+      },
+      "zone": {
+        "sheet": 75
+      },
+      "mount": {
+        "none": 271
+      },
+      "herb": {
+        "zone": 17
+      },
+      "toy": {
+        "none": 17
+      },
+      "ore": {
+        "zone": 21
+      },
+      "settlement": {
+        "sheet": 9
+      },
+      "transport": {
+        "zone": 1,
+        "atlas": 1
+      },
+      "service": {
+        "zone": 14,
+        "atlas": 11
+      }
+    },
+    "zone_anchors_added": {
+      "fr": 10189,
+      "en": 10189,
+      "reused": 8288
+    },
+    "max_chunk_bytes": 200887
+  },
+  "seo": {
+    "html_pages": 6301,
+    "sitemap_urls": 6296,
+    "stay_noindex": [
+      "en/sources-and-licences/index.html",
+      "en/news/wow-forever-podcast-all-about-tech/index.html",
+      "fr/sources-et-licences/index.html",
+      "fr/actualites/podcast-wow-forever-la-technique/index.html"
+    ],
+    "apex_canonical": "https://wowkipedia.com/fr/",
+    "token": "491e04"
+  }
+}

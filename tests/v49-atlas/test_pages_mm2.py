@@ -33,7 +33,7 @@ class PagesMM2(unittest.TestCase):
         for lang, path in PAGES.items():
             h = path.read_text('utf-8')
             self.assertIn(f'<html lang="{lang}"', h)
-            self.assertIn('<meta name="robots" content="noindex,nofollow">', h)
+            self.assertNotIn('<meta name="robots" content="noindex,nofollow">', h)
             self.assertEqual(re.findall(r'<script(?![^>]*\bsrc=)[^>]*>', h), [], f'{lang}: script en ligne')
             self.assertNotRegex(h, r'<style\b')
             self.assertNotRegex(h, r'\sstyle="')

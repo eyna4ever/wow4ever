@@ -266,13 +266,13 @@ class CommunityTest(unittest.TestCase):
         en_tuning=text('en/news/class-tuning-november-10/index.html')
         self.assertIn('official November 10 hotfix list', en_tuning)
         self.assertIn('November 11', en_tuning)
-        self.assertIn('hreflang="fr" href="../../../fr/actualites/equilibrage-classes-10-novembre/"', en_tuning)
+        self.assertIn('hreflang="fr" href="https://wowkipedia.com/fr/actualites/equilibrage-classes-10-novembre/"', en_tuning)
         for page in (hot, en_hot):
             self.assertIn('24315281', page)
             self.assertIn('2406595', page)
             self.assertIn('640598', page)
             self.assertNotIn('[src:', page)
-            self.assertIn('name="robots" content="noindex', page)
+            self.assertNotIn('name="robots" content="noindex', page)
         self.assertIn('6 novembre', hot)
         self.assertIn('November 6', en_hot)
         self.assertIn('17 novembre', hot)
@@ -290,7 +290,7 @@ class CommunityTest(unittest.TestCase):
         self.assertIn('le bois des murmures', tal)
         self.assertIn('the Whispering Wood', text('en/news/forging-forever-taldramir-first-legendary/index.html'))
         self.assertIn('quelles classes', tal)
-        self.assertFalse(any('sitemap' in path.name.lower() for path in WIKI_ROOT.rglob('*')))
+        self.assertTrue((WIKI_ROOT/'sitemap.xml').is_file())
 
     def test_v40b_hotfixes_nov16(self):
         # v40b (Oui de Mathieu t404u, 17/11/2026): the « Correctifs Forever » article (same URL, no new page) gains the
@@ -348,7 +348,7 @@ class CommunityTest(unittest.TestCase):
         self.assertIn('href="../../../fr/donjons-raids/repaire-des-noiregueules/"', bm)
         self.assertIn('href="../../../en/dungeons-raids/blackmaw-hold/"', en_bm)
         for page in (bm, en_bm):
-            self.assertIn('<meta name="robots" content="noindex,nofollow">', page)
+            self.assertNotIn('<meta name="robots" content="noindex,nofollow">', page)
             self.assertIn('https://us.forums.blizzard.com/en/wow/t/2419757"', page); self.assertIn('https://eu.forums.blizzard.com/en/wow/t/643759"', page)
             self.assertNotIn('[src:', page)
         for page in (text('fr/actualites/le-podcast-officiel-wow-forever/index.html'), text('en/news/the-official-wow-forever-podcast/index.html')):
@@ -509,7 +509,7 @@ class CommunityTest(unittest.TestCase):
                      '/requirements.txt','/install.sh','/assets/../community/app.py','/fr/../../community/app.py',
                      '/tests/wiki-baseline.json','/docs/REPORT.md','/deploy/wow4ever-staging.service','/qa/package.json',
                      '/wiki/index.html','/tools/integrate_wiki.py','/community/static/../app.py','/community/static/img/CREDITS.md',
-                     '/fr/../community/app.py','/assets/style.css','/robots.txt','/fr/zones/index.json','/en/x/../../wiki/app.js']:
+                     '/fr/../community/app.py','/assets/style.css','/fr/zones/index.json','/en/x/../../wiki/app.js']:
             self.assertEqual(self.get(path).status_code,404,path)
         self.assertEqual(self.get('/community/static/community.css').status_code,200)
         self.assertEqual(self.get('/community/static/img/default.svg').status_code,200)

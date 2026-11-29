@@ -134,7 +134,7 @@ class MM09Restructure(unittest.TestCase):
             self.assertIn('id="wk-home-search"', html)
             self.assertIn("wk-portal-card", html)
             self.assertIn("data-community-link", html)
-            self.assertIn("491e03", html)
+            self.assertIn("491e04", html)
 
     def test_encyclopedia_entry_pages(self):
         fr = ENCY_FR.read_text(encoding="utf-8")
@@ -282,7 +282,7 @@ class MM09Restructure(unittest.TestCase):
             self.assertIn("thumb", item)
         self.assertLess(len(raw), 3_000_000)
         self.assertIn("data-wk-ency-filter", HEADER.read_text(encoding="utf-8"))
-        self.assertIn("ui-core.mjs?v=491e03", HEADER.read_text(encoding="utf-8"))
+        self.assertIn("ui-core.mjs?v=491e04", HEADER.read_text(encoding="utf-8"))
 
     def test_internal_links(self):
         broken = collect_broken_links()

@@ -1458,3 +1458,7 @@ html[data-theme=wow] body.v39 .v2-toc a.is-active{
 html[data-theme=wow] body.v39 .v2-lead-copy p{color:var(--wk-text)}
 html[data-theme=wow] body.v39 .v42-pill.is-draft{background:var(--wk-panel2);border-color:var(--wk-border);color:var(--wk-gold)}
 html[data-theme=wow] body.v39 .v42-pill.is-game{background:var(--wk-panel2);border-color:var(--wk-border);color:var(--wk-text)}
+
+/* elite-03: catalog hits without a real local target are visible but not links */
+html[data-theme=wow] .wk-result.is-nolink{cursor:default;text-decoration:none;color:var(--wk-text)}
+html[data-theme=wow] .wk-result.is-nolink:hover{text-decoration:none}

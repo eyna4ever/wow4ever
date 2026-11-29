@@ -22,7 +22,7 @@ class PagesMM4(unittest.TestCase):
             for lang in ('fr', 'en'):
                 path = ROOT / 'wiki' / IDX[p['pageEntryId']]['url'][lang] / 'index.html'
                 h = path.read_text('utf-8')
-                self.assertIn('noindex', h, path)
+                self.assertNotIn('name="robots" content="noindex', h, path)
                 self.assertIn('V46 MM4', h)
                 rows = ROW.findall(h)
                 self.assertEqual(len(rows), p['recipeCount'], path)

@@ -5,7 +5,7 @@
  */
 import { foldSearch } from './ui-core.mjs?v=45mm3';
 
-const CACHE = 'wk-search-catalog-v49npc';
+const CACHE = 'wk-search-catalog-v491e04';
 const memory = new Map();
 let manifest = null;
 let manifestPromise = null;
@@ -127,16 +127,41 @@ export async function searchCatalog(query, { lang = 'fr', limit = 12, type = '' 
   return { total: scored.length, results, terms, types: man.types, counts, atlas: man.atlas, failed: false };
 }
 
+function localizeSheet(sheet, lang, man) {
+  if (!sheet) return '';
+  if (lang !== 'en') return sheet;
+  const zone = sheet.match(/^fr\/zones\/([^/]+)\/(.*)$/);
+  if (zone && man.zones && man.zones[zone[1]] && man.zones[zone[1]].en) {
+    return man.zones[zone[1]].en + (zone[2] || '');
+  }
+  if (sheet.startsWith('fr/guides/atlas-mondial/')) {
+    const atlasBase = (man.atlas && man.atlas.en) || 'en/guides/world-atlas/';
+    return atlasBase + sheet.slice('fr/guides/atlas-mondial/'.length);
+  }
+  return sheet
+    .replace(/^fr\/objets\//, 'en/items/')
+    .replace(/^fr\/creatures\//, 'en/creatures/')
+    .replace(/^fr\/metiers\//, 'en/professions/')
+    .replace(/^fr\/donjons-raids\//, 'en/dungeons-raids/')
+    .replace(/^fr\/quetes\//, 'en/quests/')
+    .replace(/^fr\/actualites\//, 'en/news/')
+    .replace(/^fr\/guides\//, 'en/guides/')
+    .replace(/^fr\/classes\//, 'en/classes/')
+    .replace(/^fr\/races\//, 'en/races/')
+    .replace(/^fr\/jcj\//, 'en/pvp/')
+    .replace(/^fr\/glossaire\//, 'en/glossary/')
+    .replace(/^fr\/encyclopedie\//, 'en/encyclopedia/')
+    .replace(/^fr\/le-jeu\//, 'en/the-game/')
+    .replace(/^fr\/wiki\//, 'en/wiki/')
+    .replace(/^fr\//, 'en/');
+}
+
 function shape(row, man, lang) {
   const [id, typ, fr, en, zf, ze, zid, sheet, origin] = row;
   const name = lang === 'en' ? en : fr;
   const zone = lang === 'en' ? ze : zf;
   const typeLabel = (man.types[typ] && man.types[typ][lang]) || typ;
-  const atlasBase = (man.atlas && man.atlas[lang]) || man.atlas.fr;
-  let href;
-  if (sheet) href = sheet;
-  else if (zid) href = `${atlasBase}?z=${encodeURIComponent(zid)}&q=${encodeURIComponent(name)}&m=${encodeURIComponent(id)}`;
-  else href = `${atlasBase}?q=${encodeURIComponent(name)}&m=${encodeURIComponent(id)}`;
+  const href = localizeSheet(sheet, lang, man);
   return { id, type: typ, typeLabel, name, zone, zid, href, origin, fr, en };
 }
 

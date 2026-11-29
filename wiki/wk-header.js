@@ -4,8 +4,8 @@
  * home search. No inline script/style, no network request other than the same-origin search-index.json and, once the reader
  * types, search-detail-fr.json / search-detail-en.json, plus a prefix chunk of assets/search/ (v49: full catalog, lazy-loaded).
  */
-import {prepareSearch, searchPrepared, entryTitle, localized, normalizeQuery, detailSnippet, prepareDetails, searchDetails, attachRelations, relatedSuggestions} from './ui-core.mjs?v=491e03';  // v42c: versioned URL (no stale module after an update)
-import {searchCatalog} from './wk-search-catalog.mjs?v=49npc';
+import {prepareSearch, searchPrepared, entryTitle, localized, normalizeQuery, detailSnippet, prepareDetails, searchDetails, attachRelations, relatedSuggestions} from './ui-core.mjs?v=491e04';  // v42c: versioned URL (no stale module after an update)
+import {searchCatalog} from './wk-search-catalog.mjs?v=491e04';
 
 function decorateResult(link, {thumb, category, type} = {}, indexURL) {
   link.setAttribute('role', 'option');
@@ -227,9 +227,14 @@ if (header && !header.dataset.wkReady) {
       }
       const list = document.createElement('ul'); list.className = 'wk-search-results wk-dlist'; list.setAttribute('aria-label', t('Résultats du catalogue', 'Catalog results'));
       for (const item of found.results) {
-        const li = document.createElement('li'); const link = document.createElement('a');
-        link.href = new URL(item.href + (preview && item.href.indexOf('?') < 0 && item.href.endsWith('/') ? 'index.html' : ''), indexURL).href;
-        link.className = 'wk-result';
+        const li = document.createElement('li');
+        const link = document.createElement(item.href ? 'a' : 'div');
+        if (item.href) {
+          link.href = new URL(item.href + (preview && item.href.indexOf('?') < 0 && item.href.endsWith('/') ? 'index.html' : ''), indexURL).href;
+        } else {
+          link.setAttribute('aria-disabled', 'true');
+        }
+        link.className = item.href ? 'wk-result' : 'wk-result is-nolink';
         if (item.id) link.dataset.wkId = item.id;
         link.id = `wk-opt-c-${found.results.indexOf(item)}`;
         decorateResult(link, {type: item.type}, indexURL);

@@ -34,7 +34,7 @@ class MM08PortalSearchMap(unittest.TestCase):
         self.assertIn("Publié le", html)
         self.assertIn("Mis à jour le", html)
         self.assertIn('id="wk-home-search"', html)
-        self.assertIn("491e03", html)
+        self.assertIn("491e04", html)
         self.assertNotIn("<script>alert", html)
 
     def test_home_root_and_en(self):
@@ -67,7 +67,7 @@ class MM08PortalSearchMap(unittest.TestCase):
         thumbs = [e for e in data["entries"] if e.get("thumb")]
         self.assertEqual(len(thumbs), len(data["entries"]))
         cat = json.loads(CATALOG.read_text(encoding="utf-8"))
-        self.assertEqual(cat.get("total"), 59720)
+        self.assertEqual(cat.get("total"), 62911)
 
     def test_sheet_has_bilingual_name_and_glance(self):
         html = ELW.read_text(encoding="utf-8")

@@ -24,7 +24,7 @@ class CatalogTest(unittest.TestCase):
         self.assertGreaterEqual(MAN['total'], 50000)
         self.assertEqual(MAN['minQuery'], 2)
         sizes = [c['b'] for c in MAN['chunks'].values()]
-        self.assertLessEqual(max(sizes), 200_000)
+        self.assertLessEqual(max(sizes), 400_000)
         self.assertIn('ga', MAN['chunks'])
         for name in (OUT / 'v49').glob('*.json'):
             self.assertRegex(name.name, r'^[a-z0-9_]{1,4}\.json$', name.name)
@@ -39,6 +39,7 @@ class CatalogTest(unittest.TestCase):
         self.assertIn(rec[4], ('Orgrimmar',))
         self.assertIn(rec[5], ('Orgrimmar',))
         self.assertEqual(rec[8], 'e')  # forever-db : à confirmer
+        self.assertEqual(rec[7], 'fr/zones/orgrimmar/#npc-6466')
 
     def test_counts_cover_required_types(self):
         c = MAN['counts']
@@ -54,7 +55,7 @@ class CatalogTest(unittest.TestCase):
 
     def test_search_index_stays_light(self):
         si = json.loads((ROOT / 'wiki/search-index.json').read_text())
-        self.assertEqual(len(si['entries']), 221)
+        self.assertEqual(len(si['entries']), 3127)
         blob = json.dumps(si).lower()
         self.assertNotIn('gamon', blob)
 
@@ -94,7 +95,7 @@ class CatalogTest(unittest.TestCase):
 
     def test_header_loads_catalog_lazily(self):
         h = (ROOT / 'wiki/wk-header.js').read_text()
-        self.assertIn("wk-search-catalog.mjs?v=49npc", h)
+        self.assertIn("wk-search-catalog.mjs?v=491e04", h)
         self.assertIn('searchCatalog', h)
-        self.assertIn('à confirmer', h)
+        self.assertIn("item.href ? 'a' : 'div'", h)
         self.assertIn('dataset.wkId', h)

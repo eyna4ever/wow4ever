@@ -1,0 +1,37 @@
+Paquet V49.1 elite-03 (seo/elite-03, 30/11/2026, Europe/Paris)
+Ouverture à l’indexation Google : sitemap.xml (6 296 URL canoniques FR/EN,
+hreflang + lastmod), robots.txt (Allow public, Disallow des chemins privés,
+Sitemap: https://wowkipedia.com/sitemap.xml), retrait du meta robots noindex
+sur les pages publiques, canonical + hreflang absolus. Restent noindex :
+Sources et licences (FR/EN) et les deux pages de redirection d’article.
+Recherche : plus aucun résultat cliquable sans cible locale réelle (fiche,
+ancre de zone, ou pion d’atlas). Gamon (npc:6466) mène à
+fr/zones/orgrimmar/#npc-6466. Jeton de cache ?v=491e04.
+
+Correctif chemins : même disposition que update-v491.sh (/srv/wow4ever-app,
+/etc/caddy/Caddyfile, /etc/wow4ever-community.env existence seulement,
+wow4ever-community.service, DB /var/lib/wow4ever-community/community.sqlite3).
+Base attendue : release 20261129T230225 (surcharge $W491_EXPECT_OLD).
+Le script refuse d’agir si current n’est pas releases/20261129T230225, puis
+sauvegarde intégralement cette release avant d’écrire.
+
+Archive : wow4ever-wiki-v491-elite-03.tar.gz
+  SHA-256 2af895c7bb6030c28178416f821f074c12b4b2fb148d5505a8d40d890dde09b7
+  6682 fichiers (wiki modifié ou nouveau, + tests/wiki-baseline.json)
+Script de mise à jour : update-v491-elite-03.sh
+  SHA-256 de5d9d001000cb245cab28df14d21b88053e6882412e85cb964e51cef4f88cbd
+Script de retour arrière (modèle) : rollback-v491-elite-03.sh
+  SHA-256 5c2544fe439ca601eccaade621e1ab4d8c44906a6799ab260ec71094e44825ed
+Empreinte wiki attendue après application : 98dfede915954f5405fcce90ddeadd39d8488bcdce6b04a7fa5580e6d0fd58f2
+  11139 fichiers wiki, 6301 pages HTML, jeton global ?v=491e04, sitemap 6 296 URL
+Succès : V491_ELITE03_READY
+Retour arrière : bash /root/wow4ever-rollback-v491-elite-03.sh
+  (-> WOW4EVER_ROLLBACK_V491_ELITE03_DONE, release 20261129T230225)
+Caddyfile, CSP, Raveforge : inchangés. Le X-Robots-Tag « noindex, nofollow »
+posé par Caddy sur wowkipedia.com n’est PAS retiré par ce paquet : sans
+modification Caddy (hors paquet, à valider par Mathieu), Google verra encore
+ce header après le déploiement.
+
+NE PAS téléverser ni lancer send.py / l’expéditeur. Attendre le « Oui » de Mathieu.
+
+Dry-run fidèle (W491_TEST=1, current=releases/20261129T230225) : V491_ELITE03_READY, aucune bascule, aucun envoi.
