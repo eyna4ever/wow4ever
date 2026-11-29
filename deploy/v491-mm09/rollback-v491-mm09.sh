@@ -3,8 +3,9 @@
 # Le script installé par update-v491-mm09.sh (sur le serveur) est la référence :
 # il pointe vers le chemin exact de la release sauvegardée.
 set -euo pipefail
-APP="${W491_APP:-/opt/wow4ever}"
-SVC="${W491_SVC:-wow4ever}"
+R="${W491_ROOT:-}"
+APP="${W491_APP:-$R/srv/wow4ever-app}"
+SVC="${W491_SVC:-wow4ever-community.service}"
 OLD="${W491_EXPECT_OLD:-releases/20261129T115810}"
 [ -d "$APP/$OLD/wiki" ] && [ -f "$APP/$OLD/community/app.py" ] || { echo "ERREUR: $APP/$OLD absent ou incomplet"; exit 1; }
 ln -sfn "$OLD" "$APP/current.rb" && mv -Tf "$APP/current.rb" "$APP/current"

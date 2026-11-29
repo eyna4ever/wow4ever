@@ -220,6 +220,20 @@ class MM09Restructure(unittest.TestCase):
         self.assertIn("15,35:1", CONTRAST.read_text(encoding="utf-8"))
 
 
+
+    def test_mm09_updater_uses_v491_paths(self):
+        """Same layout as update-v491.sh: not /opt/wow4ever, env file existence only."""
+        text = (ROOT / "deploy/v491-mm09/update-v491-mm09.sh").read_text(encoding="utf-8")
+        self.assertIn("APP=$R/srv/wow4ever-app", text)
+        self.assertIn("ENVF=$R/etc/wow4ever-community.env", text)
+        self.assertIn('CF="${W491_CADDYFILE:-$R/etc/caddy/Caddyfile}"', text)
+        self.assertIn("DB=$R/var/lib/wow4ever-community/community.sqlite3", text)
+        self.assertIn("SVC=wow4ever-community.service", text)
+        self.assertIn("BK=$R/root/wow4ever-backup-v491-mm09-$TS", text)
+        self.assertIn("RBS=$R/root/wow4ever-rollback-v491-mm09.sh", text)
+        self.assertNotIn("/opt/wow4ever", text)
+        self.assertNotRegex(text, r"source\s+\"?\$ENVF|cat\s+\"?\$ENVF|\.\s+\"?\$ENVF")
+
     def test_drawer_containing_ancestor_has_no_backdrop_filter(self):
         """A filter on .wk-header would make the position:fixed mobile drawer clip to the header box."""
         css = re.sub(r"/\*.*?\*/", "", CSS.read_text(encoding="utf-8"), flags=re.S)
