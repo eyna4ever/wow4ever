@@ -1,0 +1,38 @@
+Paquet V49.1 elite-04 (seo/elite-04, 30/11/2026, Europe/Paris)
+Correctif recherche : les fetch du catalogue (assets/search/catalog-v49.json et
+les paquets v49/*.json) et des JSON de recherche (search-index.json,
+search-detail-*.json, search-relations.json, search-synonyms.json) portent
+désormais ?v=491e05. Sans cela, Caddy envoie Cache-Control: public,
+max-age=604800 sur /assets/search/*, et un téléphone peut garder les paquets
+elite-02 (href vide sur Gamon). Le cache interne Cache API est aussi nommé
+wk-search-catalog-v491e05. Jeton de pages ?v=491e05.
+
+Second correctif : un clic sur un résultat du catalogue ferme l’overlay de
+recherche (comme les résultats dans les pages) et relance reveal() : ouverture
+des <details> parents, défilement jusqu’à la cible, classe wk-hit.
+
+Caddyfile, CSP, Raveforge : inchangés.
+
+Correctif chemins : même disposition que update-v491.sh (/srv/wow4ever-app,
+/etc/caddy/Caddyfile, /etc/wow4ever-community.env existence seulement,
+wow4ever-community.service, DB /var/lib/wow4ever-community/community.sqlite3).
+Base attendue : release 20261129T235435 (surcharge $W491_EXPECT_OLD).
+Le script refuse d’agir si current n’est pas releases/20261129T235435, puis
+sauvegarde intégralement cette release avant d’écrire.
+
+Archive : wow4ever-wiki-v491-elite-04.tar.gz
+  SHA-256 adcc2277d867454c6b7958c8b9e7e8bcb2b48159d13ddb4377c689d9d8d24a3a
+  6304 fichiers (6303 wiki + tests/wiki-baseline.json)
+Script de mise à jour : update-v491-elite-04.sh
+  SHA-256 a0f270e1191341100a240a567ed49c2f5b9db7b30e0412322c28813bb95c0afc
+Script de retour arrière (modèle) : rollback-v491-elite-04.sh
+  SHA-256 f9f88aa96eb0c0cedbad763b1954c52f9aa30a5d1eb74980be8a987c2f13a62f
+Empreinte wiki attendue après application : 2ffca9cc50d9bacef047570a7f2747c563cde0dae2a5b090f950357038fc4bd2
+  11139 fichiers wiki, 6301 pages HTML, jeton global ?v=491e05
+Succès : V491_ELITE04_READY
+Retour arrière : bash /root/wow4ever-rollback-v491-elite-04.sh
+  (-> WOW4EVER_ROLLBACK_V491_ELITE04_DONE, release 20261129T235435)
+
+NE PAS téléverser ni lancer send.py / l’expéditeur. Attendre le « Oui » de Mathieu.
+
+Dry-run fidèle (W491_TEST=1, current=releases/20261129T235435) : V491_ELITE04_READY, aucune bascule, aucun envoi.

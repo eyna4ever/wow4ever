@@ -95,7 +95,7 @@ class CatalogTest(unittest.TestCase):
 
     def test_header_loads_catalog_lazily(self):
         h = (ROOT / 'wiki/wk-header.js').read_text()
-        self.assertIn("wk-search-catalog.mjs?v=491e04", h)
+        self.assertIn("wk-search-catalog.mjs?v=491e05", h)
         self.assertIn('searchCatalog', h)
         self.assertIn("item.href ? 'a' : 'div'", h)
         self.assertIn('dataset.wkId', h)

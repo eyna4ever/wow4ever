@@ -5,13 +5,16 @@
  */
 import { foldSearch } from './ui-core.mjs?v=45mm3';
 
-const CACHE = 'wk-search-catalog-v491e04';
+const TOKEN = '491e05';
+const CACHE = 'wk-search-catalog-v' + TOKEN;
 const memory = new Map();
 let manifest = null;
 let manifestPromise = null;
 
 function catalogURL(path) {
-  return new URL(path, import.meta.url);
+  const url = new URL(path, import.meta.url);
+  url.searchParams.set('v', TOKEN);
+  return url;
 }
 
 async function getJSON(url) {

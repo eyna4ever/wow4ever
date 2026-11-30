@@ -4,8 +4,8 @@
  * home search. No inline script/style, no network request other than the same-origin search-index.json and, once the reader
  * types, search-detail-fr.json / search-detail-en.json, plus a prefix chunk of assets/search/ (v49: full catalog, lazy-loaded).
  */
-import {prepareSearch, searchPrepared, entryTitle, localized, normalizeQuery, detailSnippet, prepareDetails, searchDetails, attachRelations, relatedSuggestions} from './ui-core.mjs?v=491e04';  // v42c: versioned URL (no stale module after an update)
-import {searchCatalog} from './wk-search-catalog.mjs?v=491e04';
+import {prepareSearch, searchPrepared, entryTitle, localized, normalizeQuery, detailSnippet, prepareDetails, searchDetails, attachRelations, relatedSuggestions} from './ui-core.mjs?v=491e05';  // v42c: versioned URL (no stale module after an update)
+import {searchCatalog} from './wk-search-catalog.mjs?v=491e05';
 
 function decorateResult(link, {thumb, category, type} = {}, indexURL) {
   link.setAttribute('role', 'option');
@@ -104,7 +104,7 @@ if (header && !header.dataset.wkReady) {
     else if (!event.shiftKey && document.activeElement === last) { first.focus(); event.preventDefault(); }
   });
 
-  // ---- v42b: arriving on an anchor (search result) opens the folded block that holds it and marks it ----------
+  // ---- v42b / elite-04: arriving on an anchor opens any parent <details>, marks the hit and keeps it in view ----------
   const reveal = () => {
     let id = '';
     try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
@@ -134,14 +134,16 @@ if (header && !header.dataset.wkReady) {
   const allLink = document.getElementById('wk-search-all');
   const registry = overlay?.dataset.registry ?? '';
   const preview = overlay?.querySelector('form')?.hasAttribute('data-preview');
-  const indexURL = new URL('search-index.json', import.meta.url);
-  const detailURL = new URL(`search-detail-${lang}.json`, import.meta.url);  // v42b: detailed entries, loaded when the reader types
+  const SEARCH_V = '491e05';
+  const searchAsset = path => { const u = new URL(path, import.meta.url); u.searchParams.set('v', SEARCH_V); return u; };
+  const indexURL = searchAsset('search-index.json');
+  const detailURL = searchAsset(`search-detail-${lang}.json`);  // v42b: detailed entries, loaded when the reader types
   let index = null, prepared = null, loading = null, lastFocus = null, timer = 0;
   let details = null, detailLoading = null, dtype = -1, dlimit = 20, dquery = '', pcat = '', pquery = '';
 
   const getJSON = url => fetch(url, {credentials: 'same-origin'})
     .then(response => response.ok ? response.json() : Promise.reject(new Error(String(response.status))));
-  const relURL = new URL('search-relations.json', import.meta.url);  // v45 mm3: published relations only
+  const relURL = searchAsset('search-relations.json');  // v45 mm3: published relations only
   const stampPageCategories = () => {
     if (!details || details.failed || !index || index.failed) return;
     const cats = {};
@@ -179,7 +181,7 @@ if (header && !header.dataset.wkReady) {
     node.append(text.slice(last));
   };
   const categoryName = id => (index?.categories ?? []).find(item => item[0] === id)?.[lang === 'en' ? 2 : 1] ?? '';
-  const synURL = new URL('search-synonyms.json', import.meta.url);  // v45 mm2: curated FR↔EN aliases + abbreviations
+  const synURL = searchAsset('search-synonyms.json');  // v45 mm2: curated FR↔EN aliases + abbreviations
   const loadDetails = () => detailLoading ??= Promise.all([
     getJSON(detailURL),
     getJSON(synURL).catch(() => null),
@@ -482,7 +484,16 @@ if (header && !header.dataset.wkReady) {
     const asked = new URLSearchParams(location.search).get('q');
     if (asked && asked.trim()) { input.value = asked.slice(0, 120); openSearch(); }
     // v42b: a result inside the current page only changes the hash — close the search so the target shows.
-    dbox.addEventListener('click', event => { if (event.target instanceof Element && event.target.closest('a')) closeSearch(); });
+    // Catalog results live in cbox (not dbox): without this, a same-page hash click leaves the overlay open.
+    const onSearchResultClick = event => {
+      if (!(event.target instanceof Element) || !event.target.closest('a')) return;
+      closeSearch();
+      // hashchange does not fire when the hash is already the same; still open <details> and scroll.
+      requestAnimationFrame(() => reveal());
+    };
+    results?.addEventListener('click', onSearchResultClick);
+    dbox.addEventListener('click', onSearchResultClick);
+    cbox.addEventListener('click', onSearchResultClick);
     input.placeholder = t('Un PNJ, un objet, une quête, une zone…', 'An NPC, an item, a quest, a zone…');
     const hint = document.getElementById('wk-search-hint');
     if (hint) hint.textContent = inline ? t('Tapez un mot : pages publiées et ce qu’elles contiennent (PNJ, objets, quêtes…).', 'Type a word: published pages and what they contain (NPCs, items, quests…).')

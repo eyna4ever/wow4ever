@@ -4,9 +4,11 @@ Journal unique de progression Wowkipedia (protocole V44). Point d’entrée des 
 
 ## Version actuelle
 
-En cours (non déployé) : **V49.1 elite-03** (t483u sitemap / t484u recherche) sur `seo/elite-03`. Sitemap de 6 296 URL, robots.txt, retrait du noindex public, jeton `?v=491e04`, cibles de recherche réelles (fiche / ancre de zone / pion d’atlas). Paquet `deploy/v491-elite-03/` (base `20261129T230225`). **Non téléversé, send.py non lancé.** Dry-run W491_TEST=1 : `V491_ELITE03_READY`. Le X-Robots-Tag Caddy n’est pas modifié par ce paquet.
+En cours (non déployé) : **V49.1 elite-04** (t487u, jeton `?v=491e05`) sur `seo/elite-04`. Les fetch du catalogue et des JSON de recherche sont versionnés (plus de cache max-age=604800 stale sur Gamon) ; clic catalogue ferme l’overlay et reveal() ouvre les `<details>` / défile jusqu’à l’ancre. Paquet `deploy/v491-elite-04/` (base `20261129T235435`). **Non téléversé, send.py non lancé.** Dry-run W491_TEST=1 : `V491_ELITE04_READY`. Caddyfile inchangé.
 
-Production : **V49-npc** (recherche catalogue, 59 720 entrées), release `20261129T030241`, branche `search/v49-npc` (`0efb606`), en ligne le 29/11/2026 (Europe/Paris). Retour arrière : `bash /root/wow4ever-rollback-v49-npc.sh` (-> V49, release `20261129T022314`).
+Production : **V49.1 elite-03** (sitemap public, recherche à cibles réelles, jeton `?v=491e04`, X-Robots-Tag public retiré côté Caddy), release `20261129T235435`, branche `seo/elite-03`. Retour arrière : `bash /root/wow4ever-rollback-v491-elite-03.sh` (-> elite-02, release `20261129T230225`).
+
+Précédent : **V49-npc** (recherche catalogue, 59 720 entrées), release `20261129T030241`, branche `search/v49-npc` (`0efb606`), en ligne le 29/11/2026 (Europe/Paris). Retour arrière : `bash /root/wow4ever-rollback-v49-npc.sh` (-> V49, release `20261129T022314`).
 
 En cours (non déployé) : **Design system V49.1 MM09** (t471u, complément t472u déjà livré en MM08, ordre du menu t473u : Accueil / Actualités / Encyclopédie / Guides / Outils) sur `design/v491-mm07`. Accueil indépendant de l’encyclopédie, pages d’entrée `/fr/encyclopedie/` et `/en/encyclopedia/`, navigation allégée Accueil / Encyclopédie / Guides / Outils / Actualités, palette WCAG 2.2 AA centralisée, index de recherche allégé (1 179 766 o / gzip 273 692 o), jeton `?v=491mm9`. Paquet prêt dans `deploy/v491-mm09/` (base de sauvegarde prévue : release `20261129T115810`) : **non téléversé, send.py non lancé**. Ressources : `/workspace/wowkipedia-v21-elite/design-v49.1/` ; protocole `docs/MASTER_PROMPT_V49.1.md`.
 
