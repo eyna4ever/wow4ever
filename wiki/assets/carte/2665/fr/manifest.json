@@ -1,0 +1,28 @@
+{
+ "build": "1.60.1.70862",
+ "locale": "frFR",
+ "uiMapID": 2665,
+ "uiMapArtID": 2190,
+ "layer": {
+  "w": 512,
+  "h": 512,
+  "tw": 512,
+  "th": 512
+ },
+ "tiles": [
+  {
+   "row": 0,
+   "col": 0,
+   "fdid": 8128990,
+   "w": 512,
+   "h": 512,
+   "file": "r0-c0.webp",
+   "webp_sha256": "f179ecbfc1cd4ae794faf0d200d4551c0de63681b38b4c792182b4ef4805bee9"
+  }
+ ],
+ "overlays_used": 0,
+ "overlays_conditional_skipped": 0,
+ "overlays_unreadable": 0,
+ "overlay_pieces": [],
+ "method": "v43b pipeline, official frFR CASC locale (0x10); BLP -> WebP q85. No invented art."
+}

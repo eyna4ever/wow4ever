@@ -1,0 +1,278 @@
+{
+ "build": "1.60.1.70862",
+ "locale": "frFR",
+ "uiMapID": 1413,
+ "uiMapArtID": 2181,
+ "layer": {
+  "w": 1002,
+  "h": 668,
+  "tw": 256,
+  "th": 256
+ },
+ "tiles": [
+  {
+   "row": 0,
+   "col": 0,
+   "fdid": 8095987,
+   "w": 256,
+   "h": 256,
+   "file": "r0-c0.webp",
+   "webp_sha256": "aeed08f5e2c327163240ccf351f63625ef590d5350f3023a2ccd0f4dda7a17b1"
+  },
+  {
+   "row": 0,
+   "col": 1,
+   "fdid": 8095991,
+   "w": 256,
+   "h": 256,
+   "file": "r0-c1.webp",
+   "webp_sha256": "9229762cbee8f90d5d8449a639cd2d31fb5367788fa3476e6268d51a3851bafb"
+  },
+  {
+   "row": 0,
+   "col": 2,
+   "fdid": 8095992,
+   "w": 256,
+   "h": 256,
+   "file": "r0-c2.webp",
+   "webp_sha256": "2e3967d425bc51a4d0fd0fb3661eee199f611e4e6d1234eeb3eaa273ccf7ad9b"
+  },
+  {
+   "row": 0,
+   "col": 3,
+   "fdid": 8095993,
+   "w": 256,
+   "h": 256,
+   "file": "r0-c3.webp",
+   "webp_sha256": "82c0b5daa79c4ae48feb670dc675a7af9ef8ea2873bf584f714d176b3e47248d"
+  },
+  {
+   "row": 1,
+   "col": 0,
+   "fdid": 8095994,
+   "w": 256,
+   "h": 256,
+   "file": "r1-c0.webp",
+   "webp_sha256": "cf5b275658c899dceda1d84a133d59df3007594f403dc1a04df2696d858536ac"
+  },
+  {
+   "row": 1,
+   "col": 1,
+   "fdid": 8095995,
+   "w": 256,
+   "h": 256,
+   "file": "r1-c1.webp",
+   "webp_sha256": "9614899826fa8853ae8195826cc57add23a6b8bb3c6829ae6a020a9c30653ed8"
+  },
+  {
+   "row": 1,
+   "col": 2,
+   "fdid": 8095996,
+   "w": 256,
+   "h": 256,
+   "file": "r1-c2.webp",
+   "webp_sha256": "53409c2199d8e40dc0806007e1cea7afcaa829130e63adc400a223a791b4bbaf"
+  },
+  {
+   "row": 1,
+   "col": 3,
+   "fdid": 8095997,
+   "w": 256,
+   "h": 256,
+   "file": "r1-c3.webp",
+   "webp_sha256": "26edc5c28a2c9b0bbe9f211bbb1ca0deedbb62c6f0de732810229588921cbcc0"
+  },
+  {
+   "row": 2,
+   "col": 0,
+   "fdid": 8095998,
+   "w": 256,
+   "h": 256,
+   "file": "r2-c0.webp",
+   "webp_sha256": "ae8d6d56bc3e70f9437115603239aeddfde954550b2898a1aa142d156258b8f0"
+  },
+  {
+   "row": 2,
+   "col": 1,
+   "fdid": 8095988,
+   "w": 256,
+   "h": 256,
+   "file": "r2-c1.webp",
+   "webp_sha256": "690e82e821d5ab2bf8665ef46ce95c3cb718e758d500b7a56746ba44c569e040"
+  },
+  {
+   "row": 2,
+   "col": 2,
+   "fdid": 8095989,
+   "w": 256,
+   "h": 256,
+   "file": "r2-c2.webp",
+   "webp_sha256": "27d750baddacdb0cbe8d52dc6a190ff95732085084be488f20fd0f80a6b74918"
+  },
+  {
+   "row": 2,
+   "col": 3,
+   "fdid": 8095990,
+   "w": 256,
+   "h": 256,
+   "file": "r2-c3.webp",
+   "webp_sha256": "cc4404da6b11490783f6ec58f51a1e37638d07bda204eddf680b35bffecd63a6"
+  }
+ ],
+ "overlays_used": 25,
+ "overlays_conditional_skipped": 0,
+ "overlays_unreadable": 0,
+ "overlay_pieces": [
+  {
+   "overlay": 5463,
+   "area": 1700,
+   "fdid": 8095985,
+   "sha256": "8fae633e5a3048748a5ece61e6041885c26a5e1d58200c70985c8bc4faf4126b"
+  },
+  {
+   "overlay": 5464,
+   "area": 359,
+   "fdid": 8095986,
+   "sha256": "54086d4bf2de1b4a563a91602afd1192dbc4dfb99a5759ab9d0cb1bc110d8b8e"
+  },
+  {
+   "overlay": 5465,
+   "area": 1701,
+   "fdid": 8095999,
+   "sha256": "7a0c1f013ff9fc824d7d2ecaa70ab25f4e7c027cf7fbd984a067af63bc29a913"
+  },
+  {
+   "overlay": 5466,
+   "area": 381,
+   "fdid": 8096000,
+   "sha256": "6ea114337b6ea70a92e007faa45896679edda574494afe11abc37bd52bb5e73a"
+  },
+  {
+   "overlay": 5467,
+   "area": 1698,
+   "fdid": 8096001,
+   "sha256": "64e38bd8929907516deaa765eeb5cba1661ccaf8d82fcffc7c201ef9fb3d93f5"
+  },
+  {
+   "overlay": 5468,
+   "area": 378,
+   "fdid": 8096002,
+   "sha256": "c7ea30eae55ba5e3dd7a37861e09f907e18e14dd859f028e2741e01dada79604"
+  },
+  {
+   "overlay": 5469,
+   "area": 384,
+   "fdid": 8096003,
+   "sha256": "9172b8c7b4490fa46db1e005bcf4865a5b879a86cef1fe536965d40d3ea34f53"
+  },
+  {
+   "overlay": 5470,
+   "area": 379,
+   "fdid": 8096004,
+   "sha256": "3870ed3dc1a31eb1fb478c6904a1d9b4b84a4e0b9b5e7ce0dbcef9a44df029d9"
+  },
+  {
+   "overlay": 5471,
+   "area": 390,
+   "fdid": 8096005,
+   "sha256": "4cac14fd11f322adc32cdcc519e8a5e1f54ac424c4a766ac9ff2275a09b7872e"
+  },
+  {
+   "overlay": 5472,
+   "area": 1704,
+   "fdid": 8096006,
+   "sha256": "b4213bafde624e0fc30506468ec30138039150a9535f4ae339cf70e671a98411"
+  },
+  {
+   "overlay": 5473,
+   "area": 1702,
+   "fdid": 8096007,
+   "sha256": "4b21a3aa32c251e43f48424d736f9bff4b5cffc74dced5575a38e438581aa107"
+  },
+  {
+   "overlay": 5474,
+   "area": 387,
+   "fdid": 8096008,
+   "sha256": "0b9cd158cf8e383d8ffa303db3d0e66fa4b23e0c113af9112e5795e4f5e88896"
+  },
+  {
+   "overlay": 5475,
+   "area": 385,
+   "fdid": 8096009,
+   "sha256": "9d83307e6d26fb7c293c1521d462a9a93cdb8ae18cf2165c8b0b6e484cdb716f"
+  },
+  {
+   "overlay": 5476,
+   "area": 1697,
+   "fdid": 8096010,
+   "sha256": "91394345c02e769575b846d0b63607832cc0cc58466a91747abace3d8c7ebccb"
+  },
+  {
+   "overlay": 5477,
+   "area": 392,
+   "fdid": 8096011,
+   "sha256": "27da558a8e57b9d8fd564475c263d5000a2b3bb041a9356c1f400de5eb532cb2"
+  },
+  {
+   "overlay": 5478,
+   "area": 1316,
+   "fdid": 8096012,
+   "sha256": "3db17d8d7b53230c81782e60cc2cc8c55b9a5ca1658378b326e37e634c441d0f"
+  },
+  {
+   "overlay": 5479,
+   "area": 1717,
+   "fdid": 8096013,
+   "sha256": "5402831f2d6021ff44d588f54f905139ba84cfa5fa7ef2295b3b088ba6ef80b1"
+  },
+  {
+   "overlay": 5480,
+   "area": 388,
+   "fdid": 8096014,
+   "sha256": "435ad775b9217d53058404c9c45d33531e06c81cc46fad47f07512f2d2f09e7a"
+  },
+  {
+   "overlay": 5481,
+   "area": 380,
+   "fdid": 8096015,
+   "sha256": "455fccea0c7ddc1331649c60f3cf0d50b22785f249971263059be29fee515720"
+  },
+  {
+   "overlay": 5482,
+   "area": 383,
+   "fdid": 8096016,
+   "sha256": "3aa42bf2af7968f1c77465404e9c13cc5dbbfe35dfba3efc70585ced5d45f8a5"
+  },
+  {
+   "overlay": 5483,
+   "area": 386,
+   "fdid": 8096017,
+   "sha256": "da8a5e8a040b8debebdc502dde5ed46e8eef713f5b5474b32bf65dfc721f8e46"
+  },
+  {
+   "overlay": 5484,
+   "area": 391,
+   "fdid": 8096018,
+   "sha256": "7b6b09ce5207f55af05f04fe1ce9998ccbd72dc1b6e11b94530b2d80aad90075"
+  },
+  {
+   "overlay": 5485,
+   "area": 1703,
+   "fdid": 8096019,
+   "sha256": "7eeb04102bf4fa41c295cf96d219cfd940c50fd6fd79e91993727b8364c19e4d"
+  },
+  {
+   "overlay": 5486,
+   "area": 382,
+   "fdid": 8096020,
+   "sha256": "f301ffb6bcd17f51753aa92ba084ab2f24db61190a6ec7148fcea7e056f3a6a8"
+  },
+  {
+   "overlay": 5487,
+   "area": 1699,
+   "fdid": 8096021,
+   "sha256": "dd2b92e15e19ba9a2d53295f38366d3123de117ebff8c9526778f2d9d884be3f"
+  }
+ ],
+ "method": "v43b pipeline, official frFR CASC locale (0x10); BLP -> WebP q85. No invented art."
+}

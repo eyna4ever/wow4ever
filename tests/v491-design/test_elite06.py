@@ -180,6 +180,48 @@ class Elite06AtlasFrenchNames(unittest.TestCase):
         en = (WIKI / "en/guides/world-atlas/index.html").read_text(encoding="utf-8")
         self.assertIn('data-lang="en"', en)
 
+
+    def test_fr_map_tiles_use_official_fr_art(self):
+        fr = (WIKI / "fr/zones/orgrimmar/index.html").read_text(encoding="utf-8")
+        self.assertIn("assets/carte/1454/fr/r1-c1.webp?v=491e07", fr)
+        self.assertNotIn("assets/carte/1454/r1-c1.webp?v=43b", fr)
+        en = (WIKI / "en/zones/orgrimmar/index.html").read_text(encoding="utf-8")
+        self.assertIn("assets/carte/1454/r1-c1.webp?v=43b", en)
+        self.assertNotIn("/fr/r", en)
+        self.assertTrue((WIKI / "assets/carte/1454/fr/r1-c1.webp").is_file())
+        self.assertTrue((WIKI / "assets/carte/1411/fr/r1-c1.webp").is_file())
+        carte = WIKI / "assets/carte"
+        maps = [d for d in carte.iterdir() if d.is_dir() and d.name.isdigit()]
+        self.assertEqual(len(maps), 50)
+        for d in maps:
+            en = sorted(p.name for p in d.glob("r*-c*.webp"))
+            fr = sorted(p.name for p in (d / "fr").glob("r*-c*.webp"))
+            self.assertEqual(en, fr, d.name)
+            self.assertTrue(en, d.name)
+        # Official FR art differs from EN on tiles that carry place names.
+        self.assertNotEqual(
+            (WIKI / "assets/carte/1454/r1-c1.webp").read_bytes(),
+            (WIKI / "assets/carte/1454/fr/r1-c1.webp").read_bytes(),
+        )
+        # EN and FR pages of the same zone keep the same tile grid; no invented art files.
+        src = ATLAS.read_text(encoding="utf-8")
+        self.assertIn("tileDir = lang === 'fr'", src)
+        self.assertIn("assets/carte/${zone.map}/fr", src)
+
+    def test_possible_area_is_transparent_green_and_data_backed(self):
+        css = (WIKI / "wk-map.css").read_text(encoding="utf-8")
+        self.assertIn(".wk-map-possible", css)
+        self.assertIn("rgba(40,200,90,.35)", css)
+        self.assertIn("rgba(16,140,55", css)  # stronger green outline
+        src = ATLAS.read_text(encoding="utf-8")
+        self.assertIn("function setPossibleArea", src)
+        self.assertIn("setPossibleArea(true)", src)
+        self.assertIn("showFocusFallback", src)
+        # Only shown for a documented zone with no pin — never a guessed sub-area.
+        self.assertIn("Only the official loaded zone, never a guessed sub-area", src)
+        self.assertIn("possibleArea", src)
+        self.assertIn("Zone possible", src)
+
     def test_playwright_fr_labels_en_unchanged_and_390px(self):
         if not Path(CHROME).is_file():
             self.skipTest("Google Chrome is not installed")
@@ -201,7 +243,8 @@ class Elite06AtlasFrenchNames(unittest.TestCase):
         if proc.returncode != 0:
             self.fail(proc.stdout + "\n" + proc.stderr)
         self.assertIn("ALL ELITE06 PLAYWRIGHT CASES PASSED", proc.stdout)
-        self.assertTrue(SHOT.is_file(), "missing 390px FR Atlas filters screenshot")
+        self.assertTrue(SHOT.is_file(), "missing 390px FR Orgrimmar screenshot")
+        self.assertTrue(Path("/workspace/elite06-atlas-fr-durotar-390.png").is_file(), "missing 390px FR Durotar screenshot")
 
 
 if __name__ == "__main__":

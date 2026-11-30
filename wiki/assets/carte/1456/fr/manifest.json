@@ -1,0 +1,127 @@
+{
+ "build": "1.60.1.70862",
+ "locale": "frFR",
+ "uiMapID": 1456,
+ "uiMapArtID": 2183,
+ "layer": {
+  "w": 1002,
+  "h": 668,
+  "tw": 256,
+  "th": 256
+ },
+ "tiles": [
+  {
+   "row": 0,
+   "col": 0,
+   "fdid": 8096388,
+   "w": 256,
+   "h": 256,
+   "file": "r0-c0.webp",
+   "webp_sha256": "692e0f25b244a9fe15659f0715147008969a7556f90a400572de8e0266072083"
+  },
+  {
+   "row": 0,
+   "col": 1,
+   "fdid": 8096392,
+   "w": 256,
+   "h": 256,
+   "file": "r0-c1.webp",
+   "webp_sha256": "44615982e90c10e50302c41558b6e3f59569682c9f5ddff51075afd7766d9ff8"
+  },
+  {
+   "row": 0,
+   "col": 2,
+   "fdid": 8096393,
+   "w": 256,
+   "h": 256,
+   "file": "r0-c2.webp",
+   "webp_sha256": "bd767d74eba6e1b7497b84cd43ec5c4d8d2d368497492c81d6166b7f6bd0e8d4"
+  },
+  {
+   "row": 0,
+   "col": 3,
+   "fdid": 8096394,
+   "w": 256,
+   "h": 256,
+   "file": "r0-c3.webp",
+   "webp_sha256": "dab5fd59b18601b3c7ff9297a6854e4e7b55223980cead0821eb76ed60d7ac2f"
+  },
+  {
+   "row": 1,
+   "col": 0,
+   "fdid": 8096395,
+   "w": 256,
+   "h": 256,
+   "file": "r1-c0.webp",
+   "webp_sha256": "cda253d70e35a8cb9d3dd55cbde98b8cc712ecac2a394ebce89a09ecb84b0892"
+  },
+  {
+   "row": 1,
+   "col": 1,
+   "fdid": 8096396,
+   "w": 256,
+   "h": 256,
+   "file": "r1-c1.webp",
+   "webp_sha256": "74d0e441cc552df4e682dd894ef10ed383baad34ee3c7832d55741f5bfaa6d90"
+  },
+  {
+   "row": 1,
+   "col": 2,
+   "fdid": 8096397,
+   "w": 256,
+   "h": 256,
+   "file": "r1-c2.webp",
+   "webp_sha256": "df78b766626ddfde5254165ac0d4e83cbf2e791701576bbc1bd35107f23f3a29"
+  },
+  {
+   "row": 1,
+   "col": 3,
+   "fdid": 8096398,
+   "w": 256,
+   "h": 256,
+   "file": "r1-c3.webp",
+   "webp_sha256": "317fe0cf8a870c226e81599acc916144816688c7db219607a907cbc7d8d25eae"
+  },
+  {
+   "row": 2,
+   "col": 0,
+   "fdid": 8096399,
+   "w": 256,
+   "h": 256,
+   "file": "r2-c0.webp",
+   "webp_sha256": "a42b841fa81b57f4932e1cdc61d6b49c68d9d6a4240b68d13babd1979c078437"
+  },
+  {
+   "row": 2,
+   "col": 1,
+   "fdid": 8096389,
+   "w": 256,
+   "h": 256,
+   "file": "r2-c1.webp",
+   "webp_sha256": "fb162fee4e18671e3c474b730ae0cba0040e867051e4dfac061a7207a11db16f"
+  },
+  {
+   "row": 2,
+   "col": 2,
+   "fdid": 8096390,
+   "w": 256,
+   "h": 256,
+   "file": "r2-c2.webp",
+   "webp_sha256": "ac8ad9a2e0e66bdd2a4a0ae8b7248856863a65400e00346c776f10696c0bf6ca"
+  },
+  {
+   "row": 2,
+   "col": 3,
+   "fdid": 8096391,
+   "w": 256,
+   "h": 256,
+   "file": "r2-c3.webp",
+   "webp_sha256": "a56048e792c20dffe13fe340d2a90ad4c57be8d376d9492d6ba8a3239134b947"
+  }
+ ],
+ "overlays_used": 0,
+ "overlays_conditional_skipped": 0,
+ "overlays_unreadable": 0,
+ "overlay_pieces": [],
+ "method": "v43b pipeline, official frFR CASC locale (0x10); BLP -> WebP q85. No invented art."
+}

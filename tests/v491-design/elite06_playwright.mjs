@@ -183,7 +183,7 @@ const EN_LABELS = [
   const context = await browser.newContext({ viewport: mobile, locale: 'fr-FR' });
   const page = await context.newPage();
   try {
-    await page.goto(origin + '/fr/guides/atlas-mondial/?z=orgrimmar', { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await page.goto(origin + '/fr/guides/atlas-mondial/?z=orgrimmar&m=npc:6466&q=Gamon', { waitUntil: 'domcontentloaded', timeout: 45000 });
     const ui = await atlasUi(page);
     const problems = [];
     if (ui.legend !== 'Légende et filtres') problems.push(`legend=${ui.legend}`);
@@ -193,12 +193,89 @@ const EN_LABELS = [
     if (blob.includes('Legend and filters') || blob.includes('NPC (friendly, neutral, hostile)')) {
       problems.push('EN labels on 390px FR');
     }
-    const filters = page.locator('#wk-atlas-root .wk-map-filters');
-    await filters.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(200);
+    const tileSrc = await page.getAttribute('#wk-atlas-root .wk-map-tiles img', 'src');
+    if (!tileSrc || !tileSrc.includes('/assets/carte/1454/fr/r')) problems.push(`FR tile src=${tileSrc}`);
+    await page.waitForFunction(() => {
+      const el = document.querySelector('#wk-atlas-root .wk-map-possible');
+      return el && !el.hidden;
+    }, { timeout: 20000 });
+    const paint = await page.evaluate(() => {
+      const el = document.querySelector('#wk-atlas-root .wk-map-possible');
+      const st = getComputedStyle(el);
+      const card = document.querySelector('.wk-map-card');
+      return { bg: st.backgroundColor, hidden: el.hidden, card: card ? card.innerText : '' };
+    });
+    if (paint.hidden) problems.push('possible overlay hidden');
+    if (paint.bg !== 'rgba(40, 200, 90, 0.35)') problems.push(`bg=${paint.bg}`);
+    if (!/Gamon/i.test(paint.card || '') && !/se trouve dans cette zone/i.test(paint.card || '')) {
+      problems.push(`card=${paint.card}`);
+    }
+    const map = page.locator('#wk-atlas-root .wk-map-frame');
+    await map.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(250);
     await page.screenshot({ path: SHOT, fullPage: false });
     if (problems.length) fail(name, problems.join(' | '));
-    else pass(name, `shot=${SHOT}`);
+    else pass(name, `shot=${SHOT} bg=${paint.bg}`);
+  } catch (err) {
+    fail(name, err.stack || String(err));
+  } finally {
+    await context.close();
+  }
+}
+
+
+{
+  const name = 'fr-atlas-durotar-390';
+  const context = await browser.newContext({ viewport: mobile, locale: 'fr-FR' });
+  const page = await context.newPage();
+  try {
+    await page.goto(origin + '/fr/guides/atlas-mondial/?z=durotar', { waitUntil: 'domcontentloaded', timeout: 45000 });
+    const ui = await atlasUi(page);
+    const problems = [];
+    if (ui.selected !== 'Durotar') problems.push(`selected=${ui.selected}`);
+    const tileSrc = await page.getAttribute('#wk-atlas-root .wk-map-tiles img', 'src');
+    if (!tileSrc || !tileSrc.includes('/assets/carte/1411/fr/r')) problems.push(`FR tile src=${tileSrc}`);
+    // No supposed-area overlay without a documented target that has a zone and no pin.
+    const possibleHidden = await page.evaluate(() => {
+      const el = document.querySelector('#wk-atlas-root .wk-map-possible');
+      return !el || el.hidden;
+    });
+    if (!possibleHidden) problems.push('possible overlay should stay hidden on a plain zone view');
+    const map = page.locator('#wk-atlas-root .wk-map-frame');
+    await map.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(250);
+    const shot = process.env.ELITE06_SHOT_DUROTAR || '/workspace/elite06-atlas-fr-durotar-390.png';
+    await page.screenshot({ path: shot, fullPage: false });
+    if (problems.length) fail(name, problems.join(' | '));
+    else pass(name, `shot=${shot}`);
+  } catch (err) {
+    fail(name, err.stack || String(err));
+  } finally {
+    await context.close();
+  }
+}
+
+{
+  const name = 'en-atlas-orgrimmar-tiles-unchanged';
+  const context = await browser.newContext({ viewport: desktop, locale: 'en-US' });
+  const page = await context.newPage();
+  try {
+    await page.goto(origin + '/en/guides/world-atlas/?z=orgrimmar&m=npc:6466&q=Gamon', { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await atlasUi(page);
+    const problems = [];
+    const tileSrc = await page.getAttribute('#wk-atlas-root .wk-map-tiles img', 'src');
+    if (!tileSrc || tileSrc.includes('/fr/r') || !tileSrc.includes('/assets/carte/1454/r')) {
+      problems.push(`EN tile src should stay English art: ${tileSrc}`);
+    }
+    const paint = await page.evaluate(() => {
+      const el = document.querySelector('#wk-atlas-root .wk-map-possible');
+      const st = el && !el.hidden ? getComputedStyle(el).backgroundColor : null;
+      return { hidden: !el || el.hidden, bg: st };
+    });
+    if (paint.hidden) problems.push('EN possible overlay hidden for Gamon zone fallback');
+    if (paint.bg && paint.bg !== 'rgba(40, 200, 90, 0.35)') problems.push(`EN bg=${paint.bg}`);
+    if (problems.length) fail(name, problems.join(' | '));
+    else pass(name, `src=${tileSrc} bg=${paint.bg}`);
   } catch (err) {
     fail(name, err.stack || String(err));
   } finally {

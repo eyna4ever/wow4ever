@@ -1,44 +1,42 @@
 Paquet V49.1 elite-06 (feature/elite-06-atlas-fr, 30/11/2026, Europe/Paris)
-Noms français sur l'Atlas mondial FR et les cartes de zone FR, comme les objets
-et les types de monstres : libellés de filtres et noms affichés (zones, villes,
-catégories, marqueurs) en français lorsqu'un nom FR officiel ou déjà présent
-dans les données existe. Aucune traduction inventée. Jeton ?v=491e07.
+Noms de lieux peints sur les cartes FR, et voile vert de zone possible.
+Jeton ?v=491e07.
 
-Avant : les libellés de filtres (Légende et filtres, Afficher, catégories,
-Donneurs de quêtes, etc.) étaient déjà en français sur les pages FR. Restait
-en anglais la grande majorité des noms d'entités dans les listes et sur les
-épingles (PNJ, créatures, quêtes, coffres, minerais…), faute de table officielle
-de noms. Exemples laissés en anglais : Gruff Swiftbite, Burning Blade Fanatic,
-Battered Chest, Tin Vein, The Forgotten Heirloom / titres de quêtes, Innkeeper
-Farley.
+Les libellés de districts / sous-zones (Valley of Strength, The Drag, Valley of
+Trials, etc.) sont peints dans les tuiles officielles du client
+(wiki/assets/carte/{map}/*.webp), pas en HTML/JS. Les pages FR utilisent
+désormais les tuiles officielles du client locale frFR (CASC 0x10), assemblées
+comme en v43b (calques WorldMapOverlay aux décalages officiels, BLP→WebP q85).
+Exemples : La Herse, Vallée de la Force, Faille de l’Ombre, Vallée des Esprits,
+Vallée des Épreuves, Les Tarides. 394 tuiles distinctes de l’EN, 195 identiques
+(pas de texte ou typographie identique). 50 cartes, 0 tuile manquante.
+Pas d’image générée, pas de traduction inventée. Les pages EN gardent les tuiles
+enUS (?v=43b).
 
-Traduit / complété avec une source officielle (GameObjects.frFR) : 3 marqueurs
-Atlas + 5 épingles de carte « Syndicate Documents » → « Documents du Syndicat ».
-75 marqueurs ont maintenant un name.fr (72 déjà présents, dont 55 FR distincts
-de l'EN + 17 identiques, et 3 nouveaux). 7 680 marqueurs restent sans nom FR
-(pas de source). Typographie déjà en place conservée (ex. Monastère Écarlate).
+Il n’y a pas de carte continent Kalimdor / Royaumes de l’Est dans l’Atlas
+aujourd’hui (seulement les 50 cartes de zone).
 
-Pages EN inchangées (Legend and filters, The Barrens, Quest givers, etc.).
+Zone possible : lorsqu’un PNJ a une zone connue mais pas de pion (ex. Gamon à
+Orgrimmar), un voile semi-transparent vert rgba(40,200,90,0.35) et un contour
+vert plus franc couvrent la carte de cette zone officielle — jamais une
+sous-zone devinée. Auparavant, seule une fiche texte s’affichait, sans filtre
+visible sur la carte.
+
 Caddyfile, CSP, Raveforge : inchangés.
 
-Correctif chemins : même disposition que update-v491.sh (/srv/wow4ever-app,
-/etc/caddy/Caddyfile, /etc/wow4ever-community.env existence seulement,
-wow4ever-community.service, DB /var/lib/wow4ever-community/community.sqlite3).
-Base attendue : la release elite-05 en ligne (jeton 491e06), détectée via le
-symlink current au moment de l'update (surcharge $W491_EXPECT_OLD). Le script
-refuse d'agir si current n'a pas le jeton 491e06, puis sauvegarde intégralement
-cette release avant d'écrire. Le retour arrière pointe vers cette même base.
+Base attendue : release elite-05 en ligne (jeton 491e06), détectée via le
+symlink current (surcharge $W491_EXPECT_OLD). Retour arrière vers cette base.
 
 Archive : wow4ever-wiki-v491-elite-06.tar.gz
-  SHA-256 4ecd3a414fc7d915efff284f95d3bdcb38063e9d71e5cb1d705b1eb5b22208c5
-  6683 fichiers (overlay elite-05 + wk-map.js + search-v49.json
-  + assets/carte/1416/donnees.json + tests/wiki-baseline.json ; 6301 HTML)
+  SHA-256 332f47d24d4b39853a1565c991b233ebb16d94fee2428073c44d5126e15930f7
+  7323 fichiers (overlay précédent + wk-map.css + tuiles FR officielles
+  wiki/assets/carte/*/fr/ + manifests ; 6301 HTML)
 Script de mise à jour : update-v491-elite-06.sh
-  SHA-256 34efb9f8b8ee85ff0e2cfaeff8aa9fb2ea39cafb3a7b794ba18d5a698027da0f
+  SHA-256 0fe2e564675637a58f8db8a23dc88e5afb5afc33e147eba14a9b532fc35348d1
 Script de retour arrière (modèle) : rollback-v491-elite-06.sh
   SHA-256 25f7d95f4e82ca3df9bc455aec53548622df1df1b6ce734b3fdff5051ca6c58f
-Empreinte wiki attendue après application : a11c58fe3264cd0ecce2381a875caee61092acc1272398285629d0eee7af2790
-  11139 fichiers wiki, 6301 pages HTML, jeton global ?v=491e07
+Empreinte wiki attendue après application : d88eb2f2d8084a316fe806416196b6f000572ff45b4d4415e0eda038b66d1b46
+  11778 fichiers wiki, 6301 pages HTML, jeton global ?v=491e07
 Succès : V491_ELITE06_READY
 Retour arrière : bash /root/wow4ever-rollback-v491-elite-06.sh
   (-> WOW4EVER_ROLLBACK_V491_ELITE06_DONE, release elite-05 détectée via current)

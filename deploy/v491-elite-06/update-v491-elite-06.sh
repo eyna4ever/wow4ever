@@ -21,8 +21,8 @@ NEWREL=
 R="${W491_ROOT:-}"
 TS=$(date +%Y%m%dT%H%M%S)
 NAME=wow4ever-wiki-v491-elite-06.tar.gz
-SUM=4ecd3a414fc7d915efff284f95d3bdcb38063e9d71e5cb1d705b1eb5b22208c5
-V491FP=a11c58fe3264cd0ecce2381a875caee61092acc1272398285629d0eee7af2790
+SUM=332f47d24d4b39853a1565c991b233ebb16d94fee2428073c44d5126e15930f7
+V491FP=d88eb2f2d8084a316fe806416196b6f000572ff45b4d4415e0eda038b66d1b46
 URL="${W491_URL:-}"
 CF="${W491_CADDYFILE:-$R/etc/caddy/Caddyfile}"
 ENVF=$R/etc/wow4ever-community.env
@@ -90,7 +90,7 @@ LIST=$(tar -tzf "$TMP")
 grep -vqE '^(wiki/[a-z0-9./_-]+|tests/wiki-baseline\.json)$' <<<"$LIST" && die "archive : fichier inattendu."
 grep -qE '(^/|(^|/)\.\.(/|$))' <<<"$LIST" && die "archive : chemin dangereux."
 TV=$(tar -tvzf "$TMP"); ! grep -qvE '^-' <<<"$TV" || die "archive : lien, dossier ou fichier spécial."
-[ "$(wc -l <<<"$LIST")" = 6683 ] || die "archive : 6683 fichiers attendus (obtenu $(wc -l <<<"$LIST"))."
+[ "$(wc -l <<<"$LIST")" = 7323 ] || die "archive : 7323 fichiers attendus (obtenu $(wc -l <<<"$LIST"))."
 
 say "3/7 Sauvegardes ($BK)"
 mkdir -p "$BK"; chmod 700 "$BK"
@@ -181,6 +181,11 @@ assert by[zkey]['fr']=='Les Tarides'
 pins=_json.loads((w/'assets/carte/1416/donnees.json').read_text('utf-8'))
 hits=[p for p in pins['pins'] if p.get('n')=='Syndicate Documents']
 assert hits and all(p.get('n_fr')=='Documents du Syndicat' for p in hits)
+css=(w/'wk-map.css').read_text('utf-8')
+assert '.wk-map-possible' in css and 'rgba(40,200,90,.35)' in css
+assert 'function setPossibleArea' in atlas and "tileDir = lang === 'fr'" in atlas
+assert (w/'assets/carte/1454/fr/r1-c1.webp').is_file()
+assert (w/'assets/carte/1411/fr/r1-c1.webp').is_file()
 print('ok')
 print('ok')
 PYFP

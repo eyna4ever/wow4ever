@@ -1,0 +1,433 @@
+{
+  "maps": 50,
+  "tiles_distinct_fr": 394,
+  "tiles_identical_to_en": 195,
+  "missing": 0,
+  "unreadable_overlays": [
+    {
+      "map": "1412",
+      "tiles": 12,
+      "overlays": 15,
+      "conditional": 0,
+      "unreadable": 1,
+      "sec": 13.1
+    },
+    {
+      "map": "1434",
+      "tiles": 12,
+      "overlays": 26,
+      "conditional": 0,
+      "unreadable": 1,
+      "sec": 127.4
+    },
+    {
+      "map": "2548",
+      "tiles": 12,
+      "overlays": 13,
+      "conditional": 0,
+      "unreadable": 1,
+      "sec": 227.1
+    }
+  ],
+  "by_map": [
+    {
+      "map": "1454",
+      "tiles": 12,
+      "overlays": 0,
+      "conditional": 0,
+      "unreadable": 0
+    },
+    {
+      "map": "1411",
+      "tiles": 12,
+      "overlays": 11,
+      "conditional": 0,
+      "unreadable": 0
+    },
+    {
+      "map": "1412",
+      "tiles": 12,
+      "overlays": 15,
+      "conditional": 0,
+      "unreadable": 1,
+      "sec": 13.1
+    },
+    {
+      "map": "1413",
+      "tiles": 12,
+      "overlays": 25,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 20.8
+    },
+    {
+      "map": "1416",
+      "tiles": 12,
+      "overlays": 15,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 27.8
+    },
+    {
+      "map": "1417",
+      "tiles": 12,
+      "overlays": 16,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 33.4
+    },
+    {
+      "map": "1418",
+      "tiles": 12,
+      "overlays": 14,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 37.7
+    },
+    {
+      "map": "1419",
+      "tiles": 12,
+      "overlays": 9,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 41.7
+    },
+    {
+      "map": "1420",
+      "tiles": 12,
+      "overlays": 17,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 49.5
+    },
+    {
+      "map": "1421",
+      "tiles": 12,
+      "overlays": 15,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 56.4
+    },
+    {
+      "map": "1422",
+      "tiles": 12,
+      "overlays": 13,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 60.9
+    },
+    {
+      "map": "1423",
+      "tiles": 12,
+      "overlays": 23,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 69.3
+    },
+    {
+      "map": "1424",
+      "tiles": 12,
+      "overlays": 12,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 76.2
+    },
+    {
+      "map": "1425",
+      "tiles": 12,
+      "overlays": 14,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 81.5
+    },
+    {
+      "map": "1426",
+      "tiles": 12,
+      "overlays": 18,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 88.6
+    },
+    {
+      "map": "1427",
+      "tiles": 12,
+      "overlays": 7,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 92.0
+    },
+    {
+      "map": "1428",
+      "tiles": 12,
+      "overlays": 10,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 97.1
+    },
+    {
+      "map": "1429",
+      "tiles": 12,
+      "overlays": 12,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 103.6
+    },
+    {
+      "map": "1431",
+      "tiles": 12,
+      "overlays": 13,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 110.7
+    },
+    {
+      "map": "1432",
+      "tiles": 12,
+      "overlays": 11,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 115.1
+    },
+    {
+      "map": "1433",
+      "tiles": 12,
+      "overlays": 11,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 121.5
+    },
+    {
+      "map": "1434",
+      "tiles": 12,
+      "overlays": 26,
+      "conditional": 0,
+      "unreadable": 1,
+      "sec": 127.4
+    },
+    {
+      "map": "1435",
+      "tiles": 12,
+      "overlays": 11,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 132.2
+    },
+    {
+      "map": "1436",
+      "tiles": 12,
+      "overlays": 14,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 138.6
+    },
+    {
+      "map": "1437",
+      "tiles": 12,
+      "overlays": 15,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 142.5
+    },
+    {
+      "map": "1438",
+      "tiles": 12,
+      "overlays": 11,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 146.9
+    },
+    {
+      "map": "1439",
+      "tiles": 12,
+      "overlays": 9,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 151.4
+    },
+    {
+      "map": "1440",
+      "tiles": 12,
+      "overlays": 18,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 157.8
+    },
+    {
+      "map": "1441",
+      "tiles": 12,
+      "overlays": 9,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 161.9
+    },
+    {
+      "map": "1442",
+      "tiles": 12,
+      "overlays": 11,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 165.1
+    },
+    {
+      "map": "1443",
+      "tiles": 12,
+      "overlays": 15,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 169.6
+    },
+    {
+      "map": "1444",
+      "tiles": 12,
+      "overlays": 16,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 174.6
+    },
+    {
+      "map": "1445",
+      "tiles": 12,
+      "overlays": 7,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 177.9
+    },
+    {
+      "map": "1446",
+      "tiles": 12,
+      "overlays": 20,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 182.9
+    },
+    {
+      "map": "1447",
+      "tiles": 12,
+      "overlays": 19,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 188.5
+    },
+    {
+      "map": "1448",
+      "tiles": 12,
+      "overlays": 12,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 192.3
+    },
+    {
+      "map": "1449",
+      "tiles": 12,
+      "overlays": 7,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 195.2
+    },
+    {
+      "map": "1450",
+      "tiles": 12,
+      "overlays": 1,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 196.6
+    },
+    {
+      "map": "1451",
+      "tiles": 12,
+      "overlays": 7,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 201.0
+    },
+    {
+      "map": "1452",
+      "tiles": 12,
+      "overlays": 13,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 204.5
+    },
+    {
+      "map": "1453",
+      "tiles": 12,
+      "overlays": 0,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 207.4
+    },
+    {
+      "map": "1455",
+      "tiles": 12,
+      "overlays": 0,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 209.9
+    },
+    {
+      "map": "1456",
+      "tiles": 12,
+      "overlays": 0,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 211.4
+    },
+    {
+      "map": "1457",
+      "tiles": 12,
+      "overlays": 0,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 212.9
+    },
+    {
+      "map": "1458",
+      "tiles": 12,
+      "overlays": 0,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 214.8
+    },
+    {
+      "map": "1459",
+      "tiles": 12,
+      "overlays": 3,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 215.8
+    },
+    {
+      "map": "2482",
+      "tiles": 12,
+      "overlays": 9,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 221.1
+    },
+    {
+      "map": "2548",
+      "tiles": 12,
+      "overlays": 13,
+      "conditional": 0,
+      "unreadable": 1,
+      "sec": 227.1
+    },
+    {
+      "map": "2652",
+      "tiles": 12,
+      "overlays": 7,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 232.6
+    },
+    {
+      "map": "2665",
+      "tiles": 1,
+      "overlays": 0,
+      "conditional": 0,
+      "unreadable": 0,
+      "sec": 232.7
+    }
+  ],
+  "source": "Official Forever 1.60.1.70862 frFR CASC locale (0x10), same v43b WorldMapOverlay composite. No invented art."
+}

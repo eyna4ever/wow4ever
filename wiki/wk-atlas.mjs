@@ -28,6 +28,7 @@ const I18N = {
     unlocated: 'Sans position',
     inZone: 'Se trouve dans cette zone.',
     noPin: 'La position précise sur la carte n’est pas documentée dans les sources publiées. Aucun pion n’est inventé.',
+    possibleArea: 'Zone possible (position précise non documentée).',
     openAnchor: 'Voir dans la fiche de zone',
     credit: 'Carte : images du jeu World of Warcraft: Forever © Blizzard Entertainment, client 1.60.1.70862.',
   },
@@ -51,6 +52,7 @@ const I18N = {
     unlocated: 'No position',
     inZone: 'Found in this zone.',
     noPin: 'The precise map position is not documented in the published sources. No pin is invented.',
+    possibleArea: 'Possible area (precise position not documented).',
     openAnchor: 'Open in the zone sheet',
     credit: 'Map: World of Warcraft: Forever game images © Blizzard Entertainment, client 1.60.1.70862.',
   },
@@ -86,7 +88,8 @@ function setup() {
   const stage = el('div', { class: 'wk-map-stage' });
   const tiles = el('div', { class: 'wk-map-tiles' });
   const pins = el('div', { class: 'wk-map-pins' });
-  stage.append(tiles, pins);
+  const possible = el('div', { class: 'wk-map-possible', hidden: '', 'aria-hidden': 'true' });
+  stage.append(tiles, possible, pins);
   const zoomBox = el('div', { class: 'wk-atlas-zoom' });
   const btnIn = el('button', { type: 'button', 'aria-label': t.zoomIn }, '+');
   const btnOut = el('button', { type: 'button', 'aria-label': t.zoomOut }, '−');
@@ -255,7 +258,7 @@ function setup() {
     const head = el('div', { class: 'wk-card-head' });
     head.append(el('strong', {}, t.here(items.length)));
     const close = el('button', { type: 'button' }, t.close);
-    close.addEventListener('click', () => { card.hidden = true; if (anchor) anchor.setAttribute('aria-pressed', 'false'); });
+    close.addEventListener('click', () => { card.hidden = true; setPossibleArea(false); if (anchor) anchor.setAttribute('aria-pressed', 'false'); });
     head.append(close);
     card.append(head);
     const seen = new Set();
@@ -269,6 +272,7 @@ function setup() {
     unique.slice(0, cap).forEach((it, i) => card.append(entry(it, i === 0 && unique.length === 1)));
     if (unique.length > cap) card.append(el('p', {}, t.more(unique.length - cap)));
     card.hidden = false;
+    setPossibleArea(false);
     card.scrollTop = 0;
     selected = unique[0] && unique[0].rec.id;
   }
@@ -379,8 +383,10 @@ function setup() {
     tiles.replaceChildren();
     for (let r = 0; r < info.rows; r++) {
       for (let c = 0; c < info.cols; c++) {
+        const tileDir = lang === 'fr' ? `assets/carte/${zone.map}/fr` : `assets/carte/${zone.map}`;
+        const tileV = lang === 'fr' ? '491e07' : info.tile_v;
         const img = el('img', {
-          src: new URL(`assets/carte/${zone.map}/r${r}-c${c}.webp?v=${info.tile_v}`, ROOT).pathname,
+          src: new URL(`${tileDir}/r${r}-c${c}.webp?v=${tileV}`, ROOT).pathname,
           alt: '', width: '256', height: '256', loading: 'lazy', decoding: 'async',
         });
         tiles.append(img);
@@ -431,6 +437,7 @@ function setup() {
     buildTiles(zone);
     updateZoneLink(zone);
     card.hidden = true;
+    setPossibleArea(false);
     msg.textContent = '';
     try {
       const data = await cachedFetch(zone.chunk);
@@ -455,13 +462,27 @@ function setup() {
   }
 
 
+
+  function setPossibleArea(on) {
+    // Only the official loaded zone, never a guessed sub-area.
+    possible.hidden = !on;
+    possible.setAttribute('aria-hidden', on ? 'false' : 'true');
+    if (on) {
+      possible.setAttribute('role', 'img');
+      possible.setAttribute('aria-label', t.possibleArea);
+    } else {
+      possible.removeAttribute('role');
+      possible.removeAttribute('aria-label');
+    }
+  }
+
   function showFocusFallback(mid, query, zone) {
     const title = (query && query.trim()) || mid;
     card.replaceChildren();
     const head = el('div', { class: 'wk-card-head' });
     head.append(el('strong', {}, title));
     const close = el('button', { type: 'button' }, t.close);
-    close.addEventListener('click', () => { card.hidden = true; });
+    close.addEventListener('click', () => { card.hidden = true; setPossibleArea(false); });
     head.append(close);
     card.append(head);
     card.append(el('p', {}, t.inZone));
@@ -474,6 +495,7 @@ function setup() {
       card.append(el('a', { class: 'wk-atlas-sheet', href: u.pathname + u.hash }, t.openAnchor));
     }
     card.hidden = false;
+    setPossibleArea(true);
     const url = new URL(location.href);
     if (zone && zone.id) url.searchParams.set('z', zone.id);
     url.searchParams.set('m', mid);
@@ -571,7 +593,7 @@ function setup() {
   q.addEventListener('focus', () => { ensureSearch(); });
   document.addEventListener('click', ev => { if (!searchWrap.contains(ev.target)) hits.hidden = true; });
   BOX.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { card.hidden = true; hits.hidden = true; }
+    if (e.key === 'Escape') { card.hidden = true; hits.hidden = true; setPossibleArea(false); }
   });
   sel.addEventListener('change', () => loadZone(sel.value));
   window.addEventListener('resize', () => { applyView(); });
