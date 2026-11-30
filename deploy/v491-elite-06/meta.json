@@ -1,0 +1,12 @@
+{
+  "name": "v491-elite-06",
+  "token": "491e07",
+  "base_release": "detect-via-current-symlink (elite-05, token 491e06)",
+  "base_label": "elite-05",
+  "tarball": "wow4ever-wiki-v491-elite-06.tar.gz",
+  "tarball_sha256": "4ecd3a414fc7d915efff284f95d3bdcb38063e9d71e5cb1d705b1eb5b22208c5",
+  "update_sha256": "34efb9f8b8ee85ff0e2cfaeff8aa9fb2ea39cafb3a7b794ba18d5a698027da0f",
+  "rollback_sha256": "25f7d95f4e82ca3df9bc455aec53548622df1df1b6ce734b3fdff5051ca6c58f",
+  "wiki_fingerprint": "a11c58fe3264cd0ecce2381a875caee61092acc1272398285629d0eee7af2790",
+  "files": 6683
+}

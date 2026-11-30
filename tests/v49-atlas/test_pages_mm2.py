@@ -89,7 +89,7 @@ class PagesMM2(unittest.TestCase):
         styles = re.findall(r'(?:element\.)?(\w+)\.style\.(\w+)', code)
         allowed = {('b', 'left'), ('b', 'top'), ('stage', 'transform'), ('stage', 'transformOrigin')}
         self.assertTrue(set(styles) <= allowed, styles)
-        self.assertIn("from './wk-map.js?v=49mm2'", JS)
+        self.assertIn("from './wk-map.js?v=491e07'", JS)
         self.assertIn("fetch(url, { credentials: 'same-origin' })", JS)
         self.assertIn("new URL(", JS)
         self.assertIn('caches.open', JS)
@@ -97,7 +97,7 @@ class PagesMM2(unittest.TestCase):
         self.assertNotRegex(CSS, r'@import|url\(|expression\(')
 
     def test_header_hook_menu_link_and_whitelist(self):
-        self.assertIn("wk-atlas.mjs?v=491e06", HEADER)
+        self.assertIn("wk-atlas.mjs?v=491e07", HEADER)
         self.assertIn("document.getElementById('wk-atlas-root')", HEADER)
         self.assertIn('data-wk-atlas', HEADER)
         self.assertIn('wk-talents.mjs?v=48mm3', HEADER)  # V48 intact

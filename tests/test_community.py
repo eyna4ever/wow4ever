@@ -412,7 +412,7 @@ class CommunityTest(unittest.TestCase):
         self.assertEqual(self.get('/assets/carte/1411/donnees.json').status_code,200)
         self.assertEqual(self.get('/atlas-data.json').status_code,200)  # v49 MM2
         self.assertEqual(self.get('/assets/atlas/zones/1411.json').status_code,200)
-        self.assertEqual(self.get('/wk-atlas.mjs?v=491e06').status_code,200)
+        self.assertEqual(self.get('/wk-atlas.mjs?v=491e07').status_code,200)
         self.assertEqual(self.get('/wk-map.js?v=491mm9b').mimetype,'text/javascript')
         g=self.get('/fr/sources-et-licences/donnees-polestar.json.gz')
         self.assertEqual((g.status_code,g.mimetype),(200,'application/gzip')); self.assertIn('attachment',g.headers['Content-Disposition'])

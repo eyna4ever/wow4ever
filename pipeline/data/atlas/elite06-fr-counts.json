@@ -1,0 +1,444 @@
+{
+  "token": "491e07",
+  "search_markers_total": 7755,
+  "search": {
+    "already_distinct_fr": 55,
+    "already_fr_eq_en": 17,
+    "kept_existing_fr": 2,
+    "left_no_fr": 7680,
+    "left_npc": 3876,
+    "left_npcslug": 3247,
+    "left_object": 557,
+    "new_distinct_fr": 3
+  },
+  "search_examples": {
+    "kept_existing_fr": [
+      {
+        "id": "instance:scarlet-monastery",
+        "en": "Scarlet Monastery",
+        "kept": "Monastère Écarlate",
+        "not_applied": "Monastère écarlate",
+        "src": "areatable"
+      },
+      {
+        "id": "instance:shadowfang-keep",
+        "en": "Shadowfang Keep",
+        "kept": "Donjon d’Ombrecroc",
+        "not_applied": "Donjon d'Ombrecroc",
+        "src": "areatable"
+      }
+    ],
+    "new_distinct_fr": [
+      {
+        "id": "object:1738",
+        "en": "Syndicate Documents",
+        "fr": "Documents du Syndicat",
+        "src": "gameobjects-id"
+      },
+      {
+        "id": "object:1739",
+        "en": "Syndicate Documents",
+        "fr": "Documents du Syndicat",
+        "src": "gameobjects-id"
+      },
+      {
+        "id": "object:1740",
+        "en": "Syndicate Documents",
+        "fr": "Documents du Syndicat",
+        "src": "gameobjects-id"
+      }
+    ]
+  },
+  "pipeline_markers_changed": 3,
+  "pipeline_markers": {
+    "left_no_fr": 7752,
+    "left_instance": 22,
+    "left_npc": 3876,
+    "left_npcslug": 3247,
+    "left_object": 557,
+    "new_distinct_fr": 3,
+    "left_zone": 50
+  },
+  "carte": {
+    "pins_other": 35894,
+    "carte_left_no_fr": 4539,
+    "carte_new_distinct_fr": 5
+  },
+  "carte_examples": [
+    {
+      "map": "1416",
+      "id": 1738,
+      "en": "Syndicate Documents",
+      "fr": "Documents du Syndicat",
+      "src": "gameobjects-id"
+    },
+    {
+      "map": "1416",
+      "id": 1738,
+      "en": "Syndicate Documents",
+      "fr": "Documents du Syndicat",
+      "src": "gameobjects-id"
+    },
+    {
+      "map": "1416",
+      "id": 1739,
+      "en": "Syndicate Documents",
+      "fr": "Documents du Syndicat",
+      "src": "gameobjects-id"
+    },
+    {
+      "map": "1416",
+      "id": 1739,
+      "en": "Syndicate Documents",
+      "fr": "Documents du Syndicat",
+      "src": "gameobjects-id"
+    },
+    {
+      "map": "1416",
+      "id": 1740,
+      "en": "Syndicate Documents",
+      "fr": "Documents du Syndicat",
+      "src": "gameobjects-id"
+    }
+  ],
+  "carte_files": [
+    "wiki/assets/carte/1416/donnees.json"
+  ],
+  "left_untranslated_examples": {
+    "creature": [
+      {
+        "id": "npc:100",
+        "en": "Gruff Swiftbite"
+      },
+      {
+        "id": "npc:10040",
+        "en": "Gorishi Hive Guard"
+      },
+      {
+        "id": "npc:10041",
+        "en": "Gorishi Hive Queen"
+      }
+    ],
+    "quest": [
+      {
+        "id": "npc:10079",
+        "en": "Brave Moonhorn"
+      },
+      {
+        "id": "npc:10136",
+        "en": "Chemist Fuely"
+      },
+      {
+        "id": "npc:10176",
+        "en": "Kaltunk"
+      }
+    ],
+    "trainer-class": [
+      {
+        "id": "npc:10086",
+        "en": "Hesuwa Thunderhorn"
+      },
+      {
+        "id": "npc:10088",
+        "en": "Xao'tsu"
+      },
+      {
+        "id": "npc:1149",
+        "en": "Uthok"
+      }
+    ],
+    "vendor": [
+      {
+        "id": "npcslug:10369",
+        "en": "Trayexir"
+      },
+      {
+        "id": "npc:10380",
+        "en": "Sanuye Runetotem"
+      },
+      {
+        "id": "npc:12776",
+        "en": "Hraug"
+      }
+    ],
+    "npc": [
+      {
+        "id": "npc:10758",
+        "en": "Bandit der Grimmtotem"
+      },
+      {
+        "id": "npc:10759",
+        "en": "Donnerstampfer der Grimmtotem"
+      },
+      {
+        "id": "npc:10760",
+        "en": "Geomant der Grimmtotem"
+      }
+    ],
+    "trainer-prof": [
+      {
+        "id": "npc:11084",
+        "en": "Tarn"
+      },
+      {
+        "id": "npc:2390",
+        "en": "Aranae Venomblood"
+      },
+      {
+        "id": "npc:256655",
+        "en": "Gorg"
+      }
+    ],
+    "service": [
+      {
+        "id": "npc:16458",
+        "en": "Innkeeper Faralia"
+      },
+      {
+        "id": "npc:295",
+        "en": "Innkeeper Farley"
+      },
+      {
+        "id": "npc:5111",
+        "en": "Innkeeper Firebrew"
+      }
+    ],
+    "transport": [
+      {
+        "id": "npc:5636",
+        "en": "Gryphon Master Talonaxe"
+      },
+      {
+        "id": "npcslug:gryphon-master-talonaxe",
+        "en": "Gryphon Master Talonaxe"
+      }
+    ],
+    "poi": [
+      {
+        "id": "object:10076",
+        "en": "Scrying Bowl"
+      },
+      {
+        "id": "object:104564",
+        "en": "Bingles's Toolbucket"
+      },
+      {
+        "id": "object:104569",
+        "en": "Bingles's Toolbucket"
+      }
+    ],
+    "resource-ore": [
+      {
+        "id": "object:103711",
+        "en": "Tin Vein"
+      },
+      {
+        "id": "object:103713",
+        "en": "Copper Vein"
+      },
+      {
+        "id": "object:123848",
+        "en": "Ooze Covered Thorium Vein"
+      }
+    ],
+    "treasure": [
+      {
+        "id": "object:105579",
+        "en": "Alliance Chest"
+      },
+      {
+        "id": "object:106318",
+        "en": "Battered Chest"
+      },
+      {
+        "id": "object:106319",
+        "en": "Battered Chest"
+      }
+    ],
+    "resource-herb": [
+      {
+        "id": "object:142141",
+        "en": "Arthas' Tears"
+      },
+      {
+        "id": "object:142142",
+        "en": "Sungrass"
+      },
+      {
+        "id": "object:142145",
+        "en": "Gromsblood"
+      }
+    ]
+  },
+  "already_english_before": {
+    "note": "Filter chrome (legend, categories, zone-map fieldset) was already French on FR pages. Entity names in lists/pins were English when name.fr / n_fr was missing.",
+    "examples_still_english": {
+      "creature": [
+        {
+          "id": "npc:100",
+          "en": "Gruff Swiftbite"
+        },
+        {
+          "id": "npc:10040",
+          "en": "Gorishi Hive Guard"
+        },
+        {
+          "id": "npc:10041",
+          "en": "Gorishi Hive Queen"
+        }
+      ],
+      "quest": [
+        {
+          "id": "npc:10079",
+          "en": "Brave Moonhorn"
+        },
+        {
+          "id": "npc:10136",
+          "en": "Chemist Fuely"
+        },
+        {
+          "id": "npc:10176",
+          "en": "Kaltunk"
+        }
+      ],
+      "trainer-class": [
+        {
+          "id": "npc:10086",
+          "en": "Hesuwa Thunderhorn"
+        },
+        {
+          "id": "npc:10088",
+          "en": "Xao'tsu"
+        },
+        {
+          "id": "npc:1149",
+          "en": "Uthok"
+        }
+      ],
+      "vendor": [
+        {
+          "id": "npcslug:10369",
+          "en": "Trayexir"
+        },
+        {
+          "id": "npc:10380",
+          "en": "Sanuye Runetotem"
+        },
+        {
+          "id": "npc:12776",
+          "en": "Hraug"
+        }
+      ],
+      "npc": [
+        {
+          "id": "npc:10758",
+          "en": "Bandit der Grimmtotem"
+        },
+        {
+          "id": "npc:10759",
+          "en": "Donnerstampfer der Grimmtotem"
+        },
+        {
+          "id": "npc:10760",
+          "en": "Geomant der Grimmtotem"
+        }
+      ],
+      "trainer-prof": [
+        {
+          "id": "npc:11084",
+          "en": "Tarn"
+        },
+        {
+          "id": "npc:2390",
+          "en": "Aranae Venomblood"
+        },
+        {
+          "id": "npc:256655",
+          "en": "Gorg"
+        }
+      ],
+      "service": [
+        {
+          "id": "npc:16458",
+          "en": "Innkeeper Faralia"
+        },
+        {
+          "id": "npc:295",
+          "en": "Innkeeper Farley"
+        },
+        {
+          "id": "npc:5111",
+          "en": "Innkeeper Firebrew"
+        }
+      ],
+      "transport": [
+        {
+          "id": "npc:5636",
+          "en": "Gryphon Master Talonaxe"
+        },
+        {
+          "id": "npcslug:gryphon-master-talonaxe",
+          "en": "Gryphon Master Talonaxe"
+        }
+      ],
+      "poi": [
+        {
+          "id": "object:10076",
+          "en": "Scrying Bowl"
+        },
+        {
+          "id": "object:104564",
+          "en": "Bingles's Toolbucket"
+        },
+        {
+          "id": "object:104569",
+          "en": "Bingles's Toolbucket"
+        }
+      ],
+      "resource-ore": [
+        {
+          "id": "object:103711",
+          "en": "Tin Vein"
+        },
+        {
+          "id": "object:103713",
+          "en": "Copper Vein"
+        },
+        {
+          "id": "object:123848",
+          "en": "Ooze Covered Thorium Vein"
+        }
+      ],
+      "treasure": [
+        {
+          "id": "object:105579",
+          "en": "Alliance Chest"
+        },
+        {
+          "id": "object:106318",
+          "en": "Battered Chest"
+        },
+        {
+          "id": "object:106319",
+          "en": "Battered Chest"
+        }
+      ],
+      "resource-herb": [
+        {
+          "id": "object:142141",
+          "en": "Arthas' Tears"
+        },
+        {
+          "id": "object:142142",
+          "en": "Sungrass"
+        },
+        {
+          "id": "object:142145",
+          "en": "Gromsblood"
+        }
+      ]
+    }
+  },
+  "token_files": 6698,
+  "data_map_html": 100
+}

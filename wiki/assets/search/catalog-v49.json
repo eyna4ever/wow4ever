@@ -1,6 +1,6 @@
 {
  "schema": "wk-search-catalog/1",
- "version": "491e06",
+ "version": "491e07",
  "prefix": "assets/search/v49/",
  "minQuery": 2,
  "types": {

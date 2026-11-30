@@ -1,6 +1,7 @@
 // Wowkipedia : carte interactive de zone. Module sans dépendance, compatible CSP (script-src 'self', style-src 'self') :
 // les positions passent par le CSSOM (element.style), jamais par un attribut style dans le HTML.
 // V49.1 MM08 : chargement différé, zoom, formes distinctes des couleurs, grille SVG de repli, aucun repère inventé.
+// V49.1 elite-06 : sur les pages FR, les noms de repères utilisent n_fr / n.fr uniquement s’ils existent (sources officielles ou données FR déjà présentes). Pas de traduction inventée.
 const T = {
   fr: { roles: { giver: 'Donne une quête', ender: 'Reçoit une quête', target: 'Cible de quête', dropper: 'Porte un objet de quête', holder: 'Contient un objet de quête' },
         kinds: { npc: 'PNJ', object: 'Objet du décor', creature: 'Créature', vendor: 'Vendeur', trainer: 'Maître', herb: 'Plante', ore: 'Gisement', instance: 'Entrée d’instance' },
@@ -25,6 +26,17 @@ const MAX_LIST = 8;
 const ZMIN = 1;
 const ZMAX = 3;
 const ZSTEP = 0.5;
+
+function pinName(p, lang) {
+  // Official/existing FR only: n_fr or n.fr. Never invent a translation.
+  if (p && p.n && typeof p.n === 'object') return p.n[lang] || p.n.fr || p.n.en || '';
+  if (lang === 'fr' && p && p.n_fr) return p.n_fr;
+  return (p && p.n) || '';
+}
+function pinNameEn(p) {
+  if (p && p.n && typeof p.n === 'object') return p.n.en || p.n.fr || '';
+  return (p && p.n) || '';
+}
 
 function el(tag, attrs = {}, text) {
   const e = document.createElement(tag);
@@ -82,7 +94,8 @@ function findSheetAnchor(name) {
 async function setup(box) {
   if (box.dataset.wkMapReady) return;
   box.dataset.wkMapReady = '1';
-  const t = T[box.getAttribute('data-lang')] || T.fr;
+  const lang = box.getAttribute('data-lang') === 'en' ? 'en' : 'fr';
+  const t = T[lang] || T.fr;
   const layer = box.querySelector('.wk-map-pins') || el('div', {class: 'wk-map-pins'});
   const frame = box.querySelector('.wk-map-frame');
   if (frame && !layer.parentNode) frame.appendChild(layer);
@@ -164,7 +177,7 @@ async function setup(box) {
     const shape = shapeFor(role, kind);
     const glyph = role === 'giver' ? '!' : role === 'ender' ? '?' : '';
     const b = el('button', { type: 'button', class: 'wk-pin', 'data-role': role, 'data-kind': kind, 'data-shape': shape, 'aria-pressed': 'false',
-      'aria-label': `${p.n || t.marker} (${t.kinds[kind] || kind}, ${t.roles[role] || role}), ${t.pos} ${p.x}, ${p.y}` }, glyph);
+      'aria-label': `${pinName(p, lang) || t.marker} (${t.kinds[kind] || kind}, ${t.roles[role] || role}), ${t.pos} ${p.x}, ${p.y}` }, glyph);
     b.style.left = p.x + '%';
     b.style.top = p.y + '%';
     b.addEventListener('click', () => show(p, b));
@@ -177,11 +190,11 @@ async function setup(box) {
     const d = el('details');
     if (open) d.open = true;
     const s = el('summary');
-    s.appendChild(el('span', { class: 'wk-map-n' }, p.n || t.marker));
+    s.appendChild(el('span', { class: 'wk-map-n' }, pinName(p, lang) || t.marker));
     s.appendChild(el('small', {}, `${[t.kinds[p.k] || p.k, ...(p.r || []).map(r => t.roles[r] || r)].filter(Boolean).join(' · ')}${n ? ' — ' + t.quests(n) : ''}`));
     d.appendChild(s);
     d.appendChild(el('p', {}, `${t.pos} ${p.x}, ${p.y}`));
-    const href = findSheetAnchor(p.n);
+    const href = findSheetAnchor(pinNameEn(p));
     if (href) {
       const a = el('a', {href, class: 'wk-map-sheet'}, t.openSheet);
       d.appendChild(a);

@@ -1,7 +1,7 @@
 /**
  * elite-04: click Gamon in search (FR+EN, desktop+mobile, inline+overlay)
  * and land on the World Atlas (?z=orgrimmar&m=npc:6466) with an honest card.
- * Also checks versioned JSON fetches (?v=491e06) and that the search overlay closes.
+ * Also checks versioned JSON fetches (?v=491e07) and that the search overlay closes.
  *
  * Usage: node gamon_playwright.mjs [wikiDir] [chromePath]
  */
@@ -13,7 +13,7 @@ import { chromium } from 'playwright-core';
 
 const wiki = path.resolve(process.argv[2] || path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../wiki'));
 const chrome = process.argv[3] || process.env.CHROME || '/usr/bin/google-chrome';
-const TOKEN = '491e06';
+const TOKEN = '491e07';
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',

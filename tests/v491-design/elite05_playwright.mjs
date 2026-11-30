@@ -12,7 +12,7 @@ import { chromium } from 'playwright-core';
 
 const wiki = path.resolve(process.argv[2] || path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../wiki'));
 const chrome = process.argv[3] || process.env.CHROME || '/usr/bin/google-chrome';
-const TOKEN = '491e06';
+const TOKEN = '491e07';
 const SHOT = process.env.ELITE05_SHOT || '/workspace/elite05-atlas-gamon-390.png';
 const MIME = {
   '.html': 'text/html; charset=utf-8',

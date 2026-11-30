@@ -11,7 +11,7 @@ from urllib.parse import unquote, urlparse
 ROOT = Path(__file__).resolve().parents[2]
 WIKI = ROOT / "wiki"
 ORIGIN = "https://wowkipedia.com"
-TOKEN = "491e06"
+TOKEN = "491e07"
 NS = {
     "sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
     "xhtml": "http://www.w3.org/1999/xhtml",
@@ -199,7 +199,7 @@ class Elite03IndexingAndSearch(unittest.TestCase):
         header = (WIKI / "wk-header.js").read_text(encoding="utf-8")
         self.assertIn("item.href ? 'a' : 'div'", header)
         self.assertIn("is-nolink", header)
-        self.assertIn("wk-search-catalog.mjs?v=491e06", header)
+        self.assertIn("wk-search-catalog.mjs?v=491e07", header)
         catalog = (WIKI / "wk-search-catalog.mjs").read_text(encoding="utf-8")
         # elite-05: a known zid may produce an Atlas href; an empty zid must not.
         self.assertIn("function npcHref", catalog)

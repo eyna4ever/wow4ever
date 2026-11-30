@@ -13,7 +13,7 @@ CSS = WIKI / "wk-design.css"
 
 class MM06Validation(unittest.TestCase):
     def test_viewport_fit_and_token(self):
-        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491e06$")
+        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491e07$")
         pages = list(WIKI.rglob("index.html"))
         self.assertEqual(len(pages), 6301)
         for file in pages:
@@ -21,7 +21,7 @@ class MM06Validation(unittest.TestCase):
             self.assertIn('content="width=device-width,initial-scale=1,viewport-fit=cover"', text)
             links = re.findall(r'<link rel="stylesheet" href="([^"]+)">', text)
             self.assertTrue(any(hook.match(href) for href in links), file)
-            self.assertRegex(text, r"wk-header\.js\?v=491e06")
+            self.assertRegex(text, r"wk-header\.js\?v=491e07")
 
     def test_css_ios_and_a11y_hooks(self):
         css = CSS.read_text(encoding="utf-8")
@@ -69,7 +69,7 @@ class MM06Validation(unittest.TestCase):
         self.assertNotIn("wk-pilot-panels", html)
         self.assertNotIn("durotar-panorama", html)
         self.assertIn("viewport-fit=cover", html)
-        self.assertIn("491e06", html)
+        self.assertIn("491e07", html)
 
 
 if __name__ == "__main__":

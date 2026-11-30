@@ -1,10 +1,10 @@
 // Wowkipedia : Atlas mondial. Module sans dépendance, compatible CSP (script-src 'self', style-src 'self').
 // Réutilise el / T de wk-map.js. Les positions et le zoom passent par le CSSOM, jamais par un attribut style.
-import { el } from './wk-map.js?v=49mm2';
+import { el } from './wk-map.js?v=491e07';
 
 const ROOT = new URL('.', import.meta.url);
 const BOX = document.getElementById('wk-atlas-root');
-const VER = '491e06';
+const VER = '491e07';
 const MIN_Z = 1, MAX_Z = 6;
 
 const I18N = {

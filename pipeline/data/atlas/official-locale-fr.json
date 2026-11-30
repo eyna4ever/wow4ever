@@ -1,0 +1,7633 @@
+{
+  "source": "Official AreaTable and GameObjects WDC5 DB2 (pipeline/data/lots/v42-research/db2), locales enUS/frFR, client Forever 1.60. Read-only. Existing atlas-data FR names are preferred over official parenthetical forms.",
+  "rules": {
+    "no_invention": true,
+    "no_gameobject_id_to_npc": true,
+    "prefer_atlas_data_fr": true,
+    "skip_ambiguous": true
+  },
+  "area_map": {
+    "Dun Morogh": "Dun Morogh",
+    "Longshore": "Longrivage",
+    "Badlands": "Terres ingrates",
+    "Blasted Lands": "Terres foudroyées",
+    "Blackwater Cove": "Crique des Flots noirs",
+    "Swamp of Sorrows": "Marais des Chagrins",
+    "Northshire Valley": "Vallée de Comté-du-Nord",
+    "Duskwood": "Bois de la Pénombre",
+    "Wetlands": "Les Paluns",
+    "Elwynn Forest": "Forêt d'Elwynn",
+    "The World Tree": "L'Arbre-monde",
+    "Durotar": "Durotar",
+    "Dustwallow Marsh": "Marécage d'Âprefange",
+    "Azshara": "Azshara",
+    "The Barrens": "Les Tarides",
+    "Crystal Lake": "Lac de Cristal",
+    "Zul'Gurub": "Zul’Gurub",
+    "Moonbrook": "Ruisselune",
+    "Kul Tiras": "Kul Tiras",
+    "Programmer Isle": "Ile des programmeurs",
+    "Northshire River": "Fleuve Comté-du-Nord",
+    "Northshire Abbey": "Abbaye de Comté-du-Nord",
+    "Blackrock Mountain": "Mont Rochenoire",
+    "Lighthouse": "Phare",
+    "Western Plaguelands": "Maleterres de l’ouest",
+    "Nine": "Neuf",
+    "The Cemetary": "Le cimetière",
+    "Stranglethorn Vale": "Vallée de Strangleronce",
+    "Echo Ridge Mine": "Mine de la Crête aux échos",
+    "Booty Bay": "Baie-du-Butin",
+    "Alterac Mountains": "Montagnes d'Alterac",
+    "Lake Nazferiti": "Lac Nazfériti",
+    "Loch Modan": "Loch Modan",
+    "Westfall": "Marche de l'Ouest",
+    "Deadwind Pass": "Défilé de Deuillevent",
+    "Darkshire": "Sombre-Comté",
+    "Wild Shore": "Le Rivage cruel",
+    "Redridge Mountains": "Les Carmines",
+    "Arathi Highlands": "Hautes-terres Arathies",
+    "Burning Steppes": "Steppes ardentes",
+    "The Hinterlands": "Les Hinterlands",
+    "Dead Man's Hole": "Gouffre du mort",
+    "Searing Gorge": "Gorge des Vents brûlants",
+    "Thieves Camp": "Camp des voleurs",
+    "Jasperlode Mine": "Mine Veine-de-jaspe",
+    "Valley of Heroes UNUSED": "Valley of Heroes UNUSED",
+    "Heroes' Vigil": "Veillée des héros",
+    "Fargodeep Mine": "Mine de Fargodeep",
+    "Northshire Vineyards": "Vignoble de Comté-du-Nord",
+    "Forest's Edge": "La Lisière",
+    "Thunder Falls": "Chutes du Tonnerre",
+    "Brackwell Pumpkin Patch": "Champ de potirons des Brackwell",
+    "The Stonefield Farm": "La ferme des Stonefield",
+    "The Maclure Vineyards": "Les Vignes des Maclure",
+    "***On Map Dungeon***": "***On Map Dungeon***",
+    "Lake Everstill": "Lac placide",
+    "Lakeshire": "Comté-du-Lac",
+    "Stonewatch": "Guet-de-pierre",
+    "Stonewatch Falls": "Chutes de Guet-de-pierre",
+    "The Dark Portal": "La Porte des ténèbres",
+    "The Tainted Scar": "La Balafre impure",
+    "Pool of Tears": "Bassin des larmes",
+    "Stonard": "Pierrêche",
+    "Fallow Sanctuary": "Sanctuaire des friches",
+    "Anvilmar": "Courbenclume",
+    "Stormwind Mountains": "Monts Stormwind",
+    "Jeff NE Quadrant Changed": "Jeff NE Quadrant Changed",
+    "Jeff NW Quadrant": "Jeff NW Quadrant",
+    "Jeff SE Quadrant": "Jeff SE Quadrant",
+    "Jeff SW Quadrant": "Jeff SW Quadrant",
+    "Tirisfal Glades": "Clairières de Tirisfal",
+    "Stone Cairn Lake": "Lac du Cairn",
+    "Goldshire": "Comté-de-l’Or",
+    "Eastvale Logging Camp": "Camp de bûcherons du Val d’est",
+    "Mirror Lake Orchard": "Verger du lac Miroir",
+    "Tower of Azora": "Tour d’Azora",
+    "Mirror Lake": "Lac Miroir",
+    "Vul'Gol Ogre Mound": "Tertre des Ogres Vul’Gol",
+    "Raven Hill": "Colline-aux-Corbeaux",
+    "Redridge Canyons": "Canyons des Carmines",
+    "Tower of Ilgalar": "Tour d'Ilgalar",
+    "Alther's Mill": "Scierie d'Alther",
+    "Rethban Caverns": "Cavernes de Rethban",
+    "Rebel Camp": "Camp rebelle",
+    "Nesingwary's Expedition": "Expédition de Nesingwary",
+    "Kurzen's Compound": "Base de Kurzen",
+    "Ruins of Zul'Kunda": "Ruines de Zul'Kunda",
+    "Ruins of Zul'Mamwe": "Ruines de Zul'Mamwe",
+    "The Vile Reef": "Le Récif infâme",
+    "Mosh'Ogg Ogre Mound": "Tertre des ogres Mosh'Ogg",
+    "The Stockpile": "La réserve",
+    "Saldean's Farm": "Ferme des Saldean",
+    "Sentinel Hill": "Colline des sentinelles",
+    "Furlbrow's Pumpkin Farm": "Ferme de potirons de Froncebouille",
+    "Jangolode Mine": "Mine Veine-de-Jango",
+    "Gold Coast Quarry": "Carrière de la côte de l'Or",
+    "Westfall Lighthouse": "Phare de l'Ouest",
+    "Misty Valley": "Vallée des brumes",
+    "Grom'gol Base Camp": "Campement Grom'gol",
+    "Whelgar's Excavation Site": "Excavations de Whelgar",
+    "Westbrook Garrison": "Garnison du ruisseau de l'ouest",
+    "Tranquil Gardens Cemetery": "Cimetière des jardins paisibles",
+    "Zuuldaia Ruins": "Ruines de Zuuldaia",
+    "Bal'lal Ruins": "Ruines de Bal'lal",
+    "Kal'ai Ruins": "Ruines de Kal'ai",
+    "Tkashi Ruins": "Ruines de Tkashi",
+    "Balia'mah Ruins": "Ruines de Balia'mah",
+    "Ziata'jai Ruins": "Ruines de Ziata'jai",
+    "Mizjah Ruins": "Ruines de Mizjah",
+    "Silverpine Forest": "Forêt des Pins argentés",
+    "Kharanos": "Kharanos",
+    "Coldridge Valley": "Vallée des Frigères",
+    "Gnomeregan": "Gnomeregan",
+    "Gol'Bolar Quarry": "Carrière de Gol'Bolar",
+    "Frostmane Hold": "Repaire des Frostmane",
+    "The Grizzled Den": "L'antre Gris",
+    "Brewnall Village": "Brassetout",
+    "Misty Pine Refuge": "Refuge de Brumepins",
+    "Eastern Plaguelands": "Maleterres de l'est",
+    "Teldrassil": "Teldrassil",
+    "Ironband's Excavation Site": "Excavations de Baguefer",
+    "Mo'grosh Stronghold": "Bastion des Mo'grosh",
+    "Thelsamar": "Thelsamar",
+    "Algaz Gate": "Porte d'Algaz",
+    "Stonewrought Dam": "Barrage de Formepierre",
+    "The Farstrider Lodge": "Le pavillon des Pérégrins",
+    "Darkshore": "Sombrivage",
+    "Silver Stream Mine": "Mine du Ru d'argent",
+    "Menethil Harbor": "Port de Menethil",
+    "Designer Island": "Ile des concepteurs",
+    "The Bulwark": "La Barricade",
+    "Ruins of Lordaeron": "Ruines de Lordaeron",
+    "Deathknell": "Le Glas",
+    "Night Web's Hollow": "Grottes des Tisse-nuit",
+    "Solliden Farmstead": "Ferme des Solliden",
+    "Agamand Mills": "Moulins d'Agamand",
+    "Agamand Family Crypt": "Crypte de la famille Agamand",
+    "Brill": "Brill",
+    "Whispering Gardens": "Jardins des murmures",
+    "Terrace of Repose": "Terrasse de la quiétude",
+    "Brightwater Lake": "Lac Etincelant",
+    "Gunther's Retreat": "Retraite de Gunther",
+    "Garren's Haunt": "Antre de Garren",
+    "Balnir Farmstead": "Ferme des Balnir",
+    "Cold Hearth Manor": "Manoir du Foyer froid",
+    "Crusader Outpost": "Avant-poste des Croisés",
+    "The North Coast": "La Côte nord",
+    "Whispering Shore": "Rivage des murmures",
+    "Lordamere Lake": "Lac Lordamere",
+    "Fenris Isle": "Ile de Fenris",
+    "Faol's Rest": "Repos de Faol",
+    "Dolanaar": "Dolanaar",
+    "Darnassus UNUSED": "Darnassus UNUSED",
+    "Shadowglen": "Sombrevallon",
+    "Steelgrill's Depot": "Dépôt de Steelgrill",
+    "Hearthglen": "Âtreval",
+    "Northridge Lumber Camp": "Camp de bûcherons de la Crête du nord",
+    "Ruins of Andorhal": "Ruines d'Andorhal",
+    "School of Necromancy": "Ecole de nécromancie",
+    "Uther's Tomb": "Tombeau d'Uther",
+    "Sorrow Hill": "Colline des chagrins",
+    "The Weeping Cave": "La grotte des Pleurs",
+    "Felstone Field": "Champ de Felstone",
+    "Dalson's Tears": "Larmes de Dalson",
+    "Gahrron's Withering": "La Flétrissure de Gahrron",
+    "The Writhing Haunt": "Le Repaire putride",
+    "Mardenholde Keep": "Donjon de Mardenholde",
+    "Pyrewood Village": "Bois-du-Bûcher",
+    "Dun Modr": "Dun Modr",
+    "The Great Sea": "La Grande mer",
+    "Unused Ironcladcove": "Unused Ironcladcove",
+    "Shadowfang Keep": "Donjon d'Ombrecroc",
+    "Iceflow Lake": "Lac glacial",
+    "Helm's Bed Lake": "Lac du Lit d'Helm",
+    "Deep Elem Mine": "Mine du gouffre d'Elem",
+    "Mulgore": "Mulgore",
+    "Alexston Farmstead": "Ferme des Alexston",
+    "Red Cloud Mesa": "Mesa de Nuage rouge",
+    "Camp Narache": "Camp Narache",
+    "Bloodhoof Village": "Sabot-de-Sang",
+    "Stonebull Lake": "Lac Taureau-de-pierre",
+    "Ravaged Caravan": "Caravane dévastée",
+    "Red Rocks": "Rochers rouges",
+    "The Skittering Dark": "Le Grouillement",
+    "Valgan's Field": "Champ de Valgan",
+    "The Sepulcher": "Le Sépulcre",
+    "Olsen's Farthing": "Ferme des Olsen",
+    "The Greymane Wall": "Le mur de Grisetête",
+    "Beren's Peril": "Péril de Beren",
+    "The Dawning Isles": "Les îles de l'aube",
+    "Ambermill": "Moulin-de-l'Ambre",
+    "Fenris Keep": "Donjon de Fenris",
+    "The Decrepit Ferry": "Le bac délabré",
+    "Malden's Orchard": "Verger de Malden",
+    "The Ivar Patch": "Le lopin d'Ivar",
+    "The Dead Field": "Le Champ des morts",
+    "The Rotting Orchard": "Le verger Pourrissant",
+    "Brightwood Grove": "Bosquet de Clairbois",
+    "Forlorn Rowe": "La masure lugubre",
+    "The Whipple Estate": "Le domaine de Whipple",
+    "The Yorgen Farmstead": "La ferme des Yorgen",
+    "The Cauldron": "Le Chaudron",
+    "Grimesilt Dig Site": "Site de fouilles de Crasseboue",
+    "Dreadmaul Rock": "Rocher des Cognepeurs",
+    "Ruins of Thaurissan": "Ruines de Thaurissan",
+    "Flame Crest": "Corniche des flammes",
+    "Blackrock Stronghold": "Bastion Rochenoire",
+    "The Pillar of Ash": "Le Pilier de cendres",
+    "Altar of Storms": "Autel des tempêtes",
+    "Aldrassil": "Aldrassil",
+    "Shadowthread Cave": "Grotte de Sombrefil",
+    "Fel Rock": "Gangreroche",
+    "Lake Al'Ameth": "Lac Al'Ameth",
+    "Starbreeze Village": "Brise-stellaire",
+    "Gnarlpine Hold": "Camp des Pins-tordus",
+    "Ban'ethil Barrow Den": "Refuge des saisons de Ban'ethil",
+    "The Cleft": "La Faille",
+    "The Oracle Glade": "La Clairière de l'Oracle",
+    "Wellspring River": "L'Aigue-vive",
+    "Wellspring Lake": "Lac d'Aigue-vive",
+    "Hillsbrad Foothills": "Contreforts de Hautebrande",
+    "Azshara Crater": "Cratère d'Azshara",
+    "Dun Algaz": "Dun Algaz",
+    "Southshore": "Austrivage",
+    "Tarren Mill": "Moulin-de-Tarren",
+    "Durnholde Keep": "Donjon de Fort-de-Durn",
+    "UNUSED Stonewrought Pass": "UNUSED Stonewrought Pass",
+    "The Foothill Caverns": "Les cavernes des contreforts",
+    "Lordamere Internment Camp": "Camp d'internement de Lordamere",
+    "Dalaran": "Dalaran",
+    "Strahnbrad": "Strahnbrande",
+    "Ruins of Alterac": "Ruines d'Alterac",
+    "Crushridge Hold": "Bastion Cassecrête",
+    "Slaughter Hollow": "Creux du massacre",
+    "The Uplands": "Les Hauteurs",
+    "Southpoint Tower": "Tour de la Pointe du Midi",
+    "Hillsbrad Fields": "Champs de Hautebrande",
+    "Hillsbrad": "Hautebrande",
+    "Azurelode Mine": "Mine de Veine-Azur",
+    "Nethander Stead": "Ferme des Nethander",
+    "Dun Garok": "Dun Garok",
+    "Thoradin's Wall": "Mur de Thoradin",
+    "Eastern Strand": "Rivage oriental",
+    "Western Strand": "Rivage occidental",
+    "South Seas UNUSED": "South Seas UNUSED",
+    "Jaguero Isle": "Ile aux jagueros",
+    "Baradin Bay": "Baie de Baradin",
+    "Menethil Bay": "Baie de Menethil",
+    "Misty Reed Strand": "Grève de Brumejonc",
+    "The Savage Coast": "La Côte sauvage",
+    "The Crystal Shore": "Le Rivage de cristal",
+    "Shell Beach": "Plage aux coquillages",
+    "North Tide's Run": "La côte nord",
+    "South Tide's Run": "La côte sud",
+    "The Overlook Cliffs": "Les Hauts-Surplombs",
+    "The Forbidding Sea": "La Mer interdite",
+    "Ironbeard's Tomb": "Tombe d'Ironbeard",
+    "Crystalvein Mine": "Mine aux cristaux",
+    "Ruins of Aboraz": "Ruines d'Aboraz",
+    "Janeiro's Point": "Cap Janeiro",
+    "Northfold Manor": "Manoir de Nordclos",
+    "Go'Shek Farm": "Ferme de Go'Shek",
+    "Dabyrie's Farmstead": "Ferme des Dabyrie",
+    "Boulderfist Hall": "Hall Rochepoing",
+    "Witherbark Village": "Fanécorce",
+    "Drywhisker Gorge": "Gorge des Sèches-moustaches",
+    "Refuge Pointe": "Refuge de l'Ornière",
+    "Hammerfall": "Trépas-d'Orgrim",
+    "Blackwater Shipwrecks": "Epaves des Flots noirs",
+    "O'Breen's Camp": "Camp de O'Breen",
+    "Stromgarde Keep": "Donjon de Stromgarde",
+    "The Tower of Arathor": "La Tour d'Arathor",
+    "The Sanctum": "Le Sanctuaire",
+    "Faldir's Cove": "Crique de Faldir",
+    "The Drowned Reef": "Le récif englouti",
+    "Thandol Span": "Viaduc de Thandol",
+    "Ashenvale": "Orneval",
+    "Circle of East Binding": "Cercle de lien oriental",
+    "Circle of West Binding": "Cercle de lien occidental",
+    "Circle of Inner Binding": "Cercle de lien intérieur",
+    "Circle of Outer Binding": "Cercle de lien extérieur",
+    "Apocryphan's Rest": "Repos d'Apocryphan",
+    "Angor Fortress": "Forteresse d'Angor",
+    "Lethlor Ravine": "Ravin de Lethlor",
+    "Kargath": "Kargath",
+    "Camp Kosh": "Camp Kosh",
+    "Camp Boff": "Camp Boff",
+    "Camp Wurg": "Camp Wurg",
+    "Camp Cagg": "Camp Cagg",
+    "Agmond's End": "Fin d'Agmond",
+    "Hammertoe's Digsite": "Site de fouilles d'Hammertoe",
+    "Dustbelch Grotto": "Grotte de Crache-poussière",
+    "Aerie Peak": "Nid-de-l'Aigle",
+    "Wildhammer Keep": "Donjon des Wildhammer",
+    "Quel'Danil Lodge": "Gîte de Quel'Danil",
+    "Skulk Rock": "Rocher de l’Affût",
+    "Zun'watha": "Zun'watha",
+    "Shadra'Alor": "Shadra'Alor",
+    "Jintha'Alor": "Jintha'Alor",
+    "The Altar of Zul": "L'Autel de Zul",
+    "Seradane": "Seradane",
+    "Feralas": "Feralas",
+    "Brambleblade Ravine": "Ravin de Roncelame",
+    "Bael Modan": "Bael Modan",
+    "The Venture Co. Mine": "Mine de la KapitalRisk",
+    "Felwood": "Gangrebois",
+    "Razor Hill": "Tranchecolline",
+    "Valley of Trials": "Vallée des épreuves",
+    "The Den": "L'Antre",
+    "Burning Blade Coven": "Convent de la Lame ardente",
+    "Kolkar Crag": "Combe des Kolkar",
+    "Sen'jin Village": "Village de Sen'jin",
+    "Echo Isles": "Îles de l'Écho",
+    "Thunder Ridge": "Falaises du Tonnerre",
+    "Drygulch Ravine": "Ravin asséché",
+    "Dustwind Cave": "Caverne des Terrevent",
+    "Tiragarde Keep": "Donjon de Tiragarde",
+    "Scuttle Coast": "Côte des naufrages",
+    "Bladefist Bay": "Baie de Bladefist",
+    "Deadeye Shore": "Rivage de Deadeye",
+    "Southfury River": "Fleuve Furie-du-Sud",
+    "Camp Taurajo": "Camp Taurajo",
+    "Far Watch Post": "Poste de garde extérieur",
+    "The Crossroads": "La Croisée",
+    "Boulder Lode Mine": "Mine des Pierriers",
+    "The Sludge Fen": "La Videfange",
+    "The Dry Hills": "Les Collines arides",
+    "Dreadmist Peak": "Pic de Brume-funeste",
+    "Northwatch Hold": "Fort de Guet-du-Nord",
+    "The Forgotten Pools": "Les Bassins oubliés",
+    "Lushwater Oasis": "Oasis luxuriante",
+    "The Stagnant Oasis": "L'oasis stagnante",
+    "Field of Giants": "Champ des Géants",
+    "The Merchant Coast": "La Côte des marchands",
+    "Ratchet": "Cabestan",
+    "Darkspear Strand": "Grève des Darkspear",
+    "Darrowmere Lake UNUSED": "Darrowmere Lake UNUSED",
+    "Caer Darrow UNUSED": "Caer Darrow UNUSED",
+    "Winterhoof Water Well": "Puits Sabot-d’Hiver",
+    "Thunderhorn Water Well": "Puits Thunderhorn",
+    "Wildmane Water Well": "Puits Wildmane",
+    "Skyline Ridge": "Crête de Skyline",
+    "Thousand Needles": "Mille pointes",
+    "The Tidus Stair": "L'Escalier des marées",
+    "Shady Rest Inn": "Auberge du Repos ombragé",
+    "Bael'dun Digsite": "Site de fouilles de Bael'Dun",
+    "Desolace": "Désolace",
+    "Stonetalon Mountains": "Les Serres-Rocheuses",
+    "Orgrimmar UNUSED": "Orgrimmar UNUSED",
+    "Gillijim's Isle": "Ile de Gillijim",
+    "Island of Doctor Lapidis": "Ile du docteur Lapidis",
+    "Razorwind Canyon": "Canyon de Tranchevent",
+    "Bathran's Haunt": "Repaire de Bathran",
+    "The Ruins of Ordil'Aran": "Les Ruines d'Ordil'Aran",
+    "Maestra's Post": "Poste de Maestra",
+    "The Zoram Strand": "La grève de Zoram",
+    "Astranaar": "Astranaar",
+    "The Shrine of Aessina": "Le sanctuaire d'Aessina",
+    "Fire Scar Shrine": "Sanctuaire de Scarfeu",
+    "The Ruins of Stardust": "Les ruines de Chimétoile",
+    "The Howling Vale": "Le Val hurlant",
+    "Silverwind Refuge": "Refuge de Vent-argent",
+    "Mystral Lake": "Lac Mystral",
+    "Fallen Sky Lake": "Lac Tombeciel",
+    "Iris Lake": "Lac Iris",
+    "Moonwell": "Puits de lune",
+    "Raynewood Retreat": "Retraite de Raynebois",
+    "The Shady Nook": "Le creux ombragé",
+    "Night Run": "Défilé de la nuit",
+    "Xavian": "Xavian",
+    "Satyrnaar": "Satyrnaar",
+    "Splintertree Post": "Poste de Bois-brisé",
+    "The Dor'Danil Barrow Den": "Le Refuge des saisons de Dor'danil",
+    "Falfarren River": "Fleuve Falfarren",
+    "Felfire Hill": "Colline Gangrefeu",
+    "Demon Fall Canyon": "Canyon de la Malechute",
+    "Demon Fall Ridge": "Crête de la Malechute",
+    "Warsong Lumber Camp": "Camp de bûcherons chanteguerre",
+    "Bough Shadow": "L’Ombrage",
+    "The Shimmering Flats": "Les Salines",
+    "Tanaris": "Tanaris",
+    "Lake Falathim": "Lac Falathim",
+    "Auberdine": "Auberdine",
+    "Ruins of Mathystra": "Ruines de Mathystra",
+    "Tower of Althalaxx": "Tour d'Althalaxx",
+    "Cliffspring Falls": "Chutes de la Bondissante",
+    "Bashal'Aran": "Bashal'Aran",
+    "Ameth'Aran": "Ameth’Aran",
+    "Grove of the Ancients": "Bosquet des Anciens",
+    "The Master's Glaive": "Le Glaive du Maître",
+    "Remtravel's Excavation": "Excavations de Remtravel",
+    "Mist's Edge": "La lisière des brumes",
+    "The Long Wash": "Le Lent reflux",
+    "Wildbend River": "La Sinueuse",
+    "Blackwood Den": "Tanière des Noirbois",
+    "Cliffspring River": "La Bondissante",
+    "The Veiled Sea": "La Mer voilée",
+    "Gold Road": "Route de l'or",
+    "Scarlet Watch Post": "Poste de garde de la Croisade",
+    "Sun Rock Retreat": "Retraite de Roche-Soleil",
+    "Windshear Crag": "Combe des Cisailles",
+    "Cragpool Lake": "Lac de la Combe",
+    "Mirkfallon Lake": "Lac Mirkfallon",
+    "The Charred Vale": "Le Val calciné",
+    "Valley of the Bloodfuries": "Vallée des Rouges-furies",
+    "Stonetalon Peak": "Pic des Serres-Rocheuses",
+    "The Talon Den": "L'antre des Serres",
+    "Greatwood Vale": "Val de Grandbois",
+    "Thunder Bluff UNUSED": "Thunder Bluff UNUSED",
+    "Brave Wind Mesa": "Mesa de Brave-vent",
+    "Fire Stone Mesa": "Mesa de Pierrefeu",
+    "Mantle Rock": "Roc de Mantle",
+    "Galak Camp": "Campement des Galak",
+    "Spirit RiseUNUSED": "Spirit RiseUNUSED",
+    "Elder RiseUNUSED": "Elder RiseUNUSED",
+    "Ruins of Jubuwal": "Ruines de Jubuwal",
+    "Pools of Arlithrien": "Bassins d'Arlithrien",
+    "The Rustmaul Dig Site": "Site de fouilles de Rustmaul",
+    "Camp E'thok": "Camp E'thok",
+    "Splithoof Crag": "Combe du Sabot fendu",
+    "Highperch": "Haut-perchoir",
+    "The Screeching Canyon": "Canyon des hurlements",
+    "Freewind Post": "Poste de Librevent",
+    "The Great Lift": "La Grande élévation",
+    "Galak Hold": "Repaire des Galak",
+    "Roguefeather Den": "Tanière des Volplumes",
+    "The Weathered Nook": "La niche érodée",
+    "Thalanaar": "Thalanaar",
+    "Un'Goro Crater": "Cratère d'Un'Goro",
+    "Razorfen Kraul": "Kraal de Tranchebauge",
+    "Raven Hill Cemetery": "Cimetière de Colline-aux-Corbeaux",
+    "Moonglade": "Reflet-de-Lune",
+    "DELETE ME": "DELETE ME",
+    "Brackenwall Village": "Mur-de-Fougères",
+    "Swamplight Manor": "Manoir des Flammeroles",
+    "Bloodfen Burrow": "Terrier des Rougefanges",
+    "Darkmist Cavern": "Caverne de Sombrebrume",
+    "Moggle Point": "Cap Moggle",
+    "Beezil's Wreck": "Epave de Beezil",
+    "Witch Hill": "Colline des sorcières",
+    "Sentry Point": "Halte de la Vigie",
+    "North Point Tower": "Tour de la halte nord",
+    "West Point Tower": "Tour du cap ouest",
+    "Lost Point": "Halte perdue",
+    "Bluefen": "Marais bleu",
+    "Stonemaul Ruins": "Ruines Cognepierres",
+    "The Den of Flame": "L'Antre des flammes",
+    "The Dragonmurk": "Le cloaque aux dragons",
+    "Wyrmbog": "Tourbière du Ver",
+    "Onyxia's Lair UNUSED": "Onyxia's Lair UNUSED",
+    "Theramore Isle": "Ile de Theramore",
+    "Foothold Citadel": "Citadelle de Theramore",
+    "Ironclad Prison": "Prison du cuirassé",
+    "Dustwallow Bay": "Baie d'Âprefange",
+    "Tidefury Cove": "Crique du Mascaret",
+    "Dreadmurk Shore": "Rivage de Troubleffroi",
+    "Addle's Stead": "Ferme des Addle",
+    "Fire Plume Ridge": "Crête de la Fournaise",
+    "Lakkari Tar Pits": "Fosses de goudron de Lakkari",
+    "Terror Run": "Coteaux de la terreur",
+    "The Slithering Scar": "La Balafre sinueuse",
+    "Marshal's Refuge": "Refuge des Marshal",
+    "Fungal Rock": "Rocher fongique",
+    "Golakka Hot Springs": "Sources de Golakka",
+    "The Loch": "Le Loch",
+    "Beggar's Haunt": "Repaire des mendiants",
+    "Kodo Graveyard": "Cimetière des kodos",
+    "Ghost Walker Post": "Poste de Rôdeur-fantôme",
+    "Sar'theris Strand": "Grève de Sar'theris",
+    "Thunder Axe Fortress": "Forteresse de Hache-Tonnerre",
+    "Bolgan's Hole": "Trou de Bolgan",
+    "Mannoroc Coven": "Convent de Mannoroc",
+    "Sargeron": "Sargeron",
+    "Magram Village": "Village des Magram",
+    "Gelkis Village": "Village des Gelkis",
+    "Valley of Spears": "Vallée des Lances",
+    "Nijel's Point": "Combe de Nijel",
+    "Kolkar Village": "Village des Kolkar",
+    "Mount Hyjal": "Mont Hyjal",
+    "Winterspring": "Berceau-de-l’Hiver",
+    "Blackwolf River": "Fleuve Loup-noir",
+    "Kodo Rock": "Rocher des kodos",
+    "Hidden Path": "Chemin secret",
+    "Spirit Rock": "Rocher des esprits",
+    "Shrine of the Dormant Flame": "Autel de la flamme dormante",
+    "Lake Elune'ara": "Lac Elune'ara",
+    "The Harborage": "Le Havre boueux",
+    "Outland": "Outreterre",
+    "Craftsmen's Terrace UNUSED": "Craftsmen's Terrace UNUSED",
+    "Tradesmen's Terrace UNUSED": "Tradesmen's Terrace UNUSED",
+    "The Temple Gardens UNUSED": "The Temple Gardens UNUSED",
+    "Temple of Elune UNUSED": "Temple of Elune UNUSED",
+    "Cenarion Enclave UNUSED": "Cenarion Enclave UNUSED",
+    "Warrior's Terrace UNUSED": "Warrior's Terrace UNUSED",
+    "Rut'theran Village": "Rut'theran",
+    "Ironband's Compound": "Base d'Ironband",
+    "The Stockade": "La Prison",
+    "Wailing Caverns": "Cavernes des lamentations",
+    "Blackfathom Deeps": "Profondeurs de Brassenoire",
+    "Fray Island": "Ile de la Dispute",
+    "Razorfen Downs": "Souilles de Tranchebauge",
+    "Ban'ethil Hollow": "Creux de Ban'ethil",
+    "Scarlet Monastery": "Monastère écarlate",
+    "Jerod's Landing": "Le Débarcadère de Jerod",
+    "Ridgepoint Tower": "Tour de la Crête",
+    "The Darkened Bank": "La Rive sombre",
+    "Coldridge Pass": "Passe des Frigères",
+    "Chill Breeze Valley": "Vallée de la bise",
+    "Shimmer Ridge": "Crête scintillante",
+    "Amberstill Ranch": "Ferme des Amberstill",
+    "The Tundrid Hills": "Les Collines de Tundrid",
+    "South Gate Pass": "Passage de la porte Sud",
+    "South Gate Outpost": "Avant-poste de la porte Sud",
+    "North Gate Pass": "Passage de la porte Nord",
+    "North Gate Outpost": "Avant-poste de la porte Nord",
+    "Gates of Ironforge": "Portes de Forgefer",
+    "Stillwater Pond": "Etang immobile",
+    "Nightmare Vale": "Vallée des cauchemars",
+    "Venomweb Vale": "Vallée de Tissevenin",
+    "Razormane Grounds": "Terres des Tranchecrins",
+    "Skull Rock": "Rocher du crâne",
+    "Palemane Rock": "Rocher des crins-pâles",
+    "Windfury Ridge": "Crête des Furies-des-vents",
+    "The Golden Plains": "Les plaines dorées",
+    "The Rolling Plains": "Les plaines vallonnées",
+    "Twilight Grove": "Bosquet du Crépuscule",
+    "GM Island": "Ile des MJ",
+    "Delete ME": "Delete ME",
+    "Purgation Isle": "Ile de la purification",
+    "The Jansen Stead": "La ferme des Jansen",
+    "The Dead Acre": "L'acre mort",
+    "The Molsen Farm": "La ferme des Molsen",
+    "Stendel's Pond": "Etang de Stendel",
+    "The Dagger Hills": "Les collines de la Dague",
+    "Demont's Place": "Maison de Demont",
+    "The Dust Plains": "Les Plaines de poussière",
+    "Stonesplinter Valley": "Vallée des Brisepierre",
+    "Valley of Kings": "Vallée des rois",
+    "Algaz Station": "Poste d'Algaz",
+    "Bucklebree Farm": "Ferme des Bucklebree",
+    "The Shining Strand": "Le Rivage rayonnant",
+    "North Tide's Hollow": "Creux de la côte nord",
+    "Grizzlepaw Ridge": "Falaise de Vieillegriffe",
+    "The Verdant Fields": "Les Champs verdoyants",
+    "Gadgetzan": "Gadgetzan",
+    "Steamwheedle Port": "Port Gentepression",
+    "Zul'Farrak": "Zul'Farrak",
+    "Sandsorrow Watch": "Guet de Tristesable",
+    "Thistleshrub Valley": "Vallée des Chardonniers",
+    "The Gaping Chasm": "Le Gouffre béant",
+    "The Noxious Lair": "Le Repaire nuisible",
+    "Dunemaul Compound": "Base des Cognedunes",
+    "Eastmoon Ruins": "Ruines d'Estelune",
+    "Waterspring Field": "Champ des puisatiers",
+    "Zalashji's Den": "La tanière de Zalashji",
+    "Land's End Beach": "Plage du Bout-du-Monde",
+    "Wavestrider Beach": "Plage des Déferlantes",
+    "Uldum": "Uldum",
+    "Valley of the Watchers": "Vallée des guetteurs",
+    "Gunstan's Post": "Poste de Gunstan",
+    "Southmoon Ruins": "Ruines de Sudelune",
+    "Render's Camp": "Camp des Etripeurs",
+    "Render's Valley": "Vallée des Etripeurs",
+    "Render's Rock": "Rocher des Etripeurs",
+    "Stonewatch Tower": "Tour de Guet-de-pierre",
+    "Galardell Valley": "Vallée de Galardell",
+    "Lakeridge Highway": "Grand-route de la Crête du lac",
+    "Three Corners": "Trois chemins",
+    "Direforge Hill": "Colline de Morneforge",
+    "Raptor Ridge": "Crête des raptors",
+    "Black Channel Marsh": "Marais des eaux-noires",
+    "The Green Belt": "La Ceinture verte",
+    "Mosshide Fen": "Marais des Poils-moussus",
+    "Thelgen Rock": "Rocher de Thelgen",
+    "Bluegill Marsh": "Marais des Branchies-bleues",
+    "Saltspray Glen": "Vallon des embruns",
+    "Sundown Marsh": "Marais du couchant",
+    "Angerfang Encampment": "Campement de Hargnecroc",
+    "Grim Batol": "Grim Batol",
+    "Dragonmaw Gates": "Portes des Dragonmaw",
+    "The Lost Fleet": "La flotte perdue",
+    "Darrow Hill": "Colline de Darrow",
+    "Webwinder Path": "Sentier des Tisseuses",
+    "The Hushed Bank": "La Rive silencieuse",
+    "Manor Mistmantle": "Manoir Mantebrume",
+    "Camp Mojache": "Camp Mojache",
+    "Grimtotem Compound": "Base des Totem sinistre",
+    "The Writhing Deep": "Gouffre grouillant",
+    "Wildwind Lake": "Lac des rafales",
+    "Gordunni Outpost": "Avant-poste des Gordunni",
+    "Mok'Gordun": "Mok'Gordun",
+    "Feral Scar Vale": "Val des Griffes farouches",
+    "Frayfeather Highlands": "Hautes-terres des Aigreplumes",
+    "Idlewind Lake": "Lac Idlewind",
+    "The Forgotten Coast": "La Côte oubliée",
+    "East Pillar": "Pilier Est",
+    "West Pillar": "Pilier Ouest",
+    "Dream Bough": "Bosquet du Rêve",
+    "Jademir Lake": "Lac Jademir",
+    "Oneiros": "Oneiros",
+    "Ruins of Ravenwind": "Ruines de Vent-du-Corbeau",
+    "Rage Scar Hold": "Repaire des Griffes féroces",
+    "Feathermoon Stronghold": "Bastion de Pennelune",
+    "Ruins of Solarsal": "Ruines de Solarsal",
+    "Lower Wilds UNUSED": "Lower Wilds UNUSED",
+    "The Twin Colossals": "Les Colosses jumeaux",
+    "Sardor Isle": "Ile de Sardor",
+    "Isle of Dread": "lle de l'effroi",
+    "High Wilderness": "Les plateaux sauvages",
+    "Lower Wilds": "Etendues sauvages",
+    "Southern Barrens": "Tarides du sud",
+    "Southern Gold Road": "Route de l'or méridionale",
+    "UNUSEDAlcaz Island": "UNUSEDAlcaz Island",
+    "Blackmaw Hold": "Repaire des Noiregueules",
+    "Vanndir Encampment": "Campement de Vanndir",
+    "TESTAzshara": "TESTAzshara",
+    "Legashi Encampment": "Campement Legashi",
+    "Thalassian Base Camp": "Camp de base thalassien",
+    "Ruins of Eldarath": "Ruines d'Eldarath",
+    "Hetaera's Clutch": "Frai d'Hetaera",
+    "Temple of Zin-Malor": "Temple de Zin-Malor",
+    "Bear's Head": "Tête d'ours",
+    "Ursolan": "Ursolan",
+    "Temple of Arkkoran": "Temple d'Arkkoran",
+    "Bay of Storms": "Baie des tempêtes",
+    "The Shattered Strand": "La Grève fracassée",
+    "Tower of Eldara": "Tour d'Eldara",
+    "Jagged Reef": "Récif déchiqueté",
+    "Southridge Beach": "Plage des Crêtes du sud",
+    "Ravencrest Monument": "Colosse de Ravencrest",
+    "Forlorn Ridge": "La crête lugubre",
+    "Lake Mennar": "Lac Mennar",
+    "Shadowsong Shrine": "Sanctuaire de Shadowsong",
+    "Haldarr Encampment": "Campement des Haldarr",
+    "Valormok": "Valormok",
+    "The Ruined Reaches": "Les Confins dévastés",
+    "The Talondeep Path": "La Perce des Serres",
+    "Rocktusk Farm": "Ferme Brochepierre",
+    "Jaggedswine Farm": "Ferme Rêche-pourceau",
+    "Lost Rigger Cove": "Crique des Gréements",
+    "Uldaman": "Uldaman",
+    "Gallows' Corner": "Fourche du gibet",
+    "Silithus": "Silithus",
+    "Emerald Forest": "Forêt d'émeraude",
+    "Sunken Temple": "Temple englouti",
+    "Dreadmaul Hold": "Bastion Cognepeur",
+    "Nethergarde Keep": "Rempart-du-Néant",
+    "Dreadmaul Post": "Poste Cognepeur",
+    "Serpent's Coil": "Anneaux du serpent",
+    "Firewatch Ridge": "Crête de Guet-du-feu",
+    "The Slag Pit": "La Fosse aux scories",
+    "The Sea of Cinders": "La Mer de braises",
+    "Thorium Point": "Halte du Thorium",
+    "Garrison Armory": "Armurerie de la garnison",
+    "The Temple of Atal'Hakkar": "Le temple d'Atal'Hakkar",
+    "Undercity": "Fossoyeuse",
+    "Not Used Deadmines": "Not Used Deadmines",
+    "Stormwind City": "Hurlevent",
+    "Ironforge": "Forgefer",
+    "Splithoof Hold": "Bastion du Sabot fendu",
+    "The Cape of Stranglethorn": "Le cap Strangleronce",
+    "Southern Savage Coast": "Côte sauvage du sud",
+    "Unused The Deadmines 002": "Unused The Deadmines 002",
+    "Unused Ironclad Cove 003": "Unused Ironclad Cove 003",
+    "The Deadmines": "Les Mortemines",
+    "Ironclad Cove": "Crique du cuirassé",
+    "Blackrock Spire": "Pic Rochenoire",
+    "Blackrock Depths": "Profondeurs de Rochenoire",
+    "Raptor Grounds UNUSED": "Raptor Grounds UNUSED",
+    "Grol'dom Farm UNUSED": "Grol'dom Farm UNUSED",
+    "Mor'shan Base Camp": "Campement de Mor'shan",
+    "Honor's Stand UNUSED": "Honor's Stand UNUSED",
+    "Blackthorn Ridge UNUSED": "Blackthorn Ridge UNUSED",
+    "Bramblescar UNUSED": "Bramblescar UNUSED",
+    "Agama'gor UNUSED": "Agama'gor UNUSED",
+    "Valley of Heroes": "Vallée des Héros",
+    "Orgrimmar": "Orgrimmar",
+    "Thunder Bluff": "Thunder Bluff",
+    "Elder Rise": "Cime des Anciens",
+    "Spirit Rise": "Cime des Esprits",
+    "Hunter Rise": "Cime des chasseurs",
+    "Darnassus": "Darnassus",
+    "Cenarion Enclave": "Enclave cénarienne",
+    "Craftsmen's Terrace": "Terrasse des Artisans",
+    "Warrior's Terrace": "Terrasse des Guerriers",
+    "The Temple Gardens": "Les Jardins du temple",
+    "Tradesmen's Terrace": "Terrasse des Marchands",
+    "Gavin's Naze": "Promontoire de Gavin",
+    "Sofera's Naze": "Promontoire de Sofera",
+    "Corrahn's Dagger": "Dague de Corrahn",
+    "The Headland": "L'Avancée",
+    "Misty Shore": "Rivage brumeux",
+    "Dandred's Fold": "Clos de Dandred",
+    "Growless Cave": "Caverne stérile",
+    "Chillwind Point": "Pointe du Noroît",
+    "Raptor Grounds": "Terres des Raptors",
+    "Bramblescar": "Ronceplaie",
+    "Thorn Hill": "Colline des épines",
+    "Agama'gor": "Agama'gor",
+    "Blackthorn Ridge": "Crête de Noirépine",
+    "Honor's Stand": "Le lieu de l'Honneur",
+    "The Mor'shan Rampart": "Le Rempart de Mor'shan",
+    "Grol'dom Farm": "Ferme de Grol'dom",
+    "Mistvale Valley": "Valbrume",
+    "Nek'mani Wellspring": "Fontaine des Nek'mani",
+    "Bloodsail Compound": "Base de la Voile sanglante",
+    "Venture Co. Base Camp": "Campement de la KapitalRisk",
+    "Gurubashi Arena": "Arène des Gurubashi",
+    "Spirit Den": "Antre des esprits",
+    "The Crimson Veil": "Le Voile cramoisi",
+    "The Riptide": "Le Courant",
+    "The Damsel's Luck": "La Chance de la demoiselle",
+    "Venture Co. Operations Center": "Centre d'opérations de la KapitalRisk",
+    "Deadwood Village": "Village des Mort-bois",
+    "Felpaw Village": "Village de Gangrepatte",
+    "Jaedenar": "Jaedenar",
+    "Bloodvenom River": "La Vénéneuse",
+    "Bloodvenom Falls": "Chutes de la Vénéneuse",
+    "Shatter Scar Vale": "Val Grêlé",
+    "Irontree Woods": "Bois d'Arbrefer",
+    "Irontree Cavern": "Caverne d'Arbrefer",
+    "Timbermaw Hold": "Repaire des Grumegueules",
+    "Shadow Hold": "Fort des ombres",
+    "Shrine of the Deceiver": "Sanctuaire du Trompeur",
+    "Itharius's Cave": "Caverne d’Itharius",
+    "Sorrowmurk": "Noirchagrin",
+    "Draenil'dur Village": "Village de Draenil'dur",
+    "Splinterspear Junction": "Croisement de Lance-brisée",
+    "Stagalbog": "Stagalbog",
+    "The Shifting Mire": "Le Bourbier changeant",
+    "Stagalbog Cave": "Caverne de Stagalbog",
+    "Witherbark Caverns": "Cavernes Fanécorces",
+    "Boulder'gor": "Roche’gor",
+    "Valley of Fangs": "Vallée des crocs",
+    "The Dustbowl": "Vallée de la poussière",
+    "Mirage Flats": "Vallée des mirages",
+    "Featherbeard's Hovel": "Taudis de Featherbeard",
+    "Shindigger's Camp": "Camp de Shindigger",
+    "Plaguemist Ravine": "Ravin de Pestebrume",
+    "Agol'watha": "Agol’watha",
+    "Hiri'watha": "Hiri'watha",
+    "The Creeping Ruin": "La Ruine aux rampants",
+    "Bogen's Ledge": "Escarpement de Bogen",
+    "The Maker's Terrace": "La Terrasse des faiseurs",
+    "Dustwind Gulch": "Goulet de la Bourrasque",
+    "Shaol'watha": "Shaol’watha",
+    "Noonshade Ruins": "Ruines d'Ombre-du-Zénith",
+    "Broken Pillar": "Pilier brisé",
+    "Abyssal Sands": "Désert Abysséen",
+    "Southbreak Shore": "Rivage de Brisesud",
+    "Caverns of Time": "Grottes du temps",
+    "The Marshlands": "La Fondrière",
+    "Ironstone Plateau": "Plateau de Rochefer",
+    "Blackchar Cave": "Caverne de Noircharbon",
+    "Tanner Camp": "Camp de Tanner",
+    "Dustfire Valley": "Vallée des Escarbilles",
+    "Misty Reed Post": "Poste de Brumejonc",
+    "Bloodvenom Post": "Poste de la Vénéneuse",
+    "Talonbranch Glade": "Clairière de Griffebranche",
+    "Stratholme": "Stratholme",
+    "UNUSEDShadowfang Keep 003": "UNUSEDShadowfang Keep 003",
+    "Scholomance": "Scholomance",
+    "Twilight Vale": "Vallée du Crépuscule",
+    "Twilight Shore": "Rivage du Crépuscule",
+    "Alcaz Island": "Ile d'Alcaz",
+    "Darkcloud Pinnacle": "Cime de Noir-nuage",
+    "Dawning Wood Catacombs": "Catacombes du Bois-de-l'Aube",
+    "Stonewatch Keep": "Donjon de Guet-de-Pierre",
+    "Maraudon": "Maraudon",
+    "Stoutlager Inn": "Auberge de la Fortebière",
+    "Thunderbrew Distillery": "Distillerie Thunderbrew",
+    "Menethil Keep": "Donjon de Menethil",
+    "Deepwater Tavern": "Taverne de l'Eau-profonde",
+    "Shadow Grave": "Tombeau des ombres",
+    "Brill Town Hall": "Hôtel de ville de Brill",
+    "Gallows' End Tavern": "Taverne des Pendus",
+    "The Pools of VisionUNUSED": "The Pools of VisionUNUSED",
+    "Dreadmist Den": "Refuge de Brume-funeste",
+    "Bael'dun Keep": "Donjon de Bael'dun",
+    "Emberstrife's Den": "Tanière de Brandeguerre",
+    "Onyxia's Lair": "Repaire d'Onyxia",
+    "Windshear Mine": "Mine des Cisailles",
+    "Roland's Doom": "Destin de Roland",
+    "Battle Ring": "L'arène",
+    "The Pools of Vision": "Les Bassins de la Vision",
+    "Shadowbreak Ravine": "Ravin de Brèche-de-l'Ombre",
+    "Broken Spear Village": "Village de la Lance brisée",
+    "Whitereach Post": "Poste de Blanc-relais",
+    "Gornia": "Gornia",
+    "Zane's Eye Crater": "Cratère de l'Oeil de Zane",
+    "Mirage Raceway": "Piste des mirages",
+    "Frostsaber Rock": "Roc des Sabres-de-Givre",
+    "The Hidden Grove": "Le Bosquet caché",
+    "Timbermaw Post": "Poste des Grumegueules",
+    "Winterfall Village": "Village Tombe-hiver",
+    "Mazthoril": "Mazthoril",
+    "Frostfire Hot Springs": "Sources de Givrefeu",
+    "Ice Thistle Hills": "Collines des Chardons de glace",
+    "Dun Mandarr": "Dun Mandarr",
+    "Frostwhisper Gorge": "Gorge du Blanc murmure",
+    "Owl Wing Thicket": "Fourré de l'Aile de la chouette",
+    "Lake Kel'Theril": "Lac Kel'Theril",
+    "The Ruins of Kel'Theril": "Les ruines de Kel'Theril",
+    "Ban'Thallow Barrow Den": "Refuge des saisons de Ban'Thallow",
+    "Everlook": "Long-Guet",
+    "Darkwhisper Gorge": "Gorge du Sombre murmure",
+    "Deeprun Tram": "Tram des profondeurs",
+    "The Fungal Vale": "La Vallée des fongus",
+    "UNUSEDThe Marris Stead": "UNUSEDThe Marris Stead",
+    "The Marris Stead": "La ferme des Marris",
+    "The Undercroft": "Le caveau de Zaeldarr",
+    "Darrowshire": "Comté-de-Darrow",
+    "Crown Guard Tower": "Tour de garde de la couronne",
+    "Corin's Crossing": "La Croisée de Corin",
+    "Scarlet Base Camp": "Camp de la Croisade",
+    "Tyr's Hand": "Main de Tyr",
+    "The Scarlet Basilica": "La Basilique écarlate",
+    "Light's Hope Chapel": "Chapelle de l'Espoir de Lumière",
+    "Browman Mill": "Scierie de Browman",
+    "The Noxious Glade": "La Clairière nocive",
+    "Eastwall Tower": "Tour du Mur d'est",
+    "Northdale": "Valnord",
+    "Zul'Mashar": "Zul'Mashar",
+    "Mazra'Alor": "Mazra'Alor",
+    "Northpass Tower": "Tour du Col du nord",
+    "Quel'Lithien Lodge": "Gîte de Quel'Lithien",
+    "Plaguewood": "Pestebois",
+    "Scourgehold": "Fort-Fléau",
+    "UNUSED Stratholme": "UNUSED Stratholme",
+    "Darrowmere Lake": "Lac Darrowmere",
+    "Caer Darrow": "Caer Darrow",
+    "Thistlefur Village": "Village des Crins-de-Chardon",
+    "The Quagmire": "Le Bourbier",
+    "Windbreak Canyon": "Canyon de Brisevent",
+    "South Seas": "Mers du sud",
+    "Razor Hill Barracks": "Caserne de Tranchecolline",
+    "Bloodtooth Camp": "Camp de Dent-rouge",
+    "Forest Song": "Chant des forêts",
+    "Greenpaw Village": "Village des Pattes-vertes",
+    "Silverwing Outpost": "Avant-poste d'Aile-argent",
+    "Nighthaven": "Havrenuit",
+    "Shrine of Remulos": "Sanctuaire de Remulos",
+    "Stormrage Barrow Dens": "Refuge des saisons de Malfurion",
+    "The Black Morass": "Le Noir Marécage",
+    "Old Hillsbrad Foothills": "Anciens contreforts de Hautebrande",
+    "Tethris Aran": "Tethris Aran",
+    "Ethel Rethor": "Ethel Rethor",
+    "Ranazjar Isle": "Ile de Ranazjar",
+    "Kormek's Hut": "Hutte de Kormek",
+    "Shadowprey Village": "Proie-de-l'Ombre",
+    "Blackrock Pass": "Défilé des Rochenoires",
+    "Morgan's Vigil": "Veille de Morgan",
+    "Slither Rock": "Roc sinueux",
+    "Terror Wing Path": "Chemin de l'Aile de la terreur",
+    "Draco'dar": "Draco’dar",
+    "Ragefire Chasm": "Gouffre de Ragefeu",
+    "Morlos'Aran": "Morlos'Aran",
+    "Emerald Sanctuary": "Sanctuaire d'émeraude",
+    "Jadefire Glen": "Vallon des Jadefeu",
+    "Ruins of Constellas": "Ruines de Constellas",
+    "Bitter Reaches": "Confins amers",
+    "Rise of the Defiler": "Cime du Souilleur",
+    "Lariss Pavilion": "Pavillon de Lariss",
+    "Woodpaw Hills": "Collines des Griffebois",
+    "Woodpaw Den": "Tanière des Griffebois",
+    "Verdantis River": "La Verdantis",
+    "Ruins of Isildien": "Ruines d'Isildien",
+    "Grimtotem Post": "Poste Totem sinistre",
+    "Camp Aparaje": "Camp Aparaje",
+    "Malaka'jin": "Malaka'jin",
+    "Boulderslide Ravine": "Ravin des Eboulis",
+    "Sishir Canyon": "Canyon de Sishir",
+    "Dire Maul": "Hache-tripes",
+    "Deadwind Ravine": "Ravin de Deuillevent",
+    "Diamondhead River": "Rivière Diamondhead",
+    "Ariden's Camp": "Camp d’Ariden",
+    "Karazhan": "Karazhan",
+    "Morgan's Plot": "Le lopin de Morgan",
+    "Alterac Valley": "Vallée d'Alterac",
+    "Scrabblescrew's Camp": "Camp de Scrabblescrew",
+    "Jadefire Run": "Défilé des Jadefeu",
+    "Thondroril River": "La Thondroril",
+    "Lake Mereldar": "Lac Mereldar",
+    "Pestilent Scar": "Balafre pestilentielle",
+    "The Infectis Scar": "La Balafre infecte",
+    "Blackwood Lake": "Lac de Noirbois",
+    "Eastwall Gate": "Porte du Mur d'est",
+    "Terrorweb Tunnel": "Tunnel de Tisse-terreur",
+    "Terrordale": "Val-Terreur",
+    "Kargathia Keep": "Donjon de Kargathia",
+    "Valley of Bones": "Vallée des Ossements",
+    "Blackwing Lair": "Repaire de l'Aile noire",
+    "Deadman's Crossing": "Croisée de l’homme mort",
+    "Molten Core": "Cœur du Magma",
+    "The Scarab Wall": "Le Mur du scarabée",
+    "Southwind Village": "Village de Sudevent",
+    "Twilight Base Camp": "Campement du crépuscule",
+    "The Crystal Vale": "La Vallée des cristaux",
+    "The Scarab Dais": "L’Estrade du scarabée",
+    "Hive'Ashi": "Ruche'Ashi",
+    "Hive'Zora": "Ruche'Zora",
+    "Hive'Regal": "Ruche'Regal",
+    "Shrine of the Fallen Warrior": "Autel du Guerrier mort",
+    "UNUSED Alterac Valley": "UNUSED Alterac Valley",
+    "The Master's Cellar": "La cave du maître",
+    "Stonewrought Pass": "Passage de Formepierre",
+    "The Rumble Cage": "La Cage des grondements",
+    "Chunk Test": "Test de Chunk",
+    "Zoram'gar Outpost": "Avant-poste de Zoram'gar",
+    "Hall of Legends": "Hall des Légendes",
+    "Champions' Hall": "Hall des Champions",
+    "Grosh'gok Compound": "Base des Grosh'gok",
+    "Sleeping Gorge": "Gorge endormie",
+    "Irondeep Mine": "Mine de Gouffrefer",
+    "Stonehearth Outpost": "Avant-poste de Gîtepierre",
+    "Dun Baldar": "Dun Baldar",
+    "Icewing Pass": "Défilé de l'Aile de glace",
+    "Frostwolf Village": "Village Loup-de-Givre",
+    "Tower Point": "Tour de la halte",
+    "Coldtooth Mine": "Mine de Froide-dent",
+    "Winterax Hold": "Repaire des Winterax",
+    "Iceblood Garrison": "Garnison de Glace-sang",
+    "Frostwolf Keep": "Donjon Loup-de-givre",
+    "Tor'kren Farm": "Ferme de Tor'kren",
+    "Frost Dagger Pass": "Défilé de la Dague de givre",
+    "Ironstone Camp": "Camp Rochefer",
+    "Weazel's Crater": "Cratère de Weazel",
+    "Tahonda Ruins": "Ruines de Tahonda",
+    "Field of Strife": "Champ sanglant",
+    "Icewing Cavern": "Caverne de l'Aile de glace",
+    "Valor's Rest": "Le repos des vaillants",
+    "The Swarming Pillar": "Le pilier grouillant",
+    "Twilight Post": "Poste du Crépuscule",
+    "Twilight Outpost": "Avant-poste du Crépuscule",
+    "Ravaged Twilight Camp": "Camp du Crépuscule ravagé",
+    "Shalzaru's Lair": "Antre de Shalzaru",
+    "Talrendis Point": "Halte de Talrendis",
+    "Rethress Sanctum": "Sanctuaire de Rethress",
+    "Moon Horror Den": "Antre de l'Horreur lunaire",
+    "Scalebeard's Cave": "Caverne de Barbe-d'écailles",
+    "Boulderslide Cavern": "Caverne des Eboulis",
+    "Warsong Labor Camp": "Camp de travail chanteguerre",
+    "Chillwind Camp": "Camp du Noroît",
+    "The Maul UNUSED": "The Maul UNUSED",
+    "Bones of Grakkarond": "Restes de Grakkarond",
+    "Warsong Gulch": "Goulet des Chanteguerres",
+    "Frostwolf Graveyard": "Cimetière Loup-de-Givre",
+    "Frostwolf Pass": "Col Loup-de-Givre",
+    "Dun Baldar Pass": "Col de Dun Baldar",
+    "Iceblood Graveyard": "Cimetière de Glace-sang",
+    "Snowfall Graveyard": "Cimetière des neiges",
+    "Stonehearth Graveyard": "Cimetière de Gîtepierre",
+    "Stormpike Graveyard": "Cimetière Foudrepique",
+    "Icewing Bunker": "Fortin de l'Aile de glace",
+    "Stonehearth Bunker": "Fortin de Gîtepierre",
+    "Wildpaw Ridge": "Crête des Follepattes",
+    "Revantusk Village": "Village des Revantusk",
+    "Rock of Durotan": "Rocher de Durotan",
+    "Silverwing Grove": "Bosquet d'Aile-argent",
+    "Warsong Lumber Mill": "Scierie des Chanteguerres",
+    "Silverwing Hold": "Fort d'Aile-argent",
+    "Wildpaw Cavern": "Caverne des Follepattes",
+    "The Veiled Cleft": "La Faille voilée",
+    "Yojamba Isle": "Ile de Yojamba",
+    "Arathi Basin": "Bassin Arathi",
+    "The Coil": "L'Anneau",
+    "Altar of Hir'eek": "Autel d'Hir'eek",
+    "Shadra'zaar": "Shadra'zaar",
+    "Hakkari Grounds": "Terres hakkari",
+    "Naze of Shirvallah": "Promontoire de Shirvallah",
+    "Temple of Bethekk": "Temple de Bethekk",
+    "The Bloodfire Pit": "Fosse du Sang igné",
+    "Altar of the Blood God": "Autel du Dieu sanglant",
+    "Zanza's Rise": "Cime de Zanza",
+    "Edge of Madness": "Frontière de la folie",
+    "Trollbane Hall": "Manoir de Trollemort",
+    "Defiler's Den": "Antre des Profanateurs",
+    "Pagle's Pointe": "Pointe de Pagle",
+    "Farm": "Ferme",
+    "Blacksmith": "Forge",
+    "Lumber Mill": "Scierie",
+    "Gold Mine": "Mine d'or",
+    "Stables": "Ecuries",
+    "Cenarion Hold": "Fort cénarien",
+    "Staghelm Point": "Halte de Staghelm",
+    "Bronzebeard Encampment": "Campement de Bronzebeard",
+    "Ahn'Qiraj": "Ahn'Qiraj",
+    "Ruins of Ahn'Qiraj": "Ruines d'Ahn'Qiraj",
+    "Twilight's Run": "Défilé du Crépuscule",
+    "Ortell's Hideout": "La planque d'Ortell",
+    "Scarab Terrace": "Terrasse du scarabée",
+    "General's Terrace": "Terrasse du général",
+    "The Reservoir": "Le réservoir",
+    "The Hatchery": "La chambre des œufs",
+    "The Comb": "Les rayons",
+    "Watchers' Terrace": "Terrasse des guetteurs",
+    "Naxxramas": "Naxxramas",
+    "City": "Capitales",
+    "Gates of Ahn'Qiraj": "Portes d'Ahn'Qiraj",
+    "Ravenholdt Manor": "Manoir de Ravenholdt",
+    "Test Dungeon": "Test Dungeon",
+    "The Searing Basin": "Le bassin Incandescent",
+    "Storm Cliffs": "Falaises de la Tempête",
+    "Demon Fall Barrow": "Refuge de la Malechute",
+    "Elsewhen": "Autretemps",
+    "The Burning of Andorhal": "L’incendie d’Andorhal",
+    "Karazhan Crypts": "Cryptes de Karazhan",
+    "Temple of Ahn'Qiraj": "Temple d’Ahn’Qiraj",
+    "Elwynn Forest (Blue Whelpling Inn Prototype)": "Elwynn Forest (Blue Whelpling Inn Prototype)",
+    "Legashi Stronghold": "Bastion Legashi",
+    "Scarlet Enclave": "Enclave Écarlate",
+    "New Avalon": "Nouvelle-Avalon",
+    "Prison": "Prison",
+    "The Forbidding Expanse": "L’étendue Interdite",
+    "Mine": "Mine",
+    "Arcane Sanctum": "Sanctum des Arcanes",
+    "Tyler's Test Map (Desolace)": "Tyler's Test Map (Desolace)",
+    "Northshire Valley - Camelot": "Vallée de Comté-du-Nord – Camelot",
+    "City of Dalaran": "Cité de Dalaran",
+    "Fel Grove": "Gangrebosquet",
+    "Thalassian Vanguard Camp": "Camp de l’avant-garde thalassienne",
+    "Riverglades": "Rives Claires",
+    "Zephras Isle": "Île de Zéphras",
+    "Bandarion Keep": "Forteresse de Bandarion",
+    "Darkspear Islands": "Îles des Sombrelances",
+    "Ruins": "Ruines",
+    "Camp": "Camp",
+    "Shipwreck Cove": "Crique de l’Épave",
+    "Abandoned Tower": "Tour abandonnée",
+    "King's Alley": "Allée du Roi",
+    "Lordaeron Graveyard": "Cimetière de Lordaeron",
+    "Lordamere Overlook": "Surplomb de Lordamere",
+    "Whispering Forest": "Forêt des Murmures",
+    "Market Street": "Rue du Marché",
+    "Thendal Grove": "Bosquet de Thendal",
+    "Shen'dar Highlands": "Hautes-terres de Shen’dar",
+    "Shen'dar Village": "Shen’dar",
+    "Windsong Lake": "Lac Chantevent",
+    "Gustberry Lowlands": "Plaines Aérelles",
+    "Valanaar Skydocks": "Quais aériens de Valanaar",
+    "Shrine of Akir": "Sanctuaire d’Akir",
+    "Rohashi Spires": "Flèches Rohashi",
+    "Shadowgale Forest": "Forêt de Trombenoire",
+    "Half-Pint Tavern": "Taverne Demi-pinte",
+    "Thendal Village": "Thendal",
+    "Falaath Village": "Falaath",
+    "Stomping Grounds": "Terres Piétinées",
+    "Valanaar": "Valanaar",
+    "Tyler's Test Subzone (Desolace)": "Tyler's Test Subzone (Desolace)",
+    "Shen'dralas": "Shen’dralas",
+    "Battle for Gilneas": "Bataille de Gilnéas",
+    "Waterworks": "Moulin à eau",
+    "Mines": "Mines",
+    "Horde Landing": "Arrivée de la Horde",
+    "Gilnean Stronghold": "Bastion Gilnéen",
+    "The Overlook": "Le Surplomb",
+    "Gilnean Coast": "Côte Gilnéenne",
+    "Beneath the Double Rainbow": "Sous le double arc-en-ciel",
+    "Stormr's Test Map": "Stormr's Test Map",
+    "Windfield Orchard": "Verger Champ-des-Vents",
+    "Shriekling Den": "Tanière des criailleuses",
+    "Thendal Cave": "Grotte de Thendal",
+    "Bandit Hideout": "Repaire des bandits",
+    "Magram Front": "Front des Magram",
+    "Outcast Hideaway": "Planque des renégats",
+    "Bristleback Retreat": "Retraite des Dos-hirsute",
+    "Evenshade's Overlook": "Surplomb d’Ombrégale",
+    "Sanctum of Storms": "Sanctum des Tempêtes",
+    "Twilight's Shroud": "Suaire du Crépuscule",
+    "Nightclaw Cavern": "Caverne de la Noctegriffe",
+    "Sunnyglade": "Clairsoleil",
+    "Farholde Keep": "Donjon de Fort-Lointain",
+    "Wheeler's Grange": "Grange des Charron",
+    "Bolder'ok": "Bolder’ok",
+    "Powderfuse Port": "Port de Poudremèche",
+    "Eastwind Shore": "Rivage d’Estevent",
+    "Terral's Watch": "Guet de Terral",
+    "Windstead": "Venteuse",
+    "Excavation Site: Wetlands": "Excavations : les Paluns",
+    "Elbrim's Farm": "Ferme d’Elbrim",
+    "Meadowsbrook": "Ruissepré",
+    "Turner's Logging Camp": "Camp de bûcherons de Turner",
+    "Bristle Hills": "Collines Hirsutes",
+    "Poacher's Den": "Repaire des braconniers",
+    "Martsirt": "Martsirt",
+    "Ironforge Submarine Facility": "Base sous-marine de Forgefer",
+    "Forlorn Gardens": "Jardins Lugubres",
+    "Rog'mar": "Rog’mar",
+    "Southern Watch": "Garde du Sud",
+    "Ruins of Gilneas": "Ruines de Gilnéas",
+    "Gilneas City": "Gilnéas",
+    "Northern Headlands": "L’éminence du Nord",
+    "Dreadwatch Outpost": "Avant-poste du Guet-de-l’Effroi",
+    "Rutsak's Guard": "Garde de Rutsak",
+    "Emberstone Village": "Pierrebraise",
+    "Emberstone Mine": "Mine de Pierrebraise",
+    "Tempest's Reach": "Confins de la Tourmente",
+    "The Blackwald": "La forêt Noire",
+    "Hayward Fishery": "Pêcheries Hayward",
+    "Unused": "Unused",
+    "Ruins of Ban'aethal": "Ruines de Ban’aethal",
+    "Elderwild": "Sylvancienne",
+    "Summit of Eternity": "Sommet d’Éternité",
+    "Tainted Foothills": "Contreforts Souillés",
+    "Dae'gun": "Dae’gun",
+    "Shrine of Aviana": "Sanctuaire d’Aviana",
+    "Mourning's Rest": "Repos du deuil",
+    "Lost Marsh": "Marais Perdu",
+    "Stalker's Thicket": "Fourré du Traqueur",
+    "Site of the Guardian": "Site du Gardien",
+    "Lost Dig Site": "Site de fouilles perdu",
+    "Shadowvale": "Ombreval",
+    "The Hall of Thanes": "La salle des Thanes",
+    "Crafting": "Artisanat",
+    "The Shaper's Terrace": "La terrasse du Façonneur",
+    "Pillar of Assimilation": "Pilier d’assimilation",
+    "Rise of Spirits": "Cime des Esprits",
+    "Gloomrise": "Cime du Chagrin",
+    "Skywatcher Plateau": "Plateau de Guette-ciel",
+    "Felblood Scar": "Balafre gangresang",
+    "Scalding Ridge": "Crête Brûlante",
+    "Gilneas": "Gilnéas",
+    "Shark-Infested Waters": "Eaux infestées de requins",
+    "Malorne's Retreat": "Retraite de Malorne",
+    "Cradle of Tranquility": "Berceau de la tranquillité",
+    "Stormwind Harbor": "Port de Hurlevent",
+    "Skywall": "Mur-Céleste",
+    "Camp Gev'rek": "Camp Gev’rek",
+    "West Pylon Watchtower": "Tour de guet du pylône ouest",
+    "East Pylon Watchtower": "Tour de guet du pylône est",
+    "Windsong Standing Stones": "Pierre dressées de Chantevent",
+    "Overlook Standing Stones": "Pierres dressées surplombantes",
+    "Thendal Standing Stones": "Pierres dressées de Thendal",
+    "Fairweather Stables": "Écuries Beautemps",
+    "Old Dalaran Ruins": "Anciennes ruines de Dalaran",
+    "Dragonmaw Retreat": "Retraite des Gueules-de-dragon",
+    "The Drunken Dwarf": "Le Nain ivre",
+    "Krol'dok Stronghold": "Bastion Krol’dok",
+    "Ashwood's Fall": "Chute du Frêne",
+    "Forlorn Pit": "Fosse Lugubre",
+    "The Eventide": "Le Brunant",
+    "Dreambound Pinnacle": "Sommet Ligerêve",
+    "Twilight Hollow": "Combe du Crépuscule",
+    "Hyjal Crater": "Cratère d’Hyjal",
+    "Sunken Hollow": "Vallon Englouti"
+  },
+  "area_ambiguous_skipped": {
+    "Valorwind Lake": [
+      "Lac Valorwind",
+      "Lac Vent-vaillant"
+    ],
+    "Starfall Village": [
+      "Pluie-d'Etoiles",
+      "Pluie-d’Étoiles"
+    ],
+    "Nightsong Woods": [
+      "Bois de Chantenuit",
+      "Bois de Nightsong"
+    ],
+    "The Vice": [
+      "L'Etau",
+      "L’Étau"
+    ],
+    "The Maul": [
+      "L'Etripoir",
+      "L’Étripoir"
+    ]
+  },
+  "go_map": {
+    "Sentinel Hill": "Colline des sentinelles",
+    "Elwynn Forest": "Forêt d'Elwynn",
+    "Jangolode Mine": "Mine Veine-de-Jango",
+    "Duskwood": "Bois de la Pénombre",
+    "Moonbrook": "Ruisselune",
+    "Northshire Abbey": "Abbaye de Comté-du-Nord",
+    "Stormwind City": "Hurlevent",
+    "Westbrook Garrison": "Garnison du ruisseau de l’Ouest",
+    "Westfall": "Marche de l’Ouest",
+    "Eastvale Logging Camp": "Camp de bûcherons du Val d’est",
+    "Redridge": "Les Carmines",
+    "Goldshire": "Comté-de-l’Or",
+    "Stranglethorn": "Strangleronce",
+    "Raven Hill": "Colline-aux-Corbeaux",
+    "Deadwind Pass": "Défilé de Deuillevent",
+    "Darkshire": "Darkshire",
+    "Lakeshire": "Comté-du-Lac",
+    "Elwynn": "Elwynn",
+    "Stonewatch Keep": "Donjon de Guet-de-Pierre",
+    "Thelsamar": "Thelsamar",
+    "Searing Gorge": "Gorge des Vents brûlants",
+    "Wetlands": "Les Paluns",
+    "Dun Morogh": "Dun Morogh",
+    "Anvilmar": "Courbenclume",
+    "Ironforge": "Forgefer",
+    "Loch Modan": "Loch Modan",
+    "Kharanos": "Kharanos",
+    "Menethil": "Menethil",
+    "Grim Batol": "Grim Batol",
+    "Dun Modr": "Dun Modr",
+    "Menethil Harbor": "Port de Menethil",
+    "Brill": "Brill",
+    "Agamand Mills": "Moulins d’Agamand",
+    "Deathknell": "Le Glas",
+    "Monastery": "Monastère",
+    "Plaguelands": "Maleterres",
+    "The Undercity": "Fossoyeuse",
+    "Dun Algaz": "Dun Algaz",
+    "Gnomeregan": "Gnomeregan",
+    "The Sepulcher": "Le Sépulcre",
+    "Tirisfal": "Tirisfal",
+    "Ambermill": "Moulin-de-l’Ambre",
+    "Shadowfang Keep": "Donjon d’Ombrecroc",
+    "Pyrewood": "Bois-du-Bûcher",
+    "Deep Elem Mine": "Mine du gouffre d’Elem",
+    "Gilneas": "Gilnéas",
+    "Hillsbrad Foothills": "Contreforts de Hautebrande",
+    "Syndicate Documents": "Documents du Syndicat",
+    "Southshore": "Austrivage",
+    "Tarren Mill": "Moulin-de-Tarren",
+    "Hillsbrad": "Hautebrande",
+    "Durnholde Keep": "Donjon de Fort-de-Durn",
+    "Alterac Mountains": "Montagnes d’Alterac",
+    "Dun Garok": "Dun Garok",
+    "Strahnbrad": "Strahnbrande",
+    "Andorhal": "Andorhal",
+    "Stromgarde": "Stromgarde",
+    "Thandol Span": "Viaduc de Thandol",
+    "Hammerfall": "Trépas-d’Orgrim",
+    "Refuge Pointe": "Refuge de l’Ornière",
+    "Thunder Bluff": "Pitons-du-Tonnerre",
+    "The Barrens": "Les Tarides",
+    "Camp Narache": "Camp Narache",
+    "Grom'gol": "Grom’Gol",
+    "Arena": "Arène",
+    "Booty Bay": "Baie-du-Butin",
+    "Grom'Gol": "Grom’Gol",
+    "Razor Hill": "Tranchecolline",
+    "Orgrimmar": "Orgrimmar",
+    "The Den": "L'Antre",
+    "Sen'jin Village": "Sen'jin",
+    "Ratchet": "Cabestan",
+    "Durotar": "Durotar",
+    "Mulgore": "Mulgore",
+    "Stonetalon Mountains": "Les Serres-Rocheuses",
+    "Crossroads": "La Croisée",
+    "The Crossroads": "La Croisée",
+    "Ashenvale": "Orneval",
+    "Dustwallow Marsh": "Marécage d’Âprefange",
+    "Thousand Needles": "Mille pointes",
+    "Dolanaar": "Dolanaar",
+    "Starbreeze Village": "Brise-stellaire",
+    "Shadowglen": "Sombrevallon",
+    "Aldrassil": "Aldrassil",
+    "Darnassus": "Darnassus",
+    "The Oracle Glade": "La Clairière de l'Oracle",
+    "Grove of the Ancients": "Bosquet des Anciens",
+    "Ameth'Aran": "Ameth’Aran",
+    "Auberdine": "Auberdine",
+    "Bashal'Aran": "Bashal’Aran",
+    "Mathystra": "Mathystra",
+    "Darkshore": "Sombrivage",
+    "Astranaar": "Astranaar",
+    "The Shrine of Aessina": "Le sanctuaire d'Aessina",
+    "Felwood": "Gangrebois",
+    "Azshara": "Azshara",
+    "Greatwood Vale": "Val de Grandbois",
+    "Stonetalon Peak": "Pic des Serres-Rocheuses",
+    "Windshear Crag": "Combe des Cisailles",
+    "The Charred Vale": "Le Val calciné",
+    "Welcome": "Bienvenue",
+    "Sun Rock Retreat": "Retraite de Roche-Soleil",
+    "Desolace": "Désolace",
+    "End of Venture Co. Lands": "Limite des terres de la KapitalRisk",
+    "Venture Co. Stonetalon Mtns. Project": "Projets de la KapitalRisk dans les Serres-Rocheuses",
+    "Freewind Post": "Poste de Librevent",
+    "The Shimmering Flats": "Les Salines",
+    "Feralas": "Féralas",
+    "The Great Lift": "La Grande élévation",
+    "Thalanaar": "Thalanaar",
+    "Tanaris": "Tanaris",
+    "Maestra's Post": "Poste de Maestra",
+    "Sentry Point": "Halte de la Vigie",
+    "North Point Tower": "Tour de la halte nord",
+    "Theramore Isle": "Ile de Theramore",
+    "Foothold Citadel": "Citadelle de Theramore",
+    "The Docks": "Les Docks",
+    "Shady Rest Inn": "Auberge du Repos ombragé",
+    "Brackenwall Village": "Mur-de-Fougères",
+    "Stonemaul": "Cognepierre",
+    "BEWARE!": "ATTENTION !",
+    "You are entering the Dragonmurk": "Vous pénétrez dans le Cloaque aux dragons",
+    "The Shady Rest Inn": "Auberge du Repos ombragé",
+    "Southshore Town Hall": "Hôtel de ville d’Austrivage",
+    "Cloudweaver's Baskets": "Paniers de Tissenuées",
+    "Holistic Herbalism": "Herboristerie holistique",
+    "Fruits and Vegetables": "Fruits et légumes",
+    "Breads and Grains": "Pains et céréales",
+    "Karn's Smithy": "Forge de Karn",
+    "Hunter Rise": "Cime des Chasseurs",
+    "Spirit Rise": "Cime des Esprits",
+    "Elevator to Mulgore": "Ascenseur vers Mulgore",
+    "Elder Rise": "Cime des Anciens",
+    "Elder Rise Drums": "Tambours de la cime des Anciens",
+    "Kodo Steak and Ribs": "Steak et côtes de kodo",
+    "Mountaintop Bait & Tackle": "Appâts & équipement du sommet",
+    "Aska's Kitchen": "Cuisine d’Aska",
+    "Rainsticks": "Bâtons de pluie",
+    "Hunter's Hall": "Hall du Chasseur",
+    "Hall of Elders": "Hall des Anciens",
+    "Hall of Spirits": "Hall des Esprits",
+    "Spiritual Healing": "Soins spirituels",
+    "Undercity": "Fossoyeuse",
+    "Kuruk's Goods": "Fournitures de Kuruk",
+    "Trade Goods and Supplies": "Fournitures d’artisanat",
+    "Hewa's Armory": "Armurerie de Hewa",
+    "Gol'Bolar Quarry": "Carrière de Gol’Bolar",
+    "Gadgetzan": "Gadgetzan",
+    "Steamwheedle Port": "Port Gentepression",
+    "Shimmering Flats": "Les Salines",
+    "Magus Rimtori's Journal": "Journal du magus Rimtori",
+    "The Twin Colossals": "Les Colosses jumeaux",
+    "Feathermoon Stronghold": "Bastion de Pennelune",
+    "High Wilderness": "Plateaux Sauvages",
+    "Lower Wilds": "Etendues sauvages",
+    "Ravenwind": "Vent-du-Corbeau",
+    "Maiden's Fancy - Round trips to Booty Bay": "Caprice de la vierge - Voyage vers Baie-du-Butin",
+    "Zeppelin Landing Tower": "Tour d'atterrissage des zeppelins",
+    "Zeppelin Landing": "Arrivée des zeppelins",
+    "Styleen's Cart": "Charrette de Styleen",
+    "Boat to Menethil": "Bateau vers Menethil",
+    "Boat to Teldrassil": "Bateau vers Teldrassil",
+    "Boat to Theramore": "Navire pour Theramore",
+    "Boat to Auberdine": "Navire pour Auberdine",
+    "Camp Mojache": "Camp Mojache",
+    "Shadowprey Village": "Proie-de-l’Ombre",
+    "Ghost Walker Post": "Poste de Rôdeur-fantôme",
+    "Nijel's Point": "Combe de Nijel",
+    "Stratholme": "Stratholme",
+    "Terrordale": "Val-Terreur",
+    "Quel'Thalas": "Quel’Thalas",
+    "Corin's Crossing": "La Croisée de Corin",
+    "Tyr's Hand": "Main de Tyr",
+    "Darrowshire": "Darrowshire",
+    "Hearthglen": "Âtreval",
+    "Tirisfal Glades": "Clairières de Tirisfal",
+    "Jaedenar": "Jaedenar",
+    "Talonbranch Glade": "Clairière de Griffebranche",
+    "Moonglade": "Reflet-de-Lune",
+    "Winterspring": "Berceau-de-l'Hiver",
+    "Stormrage Barrow Dens": "Refuge des saisons de Malfurion",
+    "Shrine of Remulos": "Sanctuaire de Remulos",
+    "Nighthaven": "Havrenuit",
+    "Kel'Theril": "Kel’Theril",
+    "Everlook": "Long-Guet",
+    "Frostsaber Rock": "Roc des Sabres-de-Givre",
+    "Mount Hyjal": "Mont Hyjal",
+    "Abandon hope, all ye who enter here.": "Vous qui entrez, abandonnez toute espérance.",
+    "Meeting Stone": "Pierre de rencontre",
+    "table 1 (DNT)": "table 1 (DNT)",
+    "door (DNT)": "door (DNT)",
+    "Farm": "Ferme",
+    "The Other Way": "De l’autre côté",
+    "This Way": "Par ici",
+    "That Way": "Par là",
+    "Yaely's Workshop": "Atelier de Yaely",
+    "Newman's Landing": "Débarcadère de Newman",
+    "Cargo Net": "Filet à marchandises",
+    "Chair": "Chaise",
+    "Rock": "Pierre",
+    "Improved Well": "Puits amélioré",
+    "Upgraded Tools": "Outils améliorés",
+    "Midden": "Tas de fumier",
+    "Cloth": "Tissu",
+    "Tent Rugged Repairs": "Réparations de tente de fortune",
+    "Dirt": "Fange",
+    "Tent": "Tente",
+    "The Saving Grace": "La Grâce salvatrice",
+    "Bank and Auction House": "Banque et hôtel des ventes",
+    "Leather Work": "Travail du cuir",
+    "Herbalist": "Herboriste",
+    "APV AP test object": "APV AP test object",
+    "Tailoring": "Couture",
+    "Inn": "Auberge",
+    "Cooking Trainer": "Maître des cuisiniers",
+    "Crafter's Guild": "Guilde d’artisanat",
+    "Valanaar Port Authority": "Capitainerie de Valanaar",
+    "Valanaar Central Hall": "Hall central de Valanaar",
+    "Hall of Arms": "Salle d’armes",
+    "Swiftdrought Alchemy": "Laboratoire d’alchimie Vitesec",
+    "Fairweather Fishing": "Maître de pêche Beautemps",
+    "Calmbreeze Inn": "Auberge de Calmebrise",
+    "Burning Steppes": "Steppes Ardentes",
+    "Badlands": "Terres Ingrates",
+    "Swamp of Sorrows": "Marais des Chagrins",
+    "Riverglades": "Rives Claires",
+    "Sunnyglade": "Clairsoleil",
+    "Powderfuse Port": "Port de Poudremèche",
+    "Bolder'ok": "Bolder’ok",
+    "Farholde": "Fort-Lointain",
+    "Windstead": "Venteuse",
+    "Camp Gev'rek": "Camp Gev’rek",
+    "Boat to Stormwind": "Bateau pour Hurlevent",
+    "Dalaran": "Dalaran",
+    "The Drunken Dwarf": "Le Nain ivre"
+  },
+  "go_ambiguous_skipped": {
+    "Old Coast Road": [
+      "Ancienne route de la côte",
+      "Route de la vieille côte"
+    ],
+    "Arathi Highlands": [
+      "Hautes-terres Arathies",
+      "Hautes-terres d'Arathi"
+    ],
+    "Silverpine": [
+      "Forêts des Pins argentés",
+      "Pins-Argentés"
+    ],
+    "Pyrewood Village": [
+      "Bois-du-Bûcher",
+      "Village de Bois-du-Bûcher"
+    ],
+    "Hillsbrad Plains": [
+      "Plaines d'Hillsbrad",
+      "Plaines de Hautebrande",
+      "Plaines d’Hillsbrad"
+    ],
+    "Silverpine Forest": [
+      "Forêt des Pins argentés",
+      "Forêt des Pins-Argentés"
+    ],
+    "Alterac City": [
+      "Alterac",
+      "Ville d'Alterac"
+    ],
+    "Warning!!!! Plaguelands": [
+      "Danger ! Maleterres !",
+      "Danger ! Maleterres !"
+    ],
+    "Bloodhoof Village": [
+      "Sabot-de-Sang",
+      "Village Sabot-de-Sang"
+    ],
+    "Scarlet Watch Post": [
+      "Poste de garde de la Croisade",
+      "Poste de garde écarlate"
+    ],
+    "DANGER!": [
+      "DANGER !",
+      "DANGER !"
+    ],
+    "KEEP OUT!": [
+      "DEFENSE D'ENTRER !",
+      "DÉFENSE D’ENTRER !"
+    ],
+    "Dawnstrider Enchanters": [
+      "Enchanteurs Aube-Glorieuse",
+      "Enchanteurs Dawnstrider"
+    ],
+    "Bena's Alchemy": [
+      "Alchimie de Bena",
+      "Laboratoire d’alchimie de Bena"
+    ],
+    "Thunder Bluff Armorers": [
+      "Armuriers de Thunder Bluff",
+      "Armuriers des Pitons-du-Tonnerre"
+    ],
+    "Thunderhorn's Archery": [
+      "Arcs de Corne-Tonnerre",
+      "Arcs de Thunderhorn"
+    ],
+    "Thunder Bluff Bank": [
+      "Banque de Thunder Bluff",
+      "Banque des Pitons-du-Tonnerre"
+    ],
+    "Thunder Bluff Weapons": [
+      "Armes de Thunder Bluff",
+      "Armes des Pitons-du-Tonnerre"
+    ],
+    "Stonehoof Geology": [
+      "Géologie de Sabot-de-Pierre",
+      "Géologie de Stonehoof"
+    ],
+    "Thunder Bluff Civic Information": [
+      "Information civique de Thunder Bluff",
+      "Information civique des Pitons-du-Tonnerre"
+    ],
+    "Winterhoof Totems": [
+      "Totems Winterhoof",
+      "Totems de Sabot-d’Hiver"
+    ],
+    "Thunderhoof's Firearms": [
+      "Armes à feu de Sabot-Tonnerre",
+      "Armes à feu de Thunderhoof"
+    ],
+    "Ragetotem Arms": [
+      "Armes de Ragetotem",
+      "Armes de Totem-de-Rage"
+    ],
+    "Starfall Village": [
+      "Pluie-d’Étoiles",
+      "Village de Pluie-d'Etoiles"
+    ],
+    "Turn Back!": [
+      "Demi-tour !",
+      "Retournez sur vos pas !",
+      "Retournez sur vos pas !"
+    ],
+    "Danger! Crystalvein Mine closed!": [
+      "Danger ! La Mine aux cristaux est fermée !",
+      "Danger ! La mine aux Cristaux est fermée !"
+    ],
+    "Crystalvein Mine - Keep Out!": [
+      "Mine aux Cristaux – Défense d’entrer !",
+      "Mine aux cristaux ! Passez au large !"
+    ]
+  },
+  "go_id": {
+    "80": [
+      "Old Coast Road",
+      "Ancienne route de la côte"
+    ],
+    "81": [
+      "Sentinel Hill",
+      "Colline des sentinelles"
+    ],
+    "82": [
+      "Elwynn Forest",
+      "Forêt d'Elwynn"
+    ],
+    "83": [
+      "Jangolode Mine",
+      "Mine Veine-de-Jango"
+    ],
+    "84": [
+      "Old Coast Road",
+      "Route de la vieille côte"
+    ],
+    "85": [
+      "Duskwood",
+      "Bois de la Pénombre"
+    ],
+    "86": [
+      "Elwynn Forest",
+      "Forêt d'Elwynn"
+    ],
+    "87": [
+      "Moonbrook",
+      "Ruisselune"
+    ],
+    "88": [
+      "Duskwood",
+      "Bois de la Pénombre"
+    ],
+    "89": [
+      "Northshire Abbey",
+      "Abbaye de Comté-du-Nord"
+    ],
+    "90": [
+      "Stormwind City",
+      "Hurlevent"
+    ],
+    "91": [
+      "Northshire Abbey",
+      "Abbaye de Comté-du-Nord"
+    ],
+    "92": [
+      "Stormwind City",
+      "Hurlevent"
+    ],
+    "93": [
+      "Westbrook Garrison",
+      "Garnison du ruisseau de l'ouest"
+    ],
+    "94": [
+      "Westfall",
+      "Marche de l'Ouest"
+    ],
+    "95": [
+      "Eastvale Logging Camp",
+      "Camp de bûcherons du Val d'est"
+    ],
+    "96": [
+      "Redridge",
+      "Les Carmines"
+    ],
+    "97": [
+      "Goldshire",
+      "Comté-de-l’Or"
+    ],
+    "98": [
+      "Stormwind City",
+      "Hurlevent"
+    ],
+    "99": [
+      "Redridge",
+      "Les Carmines"
+    ],
+    "100": [
+      "Eastvale Logging Camp",
+      "Camp de bûcherons du Val d'est"
+    ],
+    "101": [
+      "Stranglethorn",
+      "Strangleronce"
+    ],
+    "102": [
+      "Raven Hill",
+      "Colline-aux-Corbeaux"
+    ],
+    "103": [
+      "Deadwind Pass",
+      "Défilé de Deuillevent"
+    ],
+    "104": [
+      "Redridge",
+      "Les Carmines"
+    ],
+    "105": [
+      "Stranglethorn",
+      "Strangleronce"
+    ],
+    "106": [
+      "Westfall",
+      "Marche de l'Ouest"
+    ],
+    "107": [
+      "Darkshire",
+      "Darkshire"
+    ],
+    "108": [
+      "Raven Hill",
+      "Colline-aux-Corbeaux"
+    ],
+    "109": [
+      "Westfall",
+      "Marche de l'Ouest"
+    ],
+    "110": [
+      "Stranglethorn",
+      "Strangleronce"
+    ],
+    "111": [
+      "Raven Hill",
+      "Colline-aux-Corbeaux"
+    ],
+    "112": [
+      "Darkshire",
+      "Darkshire"
+    ],
+    "113": [
+      "Duskwood",
+      "Bois de la Pénombre"
+    ],
+    "114": [
+      "Lakeshire",
+      "Comté-du-Lac"
+    ],
+    "115": [
+      "Elwynn",
+      "Elwynn"
+    ],
+    "116": [
+      "Stonewatch Keep",
+      "Donjon de Guet-de-Pierre"
+    ],
+    "117": [
+      "Lakeshire",
+      "Comté-du-Lac"
+    ],
+    "118": [
+      "Stonewatch Keep",
+      "Donjon de Guet-de-Pierre"
+    ],
+    "121": [
+      "Duskwood",
+      "Bois de la Pénombre"
+    ],
+    "122": [
+      "Sentinel Hill",
+      "Colline des sentinelles"
+    ],
+    "123": [
+      "Elwynn Forest",
+      "Forêt d'Elwynn"
+    ],
+    "124": [
+      "Moonbrook",
+      "Ruisselune"
+    ],
+    "298": [
+      "Thelsamar",
+      "Thelsamar"
+    ],
+    "299": [
+      "Searing Gorge",
+      "Gorge des Vents brûlants"
+    ],
+    "301": [
+      "Wetlands",
+      "Les Paluns"
+    ],
+    "302": [
+      "Dun Morogh",
+      "Dun Morogh"
+    ],
+    "303": [
+      "Dun Morogh",
+      "Dun Morogh"
+    ],
+    "304": [
+      "Wetlands",
+      "Les Paluns"
+    ],
+    "305": [
+      "Thelsamar",
+      "Thelsamar"
+    ],
+    "306": [
+      "Thelsamar",
+      "Thelsamar"
+    ],
+    "307": [
+      "Searing Gorge",
+      "Gorge des Vents brûlants"
+    ],
+    "308": [
+      "Dun Morogh",
+      "Dun Morogh"
+    ],
+    "309": [
+      "Anvilmar",
+      "Courbenclume"
+    ],
+    "310": [
+      "Ironforge",
+      "Forgefer"
+    ],
+    "311": [
+      "Loch Modan",
+      "Loch Modan"
+    ],
+    "312": [
+      "Kharanos",
+      "Kharanos"
+    ],
+    "313": [
+      "Anvilmar",
+      "Courbenclume"
+    ],
+    "314": [
+      "Ironforge",
+      "Forgefer"
+    ],
+    "315": [
+      "Ironforge",
+      "Forgefer"
+    ],
+    "316": [
+      "Kharanos",
+      "Kharanos"
+    ],
+    "317": [
+      "Anvilmar",
+      "Courbenclume"
+    ],
+    "318": [
+      "Loch Modan",
+      "Loch Modan"
+    ],
+    "379": [
+      "Loch Modan",
+      "Loch Modan"
+    ],
+    "380": [
+      "Menethil",
+      "Menethil"
+    ],
+    "381": [
+      "Grim Batol",
+      "Grim Batol"
+    ],
+    "382": [
+      "Dun Modr",
+      "Dun Modr"
+    ],
+    "387": [
+      "Loch Modan",
+      "Loch Modan"
+    ],
+    "388": [
+      "Arathi Highlands",
+      "Hautes-terres d'Arathi"
+    ],
+    "389": [
+      "Dun Modr",
+      "Dun Modr"
+    ],
+    "1162": [
+      "Menethil Harbor",
+      "Port de Menethil"
+    ],
+    "1564": [
+      "Ironforge",
+      "Forgefer"
+    ],
+    "1565": [
+      "Loch Modan",
+      "Loch Modan"
+    ],
+    "1566": [
+      "Kharanos",
+      "Kharanos"
+    ],
+    "1567": [
+      "Loch Modan",
+      "Loch Modan"
+    ],
+    "1568": [
+      "Loch Modan",
+      "Loch Modan"
+    ],
+    "1569": [
+      "Ironforge",
+      "Forgefer"
+    ],
+    "1570": [
+      "Kharanos",
+      "Kharanos"
+    ],
+    "1572": [
+      "Kharanos",
+      "Kharanos"
+    ],
+    "1573": [
+      "Kharanos",
+      "Kharanos"
+    ],
+    "1595": [
+      "Westbrook Garrison",
+      "Garnison du Ruisseau de l'ouest"
+    ],
+    "1596": [
+      "Westfall",
+      "Marche de l'Ouest"
+    ],
+    "1597": [
+      "Stormwind City",
+      "Hurlevent"
+    ],
+    "1598": [
+      "Goldshire",
+      "Comté-de-l’Or"
+    ],
+    "1630": [
+      "Brill",
+      "Brill"
+    ],
+    "1631": [
+      "Agamand Mills",
+      "Moulins d'Agamand"
+    ],
+    "1632": [
+      "Brill",
+      "Brill"
+    ],
+    "1633": [
+      "Brill",
+      "Brill"
+    ],
+    "1634": [
+      "Agamand Mills",
+      "Moulins d'Agamand"
+    ],
+    "1638": [
+      "Deathknell",
+      "Le Glas"
+    ],
+    "1639": [
+      "Deathknell",
+      "Le Glas"
+    ],
+    "1643": [
+      "Brill",
+      "Brill"
+    ],
+    "1644": [
+      "Agamand Mills",
+      "Moulins d'Agamand"
+    ],
+    "1645": [
+      "Deathknell",
+      "Le Glas"
+    ],
+    "1646": [
+      "Silverpine",
+      "Forêts des Pins argentés"
+    ],
+    "1647": [
+      "Deathknell",
+      "Le Glas"
+    ],
+    "1648": [
+      "Agamand Mills",
+      "Moulins d'Agamand"
+    ],
+    "1649": [
+      "Monastery",
+      "Monastère"
+    ],
+    "1650": [
+      "Plaguelands",
+      "Maleterres"
+    ],
+    "1651": [
+      "Deathknell",
+      "Le Glas"
+    ],
+    "1652": [
+      "Brill",
+      "Brill"
+    ],
+    "1653": [
+      "Silverpine",
+      "Forêts des Pins argentés"
+    ],
+    "1654": [
+      "Silverpine",
+      "Forêts des Pins argentés"
+    ],
+    "1655": [
+      "Monastery",
+      "Monastère"
+    ],
+    "1656": [
+      "Plaguelands",
+      "Maleterres"
+    ],
+    "1657": [
+      "Monastery",
+      "Monastère"
+    ],
+    "1658": [
+      "Brill",
+      "Brill"
+    ],
+    "1659": [
+      "Plaguelands",
+      "Maleterres"
+    ],
+    "1660": [
+      "Silverpine",
+      "Forêts des Pins argentés"
+    ],
+    "1661": [
+      "The Undercity",
+      "Fossoyeuse"
+    ],
+    "1662": [
+      "The Undercity",
+      "Fossoyeuse"
+    ],
+    "1663": [
+      "The Undercity",
+      "Fossoyeuse"
+    ],
+    "1664": [
+      "The Undercity",
+      "Fossoyeuse"
+    ],
+    "1665": [
+      "The Undercity",
+      "Fossoyeuse"
+    ],
+    "1666": [
+      "The Undercity",
+      "Fossoyeuse"
+    ],
+    "1668": [
+      "Dun Algaz",
+      "Dun Algaz"
+    ],
+    "1674": [
+      "Gnomeregan",
+      "Gnomeregan"
+    ],
+    "1675": [
+      "The Sepulcher",
+      "Le Sépulcre"
+    ],
+    "1676": [
+      "Pyrewood Village",
+      "Village de Bois-du-Bûcher"
+    ],
+    "1677": [
+      "Tirisfal",
+      "Tirisfal"
+    ],
+    "1678": [
+      "Ambermill",
+      "Moulin-de-l'Ambre"
+    ],
+    "1679": [
+      "Pyrewood Village",
+      "Village de Bois-du-Bûcher"
+    ],
+    "1680": [
+      "Shadowfang Keep",
+      "Donjon d'Ombrecroc"
+    ],
+    "1681": [
+      "Tirisfal",
+      "Tirisfal"
+    ],
+    "1686": [
+      "The Sepulcher",
+      "Le Sépulcre"
+    ],
+    "1687": [
+      "The Sepulcher",
+      "Le Sépulcre"
+    ],
+    "1688": [
+      "Tirisfal",
+      "Tirisfal"
+    ],
+    "1689": [
+      "Ambermill",
+      "Moulin-de-l'Ambre"
+    ],
+    "1690": [
+      "Pyrewood",
+      "Bois-du-Bûcher"
+    ],
+    "1691": [
+      "Shadowfang Keep",
+      "Donjon d'Ombrecroc"
+    ],
+    "1692": [
+      "Deep Elem Mine",
+      "Mine du gouffre d'Elem"
+    ],
+    "1693": [
+      "Ambermill",
+      "Moulin-de-l'Ambre"
+    ],
+    "1694": [
+      "The Sepulcher",
+      "Le Sépulcre"
+    ],
+    "1695": [
+      "Pyrewood Village",
+      "Village de Bois-du-Bûcher"
+    ],
+    "1696": [
+      "Shadowfang Keep",
+      "Donjon d'Ombrecroc"
+    ],
+    "1697": [
+      "Tirisfal",
+      "Tirisfal"
+    ],
+    "1698": [
+      "Gilneas",
+      "Gilnéas"
+    ],
+    "1699": [
+      "Hillsbrad Plains",
+      "Plaines d'Hillsbrad"
+    ],
+    "1700": [
+      "Pyrewood Village",
+      "Village de Bois-du-Bûcher"
+    ],
+    "1701": [
+      "Shadowfang Keep",
+      "Donjon d'Ombrecroc"
+    ],
+    "1702": [
+      "The Sepulcher",
+      "Le Sépulcre"
+    ],
+    "1703": [
+      "Gilneas",
+      "Gilnéas"
+    ],
+    "1704": [
+      "Hillsbrad Plains",
+      "Plaines d'Hillsbrad"
+    ],
+    "1705": [
+      "Pyrewood Village",
+      "Village de Bois-du-Bûcher"
+    ],
+    "1706": [
+      "Shadowfang Keep",
+      "Donjon d'Ombrecroc"
+    ],
+    "1707": [
+      "Gilneas",
+      "Gilnéas"
+    ],
+    "1708": [
+      "Ambermill",
+      "Moulin-de-l'Ambre"
+    ],
+    "1709": [
+      "The Sepulcher",
+      "Le Sépulcre"
+    ],
+    "1710": [
+      "Hillsbrad Foothills",
+      "Contreforts de Hautebrande"
+    ],
+    "1711": [
+      "Gilneas",
+      "Gilnéas"
+    ],
+    "1712": [
+      "Ambermill",
+      "Moulin-de-l'Ambre"
+    ],
+    "1713": [
+      "Hillsbrad Plains",
+      "Plaines d'Hillsbrad"
+    ],
+    "1714": [
+      "Pyrewood Village",
+      "Village de Bois-du-Bûcher"
+    ],
+    "1715": [
+      "Shadowfang Keep",
+      "Donjon d'Ombrecroc"
+    ],
+    "1738": [
+      "Syndicate Documents",
+      "Documents du Syndicat"
+    ],
+    "1739": [
+      "Syndicate Documents",
+      "Documents du Syndicat"
+    ],
+    "1740": [
+      "Syndicate Documents",
+      "Documents du Syndicat"
+    ],
+    "1771": [
+      "Southshore",
+      "Austrivage"
+    ],
+    "1772": [
+      "Tarren Mill",
+      "Moulin-de-Tarren"
+    ],
+    "1773": [
+      "Hillsbrad",
+      "Hautebrande"
+    ],
+    "1774": [
+      "Silverpine Forest",
+      "Forêt des Pins argentés"
+    ],
+    "1775": [
+      "Tarren Mill",
+      "Moulin-de-Tarren"
+    ],
+    "1776": [
+      "Durnholde Keep",
+      "Donjon de Fort-de-Durn"
+    ],
+    "1777": [
+      "Silverpine Forest",
+      "Forêt des Pins argentés"
+    ],
+    "1778": [
+      "Hillsbrad",
+      "Hautebrande"
+    ],
+    "1779": [
+      "Southshore",
+      "Austrivage"
+    ],
+    "1780": [
+      "Tarren Mill",
+      "Moulin-de-Tarren"
+    ],
+    "1781": [
+      "Alterac Mountains",
+      "Montagnes d'Alterac"
+    ],
+    "1782": [
+      "Hillsbrad",
+      "Hautebrande"
+    ],
+    "1783": [
+      "Southshore",
+      "Austrivage"
+    ],
+    "1784": [
+      "Dun Garok",
+      "Dun Garok"
+    ],
+    "1785": [
+      "Durnholde Keep",
+      "Donjon de Fort-de-Durn"
+    ],
+    "1786": [
+      "Dun Garok",
+      "Dun Garok"
+    ],
+    "1787": [
+      "Arathi Highlands",
+      "Hautes-terres d'Arathi"
+    ],
+    "1788": [
+      "Southshore",
+      "Austrivage"
+    ],
+    "1789": [
+      "Tarren Mill",
+      "Moulin-de-Tarren"
+    ],
+    "1790": [
+      "Durnholde Keep",
+      "Donjon de Fort-de-Durn"
+    ],
+    "1791": [
+      "Arathi Highlands",
+      "Hautes-terres d'Arathi"
+    ],
+    "1792": [
+      "Durnholde Keep",
+      "Donjon de Fort-de-Durn"
+    ],
+    "1793": [
+      "Dun Garok",
+      "Dun Garok"
+    ],
+    "1794": [
+      "Tarren Mill",
+      "Moulin-de-Tarren"
+    ],
+    "1795": [
+      "Southshore",
+      "Austrivage"
+    ],
+    "2016": [
+      "Tarren Mill",
+      "Moulin-de-Tarren"
+    ],
+    "2017": [
+      "Alterac Mountains",
+      "Montagnes d'Alterac"
+    ],
+    "2018": [
+      "Alterac City",
+      "Ville d'Alterac"
+    ],
+    "2019": [
+      "Strahnbrad",
+      "Strahnbrande"
+    ],
+    "2020": [
+      "Durnholde Keep",
+      "Donjon de Fort-de-Durn"
+    ],
+    "2021": [
+      "Hillsbrad",
+      "Hautebrande"
+    ],
+    "2022": [
+      "Southshore",
+      "Austrivage"
+    ],
+    "2023": [
+      "Strahnbrad",
+      "Strahnbrande"
+    ],
+    "2024": [
+      "Andorhal",
+      "Andorhal"
+    ],
+    "2025": [
+      "Alterac City",
+      "Ville d'Alterac"
+    ],
+    "2026": [
+      "Hillsbrad Foothills",
+      "Contreforts de Hautebrande"
+    ],
+    "2027": [
+      "Andorhal",
+      "Andorhal"
+    ],
+    "2028": [
+      "Strahnbrad",
+      "Strahnbrande"
+    ],
+    "2029": [
+      "Alterac City",
+      "Ville d'Alterac"
+    ],
+    "2030": [
+      "Alterac City",
+      "Ville d'Alterac"
+    ],
+    "2031": [
+      "Andorhal",
+      "Andorhal"
+    ],
+    "2032": [
+      "Warning!!!! Plaguelands",
+      "Danger ! Maleterres !"
+    ],
+    "2033": [
+      "Agamand Mills",
+      "Moulins d'Agamand"
+    ],
+    "2034": [
+      "Brill",
+      "Brill"
+    ],
+    "2035": [
+      "Deathknell",
+      "Le Glas"
+    ],
+    "2036": [
+      "Agamand Mills",
+      "Moulins d'Agamand"
+    ],
+    "2037": [
+      "Deathknell",
+      "Le Glas"
+    ],
+    "2038": [
+      "Brill",
+      "Brill"
+    ],
+    "2048": [
+      "Hillsbrad Foothills",
+      "Contreforts de Hautebrande"
+    ],
+    "2049": [
+      "Gilneas",
+      "Gilnéas"
+    ],
+    "2050": [
+      "Pyrewood Village",
+      "Village de Bois-du-Bûcher"
+    ],
+    "2051": [
+      "Shadowfang Keep",
+      "Donjon d'Ombrecroc"
+    ],
+    "2052": [
+      "Ambermill",
+      "Moulin-de-l'Ambre"
+    ],
+    "2670": [
+      "Wetlands",
+      "Les Paluns"
+    ],
+    "2672": [
+      "Stromgarde",
+      "Stromgarde"
+    ],
+    "2673": [
+      "Thandol Span",
+      "Viaduc de Thandol"
+    ],
+    "2674": [
+      "Wetlands",
+      "Les Paluns"
+    ],
+    "2675": [
+      "Stromgarde",
+      "Stromgarde"
+    ],
+    "2676": [
+      "Thandol Span",
+      "Viaduc de Thandol"
+    ],
+    "2677": [
+      "Wetlands",
+      "Les Paluns"
+    ],
+    "2678": [
+      "Hillsbrad Plains",
+      "Plaines d'Hillsbrad"
+    ],
+    "2679": [
+      "Stromgarde",
+      "Stromgarde"
+    ],
+    "2680": [
+      "Hammerfall",
+      "Trépas-d'Orgrim"
+    ],
+    "2681": [
+      "Hammerfall",
+      "Trépas-d'Orgrim"
+    ],
+    "2682": [
+      "Stromgarde",
+      "Stromgarde"
+    ],
+    "2683": [
+      "Hammerfall",
+      "Trépas-d'Orgrim"
+    ],
+    "2684": [
+      "Stromgarde",
+      "Stromgarde"
+    ],
+    "2685": [
+      "Refuge Pointe",
+      "Refuge de l'Ornière"
+    ],
+    "2968": [
+      "Bloodhoof Village",
+      "Sabot-de-Sang"
+    ],
+    "2969": [
+      "Thunder Bluff",
+      "Thunder Bluff"
+    ],
+    "2970": [
+      "Bloodhoof Village",
+      "Sabot-de-Sang"
+    ],
+    "2971": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "2972": [
+      "Camp Narache",
+      "Camp Narache"
+    ],
+    "2973": [
+      "Camp Narache",
+      "Camp Narache"
+    ],
+    "2974": [
+      "Thunder Bluff",
+      "Thunder Bluff"
+    ],
+    "2975": [
+      "Bloodhoof Village",
+      "Sabot-de-Sang"
+    ],
+    "2976": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "2977": [
+      "Camp Narache",
+      "Camp Narache"
+    ],
+    "2978": [
+      "Bloodhoof Village",
+      "Village Sabot-de-Sang"
+    ],
+    "3194": [
+      "Bloodhoof Village",
+      "Sabot-de-Sang"
+    ],
+    "3195": [
+      "Thunder Bluff",
+      "Thunder Bluff"
+    ],
+    "3196": [
+      "Thunder Bluff",
+      "Thunder Bluff"
+    ],
+    "3197": [
+      "Bloodhoof Village",
+      "Sabot-de-Sang"
+    ],
+    "3198": [
+      "Bloodhoof Village",
+      "Sabot-de-Sang"
+    ],
+    "3199": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "3202": [
+      "Grom'gol",
+      "Grom'gol"
+    ],
+    "3203": [
+      "Arena",
+      "Arène"
+    ],
+    "3204": [
+      "Booty Bay",
+      "Baie-du-Butin"
+    ],
+    "3205": [
+      "Arena",
+      "Arène"
+    ],
+    "3206": [
+      "Booty Bay",
+      "Baie-du-Butin"
+    ],
+    "3207": [
+      "Duskwood",
+      "Bois de la Pénombre"
+    ],
+    "3208": [
+      "Booty Bay",
+      "Baie-du-Butin"
+    ],
+    "3209": [
+      "Grom'Gol",
+      "Grom'Gol"
+    ],
+    "3210": [
+      "Arena",
+      "Arène"
+    ],
+    "3211": [
+      "Duskwood",
+      "Bois de la Pénombre"
+    ],
+    "3212": [
+      "Booty Bay",
+      "Baie-du-Butin"
+    ],
+    "3213": [
+      "Arena",
+      "Arène"
+    ],
+    "3214": [
+      "Arena",
+      "Arène"
+    ],
+    "3215": [
+      "Grom'Gol",
+      "Grom'Gol"
+    ],
+    "3216": [
+      "Arena",
+      "Arène"
+    ],
+    "3217": [
+      "Duskwood",
+      "Bois de la Pénombre"
+    ],
+    "3224": [
+      "Razor Hill",
+      "Tranchecolline"
+    ],
+    "3225": [
+      "Razor Hill",
+      "Tranchecolline"
+    ],
+    "3226": [
+      "Orgrimmar",
+      "Orgrimmar"
+    ],
+    "3227": [
+      "The Den",
+      "L'Antre"
+    ],
+    "3228": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "3229": [
+      "The Den",
+      "L'Antre"
+    ],
+    "3230": [
+      "Razor Hill",
+      "Tranchecolline"
+    ],
+    "3231": [
+      "Razor Hill",
+      "Tranchecolline"
+    ],
+    "3232": [
+      "Razor Hill",
+      "Tranchecolline"
+    ],
+    "3233": [
+      "The Den",
+      "L'Antre"
+    ],
+    "3234": [
+      "Orgrimmar",
+      "Orgrimmar"
+    ],
+    "3235": [
+      "Orgrimmar",
+      "Orgrimmar"
+    ],
+    "3276": [
+      "Sen'jin Village",
+      "Sen'jin"
+    ],
+    "3314": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "4097": [
+      "Ratchet",
+      "Cabestan"
+    ],
+    "4098": [
+      "Durotar",
+      "Durotar"
+    ],
+    "4099": [
+      "Mulgore",
+      "Mulgore"
+    ],
+    "4100": [
+      "Stonetalon Mountains",
+      "Les Serres-Rocheuses"
+    ],
+    "4101": [
+      "Crossroads",
+      "La Croisée"
+    ],
+    "4102": [
+      "The Crossroads",
+      "La Croisée"
+    ],
+    "4103": [
+      "Stonetalon Mountains",
+      "Les Serres-Rocheuses"
+    ],
+    "4104": [
+      "Ashenvale",
+      "Orneval"
+    ],
+    "4105": [
+      "Dustwallow Marsh",
+      "Marécage d'Âprefange"
+    ],
+    "4106": [
+      "Thousand Needles",
+      "Mille pointes"
+    ],
+    "4115": [
+      "The Crossroads",
+      "La Croisée"
+    ],
+    "4116": [
+      "Dustwallow Marsh",
+      "Marécage d'Âprefange"
+    ],
+    "4117": [
+      "Mulgore",
+      "Mulgore"
+    ],
+    "4118": [
+      "Thousand Needles",
+      "Mille pointes"
+    ],
+    "4119": [
+      "Durotar",
+      "Durotar"
+    ],
+    "4120": [
+      "Mulgore",
+      "Mulgore"
+    ],
+    "4121": [
+      "Dustwallow Marsh",
+      "Marécage d'Âprefange"
+    ],
+    "4122": [
+      "Thousand Needles",
+      "Mille pointes"
+    ],
+    "4123": [
+      "The Crossroads",
+      "La Croisée"
+    ],
+    "4132": [
+      "Ashenvale",
+      "Orneval"
+    ],
+    "4133": [
+      "The Crossroads",
+      "La Croisée"
+    ],
+    "4134": [
+      "Durotar",
+      "Durotar"
+    ],
+    "4135": [
+      "The Crossroads",
+      "La Croisée"
+    ],
+    "4136": [
+      "Durotar",
+      "Durotar"
+    ],
+    "4137": [
+      "Mulgore",
+      "Mulgore"
+    ],
+    "4138": [
+      "Mulgore",
+      "Mulgore"
+    ],
+    "12351": [
+      "Dolanaar",
+      "Dolanaar"
+    ],
+    "12352": [
+      "Starbreeze Village",
+      "Brise-stellaire"
+    ],
+    "12353": [
+      "Shadowglen",
+      "Sombrevallon"
+    ],
+    "12354": [
+      "Aldrassil",
+      "Aldrassil"
+    ],
+    "12355": [
+      "Starbreeze Village",
+      "Brise-stellaire"
+    ],
+    "12356": [
+      "Dolanaar",
+      "Dolanaar"
+    ],
+    "12357": [
+      "Darnassus",
+      "Darnassus"
+    ],
+    "12358": [
+      "Starbreeze Village",
+      "Brise-stellaire"
+    ],
+    "12359": [
+      "Shadowglen",
+      "Sombrevallon"
+    ],
+    "12360": [
+      "The Oracle Glade",
+      "La Clairière de l'Oracle"
+    ],
+    "12361": [
+      "Dolanaar",
+      "Dolanaar"
+    ],
+    "12362": [
+      "Aldrassil",
+      "Aldrassil"
+    ],
+    "12363": [
+      "Darnassus",
+      "Darnassus"
+    ],
+    "12364": [
+      "Dolanaar",
+      "Dolanaar"
+    ],
+    "12365": [
+      "The Oracle Glade",
+      "La Clairière de l'Oracle"
+    ],
+    "12366": [
+      "Darnassus",
+      "Darnassus"
+    ],
+    "12893": [
+      "Grove of the Ancients",
+      "Bosquet des Anciens"
+    ],
+    "12894": [
+      "Ameth'Aran",
+      "Ameth'Aran"
+    ],
+    "12895": [
+      "Ashenvale",
+      "Orneval"
+    ],
+    "12896": [
+      "Auberdine",
+      "Auberdine"
+    ],
+    "12897": [
+      "Ameth'Aran",
+      "Ameth'Aran"
+    ],
+    "12898": [
+      "Grove of the Ancients",
+      "Bosquet des Anciens"
+    ],
+    "12899": [
+      "Ashenvale",
+      "Orneval"
+    ],
+    "12900": [
+      "Bashal'Aran",
+      "Bashal'Aran"
+    ],
+    "12901": [
+      "Auberdine",
+      "Auberdine"
+    ],
+    "12902": [
+      "Bashal'Aran",
+      "Bashal'Aran"
+    ],
+    "12903": [
+      "Mathystra",
+      "Mathystra"
+    ],
+    "12904": [
+      "Ashenvale",
+      "Orneval"
+    ],
+    "12907": [
+      "Mathystra",
+      "Mathystra"
+    ],
+    "12908": [
+      "Auberdine",
+      "Auberdine"
+    ],
+    "12909": [
+      "Bashal'Aran",
+      "Bashal'Aran"
+    ],
+    "13348": [
+      "Darkshore",
+      "Sombrivage"
+    ],
+    "13349": [
+      "Astranaar",
+      "Astranaar"
+    ],
+    "13350": [
+      "Astranaar",
+      "Astranaar"
+    ],
+    "13351": [
+      "Darkshore",
+      "Sombrivage"
+    ],
+    "13352": [
+      "The Shrine of Aessina",
+      "Le sanctuaire d'Aessina"
+    ],
+    "13353": [
+      "The Shrine of Aessina",
+      "Le sanctuaire d'Aessina"
+    ],
+    "13354": [
+      "The Shrine of Aessina",
+      "Le sanctuaire d'Aessina"
+    ],
+    "13355": [
+      "Darkshore",
+      "Sombrivage"
+    ],
+    "13356": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "13357": [
+      "Felwood",
+      "Gangrebois"
+    ],
+    "13358": [
+      "Azshara",
+      "Azshara"
+    ],
+    "13405": [
+      "Felwood",
+      "Gangrebois"
+    ],
+    "13406": [
+      "Astranaar",
+      "Astranaar"
+    ],
+    "13407": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "13408": [
+      "Azshara",
+      "Azshara"
+    ],
+    "13409": [
+      "Azshara",
+      "Azshara"
+    ],
+    "13410": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "13411": [
+      "Felwood",
+      "Gangrebois"
+    ],
+    "13412": [
+      "Astranaar",
+      "Astranaar"
+    ],
+    "16396": [
+      "Moonbrook",
+      "Ruisselune"
+    ],
+    "18033": [
+      "Mulgore",
+      "Mulgore"
+    ],
+    "18034": [
+      "The Crossroads",
+      "La Croisée"
+    ],
+    "19028": [
+      "Scarlet Watch Post",
+      "Poste de garde écarlate"
+    ],
+    "19033": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "19545": [
+      "The Oracle Glade",
+      "La Clairière de l'Oracle"
+    ],
+    "19546": [
+      "Dolanaar",
+      "Dolanaar"
+    ],
+    "19553": [
+      "Greatwood Vale",
+      "Val de Grandbois"
+    ],
+    "19554": [
+      "Stonetalon Peak",
+      "Pic des Serres-Rocheuses"
+    ],
+    "19555": [
+      "Windshear Crag",
+      "Combe des Cisailles"
+    ],
+    "19556": [
+      "The Charred Vale",
+      "Le Val calciné"
+    ],
+    "19557": [
+      "Welcome",
+      "Bienvenue"
+    ],
+    "19558": [
+      "Windshear Crag",
+      "Combe des Cisailles"
+    ],
+    "19559": [
+      "Sun Rock Retreat",
+      "Retraite de Roche-Soleil"
+    ],
+    "19560": [
+      "Stonetalon Peak",
+      "Pic des Serres-Rocheuses"
+    ],
+    "19561": [
+      "Greatwood Vale",
+      "Val de Grandbois"
+    ],
+    "19562": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "19563": [
+      "Windshear Crag",
+      "Combe des Cisailles"
+    ],
+    "19564": [
+      "Greatwood Vale",
+      "Val de Grandbois"
+    ],
+    "19565": [
+      "Sun Rock Retreat",
+      "Retraite de Roche-Soleil"
+    ],
+    "19566": [
+      "Desolace",
+      "Désolace"
+    ],
+    "19567": [
+      "Stonetalon Peak",
+      "Pic des Serres-Rocheuses"
+    ],
+    "19568": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "19569": [
+      "End of Venture Co. Lands",
+      "Limite des terres de la KapitalRisk"
+    ],
+    "19570": [
+      "DANGER!",
+      "DANGER !"
+    ],
+    "19571": [
+      "KEEP OUT!",
+      "DEFENSE D'ENTRER !"
+    ],
+    "19572": [
+      "Desolace",
+      "Désolace"
+    ],
+    "19573": [
+      "Stonetalon Peak",
+      "Pic des Serres-Rocheuses"
+    ],
+    "19574": [
+      "Windshear Crag",
+      "Combe des Cisailles"
+    ],
+    "19575": [
+      "Greatwood Vale",
+      "Val de Grandbois"
+    ],
+    "19576": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "19577": [
+      "The Charred Vale",
+      "Le Val calciné"
+    ],
+    "19578": [
+      "Windshear Crag",
+      "Combe des Cisailles"
+    ],
+    "19579": [
+      "Desolace",
+      "Désolace"
+    ],
+    "19580": [
+      "Greatwood Vale",
+      "Val de Grandbois"
+    ],
+    "19581": [
+      "Stonetalon Peak",
+      "Pic des Serres-Rocheuses"
+    ],
+    "19583": [
+      "Sun Rock Retreat",
+      "Retraite de Roche-Soleil"
+    ],
+    "19585": [
+      "Venture Co. Stonetalon Mtns. Project",
+      "Projets de la KapitalRisk dans les Serres-Rocheuses"
+    ],
+    "19839": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "19840": [
+      "Freewind Post",
+      "Poste de Librevent"
+    ],
+    "19841": [
+      "The Shimmering Flats",
+      "Les Salines"
+    ],
+    "19842": [
+      "Feralas",
+      "Feralas"
+    ],
+    "19843": [
+      "Freewind Post",
+      "Poste de Librevent"
+    ],
+    "19844": [
+      "The Great Lift",
+      "La Grande élévation"
+    ],
+    "19845": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "19846": [
+      "The Shimmering Flats",
+      "Les Salines"
+    ],
+    "19847": [
+      "Thalanaar",
+      "Thalanaar"
+    ],
+    "19848": [
+      "Freewind Post",
+      "Poste de Librevent"
+    ],
+    "19849": [
+      "The Shimmering Flats",
+      "Les Salines"
+    ],
+    "19850": [
+      "Tanaris",
+      "Tanaris"
+    ],
+    "19851": [
+      "The Great Lift",
+      "La Grande élévation"
+    ],
+    "19852": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "19853": [
+      "Freewind Post",
+      "Poste de Librevent"
+    ],
+    "19854": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "19855": [
+      "Tanaris",
+      "Tanaris"
+    ],
+    "19856": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "19857": [
+      "The Shimmering Flats",
+      "Les Salines"
+    ],
+    "19858": [
+      "Thalanaar",
+      "Thalanaar"
+    ],
+    "19859": [
+      "Feralas",
+      "Feralas"
+    ],
+    "19863": [
+      "Maestra's Post",
+      "Poste de Maestra"
+    ],
+    "21053": [
+      "Sentry Point",
+      "Halte de la Vigie"
+    ],
+    "21054": [
+      "North Point Tower",
+      "Tour de la halte nord"
+    ],
+    "21055": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "21056": [
+      "Theramore Isle",
+      "Ile de Theramore"
+    ],
+    "21057": [
+      "Foothold Citadel",
+      "Citadelle de Theramore"
+    ],
+    "21058": [
+      "The Docks",
+      "Les Docks"
+    ],
+    "21059": [
+      "Dustwallow Marsh",
+      "Marécage d'Âprefange"
+    ],
+    "21060": [
+      "The Docks",
+      "Les Docks"
+    ],
+    "21061": [
+      "Foothold Citadel",
+      "Citadelle de Theramore"
+    ],
+    "21062": [
+      "Dustwallow Marsh",
+      "Marécage d'Âprefange"
+    ],
+    "21063": [
+      "Foothold Citadel",
+      "Citadelle de Theramore"
+    ],
+    "21064": [
+      "Dustwallow Marsh",
+      "Marécage d'Âprefange"
+    ],
+    "21065": [
+      "The Docks",
+      "Les Docks"
+    ],
+    "21066": [
+      "The Docks",
+      "Les Docks"
+    ],
+    "21067": [
+      "Foothold Citadel",
+      "Citadelle de Theramore"
+    ],
+    "21068": [
+      "Dustwallow Marsh",
+      "Marécage d'Âprefange"
+    ],
+    "21069": [
+      "Theramore Isle",
+      "Ile de Theramore"
+    ],
+    "21070": [
+      "Sentry Point",
+      "Halte de la Vigie"
+    ],
+    "21071": [
+      "North Point Tower",
+      "Tour de la halte nord"
+    ],
+    "21072": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "21073": [
+      "Sentry Point",
+      "Halte de la Vigie"
+    ],
+    "21074": [
+      "Theramore Isle",
+      "Ile de Theramore"
+    ],
+    "21075": [
+      "North Point Tower",
+      "Tour de la halte nord"
+    ],
+    "21076": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "21077": [
+      "Shady Rest Inn",
+      "Auberge du Repos ombragé"
+    ],
+    "21078": [
+      "North Point Tower",
+      "Tour de la halte nord"
+    ],
+    "21079": [
+      "Theramore Isle",
+      "Ile de Theramore"
+    ],
+    "21080": [
+      "Shady Rest Inn",
+      "Auberge du Repos ombragé"
+    ],
+    "21081": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "21082": [
+      "Brackenwall Village",
+      "Mur-de-Fougères"
+    ],
+    "21083": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "21084": [
+      "Stonemaul",
+      "Cognepierre"
+    ],
+    "21085": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "21086": [
+      "Brackenwall Village",
+      "Mur-de-Fougères"
+    ],
+    "21087": [
+      "Stonemaul",
+      "Cognepierre"
+    ],
+    "21088": [
+      "BEWARE!",
+      "ATTENTION !"
+    ],
+    "21089": [
+      "You are entering the Dragonmurk",
+      "Vous pénétrez dans le Cloaque aux dragons"
+    ],
+    "21509": [
+      "The Shady Rest Inn",
+      "Auberge du Repos ombragé"
+    ],
+    "41195": [
+      "Southshore Town Hall",
+      "Hôtel de ville d’Austrivage"
+    ],
+    "50484": [
+      "Cloudweaver's Baskets",
+      "Paniers de Tissenuées"
+    ],
+    "50485": [
+      "Dawnstrider Enchanters",
+      "Enchanteurs Dawnstrider"
+    ],
+    "50486": [
+      "Bena's Alchemy",
+      "Alchimie de Bena"
+    ],
+    "50487": [
+      "Holistic Herbalism",
+      "Herboristerie holistique"
+    ],
+    "50488": [
+      "Thunder Bluff Armorers",
+      "Armuriers de Thunder Bluff"
+    ],
+    "50489": [
+      "Thunderhorn's Archery",
+      "Arcs de Thunderhorn"
+    ],
+    "50490": [
+      "Fruits and Vegetables",
+      "Fruits et légumes"
+    ],
+    "50491": [
+      "Breads and Grains",
+      "Pains et céréales"
+    ],
+    "50492": [
+      "Thunder Bluff Bank",
+      "Banque de Thunder Bluff"
+    ],
+    "50493": [
+      "Karn's Smithy",
+      "Forge de Karn"
+    ],
+    "50494": [
+      "Hunter Rise",
+      "Cime des Chasseurs"
+    ],
+    "50495": [
+      "Spirit Rise",
+      "Cime des Esprits"
+    ],
+    "50496": [
+      "Elevator to Mulgore",
+      "Ascenseur vers Mulgore"
+    ],
+    "50497": [
+      "Spirit Rise",
+      "Cime des Esprits"
+    ],
+    "50498": [
+      "Hunter Rise",
+      "Cime des Chasseurs"
+    ],
+    "50499": [
+      "Elevator to Mulgore",
+      "Ascenseur vers Mulgore"
+    ],
+    "50500": [
+      "Spirit Rise",
+      "Cime des Esprits"
+    ],
+    "50501": [
+      "Hunter Rise",
+      "Cime des Chasseurs"
+    ],
+    "50502": [
+      "Elevator to Mulgore",
+      "Ascenseur vers Mulgore"
+    ],
+    "50503": [
+      "Thunder Bluff Weapons",
+      "Armes de Thunder Bluff"
+    ],
+    "50504": [
+      "Stonehoof Geology",
+      "Géologie de Stonehoof"
+    ],
+    "50505": [
+      "Thunder Bluff Civic Information",
+      "Information civique de Thunder Bluff"
+    ],
+    "50506": [
+      "Elevator to Mulgore",
+      "Ascenseur vers Mulgore"
+    ],
+    "50507": [
+      "Elder Rise",
+      "Cime des Anciens"
+    ],
+    "50508": [
+      "Elder Rise",
+      "Cime des Anciens"
+    ],
+    "50509": [
+      "Elevator to Mulgore",
+      "Ascenseur vers Mulgore"
+    ],
+    "50510": [
+      "Spirit Rise",
+      "Cime des Esprits"
+    ],
+    "50511": [
+      "Spirit Rise",
+      "Cime des esprits"
+    ],
+    "50512": [
+      "Elder Rise",
+      "Cime des Anciens"
+    ],
+    "50513": [
+      "Elevator to Mulgore",
+      "Ascenseur vers Mulgore"
+    ],
+    "50514": [
+      "Spirit Rise",
+      "Cime des Esprits"
+    ],
+    "50515": [
+      "Hunter Rise",
+      "Cime des Chasseurs"
+    ],
+    "50516": [
+      "Elevator to Mulgore",
+      "Ascenseur vers Mulgore"
+    ],
+    "50517": [
+      "Elder Rise",
+      "Cime des Anciens"
+    ],
+    "50518": [
+      "Spirit Rise",
+      "Cime des Esprits"
+    ],
+    "50519": [
+      "Elder Rise",
+      "Cime des Anciens"
+    ],
+    "50520": [
+      "Elder Rise Drums",
+      "Tambours de la cime des Anciens"
+    ],
+    "50521": [
+      "Kodo Steak and Ribs",
+      "Steak et côtes de kodo"
+    ],
+    "50522": [
+      "Mountaintop Bait & Tackle",
+      "Appâts & équipement du sommet"
+    ],
+    "50523": [
+      "Winterhoof Totems",
+      "Totems Winterhoof"
+    ],
+    "50524": [
+      "Aska's Kitchen",
+      "Cuisine d'Aska"
+    ],
+    "50525": [
+      "Thunderhoof's Firearms",
+      "Armes à feu de Thunderhoof"
+    ],
+    "50526": [
+      "Spirit Rise",
+      "Cime des Esprits"
+    ],
+    "50527": [
+      "Hunter Rise",
+      "Cime des Chasseurs"
+    ],
+    "50528": [
+      "Elevator to Mulgore",
+      "Ascenseur vers Mulgore"
+    ],
+    "50529": [
+      "Elder Rise",
+      "Cime des Anciens"
+    ],
+    "50530": [
+      "Hunter Rise",
+      "Cime des Chasseurs"
+    ],
+    "50531": [
+      "Hunter Rise",
+      "Cime des chasseurs"
+    ],
+    "50532": [
+      "Elder Rise",
+      "Cime des Anciens"
+    ],
+    "50533": [
+      "Hunter Rise",
+      "Cime des Chasseurs"
+    ],
+    "50534": [
+      "Elder Rise",
+      "Cime des Anciens"
+    ],
+    "50535": [
+      "Rainsticks",
+      "Bâtons de pluie"
+    ],
+    "50536": [
+      "Hunter's Hall",
+      "Hall du chasseur"
+    ],
+    "50537": [
+      "Hall of Elders",
+      "Hall des Anciens"
+    ],
+    "50538": [
+      "Hall of Spirits",
+      "Hall des Esprits"
+    ],
+    "55774": [
+      "Ragetotem Arms",
+      "Armes de Ragetotem"
+    ],
+    "113528": [
+      "Spiritual Healing",
+      "Soins spirituels"
+    ],
+    "146079": [
+      "Plaguelands",
+      "Maleterres"
+    ],
+    "146080": [
+      "Undercity",
+      "Fossoyeuse"
+    ],
+    "146081": [
+      "Brill",
+      "Brill"
+    ],
+    "148424": [
+      "Kuruk's Goods",
+      "Fournitures de Kuruk"
+    ],
+    "148425": [
+      "Trade Goods and Supplies",
+      "Fournitures d'artisanat"
+    ],
+    "148426": [
+      "Hewa's Armory",
+      "Armurerie de Hewa"
+    ],
+    "149024": [
+      "Gol'Bolar Quarry",
+      "Carrière de Gol'Bolar"
+    ],
+    "151974": [
+      "Gadgetzan",
+      "Gadgetzan"
+    ],
+    "151975": [
+      "Steamwheedle Port",
+      "Port Gentepression"
+    ],
+    "151976": [
+      "Shimmering Flats",
+      "Les Salines"
+    ],
+    "151977": [
+      "Shimmering Flats",
+      "Les Salines"
+    ],
+    "151978": [
+      "Gadgetzan",
+      "Gadgetzan"
+    ],
+    "151979": [
+      "Steamwheedle Port",
+      "Port Gentepression"
+    ],
+    "151980": [
+      "Shimmering Flats",
+      "Les Salines"
+    ],
+    "151981": [
+      "Steamwheedle Port",
+      "Port Gentepression"
+    ],
+    "151982": [
+      "Gadgetzan",
+      "Gadgetzan"
+    ],
+    "151983": [
+      "Gadgetzan",
+      "Gadgetzan"
+    ],
+    "151984": [
+      "Steamwheedle Port",
+      "Port Gentepression"
+    ],
+    "152098": [
+      "Magus Rimtori's Journal",
+      "Journal du magus Rimtori"
+    ],
+    "152574": [
+      "The Twin Colossals",
+      "Les Colosses jumeaux"
+    ],
+    "152575": [
+      "Desolace",
+      "Désolace"
+    ],
+    "152576": [
+      "Feathermoon Stronghold",
+      "Bastion de Pennelune"
+    ],
+    "152577": [
+      "High Wilderness",
+      "Plateaux sauvages"
+    ],
+    "152578": [
+      "Lower Wilds",
+      "Etendues sauvages"
+    ],
+    "152579": [
+      "Thousand Needles",
+      "Mille pointes"
+    ],
+    "152580": [
+      "Ravenwind",
+      "Vent-du-Corbeau"
+    ],
+    "152581": [
+      "Feathermoon Stronghold",
+      "Bastion de Pennelune"
+    ],
+    "152582": [
+      "Desolace",
+      "Désolace"
+    ],
+    "152584": [
+      "High Wilderness",
+      "Plateaux sauvages"
+    ],
+    "152585": [
+      "The Twin Colossals",
+      "Les Colosses jumeaux"
+    ],
+    "152586": [
+      "Desolace",
+      "Désolace"
+    ],
+    "152587": [
+      "Thousand Needles",
+      "Mille pointes"
+    ],
+    "165549": [
+      "Maiden's Fancy - Round trips to Booty Bay",
+      "Caprice de la vierge - Voyage vers Baie-du-Butin"
+    ],
+    "165557": [
+      "Zeppelin Landing Tower",
+      "Tour d'atterrissage des zeppelins"
+    ],
+    "165558": [
+      "Zeppelin Landing",
+      "Arrivée des zeppelins"
+    ],
+    "176348": [
+      "Styleen's Cart",
+      "Charrette de Styleen"
+    ],
+    "176364": [
+      "Boat to Menethil",
+      "Bateau vers Menethil"
+    ],
+    "176365": [
+      "Boat to Teldrassil",
+      "Bateau vers Teldrassil"
+    ],
+    "176369": [
+      "Boat to Theramore",
+      "Navire pour Theramore"
+    ],
+    "176370": [
+      "Boat to Auberdine",
+      "Navire pour Auberdine"
+    ],
+    "176794": [
+      "Windshear Crag",
+      "Combe des Cisailles"
+    ],
+    "176795": [
+      "Stonetalon Peak",
+      "Pic des Serres-Rocheuses"
+    ],
+    "176796": [
+      "Desolace",
+      "Désolace"
+    ],
+    "176797": [
+      "The Charred Vale",
+      "Le Val calciné"
+    ],
+    "176798": [
+      "Sun Rock Retreat",
+      "Retraite de Roche-Soleil"
+    ],
+    "176799": [
+      "Sun Rock Retreat",
+      "Retraite de Roche-Soleil"
+    ],
+    "176800": [
+      "Windshear Crag",
+      "Combe des Cisailles"
+    ],
+    "176801": [
+      "Stonetalon Peak",
+      "Pic des Serres-Rocheuses"
+    ],
+    "176945": [
+      "Camp Mojache",
+      "Camp Mojache"
+    ],
+    "176946": [
+      "Shadowprey Village",
+      "Proie-de-l'Ombre"
+    ],
+    "176947": [
+      "Ghost Walker Post",
+      "Poste de Rôdeur-fantôme"
+    ],
+    "176948": [
+      "Nijel's Point",
+      "Combe de Nijel"
+    ],
+    "176949": [
+      "Feathermoon Stronghold",
+      "Bastion de Pennelune"
+    ],
+    "176950": [
+      "Ghost Walker Post",
+      "Poste de Rôdeur-fantôme"
+    ],
+    "176958": [
+      "Nijel's Point",
+      "Combe de Nijel"
+    ],
+    "176959": [
+      "Stonetalon Mountains",
+      "Les Serres-Rocheuses"
+    ],
+    "176960": [
+      "Ghost Walker Post",
+      "Poste de Rôdeur-fantôme"
+    ],
+    "176961": [
+      "Shadowprey Village",
+      "Proie-de-l'Ombre"
+    ],
+    "176967": [
+      "Stratholme",
+      "Stratholme"
+    ],
+    "176968": [
+      "Terrordale",
+      "Val-Terreur"
+    ],
+    "176969": [
+      "Quel'Thalas",
+      "Quel'thalas"
+    ],
+    "176970": [
+      "Corin's Crossing",
+      "La Croisée de Corin"
+    ],
+    "176971": [
+      "Quel'Thalas",
+      "Quel'thalas"
+    ],
+    "176972": [
+      "Stratholme",
+      "Stratholme"
+    ],
+    "176973": [
+      "Tyr's Hand",
+      "Main de Tyr"
+    ],
+    "176978": [
+      "Quel'Thalas",
+      "Quel'thalas"
+    ],
+    "176979": [
+      "Stratholme",
+      "Stratholme"
+    ],
+    "176980": [
+      "Tyr's Hand",
+      "Main de Tyr"
+    ],
+    "176981": [
+      "Darrowshire",
+      "Darrowshire"
+    ],
+    "176982": [
+      "Andorhal",
+      "Andorhal"
+    ],
+    "176983": [
+      "Andorhal",
+      "Andorhal"
+    ],
+    "176984": [
+      "Corin's Crossing",
+      "La Croisée de Corin"
+    ],
+    "176985": [
+      "Stratholme",
+      "Stratholme"
+    ],
+    "176986": [
+      "Darrowshire",
+      "Darrowshire"
+    ],
+    "176987": [
+      "Hearthglen",
+      "Âtreval"
+    ],
+    "176988": [
+      "Andorhal",
+      "Andorhal"
+    ],
+    "176989": [
+      "Tirisfal Glades",
+      "Clairières de Tirisfal"
+    ],
+    "176990": [
+      "Darrowshire",
+      "Darrowshire"
+    ],
+    "176991": [
+      "Tirisfal",
+      "Tirisfal"
+    ],
+    "176992": [
+      "Darrowshire",
+      "Darrowshire"
+    ],
+    "176993": [
+      "Andorhal",
+      "Andorhal"
+    ],
+    "176994": [
+      "Hearthglen",
+      "Âtreval"
+    ],
+    "177104": [
+      "Ashenvale",
+      "Orneval"
+    ],
+    "177105": [
+      "Jaedenar",
+      "Jaedenar"
+    ],
+    "177106": [
+      "Talonbranch Glade",
+      "Clairière de Griffebranche"
+    ],
+    "177107": [
+      "Ashenvale",
+      "Orneval"
+    ],
+    "177108": [
+      "Talonbranch Glade",
+      "Clairière de Griffebranche"
+    ],
+    "177109": [
+      "Moonglade",
+      "Reflet-de-Lune"
+    ],
+    "177110": [
+      "Jaedenar",
+      "Jaedenar"
+    ],
+    "177111": [
+      "Moonglade",
+      "Reflet-de-Lune"
+    ],
+    "177112": [
+      "Winterspring",
+      "Berceau-de-l'Hiver"
+    ],
+    "177113": [
+      "Ashenvale",
+      "Orneval"
+    ],
+    "177114": [
+      "Jaedenar",
+      "Jaedenar"
+    ],
+    "177115": [
+      "Talonbranch Glade",
+      "Clairière de Griffebranche"
+    ],
+    "177116": [
+      "Stormrage Barrow Dens",
+      "Refuge des saisons de Malfurion"
+    ],
+    "177117": [
+      "Shrine of Remulos",
+      "Sanctuaire de Remulos"
+    ],
+    "177118": [
+      "Nighthaven",
+      "Havrenuit"
+    ],
+    "177119": [
+      "Winterspring",
+      "Berceau-de-l'Hiver"
+    ],
+    "177120": [
+      "Felwood",
+      "Gangrebois"
+    ],
+    "177121": [
+      "Nighthaven",
+      "Havrenuit"
+    ],
+    "177122": [
+      "Shrine of Remulos",
+      "Sanctuaire de Remulos"
+    ],
+    "177123": [
+      "Stormrage Barrow Dens",
+      "Refuge des saisons de Malfurion"
+    ],
+    "177124": [
+      "Winterspring",
+      "Berceau-de-l'Hiver"
+    ],
+    "177125": [
+      "Felwood",
+      "Gangrebois"
+    ],
+    "177126": [
+      "Winterspring",
+      "Berceau-de-l'Hiver"
+    ],
+    "177127": [
+      "Nighthaven",
+      "Havrenuit"
+    ],
+    "177128": [
+      "Felwood",
+      "Gangrebois"
+    ],
+    "177129": [
+      "Shrine of Remulos",
+      "Sanctuaire de Remulos"
+    ],
+    "177130": [
+      "Stormrage Barrow Dens",
+      "Refuge des saisons de Malfurion"
+    ],
+    "177131": [
+      "Kel'Theril",
+      "Kel'Theril"
+    ],
+    "177132": [
+      "Starfall Village",
+      "Village de Pluie-d'Etoiles"
+    ],
+    "177133": [
+      "Everlook",
+      "Long-Guet"
+    ],
+    "177134": [
+      "Moonglade",
+      "Reflet-de-Lune"
+    ],
+    "177135": [
+      "Felwood",
+      "Gangrebois"
+    ],
+    "177136": [
+      "Starfall Village",
+      "Village de Pluie-d'Etoiles"
+    ],
+    "177137": [
+      "Everlook",
+      "Long-Guet"
+    ],
+    "177138": [
+      "Kel'Theril",
+      "Kel'Theril"
+    ],
+    "177139": [
+      "Starfall Village",
+      "Village de Pluie-d'Etoiles"
+    ],
+    "177140": [
+      "Frostsaber Rock",
+      "Roc des Sabres-de-Givre"
+    ],
+    "177141": [
+      "Kel'Theril",
+      "Kel'Theril"
+    ],
+    "177142": [
+      "Moonglade",
+      "Reflet-de-Lune"
+    ],
+    "177143": [
+      "Felwood",
+      "Gangrebois"
+    ],
+    "177144": [
+      "Everlook",
+      "Long-Guet"
+    ],
+    "177145": [
+      "Mount Hyjal",
+      "Mont Hyjal"
+    ],
+    "177146": [
+      "Everlook",
+      "Long-Guet"
+    ],
+    "177147": [
+      "Kel'Theril",
+      "Kel'Theril"
+    ],
+    "177148": [
+      "Frostsaber Rock",
+      "Roc des Sabres-de-Givre"
+    ],
+    "177149": [
+      "Starfall Village",
+      "Village de Pluie-d'Etoiles"
+    ],
+    "177150": [
+      "Mount Hyjal",
+      "Mont Hyjal"
+    ],
+    "177151": [
+      "Starfall Village",
+      "Village de Pluie-d'Etoiles"
+    ],
+    "177152": [
+      "Kel'Theril",
+      "Kel'Theril"
+    ],
+    "177153": [
+      "Everlook",
+      "Long-Guet"
+    ],
+    "177154": [
+      "Moonglade",
+      "Reflet-de-Lune"
+    ],
+    "177155": [
+      "Felwood",
+      "Gangrebois"
+    ],
+    "177185": [
+      "Abandon hope, all ye who enter here.",
+      "Vous qui entrez, abandonnez toute espérance."
+    ],
+    "177186": [
+      "Turn Back!",
+      "Retournez sur vos pas !"
+    ],
+    "179144": [
+      "Danger! Crystalvein Mine closed!",
+      "Danger ! La Mine aux cristaux est fermée !"
+    ],
+    "179224": [
+      "Crystalvein Mine - Keep Out!",
+      "Mine aux cristaux ! Passez au large !"
+    ],
+    "423052": [
+      "Hammerfall",
+      "Trépas-d’Orgrim"
+    ],
+    "423055": [
+      "Stromgarde",
+      "Stromgarde"
+    ],
+    "423063": [
+      "Thandol Span",
+      "Viaduc de Thandol"
+    ],
+    "423068": [
+      "Stromgarde",
+      "Stromgarde"
+    ],
+    "423069": [
+      "Wetlands",
+      "Les Paluns"
+    ],
+    "423074": [
+      "Hammerfall",
+      "Trépas-d’Orgrim"
+    ],
+    "423075": [
+      "Wetlands",
+      "Les Paluns"
+    ],
+    "423076": [
+      "Refuge Pointe",
+      "Refuge de l’Ornière"
+    ],
+    "423077": [
+      "Stromgarde",
+      "Stromgarde"
+    ],
+    "423078": [
+      "Hillsbrad Plains",
+      "Plaines d’Hillsbrad"
+    ],
+    "423079": [
+      "Thandol Span",
+      "Viaduc de Thandol"
+    ],
+    "423080": [
+      "Stromgarde",
+      "Stromgarde"
+    ],
+    "423084": [
+      "Hammerfall",
+      "Trépas-d’Orgrim"
+    ],
+    "454483": [
+      "Azshara",
+      "Azshara"
+    ],
+    "454492": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "454493": [
+      "Astranaar",
+      "Astranaar"
+    ],
+    "454495": [
+      "Felwood",
+      "Gangrebois"
+    ],
+    "457008": [
+      "Magus Rimtori's Journal",
+      "Journal du magus Rimtori"
+    ],
+    "470075": [
+      "Grove of the Ancients",
+      "Bosquet des Anciens"
+    ],
+    "470076": [
+      "Auberdine",
+      "Auberdine"
+    ],
+    "470077": [
+      "Ameth'Aran",
+      "Ameth’Aran"
+    ],
+    "470079": [
+      "Moonglade",
+      "Reflet-de-Lune"
+    ],
+    "470081": [
+      "Bashal'Aran",
+      "Bashal’Aran"
+    ],
+    "470082": [
+      "Ashenvale",
+      "Orneval"
+    ],
+    "470087": [
+      "Ashenvale",
+      "Orneval"
+    ],
+    "470088": [
+      "Jaedenar",
+      "Jaedenar"
+    ],
+    "470089": [
+      "Auberdine",
+      "Auberdine"
+    ],
+    "470091": [
+      "Ameth'Aran",
+      "Ameth’Aran"
+    ],
+    "470094": [
+      "Grove of the Ancients",
+      "Bosquet des Anciens"
+    ],
+    "470099": [
+      "Talonbranch Glade",
+      "Clairière de Griffebranche"
+    ],
+    "470101": [
+      "Ashenvale",
+      "Orneval"
+    ],
+    "470157": [
+      "Hearthglen",
+      "Âtreval"
+    ],
+    "470158": [
+      "Darrowshire",
+      "Darrowshire"
+    ],
+    "470161": [
+      "Darrowshire",
+      "Darrowshire"
+    ],
+    "470167": [
+      "Andorhal",
+      "Andorhal"
+    ],
+    "470168": [
+      "Tirisfal Glades",
+      "Clairières de Tirisfal"
+    ],
+    "470171": [
+      "Andorhal",
+      "Andorhal"
+    ],
+    "470173": [
+      "Warning!!!! Plaguelands",
+      "Danger ! Maleterres !"
+    ],
+    "470174": [
+      "Alterac City",
+      "Alterac"
+    ],
+    "470177": [
+      "Alterac City",
+      "Alterac"
+    ],
+    "470182": [
+      "Andorhal",
+      "Andorhal"
+    ],
+    "470185": [
+      "Andorhal",
+      "Andorhal"
+    ],
+    "470188": [
+      "Hearthglen",
+      "Âtreval"
+    ],
+    "470191": [
+      "Strahnbrad",
+      "Strahnbrande"
+    ],
+    "470193": [
+      "Tirisfal",
+      "Tirisfal"
+    ],
+    "470199": [
+      "Scarlet Watch Post",
+      "Poste de garde de la Croisade"
+    ],
+    "470201": [
+      "Meeting Stone",
+      "Pierre de rencontre"
+    ],
+    "470206": [
+      "Monastery",
+      "Monastère"
+    ],
+    "470212": [
+      "Meeting Stone",
+      "Pierre de rencontre"
+    ],
+    "475947": [
+      "Felwood",
+      "Gangrebois"
+    ],
+    "475948": [
+      "Mount Hyjal",
+      "Mont Hyjal"
+    ],
+    "475949": [
+      "Starfall Village",
+      "Pluie-d’Étoiles"
+    ],
+    "475950": [
+      "Starfall Village",
+      "Pluie-d’Étoiles"
+    ],
+    "475951": [
+      "Frostsaber Rock",
+      "Roc des Sabres-de-Givre"
+    ],
+    "475952": [
+      "Everlook",
+      "Long-Guet"
+    ],
+    "475953": [
+      "Felwood",
+      "Gangrebois"
+    ],
+    "475954": [
+      "Starfall Village",
+      "Pluie-d’Étoiles"
+    ],
+    "475955": [
+      "Moonglade",
+      "Reflet-de-Lune"
+    ],
+    "475956": [
+      "Frostsaber Rock",
+      "Roc des Sabres-de-Givre"
+    ],
+    "475957": [
+      "Starfall Village",
+      "Pluie-d’Étoiles"
+    ],
+    "475959": [
+      "Kel'Theril",
+      "Kel’Theril"
+    ],
+    "475961": [
+      "Kel'Theril",
+      "Kel’Theril"
+    ],
+    "475962": [
+      "Everlook",
+      "Long-Guet"
+    ],
+    "475963": [
+      "Mount Hyjal",
+      "Mont Hyjal"
+    ],
+    "475965": [
+      "Everlook",
+      "Long-Guet"
+    ],
+    "475967": [
+      "Moonglade",
+      "Reflet-de-Lune"
+    ],
+    "475968": [
+      "Everlook",
+      "Long-Guet"
+    ],
+    "475969": [
+      "Kel'Theril",
+      "Kel’Theril"
+    ],
+    "475970": [
+      "Kel'Theril",
+      "Kel’Theril"
+    ],
+    "494786": [
+      "Greatwood Vale",
+      "Val de Grandbois"
+    ],
+    "494793": [
+      "Sun Rock Retreat",
+      "Retraite de Roche-Soleil"
+    ],
+    "494794": [
+      "Sun Rock Retreat",
+      "Retraite de Roche-Soleil"
+    ],
+    "494795": [
+      "Windshear Crag",
+      "Combe des Cisailles"
+    ],
+    "494796": [
+      "Stonetalon Mountains",
+      "Les Serres-Rocheuses"
+    ],
+    "494797": [
+      "The Charred Vale",
+      "Le val Calciné"
+    ],
+    "494802": [
+      "KEEP OUT!",
+      "DÉFENSE D’ENTRER !"
+    ],
+    "494803": [
+      "End of Venture Co. Lands",
+      "Limite des terres de la KapitalRisk"
+    ],
+    "494809": [
+      "Greatwood Vale",
+      "Val de Grandbois"
+    ],
+    "494811": [
+      "Desolace",
+      "Désolace"
+    ],
+    "494813": [
+      "Stonetalon Peak",
+      "Pic des Serres-Rocheuses"
+    ],
+    "494815": [
+      "Windshear Crag",
+      "Combe des Cisailles"
+    ],
+    "494817": [
+      "Windshear Crag",
+      "Combe des Cisailles"
+    ],
+    "494818": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "494820": [
+      "DANGER!",
+      "DANGER !"
+    ],
+    "494821": [
+      "Stonetalon Peak",
+      "Pic des Serres-Rocheuses"
+    ],
+    "494823": [
+      "Sun Rock Retreat",
+      "Retraite de Roche-Soleil"
+    ],
+    "494825": [
+      "Greatwood Vale",
+      "Val de Grandbois"
+    ],
+    "494827": [
+      "Stonetalon Peak",
+      "Pic des Serres-Rocheuses"
+    ],
+    "494829": [
+      "Venture Co. Stonetalon Mtns. Project",
+      "Projets de la KapitalRisk dans les Serres-Rocheuses"
+    ],
+    "494830": [
+      "Welcome",
+      "Bienvenue"
+    ],
+    "494831": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "494832": [
+      "The Crossroads",
+      "La Croisée"
+    ],
+    "499483": [
+      "Feathermoon Stronghold",
+      "Bastion de Pennelune"
+    ],
+    "499487": [
+      "Desolace",
+      "Desolace"
+    ],
+    "499521": [
+      "Raven Hill",
+      "Colline-aux-Corbeaux"
+    ],
+    "499523": [
+      "Darkshire",
+      "Darkshire"
+    ],
+    "499524": [
+      "Westfall",
+      "Marche de l’Ouest"
+    ],
+    "499531": [
+      "Raven Hill",
+      "Colline-aux-Corbeaux"
+    ],
+    "499535": [
+      "Stranglethorn",
+      "Stranglethorn"
+    ],
+    "499538": [
+      "Stranglethorn",
+      "Stranglethorn"
+    ],
+    "499540": [
+      "Darkshire",
+      "Darkshire"
+    ],
+    "499541": [
+      "Westfall",
+      "Marche de l’Ouest"
+    ],
+    "504593": [
+      "Abandon hope, all ye who enter here.",
+      "Vous qui entrez, abandonnez toute espérance."
+    ],
+    "504595": [
+      "Turn Back!",
+      "Retournez sur vos pas !"
+    ],
+    "504596": [
+      "Lakeshire",
+      "Comté-du-Lac"
+    ],
+    "504597": [
+      "Eastvale Logging Camp",
+      "Camp de bûcherons du Val d’est"
+    ],
+    "504599": [
+      "Raven Hill",
+      "Colline-aux-Corbeaux"
+    ],
+    "504600": [
+      "Redridge",
+      "Les Carmines"
+    ],
+    "504601": [
+      "Redridge",
+      "Les Carmines"
+    ],
+    "504602": [
+      "Goldshire",
+      "Comté-de-l’Or"
+    ],
+    "504604": [
+      "Stranglethorn",
+      "Strangleronce"
+    ],
+    "504605": [
+      "Stonewatch Keep",
+      "Donjon de Guet-de-Pierre"
+    ],
+    "504607": [
+      "Stormwind City",
+      "Hurlevent"
+    ],
+    "504618": [
+      "Deadwind Pass",
+      "Défilé de Deuillevent"
+    ],
+    "505657": [
+      "Northshire Abbey",
+      "Abbaye de Comté-du-Nord"
+    ],
+    "505658": [
+      "Stormwind City",
+      "Hurlevent"
+    ],
+    "505660": [
+      "Redridge",
+      "Les Carmines"
+    ],
+    "505661": [
+      "Westbrook Garrison",
+      "Garnison du ruisseau de l’Ouest"
+    ],
+    "505662": [
+      "Westfall",
+      "Marche de l’Ouest"
+    ],
+    "505663": [
+      "Northshire Abbey",
+      "Abbaye de Comté-du-Nord"
+    ],
+    "505665": [
+      "Stormwind City",
+      "Hurlevent"
+    ],
+    "505666": [
+      "Eastvale Logging Camp",
+      "Camp de bûcherons du val d’Est"
+    ],
+    "508787": [
+      "Lakeshire",
+      "Comté-du-Lac"
+    ],
+    "508788": [
+      "Stonewatch Keep",
+      "Donjon de Guet-de-Pierre"
+    ],
+    "508790": [
+      "Stranglethorn",
+      "Strangleronce"
+    ],
+    "508793": [
+      "Stormwind City",
+      "Hurlevent"
+    ],
+    "508795": [
+      "Abandon hope, all ye who enter here.",
+      "Vous qui entrez, abandonnez toute espérance."
+    ],
+    "508798": [
+      "Redridge",
+      "Les Carmines"
+    ],
+    "508802": [
+      "Turn Back!",
+      "Demi-tour !"
+    ],
+    "508803": [
+      "Raven Hill",
+      "Colline-aux-Corbeaux"
+    ],
+    "508806": [
+      "Deadwind Pass",
+      "Défilé de Deuillevent (Deadwind Pass)"
+    ],
+    "508808": [
+      "Redridge",
+      "Les Carmines"
+    ],
+    "508809": [
+      "Eastvale Logging Camp",
+      "Camp de bûcherons du val d’Est"
+    ],
+    "508813": [
+      "Goldshire",
+      "Comté-de-l’Or"
+    ],
+    "509253": [
+      "",
+      ""
+    ],
+    "509259": [
+      "",
+      ""
+    ],
+    "509263": [
+      "",
+      ""
+    ],
+    "509266": [
+      "",
+      ""
+    ],
+    "509269": [
+      "",
+      ""
+    ],
+    "509281": [
+      "",
+      ""
+    ],
+    "509314": [
+      "",
+      ""
+    ],
+    "509321": [
+      "",
+      ""
+    ],
+    "509328": [
+      "",
+      ""
+    ],
+    "509337": [
+      "",
+      ""
+    ],
+    "509345": [
+      "",
+      ""
+    ],
+    "509354": [
+      "",
+      ""
+    ],
+    "509360": [
+      "",
+      ""
+    ],
+    "509361": [
+      "",
+      ""
+    ],
+    "509362": [
+      "",
+      ""
+    ],
+    "509365": [
+      "",
+      ""
+    ],
+    "509366": [
+      "",
+      ""
+    ],
+    "516537": [
+      "Goldshire",
+      "Comté-de-l’Or"
+    ],
+    "516541": [
+      "Stonewatch Keep",
+      "Donjon de Guet-de-Pierre"
+    ],
+    "516542": [
+      "Stormwind City",
+      "Hurlevent"
+    ],
+    "516543": [
+      "Raven Hill",
+      "Colline-aux-Corbeaux"
+    ],
+    "516544": [
+      "Stranglethorn",
+      "Strangleronce"
+    ],
+    "516546": [
+      "Redridge",
+      "Les Carmines"
+    ],
+    "516548": [
+      "Deadwind Pass",
+      "Défilé de Deuillevent (Deadwind Pass)"
+    ],
+    "516549": [
+      "Turn Back!",
+      "Demi-tour !"
+    ],
+    "516551": [
+      "Lakeshire",
+      "Comté-du-Lac"
+    ],
+    "516557": [
+      "Eastvale Logging Camp",
+      "Camp de bûcherons du val d’Est"
+    ],
+    "516559": [
+      "Redridge",
+      "Les Carmines"
+    ],
+    "516564": [
+      "Abandon hope, all ye who enter here.",
+      "Vous qui entrez, abandonnez toute espérance."
+    ],
+    "517533": [
+      "Arathi Highlands",
+      "Hautes-terres Arathies"
+    ],
+    "517534": [
+      "Wetlands",
+      "Les Paluns"
+    ],
+    "517535": [
+      "Southshore",
+      "Austrivage"
+    ],
+    "517536": [
+      "Hillsbrad Foothills",
+      "Contreforts de Hautebrande"
+    ],
+    "517538": [
+      "Andorhal",
+      "Andorhal"
+    ],
+    "517540": [
+      "Tarren Mill",
+      "Moulin-de-Tarren"
+    ],
+    "517543": [
+      "Hillsbrad Plains",
+      "Plaines de Hautebrande"
+    ],
+    "517545": [
+      "Alterac Mountains",
+      "Montagnes d’Alterac"
+    ],
+    "517546": [
+      "Thandol Span",
+      "Viaduc de Thandol"
+    ],
+    "517547": [
+      "Hillsbrad",
+      "Hautebrande"
+    ],
+    "517548": [
+      "Arathi Highlands",
+      "Hautes-terres Arathies"
+    ],
+    "517549": [
+      "Stromgarde",
+      "Stromgarde"
+    ],
+    "517551": [
+      "Alterac City",
+      "Alterac"
+    ],
+    "517554": [
+      "Strahnbrad",
+      "Strahnbrande"
+    ],
+    "517555": [
+      "Alterac City",
+      "Alterac"
+    ],
+    "517557": [
+      "Strahnbrad",
+      "Strahnbrande"
+    ],
+    "517558": [
+      "Durnholde Keep",
+      "Donjon de Fort-de-Durn"
+    ],
+    "517559": [
+      "Tarren Mill",
+      "Moulin-de-Tarren"
+    ],
+    "517560": [
+      "Southshore",
+      "Austrivage"
+    ],
+    "517561": [
+      "Durnholde Keep",
+      "Donjon de Fort-de-Durn"
+    ],
+    "517562": [
+      "Southshore",
+      "Austrivage"
+    ],
+    "517563": [
+      "Tarren Mill",
+      "Moulin-de-Tarren"
+    ],
+    "517564": [
+      "Syndicate Documents",
+      "Documents du Syndicat"
+    ],
+    "517568": [
+      "Southshore",
+      "Austrivage"
+    ],
+    "517571": [
+      "Tarren Mill",
+      "Moulin-de-Tarren"
+    ],
+    "517572": [
+      "Hillsbrad",
+      "Hautebrande"
+    ],
+    "517573": [
+      "Alterac Mountains",
+      "Montagnes d’Alterac"
+    ],
+    "517574": [
+      "Silverpine Forest",
+      "Forêt des Pins-Argentés"
+    ],
+    "517576": [
+      "Durnholde Keep",
+      "Donjon de Fort-de-Durn"
+    ],
+    "517577": [
+      "Dun Garok",
+      "Dun Garok"
+    ],
+    "517578": [
+      "Hillsbrad",
+      "Hautebrande"
+    ],
+    "517579": [
+      "Tarren Mill",
+      "Moulin-de-Tarren"
+    ],
+    "517580": [
+      "Syndicate Documents",
+      "Documents du Syndicat"
+    ],
+    "517582": [
+      "Durnholde Keep",
+      "Donjon de Fort-de-Durn"
+    ],
+    "517583": [
+      "Dun Garok",
+      "Dun Garok"
+    ],
+    "517585": [
+      "Dun Garok",
+      "Dun Garok"
+    ],
+    "517586": [
+      "Durnholde Keep",
+      "Donjon de Fort-de-Durn"
+    ],
+    "517587": [
+      "Southshore",
+      "Austrivage"
+    ],
+    "523730": [
+      "Shadowprey Village",
+      "Proie-de-l’Ombre"
+    ],
+    "523731": [
+      "Nijel's Point",
+      "Combe de Nijel"
+    ],
+    "523734": [
+      "Feathermoon Stronghold",
+      "Bastion de Pennelune"
+    ],
+    "523736": [
+      "Camp Mojache",
+      "Camp Mojache"
+    ],
+    "523739": [
+      "Ghost Walker Post",
+      "Poste de Rôdeur-fantôme"
+    ],
+    "523740": [
+      "Desolace",
+      "Désolace"
+    ],
+    "523742": [
+      "Feathermoon Stronghold",
+      "Bastion de Pennelune"
+    ],
+    "524038": [
+      "",
+      ""
+    ],
+    "524040": [
+      "",
+      ""
+    ],
+    "524041": [
+      "",
+      ""
+    ],
+    "524042": [
+      "",
+      ""
+    ],
+    "524043": [
+      "",
+      ""
+    ],
+    "524044": [
+      "",
+      ""
+    ],
+    "524045": [
+      "",
+      ""
+    ],
+    "524047": [
+      "",
+      ""
+    ],
+    "524048": [
+      "",
+      ""
+    ],
+    "524049": [
+      "",
+      ""
+    ],
+    "524050": [
+      "",
+      ""
+    ],
+    "524051": [
+      "",
+      ""
+    ],
+    "524052": [
+      "",
+      ""
+    ],
+    "524053": [
+      "",
+      ""
+    ],
+    "524054": [
+      "",
+      ""
+    ],
+    "524055": [
+      "",
+      ""
+    ],
+    "524056": [
+      "",
+      ""
+    ],
+    "524057": [
+      "",
+      ""
+    ],
+    "524060": [
+      "",
+      ""
+    ],
+    "524061": [
+      "",
+      ""
+    ],
+    "524062": [
+      "",
+      ""
+    ],
+    "524063": [
+      "",
+      ""
+    ],
+    "524064": [
+      "",
+      ""
+    ],
+    "524065": [
+      "",
+      ""
+    ],
+    "524067": [
+      "",
+      ""
+    ],
+    "524068": [
+      "",
+      ""
+    ],
+    "524069": [
+      "",
+      ""
+    ],
+    "524071": [
+      "",
+      ""
+    ],
+    "524072": [
+      "",
+      ""
+    ],
+    "524073": [
+      "",
+      ""
+    ],
+    "524074": [
+      "",
+      ""
+    ],
+    "524075": [
+      "",
+      ""
+    ],
+    "524076": [
+      "",
+      ""
+    ],
+    "524077": [
+      "",
+      ""
+    ],
+    "524078": [
+      "",
+      ""
+    ],
+    "524079": [
+      "",
+      ""
+    ],
+    "524080": [
+      "",
+      ""
+    ],
+    "524081": [
+      "",
+      ""
+    ],
+    "524082": [
+      "",
+      ""
+    ],
+    "524083": [
+      "",
+      ""
+    ],
+    "524084": [
+      "",
+      ""
+    ],
+    "524085": [
+      "",
+      ""
+    ],
+    "524086": [
+      "",
+      ""
+    ],
+    "524087": [
+      "",
+      ""
+    ],
+    "524088": [
+      "",
+      ""
+    ],
+    "524089": [
+      "",
+      ""
+    ],
+    "524090": [
+      "",
+      ""
+    ],
+    "524091": [
+      "",
+      ""
+    ],
+    "524092": [
+      "",
+      ""
+    ],
+    "524093": [
+      "",
+      ""
+    ],
+    "524095": [
+      "",
+      ""
+    ],
+    "524096": [
+      "",
+      ""
+    ],
+    "524097": [
+      "",
+      ""
+    ],
+    "524098": [
+      "",
+      ""
+    ],
+    "524099": [
+      "",
+      ""
+    ],
+    "524100": [
+      "",
+      ""
+    ],
+    "524101": [
+      "",
+      ""
+    ],
+    "524102": [
+      "",
+      ""
+    ],
+    "529597": [
+      "Stratholme",
+      "Stratholme"
+    ],
+    "529598": [
+      "Quel'Thalas",
+      "Quel’Thalas"
+    ],
+    "529599": [
+      "Darrowshire",
+      "Darrowshire"
+    ],
+    "529600": [
+      "Andorhal",
+      "Andorhal"
+    ],
+    "529601": [
+      "Tyr's Hand",
+      "Main de Tyr"
+    ],
+    "532151": [
+      "",
+      ""
+    ],
+    "532152": [
+      "table 1 (DNT)",
+      "table 1 (DNT)"
+    ],
+    "532153": [
+      "",
+      ""
+    ],
+    "532154": [
+      "",
+      ""
+    ],
+    "532155": [
+      "",
+      ""
+    ],
+    "532157": [
+      "door (DNT)",
+      "door (DNT)"
+    ],
+    "532158": [
+      "",
+      ""
+    ],
+    "532159": [
+      "",
+      ""
+    ],
+    "532160": [
+      "",
+      ""
+    ],
+    "532161": [
+      "",
+      ""
+    ],
+    "532162": [
+      "",
+      ""
+    ],
+    "532163": [
+      "",
+      ""
+    ],
+    "532165": [
+      "",
+      ""
+    ],
+    "532176": [
+      "",
+      ""
+    ],
+    "532178": [
+      "",
+      ""
+    ],
+    "532180": [
+      "",
+      ""
+    ],
+    "532181": [
+      "",
+      ""
+    ],
+    "544112": [
+      "Agamand Mills",
+      "Moulins d’Agamand"
+    ],
+    "544113": [
+      "Deathknell",
+      "Le Glas"
+    ],
+    "544114": [
+      "Deathknell",
+      "Le Glas"
+    ],
+    "544115": [
+      "Brill",
+      "Brill"
+    ],
+    "544116": [
+      "Deathknell",
+      "Le Glas"
+    ],
+    "544117": [
+      "Agamand Mills",
+      "Moulins d’Agamand"
+    ],
+    "544118": [
+      "The Undercity",
+      "Fossoyeuse"
+    ],
+    "544119": [
+      "The Sepulcher",
+      "Le Sépulcre"
+    ],
+    "544120": [
+      "Brill",
+      "Brill"
+    ],
+    "544121": [
+      "Brill",
+      "Brill"
+    ],
+    "544122": [
+      "Agamand Mills",
+      "Moulins d’Agamand"
+    ],
+    "544124": [
+      "Brill",
+      "Brill"
+    ],
+    "544125": [
+      "Agamand Mills",
+      "Moulins d’Agamand"
+    ],
+    "544126": [
+      "Agamand Mills",
+      "Moulins d’Agamand"
+    ],
+    "544128": [
+      "Deathknell",
+      "Le Glas"
+    ],
+    "544129": [
+      "Brill",
+      "Brill"
+    ],
+    "544130": [
+      "Deathknell",
+      "Le Glas"
+    ],
+    "544131": [
+      "Tirisfal",
+      "Tirisfal"
+    ],
+    "544132": [
+      "Brill",
+      "Brill"
+    ],
+    "544133": [
+      "Pyrewood Village",
+      "Bois-du-Bûcher"
+    ],
+    "544134": [
+      "The Undercity",
+      "Fossoyeuse"
+    ],
+    "546932": [
+      "Redridge",
+      "Les Carmines"
+    ],
+    "546934": [
+      "Westfall",
+      "Marche de l’Ouest"
+    ],
+    "546935": [
+      "Stormwind City",
+      "Hurlevent"
+    ],
+    "546937": [
+      "Stormwind City",
+      "Hurlevent"
+    ],
+    "546942": [
+      "Northshire Abbey",
+      "Abbaye de Comté-du-Nord"
+    ],
+    "546946": [
+      "Northshire Abbey",
+      "Abbaye de Comté-du-Nord"
+    ],
+    "546947": [
+      "Westbrook Garrison",
+      "Garnison du ruisseau de l’Ouest"
+    ],
+    "546949": [
+      "Eastvale Logging Camp",
+      "Camp de bûcherons du val d’Est"
+    ],
+    "549833": [
+      "Pyrewood Village",
+      "Bois-du-Bûcher"
+    ],
+    "549834": [
+      "The Sepulcher",
+      "Le Sépulcre"
+    ],
+    "549835": [
+      "Andorhal",
+      "Andorhal"
+    ],
+    "549839": [
+      "Syndicate Documents",
+      "Documents du Syndicat"
+    ],
+    "549840": [
+      "Durnholde Keep",
+      "Donjon de Fort-de-Durn"
+    ],
+    "549841": [
+      "Tirisfal",
+      "Tirisfal"
+    ],
+    "549844": [
+      "Dun Garok",
+      "Dun Garok"
+    ],
+    "549845": [
+      "Shadowfang Keep",
+      "Donjon d’Ombrecroc"
+    ],
+    "549846": [
+      "Hillsbrad Foothills",
+      "Contreforts de Hautebrande"
+    ],
+    "549848": [
+      "Syndicate Documents",
+      "Documents du Syndicat"
+    ],
+    "549849": [
+      "Hillsbrad Foothills",
+      "Contreforts de Hautebrande"
+    ],
+    "549851": [
+      "Southshore Town Hall",
+      "Hôtel de ville d’Austrivage"
+    ],
+    "549853": [
+      "Ambermill",
+      "Moulin-de-l’Ambre"
+    ],
+    "549857": [
+      "Shadowfang Keep",
+      "Donjon d’Ombrecroc"
+    ],
+    "549859": [
+      "Pyrewood Village",
+      "Bois-du-Bûcher"
+    ],
+    "549860": [
+      "Gilneas",
+      "Gilnéas"
+    ],
+    "549861": [
+      "Silverpine Forest",
+      "Forêt des Pins-Argentés"
+    ],
+    "549863": [
+      "Pyrewood",
+      "Bois-du-Bûcher"
+    ],
+    "549864": [
+      "Durnholde Keep",
+      "Donjon de Fort-de-Durn"
+    ],
+    "549865": [
+      "The Sepulcher",
+      "Le Sépulcre"
+    ],
+    "549866": [
+      "Alterac Mountains",
+      "Montagnes d’Alterac"
+    ],
+    "549867": [
+      "Shadowfang Keep",
+      "Donjon d’Ombrecroc"
+    ],
+    "549868": [
+      "The Sepulcher",
+      "Le Sépulcre"
+    ],
+    "549870": [
+      "Pyrewood Village",
+      "Bois-du-Bûcher"
+    ],
+    "549871": [
+      "Tirisfal",
+      "Tirisfal"
+    ],
+    "549872": [
+      "Shadowfang Keep",
+      "Donjon d’Ombrecroc"
+    ],
+    "549873": [
+      "Alterac Mountains",
+      "Montagnes d’Alterac"
+    ],
+    "549877": [
+      "Alterac City",
+      "Alterac"
+    ],
+    "549878": [
+      "Hillsbrad",
+      "Hautebrande"
+    ],
+    "549880": [
+      "Tarren Mill",
+      "Moulin-de-Tarren"
+    ],
+    "549881": [
+      "Alterac City",
+      "Alterac"
+    ],
+    "549883": [
+      "Pyrewood Village",
+      "Bois-du-Bûcher"
+    ],
+    "549885": [
+      "Shadowfang Keep",
+      "Donjon d’Ombrecroc"
+    ],
+    "549886": [
+      "Strahnbrad",
+      "Strahnbrande"
+    ],
+    "549887": [
+      "Hillsbrad Foothills",
+      "Contreforts de Hautebrande"
+    ],
+    "549889": [
+      "Hillsbrad",
+      "Hautebrande"
+    ],
+    "549894": [
+      "Southshore",
+      "Austrivage"
+    ],
+    "549896": [
+      "Pyrewood Village",
+      "Bois-du-Bûcher"
+    ],
+    "549897": [
+      "Ambermill",
+      "Moulin-de-l’Ambre"
+    ],
+    "549898": [
+      "Tirisfal",
+      "Tirisfal"
+    ],
+    "549899": [
+      "Southshore",
+      "Austrivage"
+    ],
+    "549900": [
+      "Gilneas",
+      "Gilnéas"
+    ],
+    "549902": [
+      "Strahnbrad",
+      "Strahnbrande"
+    ],
+    "549904": [
+      "Strahnbrad",
+      "Strahnbrande"
+    ],
+    "549907": [
+      "Hillsbrad",
+      "Hautebrande"
+    ],
+    "549908": [
+      "Durnholde Keep",
+      "Donjon de Fort-de-Durn"
+    ],
+    "549909": [
+      "Silverpine Forest",
+      "Forêt des Pins-Argentés"
+    ],
+    "549910": [
+      "The Sepulcher",
+      "Le Sépulcre"
+    ],
+    "549913": [
+      "Gilneas",
+      "Gilnéas"
+    ],
+    "549916": [
+      "Tarren Mill",
+      "Moulin-de-Tarren"
+    ],
+    "549917": [
+      "Tarren Mill",
+      "Moulin-de-Tarren"
+    ],
+    "549921": [
+      "Hillsbrad Plains",
+      "Plaines de Hautebrande"
+    ],
+    "549922": [
+      "Shadowfang Keep",
+      "Donjon d’Ombrecroc"
+    ],
+    "549923": [
+      "Gilneas",
+      "Gilnéas"
+    ],
+    "549926": [
+      "Alterac City",
+      "Alterac"
+    ],
+    "549927": [
+      "Pyrewood Village",
+      "Bois-du-Bûcher"
+    ],
+    "549929": [
+      "Tirisfal",
+      "Tirisfal"
+    ],
+    "549932": [
+      "The Sepulcher",
+      "Le Sépulcre"
+    ],
+    "549933": [
+      "Tarren Mill",
+      "Moulin-de-Tarren"
+    ],
+    "549934": [
+      "Deep Elem Mine",
+      "Mine du gouffre d’Elem"
+    ],
+    "549936": [
+      "Hillsbrad",
+      "Hautebrande"
+    ],
+    "549937": [
+      "Hillsbrad Plains",
+      "Plaines de Hautebrande"
+    ],
+    "549938": [
+      "Andorhal",
+      "Andorhal"
+    ],
+    "549940": [
+      "Ambermill",
+      "Moulin-de-l’Ambre"
+    ],
+    "549941": [
+      "Southshore",
+      "Austrivage"
+    ],
+    "549942": [
+      "Ambermill",
+      "Moulin-de-l’Ambre"
+    ],
+    "549943": [
+      "Southshore",
+      "Austrivage"
+    ],
+    "549944": [
+      "Ambermill",
+      "Moulin-de-l’Ambre"
+    ],
+    "549947": [
+      "Ambermill",
+      "Moulin-de-l’Ambre"
+    ],
+    "555709": [
+      "Alterac City",
+      "Alterac"
+    ],
+    "555712": [
+      "Syndicate Documents",
+      "Documents du Syndicat"
+    ],
+    "555714": [
+      "Andorhal",
+      "Andorhal"
+    ],
+    "555716": [
+      "Syndicate Documents",
+      "Documents du Syndicat"
+    ],
+    "555720": [
+      "Andorhal",
+      "Andorhal"
+    ],
+    "555721": [
+      "Warning!!!! Plaguelands",
+      "Danger ! Maleterres !"
+    ],
+    "555724": [
+      "Alterac City",
+      "Alterac"
+    ],
+    "555725": [
+      "Alterac City",
+      "Alterac"
+    ],
+    "555726": [
+      "Hillsbrad Foothills",
+      "Contreforts de Hautebrande"
+    ],
+    "555727": [
+      "Andorhal",
+      "Andorhal"
+    ],
+    "555728": [
+      "Strahnbrad",
+      "Strahnbrande"
+    ],
+    "555731": [
+      "Strahnbrad",
+      "Strahnbrande"
+    ],
+    "555753": [
+      "The Sepulcher",
+      "Le Sépulcre"
+    ],
+    "555755": [
+      "Hillsbrad Plains",
+      "Plaines de Hautebrande"
+    ],
+    "555756": [
+      "Shadowfang Keep",
+      "Donjon d’Ombrecroc"
+    ],
+    "555757": [
+      "Pyrewood Village",
+      "Bois-du-Bûcher"
+    ],
+    "555758": [
+      "Gilneas",
+      "Gilnéas"
+    ],
+    "555763": [
+      "Hillsbrad Plains",
+      "Plaines de Hautebrande"
+    ],
+    "555764": [
+      "Shadowfang Keep",
+      "Donjon d’Ombrecroc"
+    ],
+    "555767": [
+      "Pyrewood Village",
+      "Bois-du-Bûcher"
+    ],
+    "555768": [
+      "Gilneas",
+      "Gilnéas"
+    ],
+    "555771": [
+      "The Sepulcher",
+      "Le Sépulcre"
+    ],
+    "556627": [
+      "Southshore",
+      "Austrivage"
+    ],
+    "556629": [
+      "Pyrewood Village",
+      "Bois-du-Bûcher"
+    ],
+    "556630": [
+      "Hillsbrad",
+      "Hautebrande"
+    ],
+    "556632": [
+      "Hillsbrad Foothills",
+      "Contreforts de Hautebrande"
+    ],
+    "556633": [
+      "Syndicate Documents",
+      "Documents du Syndicat"
+    ],
+    "556636": [
+      "Strahnbrad",
+      "Strahnbrande"
+    ],
+    "556637": [
+      "Southshore Town Hall",
+      "Hôtel de ville d’Austrivage"
+    ],
+    "556638": [
+      "Syndicate Documents",
+      "Documents du Syndicat"
+    ],
+    "556639": [
+      "Gilneas",
+      "Gilnéas"
+    ],
+    "556640": [
+      "Pyrewood Village",
+      "Bois-du-Bûcher"
+    ],
+    "556642": [
+      "Hillsbrad Plains",
+      "Plaines de Hautebrande"
+    ],
+    "556644": [
+      "Southshore",
+      "Austrivage"
+    ],
+    "556647": [
+      "Ambermill",
+      "Moulin-de-l’Ambre"
+    ],
+    "556648": [
+      "Tarren Mill",
+      "Moulin-de-Tarren"
+    ],
+    "556649": [
+      "Alterac City",
+      "Alterac"
+    ],
+    "556651": [
+      "Hillsbrad Foothills",
+      "Contreforts de Hautebrande"
+    ],
+    "556656": [
+      "Silverpine Forest",
+      "Forêt des Pins-Argentés"
+    ],
+    "556657": [
+      "Tarren Mill",
+      "Moulin-de-Tarren"
+    ],
+    "556658": [
+      "Southshore",
+      "Austrivage"
+    ],
+    "556659": [
+      "Andorhal",
+      "Andorhal"
+    ],
+    "556661": [
+      "Alterac Mountains",
+      "Montagnes d’Alterac"
+    ],
+    "556662": [
+      "Alterac City",
+      "Alterac"
+    ],
+    "556663": [
+      "Hillsbrad",
+      "Hautebrande"
+    ],
+    "556664": [
+      "Strahnbrad",
+      "Strahnbrande"
+    ],
+    "556665": [
+      "Alterac Mountains",
+      "Montagnes d’Alterac"
+    ],
+    "556666": [
+      "The Sepulcher",
+      "Le Sépulcre"
+    ],
+    "556668": [
+      "Silverpine Forest",
+      "Forêt des Pins-Argentés"
+    ],
+    "556671": [
+      "Tarren Mill",
+      "Moulin-de-Tarren"
+    ],
+    "556672": [
+      "Shadowfang Keep",
+      "Donjon d’Ombrecroc"
+    ],
+    "556673": [
+      "Tarren Mill",
+      "Moulin-de-Tarren"
+    ],
+    "556674": [
+      "Alterac City",
+      "Alterac"
+    ],
+    "556675": [
+      "Gilneas",
+      "Gilnéas"
+    ],
+    "556676": [
+      "Andorhal",
+      "Andorhal"
+    ],
+    "556679": [
+      "Durnholde Keep",
+      "Donjon de Fort-de-Durn"
+    ],
+    "556681": [
+      "Durnholde Keep",
+      "Donjon de Fort-de-Durn"
+    ],
+    "556684": [
+      "Strahnbrad",
+      "Strahnbrande"
+    ],
+    "556687": [
+      "Southshore",
+      "Austrivage"
+    ],
+    "556688": [
+      "Hillsbrad",
+      "Hautebrande"
+    ],
+    "556689": [
+      "Shadowfang Keep",
+      "Donjon d’Ombrecroc"
+    ],
+    "556691": [
+      "Dun Garok",
+      "Dun Garok"
+    ],
+    "556692": [
+      "Durnholde Keep",
+      "Donjon de Fort-de-Durn"
+    ],
+    "556694": [
+      "Hillsbrad",
+      "Hautebrande"
+    ],
+    "560030": [
+      "Farm",
+      "Ferme"
+    ],
+    "560031": [
+      "Farm",
+      "Ferme"
+    ],
+    "568342": [
+      "Grom'gol",
+      "Grom’Gol"
+    ],
+    "568344": [
+      "Arena",
+      "Arène"
+    ],
+    "568347": [
+      "Booty Bay",
+      "Baie-du-Butin"
+    ],
+    "568357": [
+      "Danger! Crystalvein Mine closed!",
+      "Danger ! La mine aux Cristaux est fermée !"
+    ],
+    "568361": [
+      "Crystalvein Mine - Keep Out!",
+      "Mine aux Cristaux – Défense d’entrer !"
+    ],
+    "568370": [
+      "Grom'Gol",
+      "Grom’Gol"
+    ],
+    "568372": [
+      "Booty Bay",
+      "Baie-du-Butin"
+    ],
+    "568373": [
+      "Arena",
+      "Arène"
+    ],
+    "568377": [
+      "Grom'Gol",
+      "Grom’Gol"
+    ],
+    "568379": [
+      "Arena",
+      "Arène"
+    ],
+    "568380": [
+      "Duskwood",
+      "Bois de la Pénombre"
+    ],
+    "568382": [
+      "Arena",
+      "Arène"
+    ],
+    "568390": [
+      "Booty Bay",
+      "Baie-du-Butin"
+    ],
+    "568393": [
+      "Duskwood",
+      "Bois de la Pénombre"
+    ],
+    "568395": [
+      "Arena",
+      "Arène"
+    ],
+    "571023": [
+      "Talonbranch Glade",
+      "Clairière de Griffebranche"
+    ],
+    "571024": [
+      "Talonbranch Glade",
+      "Clairière de Griffebranche"
+    ],
+    "571025": [
+      "Ashenvale",
+      "Orneval"
+    ],
+    "571026": [
+      "Moonglade",
+      "Reflet-de-Lune"
+    ],
+    "571027": [
+      "Jaedenar",
+      "Jaedenar"
+    ],
+    "571028": [
+      "Jaedenar",
+      "Jaedenar"
+    ],
+    "571029": [
+      "Ashenvale",
+      "Orneval"
+    ],
+    "571424": [
+      "The Undercity",
+      "Fossoyeuse"
+    ],
+    "571425": [
+      "Monastery",
+      "Monastère"
+    ],
+    "571426": [
+      "Silverpine",
+      "Pins-Argentés"
+    ],
+    "571428": [
+      "Plaguelands",
+      "Maleterres"
+    ],
+    "571429": [
+      "Brill",
+      "Brill"
+    ],
+    "571430": [
+      "The Undercity",
+      "Fossoyeuse"
+    ],
+    "571432": [
+      "The Undercity",
+      "Fossoyeuse"
+    ],
+    "571433": [
+      "Plaguelands",
+      "Maleterres"
+    ],
+    "571434": [
+      "The Undercity",
+      "Fossoyeuse"
+    ],
+    "571435": [
+      "Agamand Mills",
+      "Moulins d’Agamand"
+    ],
+    "571436": [
+      "Deathknell",
+      "Le Glas"
+    ],
+    "571438": [
+      "Agamand Mills",
+      "Moulins d’Agamand"
+    ],
+    "571440": [
+      "Deathknell",
+      "Le Glas"
+    ],
+    "571441": [
+      "The Undercity",
+      "Fossoyeuse"
+    ],
+    "571442": [
+      "Brill",
+      "Brill"
+    ],
+    "571443": [
+      "The Undercity",
+      "Fossoyeuse"
+    ],
+    "571446": [
+      "Agamand Mills",
+      "Moulins d’Agamand"
+    ],
+    "571447": [
+      "Silverpine",
+      "Pins-Argentés"
+    ],
+    "571448": [
+      "Plaguelands",
+      "Maleterres"
+    ],
+    "571449": [
+      "Brill",
+      "Brill"
+    ],
+    "571450": [
+      "Silverpine",
+      "Pins-Argentés"
+    ],
+    "571452": [
+      "Plaguelands",
+      "Maleterres"
+    ],
+    "571453": [
+      "Brill",
+      "Brill"
+    ],
+    "571454": [
+      "Monastery",
+      "Monastère"
+    ],
+    "571457": [
+      "Deathknell",
+      "Le Glas"
+    ],
+    "571458": [
+      "Silverpine",
+      "Pins-Argentés"
+    ],
+    "571459": [
+      "Zeppelin Landing",
+      "Arrivée des zeppelins"
+    ],
+    "571460": [
+      "Brill",
+      "Brill"
+    ],
+    "571461": [
+      "Deathknell",
+      "Le Glas"
+    ],
+    "571462": [
+      "Undercity",
+      "Fossoyeuse"
+    ],
+    "573168": [
+      "Hunter Rise",
+      "Cime des Chasseurs"
+    ],
+    "573169": [
+      "Spirit Rise",
+      "Cime des Esprits"
+    ],
+    "573171": [
+      "Thunder Bluff",
+      "Pitons-du-Tonnerre"
+    ],
+    "573172": [
+      "Holistic Herbalism",
+      "Herboristerie holistique"
+    ],
+    "573173": [
+      "Aska's Kitchen",
+      "Cuisine d’Aska"
+    ],
+    "573177": [
+      "Hunter Rise",
+      "Cime des Chasseurs"
+    ],
+    "573178": [
+      "Ghost Walker Post",
+      "Poste de Rôdeur-fantôme"
+    ],
+    "573179": [
+      "Trade Goods and Supplies",
+      "Fournitures d’artisanat"
+    ],
+    "573181": [
+      "Winterhoof Totems",
+      "Totems de Sabot-d’Hiver"
+    ],
+    "573182": [
+      "Bloodhoof Village",
+      "Sabot-de-Sang"
+    ],
+    "573183": [
+      "Hunter Rise",
+      "Cime des Chasseurs"
+    ],
+    "573184": [
+      "Elder Rise",
+      "Cime des Anciens"
+    ],
+    "573185": [
+      "Hall of Elders",
+      "Hall des Anciens"
+    ],
+    "573186": [
+      "Thunder Bluff Weapons",
+      "Armes des Pitons-du-Tonnerre"
+    ],
+    "573187": [
+      "Spirit Rise",
+      "Cime des Esprits"
+    ],
+    "573189": [
+      "Hunter Rise",
+      "Cime des Chasseurs"
+    ],
+    "573190": [
+      "Elevator to Mulgore",
+      "Ascenseur vers Mulgore"
+    ],
+    "573192": [
+      "Elevator to Mulgore",
+      "Ascenseur vers Mulgore"
+    ],
+    "573194": [
+      "Hall of Spirits",
+      "Hall des Esprits"
+    ],
+    "573195": [
+      "Elder Rise",
+      "Cime des Anciens"
+    ],
+    "573196": [
+      "Karn's Smithy",
+      "Forge de Karn"
+    ],
+    "573197": [
+      "Thunder Bluff",
+      "Pitons-du-Tonnerre"
+    ],
+    "573198": [
+      "Kuruk's Goods",
+      "Fournitures de Kuruk"
+    ],
+    "573201": [
+      "Spirit Rise",
+      "Cime des Esprits"
+    ],
+    "573203": [
+      "Elevator to Mulgore",
+      "Ascenseur vers Mulgore"
+    ],
+    "573204": [
+      "Elevator to Mulgore",
+      "Ascenseur vers Mulgore"
+    ],
+    "573205": [
+      "Elevator to Mulgore",
+      "Ascenseur vers Mulgore"
+    ],
+    "573206": [
+      "Elder Rise",
+      "Cime des Anciens"
+    ],
+    "573211": [
+      "Elder Rise Drums",
+      "Tambours de la cime des Anciens"
+    ],
+    "573213": [
+      "Elder Rise",
+      "Cime des Anciens"
+    ],
+    "573214": [
+      "Spirit Rise",
+      "Cime des Esprits"
+    ],
+    "573216": [
+      "Spirit Rise",
+      "Cime des Esprits"
+    ],
+    "573221": [
+      "Thunder Bluff Armorers",
+      "Armuriers des Pitons-du-Tonnerre"
+    ],
+    "573222": [
+      "Ragetotem Arms",
+      "Armes de Totem-de-Rage"
+    ],
+    "573224": [
+      "Hunter's Hall",
+      "Hall du Chasseur"
+    ],
+    "573225": [
+      "Hunter Rise",
+      "Cime des Chasseurs"
+    ],
+    "573226": [
+      "Bloodhoof Village",
+      "Sabot-de-Sang"
+    ],
+    "573227": [
+      "Elevator to Mulgore",
+      "Ascenseur vers Mulgore"
+    ],
+    "573229": [
+      "Bloodhoof Village",
+      "Sabot-de-Sang"
+    ],
+    "573230": [
+      "Kodo Steak and Ribs",
+      "Steak et côtes de kodo"
+    ],
+    "573231": [
+      "Rainsticks",
+      "Bâtons de pluie"
+    ],
+    "573234": [
+      "Elevator to Mulgore",
+      "Ascenseur vers Mulgore"
+    ],
+    "573235": [
+      "Elevator to Mulgore",
+      "Ascenseur vers Mulgore"
+    ],
+    "573238": [
+      "Elder Rise",
+      "Cime des Anciens"
+    ],
+    "573240": [
+      "Thunderhoof's Firearms",
+      "Armes à feu de Sabot-Tonnerre"
+    ],
+    "573242": [
+      "Elder Rise",
+      "Cime des Anciens"
+    ],
+    "573243": [
+      "Thunder Bluff",
+      "Pitons-du-Tonnerre"
+    ],
+    "573244": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "573245": [
+      "Spirit Rise",
+      "Cime des Esprits"
+    ],
+    "573247": [
+      "Elder Rise",
+      "Cime des Anciens"
+    ],
+    "573249": [
+      "Mountaintop Bait & Tackle",
+      "Appâts & équipement du sommet"
+    ],
+    "573250": [
+      "Fruits and Vegetables",
+      "Fruits et légumes"
+    ],
+    "573252": [
+      "Spirit Rise",
+      "Cime des Esprits"
+    ],
+    "573253": [
+      "Bloodhoof Village",
+      "Sabot-de-Sang"
+    ],
+    "573254": [
+      "Stonehoof Geology",
+      "Géologie de Sabot-de-Pierre"
+    ],
+    "573255": [
+      "Thunder Bluff Civic Information",
+      "Information civique des Pitons-du-Tonnerre"
+    ],
+    "573256": [
+      "Camp Narache",
+      "Camp Narache"
+    ],
+    "573257": [
+      "Spirit Rise",
+      "Cime des Esprits"
+    ],
+    "573259": [
+      "Thunder Bluff Bank",
+      "Banque des Pitons-du-Tonnerre"
+    ],
+    "573260": [
+      "Hunter Rise",
+      "Cime des Chasseurs"
+    ],
+    "573261": [
+      "Spiritual Healing",
+      "Soins spirituels"
+    ],
+    "573262": [
+      "Elder Rise",
+      "Cime des Anciens"
+    ],
+    "573265": [
+      "Camp Narache",
+      "Camp Narache"
+    ],
+    "573266": [
+      "Thunderhorn's Archery",
+      "Arcs de Corne-Tonnerre"
+    ],
+    "573267": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "573269": [
+      "Bloodhoof Village",
+      "Sabot-de-Sang"
+    ],
+    "573271": [
+      "Hewa's Armory",
+      "Armurerie de Hewa"
+    ],
+    "573272": [
+      "Dawnstrider Enchanters",
+      "Enchanteurs Aube-Glorieuse"
+    ],
+    "573273": [
+      "Bena's Alchemy",
+      "Laboratoire d’alchimie de Bena"
+    ],
+    "573275": [
+      "Hunter Rise",
+      "Cime des Chasseurs"
+    ],
+    "573276": [
+      "Breads and Grains",
+      "Pains et céréales"
+    ],
+    "573277": [
+      "Cloudweaver's Baskets",
+      "Paniers de Tissenuées"
+    ],
+    "573279": [
+      "Hunter Rise",
+      "Cime des Chasseurs"
+    ],
+    "573331": [
+      "The Other Way",
+      "De l’autre côté"
+    ],
+    "573332": [
+      "Menethil",
+      "Menethil"
+    ],
+    "573337": [
+      "Loch Modan",
+      "Loch Modan"
+    ],
+    "573340": [
+      "Dun Algaz",
+      "Dun Algaz"
+    ],
+    "573341": [
+      "This Way",
+      "Par ici"
+    ],
+    "573343": [
+      "Dun Modr",
+      "Dun Modr"
+    ],
+    "573346": [
+      "That Way",
+      "Par là"
+    ],
+    "574303": [
+      "Thandol Span",
+      "Viaduc de Thandol"
+    ],
+    "574307": [
+      "Hammerfall",
+      "Trépas-d’Orgrim"
+    ],
+    "574312": [
+      "Refuge Pointe",
+      "Refuge de l’Ornière"
+    ],
+    "574314": [
+      "Hammerfall",
+      "Trépas-d’Orgrim"
+    ],
+    "574316": [
+      "Stromgarde",
+      "Stromgarde"
+    ],
+    "574318": [
+      "Stromgarde",
+      "Stromgarde"
+    ],
+    "574322": [
+      "Wetlands",
+      "Les Paluns"
+    ],
+    "574617": [
+      "Yaely's Workshop",
+      "Atelier de Yaely"
+    ],
+    "577140": [
+      "Kharanos",
+      "Kharanos"
+    ],
+    "577142": [
+      "Kharanos",
+      "Kharanos"
+    ],
+    "577146": [
+      "Newman's Landing",
+      "Débarcadère de Newman"
+    ],
+    "580054": [
+      "Menethil",
+      "Menethil"
+    ],
+    "580057": [
+      "Dun Algaz",
+      "Dun Algaz"
+    ],
+    "580058": [
+      "Menethil",
+      "Menethil"
+    ],
+    "580062": [
+      "Dun Modr",
+      "Dun Modr"
+    ],
+    "580065": [
+      "Loch Modan",
+      "Loch Modan"
+    ],
+    "580068": [
+      "Grim Batol",
+      "Grim Batol"
+    ],
+    "580069": [
+      "Dun Modr",
+      "Dun Modr"
+    ],
+    "580071": [
+      "Dun Algaz",
+      "Dun Algaz"
+    ],
+    "580073": [
+      "Loch Modan",
+      "Loch Modan"
+    ],
+    "580074": [
+      "Newman's Landing",
+      "Débarcadère de Newman"
+    ],
+    "581796": [
+      "Stonetalon Peak",
+      "Pic des Serres-Rocheuses"
+    ],
+    "581797": [
+      "Greatwood Vale",
+      "Val de Grandbois"
+    ],
+    "581798": [
+      "Windshear Crag",
+      "Combe des Cisailles"
+    ],
+    "581799": [
+      "Desolace",
+      "Désolace"
+    ],
+    "581842": [
+      "Yaely's Workshop",
+      "Atelier de Yaely"
+    ],
+    "584436": [
+      "The Docks",
+      "Les Docks"
+    ],
+    "584437": [
+      "Foothold Citadel",
+      "Citadelle de Theramore"
+    ],
+    "584438": [
+      "Foothold Citadel",
+      "Citadelle de Theramore"
+    ],
+    "584440": [
+      "The Docks",
+      "Les Docks"
+    ],
+    "584441": [
+      "Dustwallow Marsh",
+      "Marécage d’Âprefange"
+    ],
+    "584442": [
+      "Dustwallow Marsh",
+      "Marécage d’Âprefange"
+    ],
+    "584578": [
+      "Cargo Net",
+      "Filet à marchandises"
+    ],
+    "584579": [
+      "Cargo Net",
+      "Filet à marchandises"
+    ],
+    "584604": [
+      "Chair",
+      "Chaise"
+    ],
+    "584605": [
+      "Chair",
+      "Chaise"
+    ],
+    "586606": [
+      "Deathknell",
+      "Le Glas"
+    ],
+    "586607": [
+      "Agamand Mills",
+      "Moulins d’Agamand"
+    ],
+    "586608": [
+      "The Undercity",
+      "Fossoyeuse"
+    ],
+    "586609": [
+      "Deathknell",
+      "Le Glas"
+    ],
+    "586612": [
+      "Agamand Mills",
+      "Moulins d’Agamand"
+    ],
+    "586613": [
+      "Brill",
+      "Brill"
+    ],
+    "586614": [
+      "Brill",
+      "Brill"
+    ],
+    "586615": [
+      "Brill",
+      "Brill"
+    ],
+    "586616": [
+      "Agamand Mills",
+      "Moulins d’Agamand"
+    ],
+    "586617": [
+      "Agamand Mills",
+      "Moulins d’Agamand"
+    ],
+    "586618": [
+      "Deathknell",
+      "Le Glas"
+    ],
+    "586619": [
+      "Brill",
+      "Brill"
+    ],
+    "586620": [
+      "Brill",
+      "Brill"
+    ],
+    "586622": [
+      "Deathknell",
+      "Le Glas"
+    ],
+    "586623": [
+      "Deathknell",
+      "Le Glas"
+    ],
+    "586624": [
+      "Deathknell",
+      "Le Glas"
+    ],
+    "586625": [
+      "The Undercity",
+      "Fossoyeuse"
+    ],
+    "586626": [
+      "Agamand Mills",
+      "Moulins d’Agamand"
+    ],
+    "586627": [
+      "The Undercity",
+      "Fossoyeuse"
+    ],
+    "586628": [
+      "Agamand Mills",
+      "Moulins d’Agamand"
+    ],
+    "586630": [
+      "Silverpine",
+      "Pins-Argentés"
+    ],
+    "587146": [
+      "Silverpine",
+      "Pins-Argentés"
+    ],
+    "587147": [
+      "The Undercity",
+      "Fossoyeuse"
+    ],
+    "587148": [
+      "Monastery",
+      "Monastère"
+    ],
+    "587149": [
+      "Plaguelands",
+      "Maleterres"
+    ],
+    "587151": [
+      "Brill",
+      "Brill"
+    ],
+    "587152": [
+      "Brill",
+      "Brill"
+    ],
+    "587153": [
+      "Zeppelin Landing",
+      "Arrivée des zeppelins"
+    ],
+    "587154": [
+      "Deathknell",
+      "Le Glas"
+    ],
+    "587155": [
+      "Monastery",
+      "Monastère"
+    ],
+    "587156": [
+      "Silverpine",
+      "Pins-Argentés"
+    ],
+    "587157": [
+      "Silverpine",
+      "Pins-Argentés"
+    ],
+    "587159": [
+      "The Undercity",
+      "Fossoyeuse"
+    ],
+    "587160": [
+      "The Undercity",
+      "Fossoyeuse"
+    ],
+    "587163": [
+      "Brill",
+      "Brill"
+    ],
+    "587164": [
+      "Plaguelands",
+      "Maleterres"
+    ],
+    "587165": [
+      "Plaguelands",
+      "Maleterres"
+    ],
+    "595872": [
+      "Anvilmar",
+      "Courbenclume"
+    ],
+    "595873": [
+      "Ironforge",
+      "Forgefer"
+    ],
+    "595874": [
+      "Kharanos",
+      "Kharanos"
+    ],
+    "595876": [
+      "Gnomeregan",
+      "Gnomeregan"
+    ],
+    "595878": [
+      "Loch Modan",
+      "Loch Modan"
+    ],
+    "614254": [
+      "Kharanos",
+      "Kharanos"
+    ],
+    "614255": [
+      "Searing Gorge",
+      "Gorge des Vents brûlants"
+    ],
+    "614257": [
+      "Menethil",
+      "Menethil"
+    ],
+    "614258": [
+      "Kharanos",
+      "Kharanos"
+    ],
+    "614260": [
+      "Boat to Auberdine",
+      "Navire pour Auberdine"
+    ],
+    "614263": [
+      "Newman's Landing",
+      "Débarcadère de Newman"
+    ],
+    "614265": [
+      "The Other Way",
+      "De l’autre côté"
+    ],
+    "614269": [
+      "Kharanos",
+      "Kharanos"
+    ],
+    "614270": [
+      "Dun Morogh",
+      "Dun Morogh"
+    ],
+    "614273": [
+      "Dun Algaz",
+      "Dun Algaz"
+    ],
+    "614275": [
+      "Ironforge",
+      "Forgefer"
+    ],
+    "614278": [
+      "Anvilmar",
+      "Courbenclume"
+    ],
+    "614281": [
+      "Kharanos",
+      "Kharanos"
+    ],
+    "614282": [
+      "Loch Modan",
+      "Loch Modan"
+    ],
+    "614286": [
+      "Loch Modan",
+      "Loch Modan"
+    ],
+    "614289": [
+      "Ironforge",
+      "Forgefer"
+    ],
+    "614291": [
+      "Gol'Bolar Quarry",
+      "Carrière de Gol’Bolar"
+    ],
+    "614293": [
+      "Dun Modr",
+      "Dun Modr"
+    ],
+    "614295": [
+      "Loch Modan",
+      "Loch Modan"
+    ],
+    "614297": [
+      "Ironforge",
+      "Forgefer"
+    ],
+    "614298": [
+      "Loch Modan",
+      "Loch Modan"
+    ],
+    "614301": [
+      "Boat to Theramore",
+      "Navire pour Theramore"
+    ],
+    "614302": [
+      "Loch Modan",
+      "Loch Modan"
+    ],
+    "614304": [
+      "Kharanos",
+      "Kharanos"
+    ],
+    "614305": [
+      "That Way",
+      "Par là"
+    ],
+    "614310": [
+      "Gnomeregan",
+      "Gnomeregan"
+    ],
+    "614311": [
+      "Loch Modan",
+      "Loch Modan"
+    ],
+    "614312": [
+      "This Way",
+      "Par ici"
+    ],
+    "614313": [
+      "Ironforge",
+      "Forgefer"
+    ],
+    "614317": [
+      "Thelsamar",
+      "Thelsamar"
+    ],
+    "614321": [
+      "Anvilmar",
+      "Courbenclume"
+    ],
+    "614322": [
+      "Anvilmar",
+      "Courbenclume"
+    ],
+    "614323": [
+      "Kharanos",
+      "Kharanos"
+    ],
+    "614324": [
+      "Ironforge",
+      "Forgefer"
+    ],
+    "616016": [
+      "Dun Modr",
+      "Dun Modr"
+    ],
+    "616020": [
+      "Grim Batol",
+      "Grim Batol"
+    ],
+    "616026": [
+      "Menethil",
+      "Menethil"
+    ],
+    "616027": [
+      "Dun Algaz",
+      "Dun Algaz"
+    ],
+    "616028": [
+      "Loch Modan",
+      "Loch Modan"
+    ],
+    "616579": [
+      "That Way",
+      "Par là"
+    ],
+    "616581": [
+      "Boat to Theramore",
+      "Navire pour Theramore"
+    ],
+    "616582": [
+      "This Way",
+      "Par ici"
+    ],
+    "616583": [
+      "Boat to Auberdine",
+      "Navire pour Auberdine"
+    ],
+    "616585": [
+      "The Other Way",
+      "De l’autre côté"
+    ],
+    "616595": [
+      "Kharanos",
+      "Kharanos"
+    ],
+    "616597": [
+      "Ironforge",
+      "Forgefer"
+    ],
+    "616606": [
+      "Loch Modan",
+      "Loch Modan"
+    ],
+    "616610": [
+      "Anvilmar",
+      "Courbenclume"
+    ],
+    "617505": [
+      "",
+      ""
+    ],
+    "617506": [
+      "",
+      ""
+    ],
+    "617507": [
+      "",
+      ""
+    ],
+    "617509": [
+      "",
+      ""
+    ],
+    "617511": [
+      "",
+      ""
+    ],
+    "617513": [
+      "",
+      ""
+    ],
+    "617514": [
+      "",
+      ""
+    ],
+    "617516": [
+      "",
+      ""
+    ],
+    "617517": [
+      "",
+      ""
+    ],
+    "617518": [
+      "",
+      ""
+    ],
+    "617520": [
+      "",
+      ""
+    ],
+    "617523": [
+      "",
+      ""
+    ],
+    "617524": [
+      "",
+      ""
+    ],
+    "617526": [
+      "",
+      ""
+    ],
+    "617527": [
+      "",
+      ""
+    ],
+    "624059": [
+      "Magus Rimtori's Journal",
+      "Journal du magus Rimtori"
+    ],
+    "625817": [
+      "Rock",
+      "Pierre"
+    ],
+    "625818": [
+      "Rock",
+      "Pierre"
+    ],
+    "625819": [
+      "Rock",
+      "Pierre"
+    ],
+    "625820": [
+      "Rock",
+      "Pierre"
+    ],
+    "625821": [
+      "Rock",
+      "Pierre"
+    ],
+    "625822": [
+      "Rock",
+      "Pierre"
+    ],
+    "628109": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "628112": [
+      "Tanaris",
+      "Tanaris"
+    ],
+    "628120": [
+      "Freewind Post",
+      "Poste de Librevent"
+    ],
+    "628122": [
+      "High Wilderness",
+      "Plateaux Sauvages"
+    ],
+    "628139": [
+      "Freewind Post",
+      "Poste de Librevent"
+    ],
+    "628140": [
+      "The Shimmering Flats",
+      "Les Salines"
+    ],
+    "628141": [
+      "The Great Lift",
+      "La Grande élévation"
+    ],
+    "628165": [
+      "The Shimmering Flats",
+      "Les Salines"
+    ],
+    "628169": [
+      "Thousand Needles",
+      "Mille pointes"
+    ],
+    "628171": [
+      "The Twin Colossals",
+      "Les Colosses jumeaux"
+    ],
+    "628172": [
+      "Feralas",
+      "Féralas"
+    ],
+    "628178": [
+      "Meeting Stone",
+      "Pierre de rencontre"
+    ],
+    "628185": [
+      "Thalanaar",
+      "Thalanaar"
+    ],
+    "628191": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "628200": [
+      "Desolace",
+      "Désolace"
+    ],
+    "628204": [
+      "Feralas",
+      "Féralas"
+    ],
+    "628208": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "628211": [
+      "The Shimmering Flats",
+      "Les Salines"
+    ],
+    "628212": [
+      "Thalanaar",
+      "Thalanaar"
+    ],
+    "628219": [
+      "Freewind Post",
+      "Poste de Librevent"
+    ],
+    "628229": [
+      "The Great Lift",
+      "La Grande élévation"
+    ],
+    "628238": [
+      "The Barrens",
+      "Les Tarides"
+    ],
+    "628243": [
+      "The Shimmering Flats",
+      "Les Salines"
+    ],
+    "630685": [
+      "Menethil",
+      "Menethil"
+    ],
+    "630688": [
+      "This Way",
+      "Par ici"
+    ],
+    "630692": [
+      "The Other Way",
+      "De l’autre côté"
+    ],
+    "630693": [
+      "Dun Algaz",
+      "Dun Algaz"
+    ],
+    "630697": [
+      "That Way",
+      "Par là"
+    ],
+    "630698": [
+      "Dun Modr",
+      "Dun Modr"
+    ],
+    "630699": [
+      "Loch Modan",
+      "Loch Modan"
+    ],
+    "631196": [
+      "Improved Well",
+      "Puits amélioré"
+    ],
+    "631213": [
+      "Upgraded Tools",
+      "Outils améliorés"
+    ],
+    "631214": [
+      "Midden",
+      "Tas de fumier"
+    ],
+    "631215": [
+      "Upgraded Tools",
+      "Outils améliorés"
+    ],
+    "631216": [
+      "Midden",
+      "Tas de fumier"
+    ],
+    "631218": [
+      "Upgraded Tools",
+      "Outils améliorés"
+    ],
+    "631219": [
+      "Upgraded Tools",
+      "Outils améliorés"
+    ],
+    "631220": [
+      "Cloth",
+      "Tissu"
+    ],
+    "631221": [
+      "Tent Rugged Repairs",
+      "Réparations de tente de fortune"
+    ],
+    "631222": [
+      "Dirt",
+      "Fange"
+    ],
+    "631223": [
+      "Tent Rugged Repairs",
+      "Réparations de tente de fortune"
+    ],
+    "631224": [
+      "Tent Rugged Repairs",
+      "Réparations de tente de fortune"
+    ],
+    "631225": [
+      "Tent Rugged Repairs",
+      "Réparations de tente de fortune"
+    ],
+    "631228": [
+      "Dirt",
+      "Fange"
+    ],
+    "631231": [
+      "Dirt",
+      "Fange"
+    ],
+    "631235": [
+      "Cloth",
+      "Tissu"
+    ],
+    "631236": [
+      "Cloth",
+      "Tissu"
+    ],
+    "631237": [
+      "Midden",
+      "Tas de fumier"
+    ],
+    "639985": [
+      "Hillsbrad Plains",
+      "Plaines de Hautebrande"
+    ],
+    "639990": [
+      "The Sepulcher",
+      "Le Sépulcre"
+    ],
+    "639991": [
+      "Shadowfang Keep",
+      "Donjon d’Ombrecroc"
+    ],
+    "639993": [
+      "Pyrewood Village",
+      "Bois-du-Bûcher"
+    ],
+    "639994": [
+      "Gilneas",
+      "Gilnéas"
+    ],
+    "641919": [
+      "Meeting Stone",
+      "Pierre de rencontre"
+    ],
+    "641921": [
+      "Boat to Auberdine",
+      "Navire pour Auberdine"
+    ],
+    "641922": [
+      "Boat to Theramore",
+      "Navire pour Theramore"
+    ],
+    "641925": [
+      "The Other Way",
+      "De l’autre côté"
+    ],
+    "641927": [
+      "That Way",
+      "Par là"
+    ],
+    "641929": [
+      "This Way",
+      "Par ici"
+    ],
+    "641936": [
+      "Kharanos",
+      "Kharanos"
+    ],
+    "641938": [
+      "Gnomeregan",
+      "Gnomeregan"
+    ],
+    "641939": [
+      "Ironforge",
+      "Forgefer"
+    ],
+    "641941": [
+      "Loch Modan",
+      "Loch Modan"
+    ],
+    "641942": [
+      "Anvilmar",
+      "Courbenclume"
+    ],
+    "642358": [
+      "Kharanos",
+      "Kharanos"
+    ],
+    "642361": [
+      "Loch Modan",
+      "Loch Modan"
+    ],
+    "642364": [
+      "Kharanos",
+      "Kharanos"
+    ],
+    "642365": [
+      "Ironforge",
+      "Forgefer"
+    ],
+    "642366": [
+      "Loch Modan",
+      "Loch Modan"
+    ],
+    "642368": [
+      "Searing Gorge",
+      "Gorge des Vents brûlants"
+    ],
+    "642369": [
+      "Anvilmar",
+      "Courbenclume"
+    ],
+    "642370": [
+      "Ironforge",
+      "Forgefer"
+    ],
+    "642372": [
+      "Ironforge",
+      "Forgefer"
+    ],
+    "642376": [
+      "Kharanos",
+      "Kharanos"
+    ],
+    "642377": [
+      "Ironforge",
+      "Forgefer"
+    ],
+    "642378": [
+      "Anvilmar",
+      "Courbenclume"
+    ],
+    "642379": [
+      "Thelsamar",
+      "Thelsamar"
+    ],
+    "642380": [
+      "Loch Modan",
+      "Loch Modan"
+    ],
+    "642381": [
+      "Loch Modan",
+      "Loch Modan"
+    ],
+    "642382": [
+      "Gol'Bolar Quarry",
+      "Carrière de Gol’Bolar"
+    ],
+    "642384": [
+      "Dun Morogh",
+      "Dun Morogh"
+    ],
+    "642389": [
+      "Thelsamar",
+      "Thelsamar"
+    ],
+    "642394": [
+      "Thelsamar",
+      "Thelsamar"
+    ],
+    "642396": [
+      "Wetlands",
+      "Les Paluns"
+    ],
+    "642397": [
+      "Dun Morogh",
+      "Dun Morogh"
+    ],
+    "642403": [
+      "Dun Morogh",
+      "Dun Morogh"
+    ],
+    "642406": [
+      "Searing Gorge",
+      "Gorge des Vents brûlants"
+    ],
+    "642409": [
+      "Wetlands",
+      "Les Paluns"
+    ],
+    "644938": [
+      "Chair",
+      "Chaise"
+    ],
+    "644940": [
+      "Chair",
+      "Chaise"
+    ],
+    "645451": [
+      "Tent",
+      "Tente"
+    ],
+    "645536": [
+      "Newman's Landing",
+      "Débarcadère de Newman"
+    ],
+    "649139": [
+      "The Saving Grace",
+      "La Grâce salvatrice"
+    ],
+    "651345": [
+      "Lakeshire",
+      "Comté-du-Lac"
+    ],
+    "651347": [
+      "Duskwood",
+      "Bois de la Pénombre"
+    ],
+    "651349": [
+      "Elwynn",
+      "Elwynn"
+    ],
+    "651350": [
+      "Lakeshire",
+      "Comté-du-Lac"
+    ],
+    "651353": [
+      "Stonewatch Keep",
+      "Donjon de Guet-de-Pierre"
+    ],
+    "651354": [
+      "Stonewatch Keep",
+      "Donjon de Guet-de-Pierre"
+    ],
+    "651357": [
+      "Stonetalon Mountains",
+      "Les Serres-Rocheuses"
+    ],
+    "651358": [
+      "Mulgore",
+      "Mulgore"
+    ],
+    "651361": [
+      "Durotar",
+      "Durotar"
+    ],
+    "651365": [
+      "Ratchet",
+      "Cabestan"
+    ],
+    "651366": [
+      "Ashenvale",
+      "Orneval"
+    ],
+    "651368": [
+      "Thousand Needles",
+      "Mille pointes"
+    ],
+    "651369": [
+      "Dustwallow Marsh",
+      "Marécage d’Âprefange"
+    ],
+    "652171": [
+      "Bank and Auction House",
+      "Banque et hôtel des ventes"
+    ],
+    "652175": [
+      "Leather Work",
+      "Travail du cuir"
+    ],
+    "652176": [
+      "Herbalist",
+      "Herboriste"
+    ],
+    "652263": [
+      "APV AP test object",
+      "APV AP test object"
+    ],
+    "652322": [
+      "Tailoring",
+      "Couture"
+    ],
+    "652325": [
+      "Inn",
+      "Auberge"
+    ],
+    "652326": [
+      "Cooking Trainer",
+      "Maître des cuisiniers"
+    ],
+    "652534": [
+      "Crafter's Guild",
+      "Guilde d’artisanat"
+    ],
+    "652535": [
+      "Crafter's Guild",
+      "Guilde d’artisanat"
+    ],
+    "652536": [
+      "Valanaar Port Authority",
+      "Capitainerie de Valanaar"
+    ],
+    "652537": [
+      "Valanaar Central Hall",
+      "Hall central de Valanaar"
+    ],
+    "652538": [
+      "Hall of Arms",
+      "Salle d’armes"
+    ],
+    "652539": [
+      "Valanaar Port Authority",
+      "Capitainerie de Valanaar"
+    ],
+    "652540": [
+      "Swiftdrought Alchemy",
+      "Laboratoire d’alchimie Vitesec"
+    ],
+    "652542": [
+      "Fairweather Fishing",
+      "Maître de pêche Beautemps"
+    ],
+    "652543": [
+      "Calmbreeze Inn",
+      "Auberge de Calmebrise"
+    ],
+    "653428": [
+      "Burning Steppes",
+      "Steppes Ardentes"
+    ],
+    "653429": [
+      "Badlands",
+      "Terres Ingrates"
+    ],
+    "653430": [
+      "Swamp of Sorrows",
+      "Marais des Chagrins"
+    ],
+    "653431": [
+      "Redridge",
+      "Les Carmines"
+    ],
+    "653432": [
+      "Redridge",
+      "Les Carmines"
+    ],
+    "653433": [
+      "Riverglades",
+      "Rives Claires"
+    ],
+    "653434": [
+      "Lakeshire",
+      "Comté-du-Lac"
+    ],
+    "653435": [
+      "Sunnyglade",
+      "Clairsoleil"
+    ],
+    "653436": [
+      "Riverglades",
+      "Rives Claires"
+    ],
+    "653437": [
+      "Powderfuse Port",
+      "Port de Poudremèche"
+    ],
+    "653438": [
+      "Bolder'ok",
+      "Bolder’ok"
+    ],
+    "653439": [
+      "Powderfuse Port",
+      "Port de Poudremèche"
+    ],
+    "653440": [
+      "Farholde",
+      "Fort-Lointain"
+    ],
+    "653441": [
+      "Bolder'ok",
+      "Bolder’ok"
+    ],
+    "653442": [
+      "Windstead",
+      "Venteuse"
+    ],
+    "658826": [
+      "Stonetalon Mountains",
+      "Les Serres-Rocheuses"
+    ],
+    "658828": [
+      "Camp Gev'rek",
+      "Camp Gev’rek"
+    ],
+    "659635": [
+      "Farholde",
+      "Fort-Lointain"
+    ],
+    "668053": [
+      "Bolder'ok",
+      "Bolder’ok"
+    ],
+    "668472": [
+      "Boat to Stormwind",
+      "Bateau pour Hurlevent"
+    ],
+    "687967": [
+      "Dalaran",
+      "Dalaran"
+    ],
+    "701646": [
+      "Farholde",
+      "Fort-Lointain"
+    ],
+    "701647": [
+      "Windstead",
+      "Venteuse"
+    ],
+    "701651": [
+      "Powderfuse Port",
+      "Port de Poudremèche"
+    ],
+    "701653": [
+      "Bolder'ok",
+      "Bolder’ok"
+    ],
+    "701658": [
+      "Redridge",
+      "Les Carmines"
+    ],
+    "701663": [
+      "Sunnyglade",
+      "Clairsoleil"
+    ],
+    "701672": [
+      "Badlands",
+      "Terres Ingrates"
+    ],
+    "701692": [
+      "Bolder'ok",
+      "Bolder’ok"
+    ],
+    "706263": [
+      "The Drunken Dwarf",
+      "Le Nain ivre"
+    ]
+  }
+}

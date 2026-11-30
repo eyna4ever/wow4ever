@@ -1,4 +1,4 @@
-"""t475u / MM elite-01: no public filler, token 491e06, atlas pins unpublished unless validated."""
+"""t475u / MM elite-01: no public filler, token 491e07, atlas pins unpublished unless validated."""
 from __future__ import annotations
 
 import json
@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 WIKI = ROOT / "wiki"
-TOKEN = "491e06"
+TOKEN = "491e07"
 
 FILLER = re.compile(
     r"""

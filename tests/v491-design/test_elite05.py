@@ -11,7 +11,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[2]
 WIKI = ROOT / "wiki"
-TOKEN = "491e06"
+TOKEN = "491e07"
 HEADER = WIKI / "wk-header.js"
 CATALOG = WIKI / "wk-search-catalog.mjs"
 ATLAS = WIKI / "wk-atlas.mjs"
@@ -43,7 +43,7 @@ class Elite05AtlasSearch(unittest.TestCase):
         self.assertNotIn("wk-atlas.mjs?v=49mm2", header)
         atlas = ATLAS.read_text(encoding="utf-8")
         self.assertIn(f"const VER = '{TOKEN}'", atlas)
-        self.assertIn("wk-map.js?v=49mm2", atlas)
+        self.assertIn("wk-map.js?v=491e07", atlas)
 
     def test_q_does_not_reopen_search_on_atlas(self):
         header = HEADER.read_text(encoding="utf-8")

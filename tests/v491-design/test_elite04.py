@@ -1,4 +1,4 @@
-"""elite-04: version catalog/search JSON fetches (?v=491e06) and make Gamon clicks land on the anchor."""
+"""elite-04: version catalog/search JSON fetches (?v=491e07) and make Gamon clicks land on the anchor."""
 from __future__ import annotations
 
 import os
@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 WIKI = ROOT / "wiki"
-TOKEN = "491e06"
+TOKEN = "491e07"
 HEADER = WIKI / "wk-header.js"
 CATALOG = WIKI / "wk-search-catalog.mjs"
 CHROME = os.environ.get("CHROME", "/usr/bin/google-chrome")
