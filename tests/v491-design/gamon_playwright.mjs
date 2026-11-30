@@ -1,7 +1,7 @@
 /**
  * elite-04: click Gamon in search (FR+EN, desktop+mobile, inline+overlay)
- * and land on Orgrimmar with #npc-6466 visible. Also checks versioned JSON
- * fetches and that a same-page overlay click closes the overlay.
+ * and land on the World Atlas (?z=orgrimmar&m=npc:6466) with an honest card.
+ * Also checks versioned JSON fetches (?v=491e06) and that the search overlay closes.
  *
  * Usage: node gamon_playwright.mjs [wikiDir] [chromePath]
  */
@@ -13,7 +13,7 @@ import { chromium } from 'playwright-core';
 
 const wiki = path.resolve(process.argv[2] || path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../wiki'));
 const chrome = process.argv[3] || process.env.CHROME || '/usr/bin/google-chrome';
-const TOKEN = '491e05';
+const TOKEN = '491e06';
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -75,29 +75,25 @@ async function clickGamon(page, where) {
     result.click(),
   ]);
   await page.waitForTimeout(700);
+  await page.waitForSelector('.wk-map-card:not([hidden])', { timeout: 15000 }).catch(() => null);
   const landing = await page.evaluate(() => {
-    const el = document.getElementById('npc-6466');
     const overlay = document.getElementById('wk-search');
-    if (!el) return { ok: false, reason: 'missing #npc-6466', href: location.href };
-    const rect = el.getBoundingClientRect();
-    const detailsClosed = [];
-    for (let n = el; n; n = n.parentElement) {
-      if (n.tagName === 'DETAILS' && !n.open) detailsClosed.push(n.id || n.className);
-    }
-    const inViewport = rect.top < innerHeight && rect.bottom > 0 && rect.left < innerWidth && rect.right > 0;
-    const cs = getComputedStyle(el);
-    const visible = cs.display !== 'none' && cs.visibility !== 'hidden' && Number(cs.opacity) !== 0;
+    const card = document.querySelector('.wk-map-card:not([hidden])');
+    const params = new URLSearchParams(location.search);
+    const zoneLink = card && [...card.querySelectorAll('a')].find(a => (a.getAttribute('href') || '').includes('orgrimmar') && (a.getAttribute('href') || '').includes('npc-6466'));
     return {
-      ok: true,
+      ok: !!(card && document.getElementById('wk-atlas-root')),
+      reason: card ? '' : 'missing atlas card',
       href: location.href,
-      hash: location.hash,
-      inViewport,
-      visible,
-      hasWkHit: el.classList.contains('wk-hit'),
-      detailsClosed,
+      path: location.pathname,
+      z: params.get('z'),
+      m: params.get('m'),
+      q: params.get('q'),
+      cardText: card ? card.innerText : '',
+      pins: document.querySelectorAll('.wk-pin').length,
+      zoneLink: zoneLink ? zoneLink.getAttribute('href') : '',
       overlayHidden: overlay?.hidden ?? null,
       overlayOpenClass: document.documentElement.classList.contains('wk-search-open'),
-      text: el.textContent.trim(),
     };
   });
   return { info, landing, jsonReqs: [...new Set(jsonReqs)] };
@@ -121,13 +117,12 @@ const origin = `http://127.0.0.1:${port}`;
 const desktop = { width: 1280, height: 800 };
 const mobile = { width: 390, height: 844 };
 const cases = [
-  { name: 'fr-inline-desktop', url: '/fr/', viewport: desktop, where: 'inline', expectPath: '/fr/zones/orgrimmar/' },
-  { name: 'en-inline-desktop', url: '/en/', viewport: desktop, where: 'inline', expectPath: '/en/zones/orgrimmar/' },
-  { name: 'fr-overlay-desktop', url: '/fr/encyclopedie/', viewport: desktop, where: 'overlay', expectPath: '/fr/zones/orgrimmar/' },
-  { name: 'en-overlay-desktop', url: '/en/encyclopedia/', viewport: desktop, where: 'overlay', expectPath: '/en/zones/orgrimmar/' },
-  { name: 'fr-inline-mobile', url: '/fr/', viewport: mobile, where: 'inline', expectPath: '/fr/zones/orgrimmar/' },
-  { name: 'en-inline-mobile', url: '/en/', viewport: mobile, where: 'inline', expectPath: '/en/zones/orgrimmar/' },
-  { name: 'fr-orgrimmar-overlay', url: '/fr/zones/orgrimmar/', viewport: desktop, where: 'overlay', expectPath: '/fr/zones/orgrimmar/', samePage: true },
+  { name: 'fr-inline-desktop', url: '/fr/', viewport: desktop, where: 'inline', expectPath: '/fr/guides/atlas-mondial/' },
+  { name: 'en-inline-desktop', url: '/en/', viewport: desktop, where: 'inline', expectPath: '/en/guides/world-atlas/' },
+  { name: 'fr-overlay-desktop', url: '/fr/encyclopedie/', viewport: desktop, where: 'overlay', expectPath: '/fr/guides/atlas-mondial/' },
+  { name: 'en-overlay-desktop', url: '/en/encyclopedia/', viewport: desktop, where: 'overlay', expectPath: '/en/guides/world-atlas/' },
+  { name: 'fr-inline-mobile', url: '/fr/', viewport: mobile, where: 'inline', expectPath: '/fr/guides/atlas-mondial/' },
+  { name: 'en-inline-mobile', url: '/en/', viewport: mobile, where: 'inline', expectPath: '/en/guides/world-atlas/' },
 ];
 
 const browser = await chromium.launch({
@@ -145,21 +140,17 @@ for (const c of cases) {
     const { info, landing, jsonReqs } = await clickGamon(page, c.where);
     const url = new URL(landing.href || 'http://invalid/');
     const problems = [];
-    if (!landing.ok) problems.push(landing.reason);
-    if (!url.pathname.endsWith(c.expectPath) && url.pathname !== c.expectPath && url.pathname !== c.expectPath + 'index.html') {
-      // accept trailing index.html
-      if (!(url.pathname === c.expectPath + 'index.html' || url.pathname === c.expectPath.slice(0, -1))) {
-        problems.push(`path ${url.pathname} expected ${c.expectPath}`);
-      }
+    if (!landing.ok) problems.push(landing.reason || 'atlas card missing');
+    const pathOk = url.pathname === c.expectPath || url.pathname === c.expectPath + 'index.html' || url.pathname === c.expectPath.slice(0, -1);
+    if (!pathOk) problems.push(`path ${url.pathname} expected ${c.expectPath}`);
+    if (landing.z !== 'orgrimmar') problems.push(`z=${landing.z}`);
+    if (landing.m !== 'npc:6466') problems.push(`m=${landing.m}`);
+    if (!/Gamon/i.test(landing.cardText || '')) problems.push('card missing Gamon');
+    if (landing.pins) problems.push(`invented pins: ${landing.pins}`);
+    if (!landing.zoneLink || !landing.zoneLink.includes('orgrimmar') || !landing.zoneLink.includes('npc-6466')) {
+      problems.push(`zone link ${landing.zoneLink}`);
     }
-    if (url.hash !== '#npc-6466') problems.push(`hash ${url.hash}`);
-    if (!landing.inViewport) problems.push('target not in viewport');
-    if (!landing.visible) problems.push('target not visible');
-    if (landing.detailsClosed && landing.detailsClosed.length) problems.push(`closed details: ${landing.detailsClosed}`);
-    if (c.samePage) {
-      if (landing.overlayHidden === false || landing.overlayOpenClass) problems.push('overlay still open on same-page click');
-    }
-    if (!landing.hasWkHit) problems.push('missing wk-hit');
+    if (landing.overlayHidden === false || landing.overlayOpenClass) problems.push('search overlay still open');
     const ver = assertVersioned(jsonReqs, ['catalog-v49.json', '/v49/ga.json']);
     // search-index / search-detail are also fetched
     ver.push(...assertVersioned(jsonReqs, ['search-index.json', 'search-detail-']));

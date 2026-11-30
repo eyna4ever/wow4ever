@@ -1,4 +1,4 @@
-"""t475u / MM elite-01: no public filler, token 491e05, atlas pins unpublished unless validated."""
+"""t475u / MM elite-01: no public filler, token 491e06, atlas pins unpublished unless validated."""
 from __future__ import annotations
 
 import json
@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 WIKI = ROOT / "wiki"
-TOKEN = "491e05"
+TOKEN = "491e06"
 
 FILLER = re.compile(
     r"""
@@ -49,18 +49,36 @@ class Elite01PublicData(unittest.TestCase):
         self.assertIn(f"wk-design.css?v={TOKEN}", html)
         self.assertIn(f"wk-header.js?v={TOKEN}", html)
 
+    # elite-05 honest copy: the search/Atlas may say that a precise map
+    # position is not documented. That is a real absence, not filler.
+    ALLOWED_ABSENCE = (
+        "position non documentée",
+        "undocumented position",
+        "n’est pas documentée dans les sources publiées",
+        "n'est pas documentée dans les sources publiées",
+        "is not documented in the published sources",
+        "No pin is invented",
+        "Aucun pion n’est inventé",
+        "Aucun pion n'est inventé",
+    )
+
     def test_no_public_filler(self):
         hits = []
         for p in WIKI.rglob("*"):
             if not p.is_file() or p.suffix.lower() not in EXTS:
                 continue
             text = p.read_text(encoding="utf-8", errors="replace")
-            m = FILLER.search(text)
-            if m:
+            for m in FILLER.finditer(text):
                 rel = p.relative_to(ROOT).as_posix()
+                start = max(0, m.start() - 80)
+                ctx = text[start:m.end() + 80]
+                if any(s in ctx for s in self.ALLOWED_ABSENCE):
+                    continue
                 hits.append(f"{rel}: {m.group(0)}")
                 if len(hits) >= 12:
                     break
+            if len(hits) >= 12:
+                break
         self.assertEqual(hits, [], msg="\n".join(hits))
 
     def test_atlas_public_pins_are_validated_or_absent(self):

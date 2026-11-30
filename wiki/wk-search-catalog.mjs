@@ -5,7 +5,7 @@
  */
 import { foldSearch } from './ui-core.mjs?v=45mm3';
 
-const TOKEN = '491e05';
+const TOKEN = '491e06';
 const CACHE = 'wk-search-catalog-v' + TOKEN;
 const memory = new Map();
 let manifest = null;
@@ -159,12 +159,29 @@ function localizeSheet(sheet, lang, man) {
     .replace(/^fr\//, 'en/');
 }
 
+function npcHref(row, man, lang) {
+  const [id, typ, fr, en, , , zid, sheet] = row;
+  if (zid) {
+    const base = lang === 'en'
+      ? ((man.atlas && man.atlas.en) || 'en/guides/world-atlas/')
+      : ((man.atlas && man.atlas.fr) || 'fr/guides/atlas-mondial/');
+    const params = new URLSearchParams();
+    params.set('z', zid);
+    params.set('m', id);
+    const qn = (lang === 'en' ? en : fr) || en || fr;
+    if (qn) params.set('q', qn);
+    return `${base}?${params}`;
+  }
+  if (sheet && !/atlas-mondial|world-atlas/.test(sheet)) return localizeSheet(sheet, lang, man);
+  return '';
+}
+
 function shape(row, man, lang) {
   const [id, typ, fr, en, zf, ze, zid, sheet, origin] = row;
   const name = lang === 'en' ? en : fr;
   const zone = lang === 'en' ? ze : zf;
   const typeLabel = (man.types[typ] && man.types[typ][lang]) || typ;
-  const href = localizeSheet(sheet, lang, man);
+  const href = typ === 'npc' ? npcHref(row, man, lang) : localizeSheet(sheet, lang, man);
   return { id, type: typ, typeLabel, name, zone, zid, href, origin, fr, en };
 }
 

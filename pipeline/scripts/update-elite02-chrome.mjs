@@ -13,7 +13,7 @@ import {ENCY_GROUPS, TOOL_PAGES} from '../lib/v2/portal.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, '../..');
 const wiki = resolve(repo, 'wiki');
-const TOKEN = '491e05';
+const TOKEN = '491e06';
 const PREV = ['491e01', '491mm9b', '491mm9', '491mm8', '491mm7b', '491mm7', '491mm6', '49npc'];
 
 const records = JSON.parse(await readFile(resolve(repo, 'pipeline/data/entries-runtime-v43e.json'), 'utf8'));

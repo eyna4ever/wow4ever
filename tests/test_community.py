@@ -79,7 +79,7 @@ class CommunityTest(unittest.TestCase):
         baseline=json.loads((ROOT/'tests/wiki-baseline.json').read_text())
         # v17 (ameliorations-v17, « Oui » de Mathieu t255u, 01/11/2026 17:16): home « Quoi de neuf », faster search, 9 beginner
         # guides published via review.mjs (18 new pages FR/EN). v16 format styles kept, v17 styles appended.
-        self.assertEqual(baseline['tarball_sha256'],'19afb33cfc9ee8b886f619ba9d782e84507fb8977686a54f542ba08ac18b22f7')  # v49.1 MM09 (mobile drawer clip fix, 491mm9b)
+        self.assertEqual(baseline['tarball_sha256'],'76ac78fe432db046d8f2accb30c59a3a6a6a06dcdcd0e993f1b7e9c2d3c304f9')  # v49.1 elite-05 ; précédent = 2ffca9cc50d9bacef047570a7f2747c563cde0dae2a5b090f950357038fc4bd2
         css=(ROOT/'wiki/v2.css').read_text()
         self.assertIn('.v16-analysis{',css); self.assertIn('.v16-tags{',css); self.assertIn('.v16-discussion{',css)
         self.assertIn('.v17-whatsnew',css); self.assertIn('.wk-result mark{',css)
@@ -412,7 +412,7 @@ class CommunityTest(unittest.TestCase):
         self.assertEqual(self.get('/assets/carte/1411/donnees.json').status_code,200)
         self.assertEqual(self.get('/atlas-data.json').status_code,200)  # v49 MM2
         self.assertEqual(self.get('/assets/atlas/zones/1411.json').status_code,200)
-        self.assertEqual(self.get('/wk-atlas.mjs?v=49mm2').status_code,200)
+        self.assertEqual(self.get('/wk-atlas.mjs?v=491e06').status_code,200)
         self.assertEqual(self.get('/wk-map.js?v=491mm9b').mimetype,'text/javascript')
         g=self.get('/fr/sources-et-licences/donnees-polestar.json.gz')
         self.assertEqual((g.status_code,g.mimetype),(200,'application/gzip')); self.assertIn('attachment',g.headers['Content-Disposition'])

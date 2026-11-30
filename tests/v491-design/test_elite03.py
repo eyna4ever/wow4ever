@@ -11,7 +11,7 @@ from urllib.parse import unquote, urlparse
 ROOT = Path(__file__).resolve().parents[2]
 WIKI = ROOT / "wiki"
 ORIGIN = "https://wowkipedia.com"
-TOKEN = "491e05"
+TOKEN = "491e06"
 NS = {
     "sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
     "xhtml": "http://www.w3.org/1999/xhtml",
@@ -62,11 +62,22 @@ def target_ok(url: str, markers: set[str]) -> str | None:
     if dest is None:
         return f"missing file {path}"
     if "guides/atlas-mondial" in path or "guides/world-atlas" in path:
-        # require the marker id from m=
-        m = re.search(r"(?:^|&)m=([^&]+)", query)
-        if not m:
+        # elite-05 NPC links have z= (known zone) and m= (marker may be absent
+        # from the public index: the Atlas then shows an honest card).
+        # Other types may still use the elite-03 form ?q=&m= : m= must exist
+        # in the Atlas index, and z= is required only when present.
+        mm = re.search(r"(?:^|&)m=([^&]+)", query)
+        if not mm:
             return "atlas url without m="
-        mid = unquote(m.group(1))
+        mid = unquote(mm.group(1))
+        zm = re.search(r"(?:^|&)z=([^&]+)", query)
+        if zm:
+            zid = unquote(zm.group(1))
+            data = json.loads((WIKI / "atlas-data.json").read_text(encoding="utf-8"))
+            known = {str(z.get("id")) for z in data.get("zones") or []} | {str(z.get("map")) for z in data.get("zones") or []}
+            if zid not in known:
+                return f"unknown atlas zone {zid}"
+            return None
         if mid not in markers:
             return f"atlas marker missing {mid}"
         return None
@@ -144,10 +155,12 @@ class Elite03IndexingAndSearch(unittest.TestCase):
         self.assertEqual(public_noindex, [])
         self.assertEqual(public_no_canon, [])
 
-    def test_gamon_search_target_is_orgrimmar_anchor(self):
+    def test_gamon_search_target_is_orgrimmar_atlas(self):
         rows = {r[0]: r for r in json.loads((WIKI / "assets/search/v49/ga.json").read_text())["e"]}
         rec = rows["npc:6466"]
-        self.assertEqual(rec[7], "fr/zones/orgrimmar/#npc-6466")
+        self.assertIn("fr/guides/atlas-mondial/?", rec[7])
+        self.assertIn("z=orgrimmar", rec[7])
+        self.assertIn("m=npc%3A6466", rec[7])
         page = WIKI / "fr/zones/orgrimmar/index.html"
         self.assertIn('id="npc-6466"', page.read_text(encoding="utf-8"))
         en = WIKI / "en/zones/orgrimmar/index.html"
@@ -186,11 +199,9 @@ class Elite03IndexingAndSearch(unittest.TestCase):
         header = (WIKI / "wk-header.js").read_text(encoding="utf-8")
         self.assertIn("item.href ? 'a' : 'div'", header)
         self.assertIn("is-nolink", header)
-        self.assertIn("wk-search-catalog.mjs?v=491e05", header)
+        self.assertIn("wk-search-catalog.mjs?v=491e06", header)
         catalog = (WIKI / "wk-search-catalog.mjs").read_text(encoding="utf-8")
-        # must not invent an atlas href when the catalog URL is empty
+        # elite-05: a known zid may produce an Atlas href; an empty zid must not.
+        self.assertIn("function npcHref", catalog)
         self.assertIn("function localizeSheet", catalog)
-        self.assertNotRegex(
-            catalog,
-            r"if \(sheet\) href = sheet;\s*else if \(zid\) href =",
-        )
+        self.assertIn("if (zid)", catalog)

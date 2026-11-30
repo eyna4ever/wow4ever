@@ -4,7 +4,7 @@ import { el } from './wk-map.js?v=49mm2';
 
 const ROOT = new URL('.', import.meta.url);
 const BOX = document.getElementById('wk-atlas-root');
-const VER = '49mm2';
+const VER = '491e06';
 const MIN_Z = 1, MAX_Z = 6;
 
 const I18N = {
@@ -26,6 +26,9 @@ const I18N = {
     locs: n => n > 1 ? `${n} positions connues` : '1 position connue',
     hits: n => n ? `${n} résultat${n > 1 ? 's' : ''}` : 'Aucun résultat',
     unlocated: 'Sans position',
+    inZone: 'Se trouve dans cette zone.',
+    noPin: 'La position précise sur la carte n’est pas documentée dans les sources publiées. Aucun pion n’est inventé.',
+    openAnchor: 'Voir dans la fiche de zone',
     credit: 'Carte : images du jeu World of Warcraft: Forever © Blizzard Entertainment, client 1.60.1.70862.',
   },
   en: {
@@ -46,6 +49,9 @@ const I18N = {
     locs: n => n > 1 ? `${n} known positions` : '1 known position',
     hits: n => n ? `${n} result${n > 1 ? 's' : ''}` : 'No results',
     unlocated: 'No position',
+    inZone: 'Found in this zone.',
+    noPin: 'The precise map position is not documented in the published sources. No pin is invented.',
+    openAnchor: 'Open in the zone sheet',
     credit: 'Map: World of Warcraft: Forever game images © Blizzard Entertainment, client 1.60.1.70862.',
   },
 };
@@ -438,6 +444,7 @@ function setup() {
         if (rec) {
           const loc = (rec.locations || []).find(L => L.map === zone.map) || (rec.locations || [])[0];
           if (loc) openCard([{ rec, loc }], null);
+          BOX.scrollIntoView({ block: 'start' });
         }
       }
     } catch (e) {
@@ -445,6 +452,34 @@ function setup() {
       pins.replaceChildren();
       msg.textContent = t.loadFail;
     }
+  }
+
+
+  function showFocusFallback(mid, query, zone) {
+    const title = (query && query.trim()) || mid;
+    card.replaceChildren();
+    const head = el('div', { class: 'wk-card-head' });
+    head.append(el('strong', {}, title));
+    const close = el('button', { type: 'button' }, t.close);
+    close.addEventListener('click', () => { card.hidden = true; });
+    head.append(close);
+    card.append(head);
+    card.append(el('p', {}, t.inZone));
+    card.append(el('p', {}, t.noPin));
+    const href = zone && zone.u && zone.u[lang];
+    if (href) {
+      let path = href;
+      if (mid && mid.startsWith('npc:')) path = href + '#npc-' + mid.slice(4);
+      const u = new URL(path, ROOT);
+      card.append(el('a', { class: 'wk-atlas-sheet', href: u.pathname + u.hash }, t.openAnchor));
+    }
+    card.hidden = false;
+    const url = new URL(location.href);
+    if (zone && zone.id) url.searchParams.set('z', zone.id);
+    url.searchParams.set('m', mid);
+    if (query) url.searchParams.set('q', query);
+    history.replaceState(null, '', url);
+    BOX.scrollIntoView({ block: 'start' });
   }
 
   function fillZones() {
@@ -552,9 +587,19 @@ function setup() {
     fillFilters();
     const params = new URLSearchParams(location.search);
     const want = params.get('z');
+    const mid = params.get('m');
     const zone = catalog.zones.find(z => z.id === want || String(z.map) === want) || catalog.zones.find(z => z.id === 'durotar') || catalog.zones[0];
     const q0 = params.get('q');
-    await loadZone(zone.map);
-    if (q0) { q.value = q0; runSearch(); }
+    await loadZone(zone.map, mid ? { id: mid } : null);
+    if (q0) { q.value = q0; }
+    // elite-05: honour m= at init. If the public chunk has no pin for that id,
+    // show an honest card — never invent coordinates.
+    if (mid) {
+      const rec = markers.find(m => m.id === mid);
+      const hasPin = rec && (rec.locations || []).some(L => L.x != null && L.y != null);
+      if (!hasPin) showFocusFallback(mid, q0, zone);
+    } else if (q0) {
+      runSearch();
+    }
   })();
 }

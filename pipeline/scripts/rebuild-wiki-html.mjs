@@ -19,7 +19,7 @@ const pipeline = resolve(here, '..');
 const repo = resolve(pipeline, '..');
 const wiki = resolve(repo, 'wiki');
 const mm02 = resolve(pipeline, 'data/internal/head-html');
-const TOKEN = '491e05';
+const TOKEN = '491e06';
 const PREV = '491mm9b';
 const SKIP = new Set([
   'fr/guides/atlas-mondial',

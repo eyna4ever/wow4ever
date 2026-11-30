@@ -97,7 +97,7 @@ class PagesMM2(unittest.TestCase):
         self.assertNotRegex(CSS, r'@import|url\(|expression\(')
 
     def test_header_hook_menu_link_and_whitelist(self):
-        self.assertIn("wk-atlas.mjs?v=49mm2", HEADER)
+        self.assertIn("wk-atlas.mjs?v=491e06", HEADER)
         self.assertIn("document.getElementById('wk-atlas-root')", HEADER)
         self.assertIn('data-wk-atlas', HEADER)
         self.assertIn('wk-talents.mjs?v=48mm3', HEADER)  # V48 intact

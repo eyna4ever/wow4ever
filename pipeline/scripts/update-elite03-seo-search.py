@@ -12,13 +12,13 @@ import hashlib, html, json, re, sys, unicodedata
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
-from urllib.parse import quote, urljoin
+from urllib.parse import urlencode,  quote, urljoin
 
 ROOT = Path(__file__).resolve().parents[2]
 WIKI = ROOT / "wiki"
 ORIGIN = "https://wowkipedia.com"
-TOKEN_OLD, TOKEN_NEW = "491e03", "491e04"
-CATALOG_VER = "491e04"
+TOKEN_OLD, TOKEN_NEW = "491e05", "491e06"
+CATALOG_VER = "491e06"
 LASTMOD = date(2026, 11, 30).isoformat()
 CHUNK_DIR = WIKI / "assets/search/v49"
 MANIFEST = WIKI / "assets/search/catalog-v49.json"
@@ -223,16 +223,32 @@ def build_subsection(lang: str, typ: str, entries: list) -> str:
 
 
 def resolve_dest(row, creatures, items, markers, zones):
-    """Return (kind, fr_url_or_empty). kind in sheet|zone|atlas|none."""
+    """Return (kind, fr_url_or_empty). kind in sheet|zone|atlas|none.
+
+    elite-05: a PNJ with a known zone opens the Atlas (?z=&m=). No invented pin.
+    A PNJ without a zone keeps a creature sheet if one exists; otherwise none.
+    Other types keep the elite-03 order (existing sheet, item/creature sheet,
+    zone anchor, atlas marker).
+    """
     rid, typ, fr, en, zf, ze, zid, sheet, origin = row
     nid = numeric_id(rid)
+    if typ == "npc":
+        if zid and zid in zones:
+            atlas = "fr/guides/atlas-mondial/"
+            q = urlencode({"z": zid, "m": rid, "q": fr or en or ""}, safe="")
+            return "atlas", f"{atlas}?{q}"
+        if nid is not None and nid in creatures:
+            return "sheet", creatures[nid]
+        if sheet and file_for(sheet) and "atlas-mondial" not in sheet and "world-atlas" not in sheet:
+            return "sheet", sheet if sheet.endswith("/") or "#" in sheet or "?" in sheet else sheet
+        return "none", ""
     if sheet:
         # already a real sheet/path; keep if the file exists
         if file_for(sheet):
             return "sheet", sheet if sheet.endswith("/") or "#" in sheet or "?" in sheet else sheet
     if typ == "item" and nid is not None and nid in items:
         return "sheet", items[nid]
-    if typ in {"npc", "creature", "vendor", "trainer", "service", "transport"} and nid is not None and nid in creatures:
+    if typ in {"creature", "vendor", "trainer", "service", "transport"} and nid is not None and nid in creatures:
         return "sheet", creatures[nid]
     if typ == "creature" and nid is not None and nid in creatures:
         return "sheet", creatures[nid]

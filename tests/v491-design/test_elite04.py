@@ -1,4 +1,4 @@
-"""elite-04: version catalog/search JSON fetches (?v=491e05) and make Gamon clicks land on the anchor."""
+"""elite-04: version catalog/search JSON fetches (?v=491e06) and make Gamon clicks land on the anchor."""
 from __future__ import annotations
 
 import os
@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 WIKI = ROOT / "wiki"
-TOKEN = "491e05"
+TOKEN = "491e06"
 HEADER = WIKI / "wk-header.js"
 CATALOG = WIKI / "wk-search-catalog.mjs"
 CHROME = os.environ.get("CHROME", "/usr/bin/google-chrome")
@@ -53,7 +53,9 @@ class Elite04SearchCacheAndAnchor(unittest.TestCase):
 
     def test_gamon_targets_exist(self):
         ga = (WIKI / "assets/search/v49/ga.json").read_text(encoding="utf-8")
-        self.assertIn("fr/zones/orgrimmar/#npc-6466", ga)
+        self.assertIn("fr/guides/atlas-mondial/?", ga)
+        self.assertIn("z=orgrimmar", ga)
+        self.assertIn("m=npc%3A6466", ga)
         for rel in ("fr/zones/orgrimmar/index.html", "en/zones/orgrimmar/index.html"):
             html = (WIKI / rel).read_text(encoding="utf-8")
             self.assertIn('id="npc-6466"', html)

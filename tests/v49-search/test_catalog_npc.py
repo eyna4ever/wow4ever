@@ -39,7 +39,9 @@ class CatalogTest(unittest.TestCase):
         self.assertIn(rec[4], ('Orgrimmar',))
         self.assertIn(rec[5], ('Orgrimmar',))
         self.assertEqual(rec[8], 'e')  # forever-db : à confirmer
-        self.assertEqual(rec[7], 'fr/zones/orgrimmar/#npc-6466')
+        self.assertIn('fr/guides/atlas-mondial/?', rec[7])
+        self.assertIn('z=orgrimmar', rec[7])
+        self.assertIn('m=npc%3A6466', rec[7])
 
     def test_counts_cover_required_types(self):
         c = MAN['counts']
@@ -95,7 +97,7 @@ class CatalogTest(unittest.TestCase):
 
     def test_header_loads_catalog_lazily(self):
         h = (ROOT / 'wiki/wk-header.js').read_text()
-        self.assertIn("wk-search-catalog.mjs?v=491e05", h)
+        self.assertIn("wk-search-catalog.mjs?v=491e06", h)
         self.assertIn('searchCatalog', h)
         self.assertIn("item.href ? 'a' : 'div'", h)
         self.assertIn('dataset.wkId', h)

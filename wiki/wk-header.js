@@ -4,8 +4,8 @@
  * home search. No inline script/style, no network request other than the same-origin search-index.json and, once the reader
  * types, search-detail-fr.json / search-detail-en.json, plus a prefix chunk of assets/search/ (v49: full catalog, lazy-loaded).
  */
-import {prepareSearch, searchPrepared, entryTitle, localized, normalizeQuery, detailSnippet, prepareDetails, searchDetails, attachRelations, relatedSuggestions} from './ui-core.mjs?v=491e05';  // v42c: versioned URL (no stale module after an update)
-import {searchCatalog} from './wk-search-catalog.mjs?v=491e05';
+import {prepareSearch, searchPrepared, entryTitle, localized, normalizeQuery, detailSnippet, prepareDetails, searchDetails, attachRelations, relatedSuggestions} from './ui-core.mjs?v=491e06';  // v42c: versioned URL (no stale module after an update)
+import {searchCatalog} from './wk-search-catalog.mjs?v=491e06';
 
 function decorateResult(link, {thumb, category, type} = {}, indexURL) {
   link.setAttribute('role', 'option');
@@ -134,7 +134,7 @@ if (header && !header.dataset.wkReady) {
   const allLink = document.getElementById('wk-search-all');
   const registry = overlay?.dataset.registry ?? '';
   const preview = overlay?.querySelector('form')?.hasAttribute('data-preview');
-  const SEARCH_V = '491e05';
+  const SEARCH_V = '491e06';
   const searchAsset = path => { const u = new URL(path, import.meta.url); u.searchParams.set('v', SEARCH_V); return u; };
   const indexURL = searchAsset('search-index.json');
   const detailURL = searchAsset(`search-detail-${lang}.json`);  // v42b: detailed entries, loaded when the reader types
@@ -244,6 +244,7 @@ if (header && !header.dataset.wkReady) {
         const title = document.createElement('strong'); highlight(title, item.name, found.terms);
         const bits = [];
         if (item.zone) bits.push(item.zone);
+        if (!item.href && item.type === 'npc') bits.push(t('position non documentée', 'undocumented position'));
         const text = document.createElement('span'); text.className = 'wk-result-text'; text.textContent = bits.join(' · ');
         link.append(kind, title, text); li.append(link); list.append(li);
       }
@@ -482,7 +483,9 @@ if (header && !header.dataset.wkReady) {
     });
     // v42b: "Tout le wiki" and the no-JS form fallback arrive with ?q= : reopen the instant search with those words.
     const asked = new URLSearchParams(location.search).get('q');
-    if (asked && asked.trim()) { input.value = asked.slice(0, 120); openSearch(); }
+    const onAtlas = document.getElementById('wk-atlas-root') || new URLSearchParams(location.search).has('z') || new URLSearchParams(location.search).has('m');
+    // elite-05: ?q= on the Atlas is the map search, not a request to reopen the site overlay.
+    if (asked && asked.trim() && !onAtlas) { input.value = asked.slice(0, 120); openSearch(); }
     // v42b: a result inside the current page only changes the hash — close the search so the target shows.
     // Catalog results live in cbox (not dbox): without this, a same-page hash click leaves the overlay open.
     const onSearchResultClick = event => {
@@ -684,7 +687,7 @@ if (/\/(fr\/guides\/simulateur-de-talents|en\/guides\/talent-builder)\//.test(lo
 }
 
 // v49 mm2 (t455u): world atlas (its own page only) + one extra link in the « Plus » menu, after the talent link.
-if (/\/(fr\/guides\/atlas-mondial|en\/guides\/world-atlas)\//.test(location.pathname) && document.getElementById('wk-atlas-root')) import('./wk-atlas.mjs?v=49mm2');
+if (/\/(fr\/guides\/atlas-mondial|en\/guides\/world-atlas)\//.test(location.pathname) && document.getElementById('wk-atlas-root')) import('./wk-atlas.mjs?v=491e06');
 {
   const list = document.querySelector('#wk-panel-plus .v2-panel-list');
   if (list && !list.querySelector('[data-wk-atlas]')) {

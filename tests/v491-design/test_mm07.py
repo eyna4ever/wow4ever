@@ -38,7 +38,7 @@ class MM07Generalisation(unittest.TestCase):
         self.assertIn("Données clés", html)
         self.assertNotIn("durotar-panorama", html)
         self.assertNotIn("Thrall", html)
-        self.assertIn("491e05", html)
+        self.assertIn("491e06", html)
 
     def test_zone_with_official_image(self):
         html = MULGORE.read_text(encoding="utf-8")
@@ -88,7 +88,7 @@ class MM07Generalisation(unittest.TestCase):
             html = path.read_text(encoding="utf-8")
             self.assertNotIn("wk-pilot-panels", html, path)
             self.assertNotIn("wk-pilot-zone", html, path)
-            self.assertIn("491e05", html)
+            self.assertIn("491e06", html)
 
     def test_zones_without_illustration_list(self):
         self.assertGreaterEqual(len(WITHOUT_ART), 30)
@@ -100,14 +100,14 @@ class MM07Generalisation(unittest.TestCase):
         self.assertNotRegex(html, r"compétence de métier[^.<]{0,40}1\s*[–-]\s*75")
 
     def test_token(self):
-        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491e05$")
+        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491e06$")
         pages = list(WIKI.rglob("index.html"))
         self.assertEqual(len(pages), 6301)
         for file in pages:
             text = file.read_text(encoding="utf-8")
             links = re.findall(r'<link rel="stylesheet" href="([^"]+)">', text)
             self.assertTrue(any(hook.match(href) for href in links), file)
-            self.assertRegex(text, r"wk-header\.js\?v=491e05")
+            self.assertRegex(text, r"wk-header\.js\?v=491e06")
 
 
 if __name__ == "__main__":

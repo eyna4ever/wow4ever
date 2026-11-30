@@ -1,0 +1,35 @@
+Paquet V49.1 elite-05 (feature/elite-05-atlas, 30/11/2026, Europe/Paris)
+Clic sur un PNJ du search : s'il a une zone connue (4 698, dont Gamon), ouverture
+de l'Atlas mondial / World atlas (?z=<zone>&m=npc:<id>, jeton ?v=491e06). L'Atlas
+lit m= à l'init, affiche la carte de la zone et une fiche honnête (pas de pion
+inventé) avec un lien vers la fiche de zone. Les 7 905 PNJ sans zone : pas de
+lien Atlas ; fiche créature si elle existe (294), sinon résultat non cliquable
+« position non documentée ». Sur les pages Atlas, ?q= ne rouvre plus l'overlay
+de recherche du site. Coordonnées estimées non publiées.
+
+Caddyfile, CSP, Raveforge : inchangés.
+
+Correctif chemins : même disposition que update-v491.sh (/srv/wow4ever-app,
+/etc/caddy/Caddyfile, /etc/wow4ever-community.env existence seulement,
+wow4ever-community.service, DB /var/lib/wow4ever-community/community.sqlite3).
+Base attendue : release 20261130T002812 (elite-04, surcharge $W491_EXPECT_OLD).
+Le script refuse d'agir si current n'est pas releases/20261130T002812, puis
+sauvegarde intégralement cette release avant d'écrire.
+
+Archive : wow4ever-wiki-v491-elite-05.tar.gz
+  SHA-256 d6150d4b2130902837bccc68925dd781488749e354e253efc3421bcdcc4b528a
+  6680 fichiers (6301 HTML + wk-header.js + wk-search-catalog.mjs + wk-atlas.mjs
+  + catalog-v49.json + 374 paquets v49 + tests/wiki-baseline.json)
+Script de mise à jour : update-v491-elite-05.sh
+  SHA-256 04d42cf7a37587081a40669c72ce0888037cb00d8c9d4aad47b316cc993e39be
+Script de retour arrière (modèle) : rollback-v491-elite-05.sh
+  SHA-256 799bc993e2b8c82e4645e381d79a493519b77f718d49e74e004e73c5de89a8ca
+Empreinte wiki attendue après application : 76ac78fe432db046d8f2accb30c59a3a6a6a06dcdcd0e993f1b7e9c2d3c304f9
+  11139 fichiers wiki, 6301 pages HTML, jeton global ?v=491e06
+Succès : V491_ELITE05_READY
+Retour arrière : bash /root/wow4ever-rollback-v491-elite-05.sh
+  (-> WOW4EVER_ROLLBACK_V491_ELITE05_DONE, release 20261130T002812, elite-04)
+
+NE PAS lancer send.py / l'expéditeur avant le « Oui » de déploiement de Mathieu.
+
+W491_RETRY=1 est prévu dans w.sh. Dry-run possible : W491_TEST=1.

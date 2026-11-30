@@ -4,9 +4,9 @@ Journal unique de progression Wowkipedia (protocole V44). Point d’entrée des 
 
 ## Version actuelle
 
-En cours (non déployé) : **V49.1 elite-04** (t487u, jeton `?v=491e05`) sur `seo/elite-04`. Les fetch du catalogue et des JSON de recherche sont versionnés (plus de cache max-age=604800 stale sur Gamon) ; clic catalogue ferme l’overlay et reveal() ouvre les `<details>` / défile jusqu’à l’ancre. Paquet `deploy/v491-elite-04/` (base `20261129T235435`). **Non téléversé, send.py non lancé.** Dry-run W491_TEST=1 : `V491_ELITE04_READY`. Caddyfile inchangé.
+En cours (non déployé) : **V49.1 elite-05** (t490u, jeton `?v=491e06`) sur `feature/elite-05-atlas` (depuis `seo/elite-04`). Un clic sur un PNJ avec zone connue ouvre l’Atlas mondial (`?z=` + `m=`), fiche honnête sans pion inventé ; sans zone, fiche créature ou résultat « position non documentée ». `?q=` ne rouvre plus l’overlay sur les pages Atlas. Paquet `deploy/v491-elite-05/` (base `20261130T002812`, elite-04). **Send.py non lancé.** Caddyfile, CSP, Raveforge inchangés. Coordonnées estimées non publiées.
 
-Production : **V49.1 elite-03** (sitemap public, recherche à cibles réelles, jeton `?v=491e04`, X-Robots-Tag public retiré côté Caddy), release `20261129T235435`, branche `seo/elite-03`. Retour arrière : `bash /root/wow4ever-rollback-v491-elite-03.sh` (-> elite-02, release `20261129T230225`).
+Production : **V49.1 elite-04** (jeton `?v=491e05`, fetch catalogue/recherche versionnés, overlay fermé au clic), release `20261130T002812`, branche `seo/elite-04`. Retour arrière : `bash /root/wow4ever-rollback-v491-elite-04.sh` (-> elite-03, release `20261129T235435`).
 
 Précédent : **V49-npc** (recherche catalogue, 59 720 entrées), release `20261129T030241`, branche `search/v49-npc` (`0efb606`), en ligne le 29/11/2026 (Europe/Paris). Retour arrière : `bash /root/wow4ever-rollback-v49-npc.sh` (-> V49, release `20261129T022314`).
 

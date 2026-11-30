@@ -34,7 +34,7 @@ class MM08PortalSearchMap(unittest.TestCase):
         self.assertIn("Publié le", html)
         self.assertIn("Mis à jour le", html)
         self.assertIn('id="wk-home-search"', html)
-        self.assertIn("491e05", html)
+        self.assertIn("491e06", html)
         self.assertNotIn("<script>alert", html)
 
     def test_home_root_and_en(self):
