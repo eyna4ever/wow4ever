@@ -1,11 +1,127 @@
 {% extends 'base.html' %}{% from 'macros.html' import token,pager %}
 {% block title %}Forums communautaires{% endblock %}
 {% block content %}
-<header class="portal-hero"><div class="eyebrow">WORLD OF WARCRAFT: FOREVER</div><h1>Votre personnage a une histoire.</h1><p>Fiches, récits, rendez-vous en jeu et confréries.<br>Bienvenue dans les forums de jeu de rôle de la communauté.</p><div class="actions"><a class="button" href="{{ url_for('new_topic') if user else url_for('account') }}">Ouvrir une discussion <span aria-hidden="true">↗</span></a><a class="text-link" href="/fr/guides/">Explorer le wiki →</a></div><span class="hero-rune" aria-hidden="true">✧</span></header>
-<nav class="tabs" aria-label="Discussions"><a href="/community/" {% if not mode %}aria-current="page"{% endif %}>Toutes les discussions</a>{% if user %}<a href="/community/cockpit/">Mon cockpit</a><a href="?filter=followed" {% if mode=='followed' %}aria-current="page"{% endif %}>Discussions suivies</a><a href="?filter=favorites" {% if mode=='favorites' %}aria-current="page"{% endif %}>Mes favoris</a>{% endif %}</nav>
-<div class="forum-layout"><aside aria-label="Catégories"><div class="panel"><h2>Les salons</h2><a class="category-link" href="/community/">Tous les salons</a>{% for c in categories %}<a class="category-link {{ 'subcategory' if c.parent_id else '' }}" href="?category={{ c.id }}" {% if selected==c.id|string %}aria-current="page"{% endif %}>{{ c.name }}</a>{% endfor %}</div><div class="panel community-rules rp-charter" id="charte-rp"><div class="eyebrow">CHARTE DU JEU DE RÔLE</div><h2>Jouer ensemble, avec respect</h2><ul><li><strong>Immersion :</strong> écrivez en tant que votre personnage dans les salons RP.</li><li><strong>Hors-RP :</strong> tout message hors personnage se met entre doubles parenthèses, par exemple ((je serai absent ce soir)).</li><li><strong>Respect :</strong> on joue avec les personnages des autres, jamais contre les joueurs. Pas d’action imposée au personnage d’un autre sans son accord.</li><li><strong>Lore :</strong> appuyez-vous sur les sources officielles de Blizzard et sur le wiki. Vos inventions concernent votre personnage, pas l’histoire officielle.</li><li><strong>Vie privée :</strong> gardez vos données personnelles pour vous.</li></ul><a href="/privacy/">Vos données et vos droits →</a></div></aside>
-<section aria-labelledby="discussions">{% if current %}<div class="panel category-intro"><div class="eyebrow">SALON</div><h2 id="discussions">{{ current.name }}</h2>{% if current.description %}<p>{{ current.description }}</p>{% endif %}</div>{% else %}<div class="section-heading"><h2 id="discussions">Au coin du feu</h2><span class="muted">Discussions récentes</span></div>{% endif %}
-{% if story and not current and not q and not mode %}<a class="panel story-week" href="{{ url_for('topic',topic_id=story.id) }}"><div class="eyebrow">RÉCIT DE LA SEMAINE</div><strong>{{ story.title }}</strong><span class="muted"> · {{ story.n }} messages ces 7 derniers jours</span></a>{% endif %}<form class="forum-search" role="search" method="get"><label class="vh" for="forum-q">Rechercher dans les discussions</label><input type="search" id="forum-q" name="q" value="{{ q }}" maxlength="100" placeholder="Rechercher une discussion…"><label class="vh" for="forum-category">Catégorie</label><select name="category" id="forum-category"><option value="">Tous les salons</option>{% for c in categories %}<option value="{{ c.id }}" {% if selected==c.id|string %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select>{% if mode %}<input type="hidden" name="filter" value="{{ mode }}">{% endif %}<button>Rechercher</button></form>
-<div class="topic-list">{% for t in topics %}<article class="topic-row"><span class="topic-icon" aria-hidden="true">◇</span><div><span class="category-tag">{{ t.category }}</span><h3><a href="{{ url_for('topic',topic_id=t.id) }}">{{ t.title }}</a>{% if t.locked %} <span class="badge">Verrouillé</span>{% endif %}</h3><p class="muted">{{ t.author or 'Compte supprimé' }} · {{ t.created|date }}</p></div><div class="topic-meta"><strong>{{ t.posts }}</strong><span>message{{ 's' if t.posts!=1 else '' }}</span></div></article>{% else %}<div class="empty-state"><span aria-hidden="true">✦</span><h3>{{ 'Aucun résultat' if q or selected or mode else 'Le premier chapitre vous appartient' }}</h3><p>{{ 'Essayez une autre recherche ou un autre salon.' if q or selected or mode else 'Aucune discussion pour le moment. Présentez votre personnage ou ouvrez le premier récit.' }}</p></div>{% endfor %}</div>{{ pager(page,more,'forum') }}</section></div>
-<section class="wiki-callout"><div><div class="eyebrow">LA CONNAISSANCE EST UNE AVENTURE COLLECTIVE</div><h2>Un doute ? Le wiki vous attend.</h2><p>Classes, races, donjons et systèmes : retrouvez les informations sourcées de Forever.</p></div><a class="button secondary" href="/fr/">Consulter l’encyclopédie →</a></section>
+<header class="wk-forum-hero">
+  <p class="wk-forum-kicker">World of Warcraft: Forever</p>
+  <h1>Votre personnage a une histoire.</h1>
+  <p>Fiches, récits, rendez-vous en jeu et confréries. Bienvenue dans les forums de jeu de rôle de la communauté.</p>
+  <p class="wk-forum-actions"><a class="wk-forum-btn" href="{{ url_for('new_topic') if user else url_for('account') }}">Ouvrir une discussion</a><a class="wk-forum-text-link" href="/fr/guides/">Explorer le wiki</a></p>
+</header>
+<fieldset class="wk-ds-density" data-wk-density-switch>
+  <legend>Mode d’affichage (mémorisé sur cet appareil)</legend>
+  <label><input type="radio" name="wk-density" data-wk-density-value="ultra" value="ultra"> Ultra-compact</label>
+  <label><input type="radio" name="wk-density" data-wk-density-value="compact" value="compact"> Compact</label>
+  <label class="is-current"><input type="radio" name="wk-density" data-wk-density-value="confort" value="confort" checked> Confort</label>
+  <label><input type="radio" name="wk-density" data-wk-density-value="tv" value="tv"> TV</label>
+</fieldset>
+<nav class="wk-forum-tabs" aria-label="Discussions">
+  <a href="/community/" {% if not mode %}aria-current="page"{% endif %}>Toutes les discussions</a>
+  {% if user %}
+  <a href="/community/cockpit/">Mon cockpit</a>
+  <a href="?filter=followed" {% if mode=='followed' %}aria-current="page"{% endif %}>Discussions suivies</a>
+  <a href="?filter=favorites" {% if mode=='favorites' %}aria-current="page"{% endif %}>Mes favoris</a>
+  {% endif %}
+</nav>
+<div class="wk-forum-layout">
+  <aside class="wk-forum-side" aria-label="Catégories">
+    <div class="wk-ds-box">
+      <h2 class="wk-ds-box-title">Les salons</h2>
+      <a class="wk-forum-cat" href="/community/">Tous les salons</a>
+      {% for c in categories %}
+      <a class="wk-forum-cat {{ 'is-sub' if c.parent_id else '' }}" href="?category={{ c.id }}" {% if selected==c.id|string %}aria-current="page"{% endif %}>{{ c.name }}{% if cat_counts is defined %} <span class="wk-forum-cat-count">{{ cat_counts.get(c.id, 0) }}</span>{% endif %}</a>
+      {% endfor %}
+    </div>
+    <div class="wk-ds-box community-rules rp-charter" id="charte-rp">
+      <p class="wk-forum-kicker">Charte du jeu de rôle</p>
+      <h2 class="wk-ds-box-title">Jouer ensemble, avec respect</h2>
+      <ul>
+        <li><strong>Immersion :</strong> écrivez en tant que votre personnage dans les salons RP.</li>
+        <li><strong>Hors-RP :</strong> tout message hors personnage se met entre doubles parenthèses, par exemple ((je serai absent ce soir)).</li>
+        <li><strong>Respect :</strong> on joue avec les personnages des autres, jamais contre les joueurs. Pas d’action imposée au personnage d’un autre sans son accord.</li>
+        <li><strong>Lore :</strong> appuyez-vous sur les sources officielles de Blizzard et sur le wiki. Vos inventions concernent votre personnage, pas l’histoire officielle.</li>
+        <li><strong>Vie privée :</strong> gardez vos données personnelles pour vous.</li>
+      </ul>
+      <a href="/privacy/">Vos données et vos droits</a>
+    </div>
+  </aside>
+  <section class="wk-forum-main" aria-labelledby="discussions">
+    {% if current %}
+    <div class="wk-ds-box category-intro">
+      <p class="wk-forum-kicker">Salon</p>
+      <h2 id="discussions">{{ current.name }}</h2>
+      {% if current.description %}<p>{{ current.description }}</p>{% endif %}
+    </div>
+    {% else %}
+    <div class="wk-forum-heading"><h2 id="discussions">Au coin du feu</h2><span class="muted">Discussions récentes</span></div>
+    {% endif %}
+    {% if story and not current and not q and not mode %}
+    <a class="wk-ds-box story-week" href="{{ url_for('topic',topic_id=story.id) }}">
+      <p class="wk-forum-kicker">Récit de la semaine</p>
+      <strong>{{ story.title }}</strong>
+      <span class="muted"> · {{ story.n }} messages ces 7 derniers jours</span>
+    </a>
+    {% endif %}
+    <form class="wk-forum-search" role="search" method="get">
+      <label class="vh" for="forum-q">Rechercher dans les discussions</label>
+      <input type="search" id="forum-q" name="q" value="{{ q }}" maxlength="100" placeholder="Rechercher une discussion…">
+      <label class="vh" for="forum-category">Catégorie</label>
+      <select name="category" id="forum-category">
+        <option value="">Tous les salons</option>
+        {% for c in categories %}<option value="{{ c.id }}" {% if selected==c.id|string %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+      </select>
+      {% if mode %}<input type="hidden" name="filter" value="{{ mode }}">{% endif %}
+      <button type="submit">Rechercher</button>
+    </form>
+    <div class="wk-ds-table-wrap">
+      <table class="wk-ds-table wk-forum-table">
+        <caption class="vh">Liste des discussions</caption>
+        <thead>
+          <tr>
+            <th scope="col">Sujet</th>
+            <th scope="col">Messages</th>
+            <th scope="col">Dernier message</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for t in topics %}
+          <tr class="topic-row">
+            <td data-label="Sujet">
+              <span class="category-tag">{{ t.category }}</span>
+              <a href="{{ url_for('topic',topic_id=t.id) }}">{{ t.title }}</a>
+              {% if t.locked %} <span class="badge">Verrouillé</span>{% endif %}
+              <p class="muted">{{ t.author or 'Compte supprimé' }} · {{ t.created|date }}</p>
+            </td>
+            <td data-label="Messages">{{ t.posts }}</td>
+            <td data-label="Dernier message">
+              {% if t.last_at %}
+                {{ t.last_author or 'Compte supprimé' }} · {{ t.last_at|date }}
+              {% else %}
+                {{ t.author or 'Compte supprimé' }} · {{ t.updated|date }}
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr class="wk-forum-empty">
+            <td colspan="3">
+              <div class="empty-state">
+                <h3>{{ 'Aucun résultat' if q or selected or mode else 'Le premier chapitre vous appartient' }}</h3>
+                <p>{{ 'Essayez une autre recherche ou un autre salon.' if q or selected or mode else 'Aucune discussion pour le moment. Présentez votre personnage ou ouvrez le premier récit.' }}</p>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {{ pager(page,more,'forum') }}
+  </section>
+</div>
+<section class="wk-forum-callout">
+  <div>
+    <p class="wk-forum-kicker">La connaissance est une aventure collective</p>
+    <h2>Un doute ? Le wiki vous attend.</h2>
+    <p>Classes, races, donjons et systèmes : retrouvez les informations sourcées de Forever.</p>
+  </div>
+  <a class="wk-forum-btn is-secondary" href="/fr/">Consulter l’encyclopédie</a>
+</section>
 {% endblock %}

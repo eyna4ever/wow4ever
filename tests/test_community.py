@@ -914,6 +914,7 @@ class CommunityTest(unittest.TestCase):
         header=(ROOT/'community/templates/_v2_header.html').read_text(); footer=(ROOT/'community/templates/_v2_footer.html').read_text()
         page=(WIKI_ROOT/'fr/actualites/index.html').read_text()
         wiki_header=page[page.index('<header class="wk-header'):page.index('<main')].rstrip().replace('"../../','"/')
+        # v49.1 elite-08 : le forum adopte le design system (CSS versionnés) ; le gabarit d’en-tête reste le v38+compteurs.
         # v17: the forum is deliberately left unchanged; the only allowed header difference is the « Bien débuter » count
         # (8 in the forum template, 17 in the wiki since the v17 beginner guides).
         # v39 BUILD DE TEST (UI t387u): the wiki gets the new header (search bar, fixed menu, side tree) but the forum must stay
@@ -929,9 +930,12 @@ class CommunityTest(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(response.status_code,200)
                 self.assertEqual(text.count('data-wk-header'),1); self.assertEqual(text.count('id="wk-search"'),1)
-                self.assertIn('<link rel="stylesheet" href="/v2.css">',text)
+                self.assertIn('<link rel="stylesheet" href="/v2.css?v=491e08">',text)
                 self.assertIn('<link rel="stylesheet" href="/community/static/forum-v2.css">',text)
-                self.assertIn('<script type="module" src="/wk-header.js"></script>',text)
+                self.assertIn('<link rel="stylesheet" href="/wk-design.css?v=491e08">',text)
+                self.assertIn('<link rel="stylesheet" href="/community/static/wk-forum.css?v=491e17">',text)
+                self.assertIn('<script type="module" src="/wk-header.js?v=491e08"></script>',text)
+                self.assertIn('wk-density.js?v=491e10',text)
                 self.assertIn('<body class="v2 community">',text)
                 self.assertIn('<footer class="v2-footer">',text)
                 self.assertIn('Site indépendant et non officiel de Blizzard Entertainment.',text)

@@ -515,13 +515,24 @@ def create_app(test_config=None):
             args.append(g.user['id'])
         where = ' AND '.join(conditions)
         topics = query(f'''SELECT t.*,c.name category,u.name author,
-            (SELECT count(*) FROM posts p WHERE p.topic_id=t.id AND p.hidden=0) posts
+            (SELECT count(*) FROM posts p WHERE p.topic_id=t.id AND p.hidden=0) posts,
+            (SELECT p.created FROM posts p WHERE p.topic_id=t.id AND p.hidden=0 ORDER BY p.created DESC,p.id DESC LIMIT 1) last_at,
+            (SELECT u2.name FROM posts p LEFT JOIN users u2 ON u2.id=p.author_id WHERE p.topic_id=t.id AND p.hidden=0 ORDER BY p.created DESC,p.id DESC LIMIT 1) last_author
             FROM topics t JOIN categories c ON c.id=t.category_id LEFT JOIN users u ON u.id=t.author_id
             WHERE {where} ORDER BY t.updated DESC,t.id DESC LIMIT 21 OFFSET ?''', (*args, (p-1)*20))
         categories = query('SELECT c.*,p.name parent FROM categories c LEFT JOIN categories p ON p.id=c.parent_id ORDER BY coalesce(p.position,c.position),coalesce(c.parent_id,c.id),c.parent_id IS NOT NULL,c.position,c.id')
         current = next((c for c in categories if str(c['id']) == selected), None)
+        raw_counts = {row['id']: row['n'] for row in query(
+            'SELECT category_id AS id, count(*) AS n FROM topics WHERE hidden=0 GROUP BY category_id')}
+        cat_counts = {}
+        for c in categories:
+            n = raw_counts.get(c['id'], 0)
+            if not c['parent_id']:
+                n += sum(raw_counts.get(ch['id'], 0) for ch in categories if ch['parent_id'] == c['id'])
+            cat_counts[c['id']] = n
         return render_template('forum.html', topics=topics[:20], more=len(topics)>20, categories=categories,
-                               q=q, selected=selected, mode=mode, page=p, current=current, story=story_of_week())
+                               q=q, selected=selected, mode=mode, page=p, current=current, story=story_of_week(),
+                               cat_counts=cat_counts)
 
     @app.route('/community/new', methods=['GET', 'POST'])
     def new_topic():
@@ -870,7 +881,7 @@ def create_app(test_config=None):
         # Explicit allowlist over the separate wiki/ build: never expose source, SQLite, .env or deployment files.
         if '..' in Path(path).parts or '\\' in path:
             abort(404)
-        if re.fullmatch(r'assets/[a-z0-9-]+\.(?:avif|webp|jpg|svg|woff2)',path) or path in ('index.html','v2.css','site.css','wiki-theme.css','app.js','ui-core.mjs','wk-header.js','search-index.json','search-detail-fr.json','search-detail-en.json','search-synonyms.json','search-relations.json','crafting-data.json','craft-core.mjs','wk-crafting.mjs','wk-crafting.css','leveling-data.json','leveling-core.mjs','wk-leveling.mjs','wk-leveling.css','talent-core.mjs','talents-data.json','wk-talents.mjs','wk-talents.css','theme.js','theme-wow.css','wk-design.css','wk-map.css','wk-map.js','atlas-data.json','wk-atlas.mjs','wk-atlas.css','wk-search-catalog.mjs'):
+        if re.fullmatch(r'assets/[a-z0-9-]+\.(?:avif|webp|jpg|svg|woff2)',path) or path in ('index.html','v2.css','site.css','wiki-theme.css','app.js','ui-core.mjs','wk-header.js','search-index.json','search-detail-fr.json','search-detail-en.json','search-synonyms.json','search-relations.json','crafting-data.json','craft-core.mjs','wk-crafting.mjs','wk-crafting.css','leveling-data.json','leveling-core.mjs','wk-leveling.mjs','wk-leveling.css','talent-core.mjs','talents-data.json','wk-talents.mjs','wk-talents.css','theme.js','theme-wow.css','wk-design.css','wk-density.js','wk-map.css','wk-map.js','atlas-data.json','wk-atlas.mjs','wk-atlas.css','wk-search-catalog.mjs'):
             pass
         elif re.fullmatch(r'assets/carte/[0-9]{1,5}/(?:r[0-9]{1,2}-c[0-9]{1,2}\.webp|donnees\.json)',path):
             pass  # v43: carte interactive (images officielles du jeu + repères à confirmer)

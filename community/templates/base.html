@@ -1,16 +1,25 @@
 <!doctype html>
 <html lang="fr" data-theme="wow">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark"><meta name="theme-color" content="#060a14">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#07131f">
 <title>{% block title %}Communauté{% endblock %} · Wowkipedia</title>
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/v2.css"><link rel="stylesheet" href="/community/static/style.css"><link rel="stylesheet" href="/community/static/community.css"><link rel="stylesheet" href="/community/static/forum-v2.css"><link rel="stylesheet" href="/theme-wow.css"><script src="/theme.js"></script>
-<link rel="modulepreload" href="/wk-header.js"><link rel="modulepreload" href="/ui-core.mjs"><script type="module" src="/wk-header.js"></script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/v2.css?v=491e08">
+<link rel="stylesheet" href="/theme-wow.css">
+<link rel="stylesheet" href="/wk-design.css?v=491e08">
+<link rel="stylesheet" href="/community/static/style.css">
+<link rel="stylesheet" href="/community/static/community.css">
+<link rel="stylesheet" href="/community/static/forum-v2.css">
+<link rel="stylesheet" href="/community/static/wk-forum.css?v=491e17">
+<script src="/theme.js"></script>
+<link rel="modulepreload" href="/wk-header.js?v=491e08"><link rel="modulepreload" href="/ui-core.mjs?v=491e07"><script type="module" src="/wk-header.js?v=491e08"></script>
 </head>
 <body class="v2 community"><a class="skip-link" href="#main">Aller au contenu</a>
 {% if user %}{% filter replace(login_label, account_label) %}{% include '_v2_header.html' %}{% endfilter %}{% else %}{% include '_v2_header.html' %}{% endif %}
-<main id="main" class="v2-wrap community-main">
+<main id="main" class="v2-wrap community-main wk-ds-shell" data-wk-density="confort">
 <nav class="community-bar" aria-label="Espace communauté"><a href="/community/" {% if request.endpoint == 'forum' %}aria-current="page"{% endif %}>Forums</a>{% if user %}<a href="/notifications/" {% if request.endpoint == 'notifications' %}aria-current="page"{% endif %}>Notifications{% if unread %} <span class="badge b-A">{{ unread }} non lues</span>{% endif %}</a>{% if staff %}<a href="/moderation/">Modération</a>{% endif %}<a class="community-account" href="/account/">{{ user.name }}</a>{% endif %}</nav>
 {% block content %}{% endblock %}
 </main>
 {% include '_v2_footer.html' %}
+<script src="/wk-density.js?v=491e10"></script>
 </body></html>

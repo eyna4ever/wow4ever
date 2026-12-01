@@ -219,3 +219,42 @@ Mesures locales. Le HTML des fiches est identique. Le poids total monte légère
 - L’icône d’objet de la maquette est une illustration d’item ; sur cette fiche le gabarit expose un carré de rareté (`.wk-sheet-ico`) et, quand elle est présente, l’icône de jeu. Pas d’image générée.
 - L’en-tête réel (panorama et écussons fournis par Mathieu) n’est pas le bandeau minimal de la maquette. Écussons toujours non officiels.
 - Images d’ambiance masquées par CSS, toujours présentes dans le HTML (aucun contenu vérifié effacé).
+
+## Captures étape 08
+
+Dossier : `/workspace/elite-refonte/captures-etape08/`
+(2026-12-01, Europe/Paris)
+
+- `forum-1648x928.png`, `forum-1440x900.png`, `forum-768x1024.png`, `forum-390x844.png`, `forum-3840x2160.png` (contrôle 4K)
+- Densités : `forum-1648x928-density-{ultra,compact,confort,tv}.png`
+- Sujet : `forum-sujet-1648x928.png`, `forum-sujet-390x844.png`
+- Sujet de capture : « Question sur Forever » (même intitulé que les tests existants, base locale temporaire — pas les personnages / compteurs de la maquette)
+
+## Étape 08 — Forum (2026-12-01, Europe/Paris)
+
+Branche `feature/elite-08-forum` depuis `feature/elite-refonte-v2` @ 86c0262cf. **Pas de déploiement**, `main` intact.
+
+Style élite appliqué aux fonctions déjà présentes : navigation latérale des salons (catégories réelles initiées par `init-db`), onglets Toutes / suivies / favoris / cockpit, recherche et filtre de salon, tableau Sujet / Messages / Dernier message, charte RP, ouverture de discussion, pages sujet existantes. 4 densités (`wk-density.js`, `data-wk-density`), mobile first (tableau empilé sous 48rem, grille 2 colonnes à 64rem), cibles 44 px, jetons `--wk-elite-*`, feuille `community/static/wk-forum.css?v=491e17`. Compteurs de salons = nombre réel de sujets non masqués (0 si vide). Dernier message = dernier post visible (auteur + date), déjà en base.
+
+### Périmètre manquant (rien inventé)
+
+- Pas de colonne **Vues** : le schéma n’a pas de compteur de vues.
+- Libellé **Messages** (compte des posts existant) plutôt que « Réponses » (posts − 1), pour ne pas changer le sens des données.
+- Pas de colonne droite « Raccourcis / Discussions populaires » de la maquette 03, ni « Vu récemment », ni « Créer un guide » (guide = étape 09).
+- Pas d’interface EN du forum (les gabarits communauté sont uniquement en FR).
+- Écussons / panorama élite toujours **non appliqués** sur `body.community` (droits à vérifier, même réserve qu’à l’étape 03).
+- Le bas de la maquette 03 (générateur de leveling) est l’étape 09, non traité ici.
+
+### Écarts graphiques (hors données)
+
+- La maquette montre un bandeau WOWKIPEDIA officiel et des écussons ; le forum garde l’en-tête wiki actuel sans art élite.
+- Les catégories de la maquette (Général, Jeu & Gameplay, etc.) et leurs volumes (842, 18 430 vues…) sont fictifs : on affiche les salons réels (L’auberge, Classes et progression, Donjons et raids, Le wiki).
+- Pas de badges de type Guide/Patch colorés inventés ; le salon déjà stocké est indiqué en texte.
+
+### Tests
+
+- `tests/v491-design/test_refonte_etape08.py` (5 cas) + `test_forum_uses_wiki_v2_design` mis à jour pour les URLs versionnées.
+- Parcours communauté existants ciblés (discussion, permissions, pagination, XSS) toujours OK.
+- Playwright : 5 largeurs sans débordement horizontal, 4 densités, page sujet desktop + mobile. Rapport : `captures-etape08/report.json`.
+
+Pas de dépendance nouvelle, CSP inchangé (`script-src 'self'`), `wk-density.js` ajouté à la liste blanche des fichiers wiki servis par l’app communauté (sinon 404).
