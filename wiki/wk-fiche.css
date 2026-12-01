@@ -176,9 +176,18 @@ html[data-theme=wow] body.wk-elite-fiche .wk-loot {
 }
 html[data-theme=wow] body.wk-elite-fiche .wk-table-wrap > table,
 html[data-theme=wow] body.wk-elite-fiche .wk-loot table {
-  width: 100%;
+  /* Étape 19 : largeur au contenu, défilement dans l’enveloppe (noms horizontaux). */
+  width: max-content;
+  min-width: 100%;
   border-collapse: collapse;
+  table-layout: auto;
   color: var(--wk-elite-text, #eeeae2);
+}
+html[data-theme=wow] body.wk-elite-fiche .wk-loot th,
+html[data-theme=wow] body.wk-elite-fiche .wk-table-wrap th {
+  white-space: nowrap;
+  overflow: visible;
+  width: auto;
 }
 html[data-theme=wow] body.wk-elite-fiche .wk-table-wrap th,
 html[data-theme=wow] body.wk-elite-fiche .wk-table-wrap td,

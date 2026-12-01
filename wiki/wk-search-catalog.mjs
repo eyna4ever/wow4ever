@@ -5,7 +5,7 @@
  */
 import { foldSearch } from './ui-core.mjs?v=45mm3';
 
-const TOKEN = '491e07';
+const TOKEN = '491e33';
 const CACHE = 'wk-search-catalog-v' + TOKEN;
 const memory = new Map();
 let manifest = null;
@@ -83,18 +83,27 @@ function edit1(a, b) {
   return n + (l.length - j);
 }
 
+/* Étape 19 : uniquement le nom et la zone de la langue choisie.
+   Si ce nom-là est vide, on reprend l’autre (FR ou EN) déjà présent — rien n’est inventé,
+   et aucune autre langue n’est consultée. */
+function pickLang(primary, fallback) {
+  return (primary && String(primary).trim()) ? primary : (fallback || '');
+}
+function nameOf(row, lang) {
+  return lang === 'en' ? pickLang(row[3], row[2]) : pickLang(row[2], row[3]);
+}
+function zoneOf(row, lang) {
+  return lang === 'en' ? pickLang(row[5], row[4]) : pickLang(row[4], row[5]);
+}
 function scoreRow(row, terms, lang) {
-  const name = foldSearch(lang === 'en' ? row[3] : row[2]);
-  const alt = foldSearch(lang === 'en' ? row[2] : row[3]);
-  const zone = foldSearch(lang === 'en' ? row[5] : row[4]);
-  const hay = `${name} ${alt} ${zone}`.trim();
+  const name = foldSearch(nameOf(row, lang));
+  const zone = foldSearch(zoneOf(row, lang));
   let score = 0;
   for (const term of terms) {
     if (name === term) score += 80;
     else if (name.startsWith(term)) score += 50;
     else if (name.split(' ').includes(term)) score += 40;
     else if (name.includes(term)) score += 24;
-    else if (alt === term || alt.startsWith(term) || alt.includes(term)) score += 16;
     else if (zone.includes(term)) score += 8;
     else if (term.length >= 4 && (edit1(name, term) === 1 || name.split(' ').some(w => edit1(w, term) === 1))) score += 12;
     else return 0;
@@ -195,8 +204,8 @@ function npcHref(row, man, lang) {
 
 function shape(row, man, lang) {
   const [id, typ, fr, en, zf, ze, zid, sheet, origin] = row;
-  const name = lang === 'en' ? en : fr;
-  const zone = lang === 'en' ? ze : zf;
+  const name = nameOf(row, lang);
+  const zone = zoneOf(row, lang);
   const typeLabel = (man.types[typ] && man.types[typ][lang]) || typ;
   const sheetHref = sheetHrefOf(sheet, man, lang);
   const href = (zid && ATLAS_FOCUS_TYPES.has(typ))

@@ -2348,3 +2348,45 @@ html[data-theme="wow"] body.v39.v39-infobox.v16-tag{
   border-color:var(--wk-elite-border, #b99742);
   color:var(--wk-elite-text, #eeeae2);
 }
+
+
+/* ========================================================================
+   V49.1 elite-refonte étape 19 — noms horizontaux lisibles (pas lettre à
+   lettre). Direction artistique ÉLITE conservée. CSP inchangée.
+   ======================================================================== */
+html[data-theme=wow] table th,
+html[data-theme=wow] table td,
+html[data-theme=wow] body.v2 .v2-article th,
+html[data-theme=wow] body.v2 .v2-article td,
+html[data-theme=wow] body.v39 .v2-article th,
+html[data-theme=wow] body.v39 .v2-article td,
+html[data-theme=wow] .wk-loot th,
+html[data-theme=wow] .wk-loot td{
+  overflow-wrap:normal;
+  word-break:normal;
+  hyphens:manual;
+}
+html[data-theme=wow] thead th,
+html[data-theme=wow] .wk-loot th,
+html[data-theme=wow] .wk-loot td .wk-loot-rarity{
+  white-space:nowrap;
+}
+html[data-theme=wow] .wk-loot-name,
+html[data-theme=wow] h3.v41-name,
+html[data-theme=wow] .v41-name{
+  overflow-wrap:break-word;
+  word-break:normal;
+  hyphens:manual;
+}
+/* Le tableau butin (et tout tableau hors enveloppe déjà gérée) défile
+   horizontalement plutôt que de comprimer les libellés. */
+html[data-theme=wow] .wk-loot,
+html[data-theme=wow] .wk-loot-world{
+  overflow-x:auto;
+  max-width:100%;
+  -webkit-overflow-scrolling:touch;
+}
+html[data-theme=wow] .wk-loot table{
+  width:max-content;
+  min-width:100%;
+}

@@ -20,8 +20,8 @@
   const link = document.createElement("link");
   link.id = "wk-fiche-css";
   link.rel = "stylesheet";
-  try { link.href = new URL("wk-fiche.css?v=491e14", import.meta.url).href; }
-  catch { link.href = "/wk-fiche.css?v=491e14"; }
+  try { link.href = new URL("wk-fiche.css?v=491e33", import.meta.url).href; }
+  catch { link.href = "/wk-fiche.css?v=491e33"; }
   document.head.appendChild(link);
 })();
 
@@ -32,7 +32,7 @@
  * types, search-detail-fr.json / search-detail-en.json, plus a prefix chunk of assets/search/ (v49: full catalog, lazy-loaded).
  */
 import {prepareSearch, searchPrepared, entryTitle, localized, normalizeQuery, detailSnippet, prepareDetails, searchDetails, attachRelations, relatedSuggestions} from './ui-core.mjs?v=491e07';  // v42c: versioned URL (no stale module after an update)
-import {searchCatalog, atlasHref} from './wk-search-catalog.mjs?v=491e21';
+import {searchCatalog, atlasHref} from './wk-search-catalog.mjs?v=491e33';
 
 
 const HEADER_V = '491e08';
@@ -157,24 +157,34 @@ if (header && !header.dataset.wkReady) {
   const tops = [...header.querySelectorAll('.wk-has-panel > .wk-top')];
   const mobile = window.matchMedia('(max-width: 1220px)')  /* same breakpoint as site.css (drawer) */;
   header.classList.add('is-enhanced');
-  burger.hidden = false;
+  /* Étape 19 : la nav v13 remplace le menu après coup ; ne pas écrire sur des nœuds
+     détachés ou des panneaux absents (sinon closePanels lance et l’overlay recherche ne s’ouvre pas). */
+  if (burger) burger.hidden = false;
 
   const panelOf = button => document.getElementById(button.getAttribute('aria-controls'));
   const setPanel = (button, open) => {
+    if (!button || !button.isConnected) return;
     button.setAttribute('aria-expanded', String(open));
-    panelOf(button).hidden = !open;
-    button.parentElement.classList.toggle('is-open', open);
+    const panel = panelOf(button);
+    if (panel) panel.hidden = !open;
+    button.parentElement?.classList.toggle('is-open', open);
   };
   const closePanels = except => tops.forEach(button => { if (button !== except) setPanel(button, false); });
   const setDrawer = open => {
     if (open) header.style.setProperty('--wk-bar', `${Math.round(header.getBoundingClientRect().bottom)}px`);
-    burger.setAttribute('aria-expanded', String(open));
-    burger.querySelector('.visually-hidden').textContent = open ? t('Fermer le menu', 'Close menu') : t('Menu', 'Menu');
-    nav.classList.toggle('is-open', open);
+    if (burger) {
+      burger.setAttribute('aria-expanded', String(open));
+      const lab = burger.querySelector('.visually-hidden');
+      if (lab) lab.textContent = open ? t('Fermer le menu', 'Close menu') : t('Menu', 'Menu');
+    }
+    nav?.classList.toggle('is-open', open);
     document.documentElement.classList.toggle('wk-drawer-open', open);
     if (!open) closePanels();
   };
-  burger.querySelector('.visually-hidden').textContent = t('Menu', 'Menu');
+  if (burger) {
+    const lab = burger.querySelector('.visually-hidden');
+    if (lab) lab.textContent = t('Menu', 'Menu');
+  }
 
   tops.forEach(button => {
     button.addEventListener('click', () => {
@@ -184,7 +194,7 @@ if (header && !header.dataset.wkReady) {
       setPanel(button, open);
     });
   });
-  burger.addEventListener('click', () => setDrawer(burger.getAttribute('aria-expanded') !== 'true'));
+  burger?.addEventListener('click', () => setDrawer(burger.getAttribute('aria-expanded') !== 'true'));
   mobile.addEventListener?.('change', () => { setDrawer(false); closePanels(); });
 
   // Escape closes the innermost open layer and returns focus to its trigger.
@@ -476,7 +486,7 @@ if (header && !header.dataset.wkReady) {
     results.replaceChildren();
     pbar.replaceChildren();
     pbar.hidden = true;
-    allLink.parentElement.hidden = true;
+    if (allLink?.parentElement) allLink.parentElement.hidden = true;
     if (!foldedQuery) { status.textContent = ''; dbox.replaceChildren(); dbox.hidden = true; cbox.replaceChildren(); cbox.hidden = true; return; }
     if (!index) { status.textContent = t('Chargement…', 'Loading…'); load().then(render); return; }
     if (index.failed) { status.textContent = t('Recherche indisponible pour le moment. Appuyez sur Entrée pour chercher dans le registre.', 'Search is unavailable right now. Press Enter to search the registry.'); return; }
@@ -543,7 +553,7 @@ if (header && !header.dataset.wkReady) {
     if (total && !preview && !inline) {
       // "Tout le wiki" (/fr/wiki/, /en/wiki/) holds the full registry with filters; ?q= pre-fills its search.
       allLink.href = `${registry}?q=${encodeURIComponent(query)}#catalog-section`;
-      allLink.parentElement.hidden = false;
+      if (allLink?.parentElement) allLink.parentElement.hidden = false;
     }
     renderDetails(query);
     syncCombobox(input, results, Boolean(foldedQuery));
@@ -1013,7 +1023,7 @@ enhanceEliteFiches();
   (document.body || document.documentElement).appendChild(s);
 })();
 
-import('./wk-nav-v13.js?v=491e32');
+import('./wk-nav-v13.js?v=491e33');
 (function loadZoneBestiary() {
   const path = (typeof location !== 'undefined' && location.pathname) || '';
   const m = path.match(/\/zones\/([^/]+)/);
