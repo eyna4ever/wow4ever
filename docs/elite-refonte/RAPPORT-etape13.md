@@ -8,7 +8,7 @@ Branche : `feature/elite-13-nav` (depuis `feature/elite-12-validation` @ bdc619b
 Reproduire la référence `/workspace/elite-refonte/ref-nav/reference-apres-durotar.png` sur tout le site, via les composants partagés, sans recréer de fiches ni inventer de données.
 
 ## Résultat
-Chrome compact injecté par `wiki/wk-nav-v13.js` + `wiki/wk-nav-v13.css` (chargés depuis `wk-header.js?v=491e22`). Menus Monde / Personnages / Objets / Métiers / Guides / Outils, rail rétractable (`localStorage['wk-rail']`), clavier, présentation de fiche (bannière, carte, lieux réels). URLs, SEO, CSP, drapeau Armurerie, footer d’indépendance inchangés.
+Chrome compact injecté par `wiki/wk-nav-v13.js` + `wiki/wk-nav-v13.css` (chargés depuis `wk-header.js?v=491e23`). Menus Monde / Personnages / Objets / Métiers / Guides / Outils, rail rétractable (`localStorage['wk-rail']`), clavier, présentation de fiche (bannière, carte, lieux réels). URLs, SEO, CSP, drapeau Armurerie, footer d’indépendance inchangés.
 
 ## Résumé (≤ 150 mots)
 Le bandeau compact (logo, recherche, FR/EN, Armurerie désactivée) et la barre de catégories s’appliquent à toutes les pages via le header existant. Le rail mémorise son état. Les zones du flyout Monde viennent de `atlas-data.json` : pas d’Outreterre, « Autres zones » pour les entrées sans continent. Sur Durotar, le panorama déjà publié sert de bannière ; les lieux se limitent aux liens existants (Orgrimmar) ; Faction, niveau 1–15 et capitale ne sont pas affichés faute de données structurées. L’Accueil, une fiche objet/PNJ, l’encyclopédie, la recherche Gamon → Atlas et les vues PC 1648×928, mobile 390×844 et 4K 3840×2160 ont été parcourus en Playwright local (pas d’appareil physique ni de téléviseur). main reste `3efde03f`.
