@@ -56,7 +56,7 @@ def kind(rel: str) -> str:
 
 class ThemeGlobal(unittest.TestCase):
     def test_shared_loader_and_tokens(self):
-        self.assertIn("wk-elite-shell.js?v=491e19", HEADER)
+        self.assertIn("wk-elite-shell.js?v=491e21", HEADER)
         self.assertIn("wk-theme-global.css?v=491e19", SHELL)
         self.assertIn("--wk-elite-bg", THEME)
         self.assertIn("overflow-wrap:anywhere", THEME.replace(" ", ""))
@@ -76,12 +76,12 @@ class ThemeGlobal(unittest.TestCase):
             if rel == "design-system/index.html":
                 self.assertIn("wk-ds-shell", t)
                 continue
-            if "wk-header.js?v=491e19" not in t:
+            if "wk-header.js?v=491e21" not in t:
                 missing.append(rel)
         self.assertEqual(missing, [])
 
     def test_community_base_and_allowlist(self):
-        self.assertIn("wk-header.js?v=491e19", BASE)
+        self.assertIn("wk-header.js?v=491e21", BASE)
         self.assertIn('class="v2-wrap community-main wk-ds-shell"', BASE)
         self.assertIn("wk-density.js?v=491e10", BASE)
         for name in ("wk-elite-shell.js", "wk-theme-global.css", "wk-density.js"):

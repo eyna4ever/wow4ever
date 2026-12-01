@@ -230,3 +230,7 @@ a.wk-forum-text-link{
     align-items:start;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .wk-forum, .wk-forum * { animation: none !important; transition: none !important; }
+}

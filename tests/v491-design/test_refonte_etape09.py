@@ -28,10 +28,10 @@ class Elite09Tools(unittest.TestCase):
                 self.assertIn("data-wk-density-value=\"compact\"", t)
                 self.assertIn("data-wk-density-value=\"confort\"", t)
                 self.assertIn("data-wk-density-value=\"tv\"", t)
-                self.assertIn("wk-tools.css?v=491e18", t)
+                self.assertIn("wk-tools.css?v=491e21", t)
                 self.assertIn("wk-density.js?v=491e10", t)
-                self.assertIn("wk-design.css?v=491e08", t)
-                self.assertIn("wk-header.js?v=491e19", t)
+                self.assertIn("wk-design.css?v=491e21", t)
+                self.assertIn("wk-header.js?v=491e21", t)
                 # SEO hooks preserved
                 self.assertIn('rel="canonical"', t)
                 self.assertIn('hreflang', t)
@@ -62,7 +62,7 @@ class Elite09Tools(unittest.TestCase):
     def test_modules_load_shared_theme(self):
         for name in ("wk-leveling.mjs", "wk-talents.mjs", "wk-crafting.mjs", "wk-map.js"):
             t = (WIKI / name).read_text(encoding="utf-8")
-            self.assertIn("wk-tools.css?v=491e18", t, name)
+            self.assertIn("wk-tools.css?v=491e21", t, name)
         self.assertIn("wk-elite-shell.js", (WIKI / "wk-crafting.mjs").read_text(encoding="utf-8"))
         self.assertIn("wk-map.js?v=491e18", (WIKI / "wk-atlas.mjs").read_text(encoding="utf-8"))
 

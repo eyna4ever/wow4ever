@@ -78,3 +78,7 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .wk-armory, .wk-armory * { animation: none !important; transition: none !important; }
+}

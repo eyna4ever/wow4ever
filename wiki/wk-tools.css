@@ -137,3 +137,9 @@
 }
 #wk-atlas-root.is-focus .wk-atlas-status[data-s="forever-db"],
 .wk-atlas-status[data-s="forever-db"]{color:var(--wk-elite-gold,#e9bd42);font-weight:650}
+
+@media (prefers-reduced-motion: reduce) {
+  .wk-lvl, .wk-tal, .wk-craft, .wk-map, .wk-lvl *, .wk-tal *, .wk-craft *, .wk-map * {
+    animation: none !important; transition: none !important;
+  }
+}

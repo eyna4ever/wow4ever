@@ -54,3 +54,7 @@
   .wk-atlas .wk-map-filters{max-height:28vh}
   .wk-atlas .wk-pin[data-cluster]{width:32px;height:32px;margin:-16px 0 0 -16px;font:700 12px/28px var(--q-serif,serif)}
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .wk-atlas, .wk-atlas * { animation: none !important; transition: none !important; }
+}

@@ -2005,3 +2005,114 @@ html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-nav{
     transition:none!important;
   }
 }
+
+
+/* ========================================================================
+   V49.1 elite-11 — règles globales déplacées (recherche, raretés, tableaux,
+   rail compact) pour ne plus exiger wk-ency.css sur toutes les pages.
+   Réservation de la barre de densité (anti-CLS). Mouvement réduit.
+   ======================================================================== */
+/* —— Rail : menu compact, ne pousse pas le contenu —— */
+html[data-theme=wow] body.v39 .v39-side-toggle,
+html[data-theme=wow] body.v2 .v39-side-toggle {
+  flex: 0 0 auto !important;
+  align-self: flex-start;
+  width: auto;
+  max-width: 100%;
+  min-height: 44px;
+  height: auto;
+  padding: 0.45rem 0.85rem;
+}
+
+/* —— Recherche overlay (toutes les pages) —— */
+html[data-theme=wow] #wk-search-input,
+html[data-theme=wow] .wk-search-box input[type="search"] {
+  min-height: 44px;
+  font-size: 16px;
+}
+html[data-theme=wow] .wk-search-box {
+  background: var(--wk-elite-panel, #0b1c2a);
+  border: 1px solid var(--wk-elite-border, #b99742);
+  color: var(--wk-elite-text, #eeeae2);
+}
+html[data-theme=wow] .wk-result {
+  color: var(--wk-elite-text, #eeeae2);
+}
+html[data-theme=wow] .wk-result strong {
+  color: var(--wk-elite-text, #eeeae2);
+}
+html[data-theme=wow] .wk-result:hover strong,
+html[data-theme=wow] .wk-result:focus-visible strong {
+  color: var(--wk-elite-gold, #e9bd42);
+}
+html[data-theme=wow] .wk-result-cat {
+  color: var(--wk-elite-gold, #e9bd42);
+}
+html[data-theme=wow] .wk-result-text {
+  color: var(--wk-elite-muted, #b8c5d0);
+}
+html[data-theme=wow] .wk-result-thumb { display: none; } /* icônes fonctionnelles seulement */
+html[data-theme=wow] .wk-result-ico {
+  background: var(--wk-elite-raised, #142b3c);
+  border: 1px solid var(--wk-elite-border, #b99742);
+}
+html[data-theme=wow] body.v39 .wk-dfilter,
+html[data-theme=wow] body.v2 .wk-dfilter,
+html[data-theme=wow] .wk-dmore {
+  min-height: 44px;
+  padding: 0.35rem 0.75rem;
+  font-size: 16px;
+  border: 1px solid var(--wk-elite-line, #6a869c);
+  background: var(--wk-elite-panel, #0b1c2a);
+  color: var(--wk-elite-text, #eeeae2);
+  border-radius: 999px;
+}
+html[data-theme=wow] body.v39 .wk-dfilter[aria-pressed="true"],
+html[data-theme=wow] body.v2 .wk-dfilter[aria-pressed="true"] {
+  border-color: var(--wk-elite-gold, #e9bd42);
+  color: var(--wk-elite-ink, #07131f);
+  background: var(--wk-elite-gold, #e9bd42);
+}
+
+/* Raretés Warcraft historiques — appliquées seulement si le libellé existe déjà. */
+.wk-rarity-poor, .is-quality-poor { color: #9d9d9d; }
+.wk-rarity-common, .is-quality-common { color: #f5f5f5; }
+.wk-rarity-uncommon, .is-quality-uncommon { color: #1eff00; }
+.wk-rarity-rare, .is-quality-rare { color: #69b9ef; } /* #0070dd relevé pour AA sur panneau sombre */
+.wk-rarity-epic, .is-quality-epic { color: #c09af4; } /* #a335ee relevé pour AA */
+.wk-rarity-legendary, .is-quality-legendary { color: #ff8000; }
+.wk-rarity-artifact, .is-quality-artifact { color: #e6cc80; }
+.wk-rarity-heirloom, .is-quality-heirloom { color: #00ccff; }
+
+
+/* Tableaux adaptatifs : défilement interne, pas de débordement de page */
+.wk-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  margin: 0.6rem 0 1rem;
+  border: 1px solid var(--wk-elite-border, #b99742);
+  border-radius: 8px;
+  background: var(--wk-elite-panel, #0b1c2a);
+}
+
+/* Réserver 65,6 px (hauteur mesurée du sélecteur de densité, mode confort)
+   avant l’injection JS, afin que le contenu ne saute pas. */
+html[data-theme=wow] body.v2 main#main-content:not(.wk-has-density):not(:has(> [data-wk-density-switch]))::before,
+html[data-theme=wow] body.v39 main#main-content:not(.wk-has-density):not(:has(> [data-wk-density-switch]))::before,
+html[data-theme=wow] body.community main#main:not(.wk-has-density):not(:has(> [data-wk-density-switch]))::before {
+  content: "";
+  display: block;
+  height: 65.6px;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme=wow] *,
+  html[data-theme=wow] *::before,
+  html[data-theme=wow] *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -37,7 +37,7 @@ Interdits toujours en vigueur : pas de déploiement, pas de merge, pas de `send.
 | 08 | Forum | à faire |
 | 09 | Guides / outils | à faire |
 | 10 | Armurerie — pré-intégration, drapeau **désactivé** | faite (2026-12-01, Europe/Paris) |
-| 11 | Optimisation | à faire |
+| 11 | Optimisation | faite (2026-12-01, Europe/Paris) |
 | 12 | Validation / rollback — publication seulement après accord | à faire |
 
 Priorité de style : maquette `01-dashboard.png`. Les chiffres et contenus des maquettes sont fictifs — ne pas les reproduire.
@@ -345,4 +345,44 @@ Pages FR `/fr/guides/armurerie/` et EN `/en/guides/armory/` : thème élite, 4 d
 - `tests/v491-design/test_refonte_etape10.py` (7 cas) OK.
 - Suites étapes 04, 09 et thème global : OK (30 tests au total avec l’étape 10).
 - Playwright OK (accueil + armurerie FR/EN ; 1648, 1440, 768, 390 ; densités ; contrôle 360 et 4K, sans débordement ; fond `rgb(7, 19, 31)` ; aucun requête vers un hôte Blizzard). Dossier : `/workspace/elite-refonte/captures-etape10/`.
+
+
+
+## Étape 11 — Optimisation (2026-12-01, Europe/Paris)
+
+Branche `feature/elite-11-optimisation` depuis `feature/elite-10-armurerie` @ 7c64b6ba3. **Pas de déploiement**, `main` intact. Compatibilité Atlas / positions : `VER=491e07`, `SEARCH_V=491e08`, pas de données 491e16 sur cette branche (la prod les porte déjà). CSP, sitemap et robots inchangés.
+
+### Changements
+
+- `wk-ency.css` et `wk-fiche.css` ne sont plus injectés sur toutes les pages : encyclopédie seulement si `body.wk-elite-ency`, fiches si `.v39-layout.is-entry` / `wk-elite-fiche` / `wk-loot`. La recherche, les raretés, `.wk-table-wrap` et le bouton du rail (44 px) sont dans `wk-design.css` (plus de doublon obligatoire).
+- Panorama décoratif : plus de `preload`, `fetchpriority=low` (l’art n’est pas retiré).
+- Réservation de 65,6 px pour le sélecteur de densité (anti-CLS quand le CSS est déjà là).
+- `prefers-reduced-motion` généralisé (design + outils, atlas, cartes, armurerie, forum).
+- Jetons de cache : header et design `491e21` ; Atlas data `VER` inchangé.
+
+### Mesures locales (Playwright, 1648×928, `cache-control: no-store`)
+
+Bytes = `encodedBodySize`. LCP/CLS = PerformanceObserver, machine locale : comparables uniquement dans ces conditions, **pas des chiffres de production**.
+
+| Page | Requêtes avant → après | CSS (o) | Total (o) | LCP ms avant → après | CLS avant → après |
+|---|---|---|---|---|---|
+| Accueil FR | 24 → 22 | 222 780 → 200 593 | 577 863 → 555 881 | 236 → 180 | 0 → 0,074 |
+| Actualités FR | 23 → 21 | 213 295 → 191 108 | 556 970 → 534 988 | 96 → 116 | 0,028 → 0,054 |
+| Encyclopédie FR | 22 → 21 | 203 455 → 191 116 | 547 130 → 534 996 | 112 → 96 | 0,054 → 0,054 |
+| Fiche créature | 42 → 41 | 219 691 → 211 738 | 951 615 → 943 867 | 92 → 96 | 0,028 → 0,001* |
+| Fiche zone | 39 → 38 | 215 036 → 207 083 | 927 399 → 919 651 | 224 → 284 | 0,512 → 0,414* |
+| Atlas FR | 42 → 41 | 220 977 → 213 155 | 840 130 → 832 513 | 120 → 176 | 0,055 → 0,054 |
+| Leveling FR | 28 → 27 | 218 083 → 210 200 | 735 020 → 727 342 | 132 → 112 | 0,055 → 0,054 |
+| Armurerie FR | 26 → 24 | 206 109 → 184 055 | 558 779 → 536 930 | 92 → 64 | 0,058 → 0 |
+| Sources FR | 22 → 20 | 203 455 → 181 268 | 547 130 → 525 148 | 128 → 124 | 0,188 → 0,143 |
+
+\* Le CLS des fiches avec carte varie d’une mesure à l’autre en local (premier chargement sans cache) : une passe zone est descendue à 0,032, une autre à 0,414. Aucun gain CLS n’est annoncé comme acquis. Économie stable : **−2 requêtes** et **≈ −22 Ko de CSS** sur accueil / actualités / armurerie / sources ; **−1 requête** et **≈ −8 à −12 Ko de CSS** sur fiches, atlas, leveling, encyclopédie. Images inchangées (230 Ko sur les pages simples, dont le panorama). L’index de recherche (2,8 Mo) reste chargé seulement à l’intention, pas au premier écran.
+
+### Écarts restants
+
+- Images d’en-tête `.wk-heroes` (HTML, ensuite masquées par JS) peuvent encore être demandées avant le script.
+- CLS résiduel possible sur les fiches carte / sources au premier chargement.
+- Droits des écussons toujours à vérifier ; refonte non déployée.
+
+Captures : `/workspace/elite-refonte/captures-etape11/avant/` et `/workspace/elite-refonte/captures-etape11/apres/` (`perf.json`, pages 1648×928, recherche Hogger).
 

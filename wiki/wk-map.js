@@ -32,7 +32,7 @@ const ZSTEP = 0.5;
   if (document.querySelector('link[href*="wk-tools.css"]')) return;
   const l = document.createElement('link');
   l.rel = 'stylesheet';
-  l.href = new URL('wk-tools.css?v=491e18', import.meta.url).href;
+  l.href = new URL('wk-tools.css?v=491e21', import.meta.url).href;
   document.head.append(l);
 })();
 

@@ -3,7 +3,7 @@
 (function () {
   var main = document.getElementById('main-content') || document.getElementById('main');
   if (!main) return;
-  main.classList.add('wk-ds-shell');
+  main.classList.add('wk-ds-shell', 'wk-has-density');
   if (!main.getAttribute('data-wk-density')) main.setAttribute('data-wk-density', 'confort');
 
   if (!document.querySelector('link[href*="wk-theme-global.css"]')) {

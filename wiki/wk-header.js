@@ -1,16 +1,22 @@
 
 (function injectEliteEncyCss() {
   if (document.getElementById("wk-ency-css") || document.querySelector('link[href*="wk-ency.css"]')) return;
+  /* Étape 11 : feuilles d'index seulement. Recherche / raretés / tableaux sont dans wk-design.css. */
+  if (!document.body || !document.body.classList.contains("wk-elite-ency")) return;
   const link = document.createElement("link");
   link.id = "wk-ency-css";
   link.rel = "stylesheet";
-  try { link.href = new URL("wk-ency.css?v=491e13", import.meta.url).href; }
-  catch { link.href = "/wk-ency.css?v=491e13"; }
+  try { link.href = new URL("wk-ency.css?v=491e21", import.meta.url).href; }
+  catch { link.href = "/wk-ency.css?v=491e21"; }
   document.head.appendChild(link);
 })();
 
 (function injectEliteFicheCss() {
   if (document.getElementById("wk-fiche-css") || document.querySelector('link[href*="wk-fiche.css"]')) return;
+  if (!document.body) return;
+  const need = document.body.classList.contains("wk-elite-fiche")
+    || document.querySelector(".v39-layout.is-entry, .wk-pilot-zone, .wk-loot");
+  if (!need) return;
   const link = document.createElement("link");
   link.id = "wk-fiche-css";
   link.rel = "stylesheet";
@@ -74,7 +80,7 @@ function enhanceEliteHeader(header) {
   const panPic = pic(
     headerAsset('panorama-alliance-horde.webp'),
     headerAsset('panorama-alliance-horde.png'),
-    2172, 178, 'wk-header-panorama-img', 'high'
+    2172, 178, 'wk-header-panorama-img', 'low'
   );
   panorama.append(panPic);
   header.insertBefore(panorama, bar);
@@ -109,14 +115,7 @@ function enhanceEliteHeader(header) {
   bar.append(right);
 }
 
-if (!document.body?.classList.contains('community')) {
-  const preload = document.createElement('link');
-  preload.rel = 'preload';
-  preload.as = 'image';
-  preload.href = headerAsset('panorama-alliance-horde.webp');
-  preload.type = 'image/webp';
-  document.head.append(preload);
-}
+/* Étape 11 : plus de préchargement du panorama décoratif (fetchpriority=low). */
 
 
 function decorateResult(link, {thumb, category, type} = {}, indexURL) {
@@ -954,6 +953,6 @@ enhanceEliteFiches();
 (function loadEliteShell() {
   if (document.querySelector("script[src*=\"wk-elite-shell.js\"]")) return;
   const s = document.createElement("script");
-  s.src = new URL("wk-elite-shell.js?v=491e19", import.meta.url).href;
+  s.src = new URL("wk-elite-shell.js?v=491e21", import.meta.url).href;
   (document.body || document.documentElement).appendChild(s);
 })();

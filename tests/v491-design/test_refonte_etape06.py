@@ -35,7 +35,7 @@ class RefonteEtape06Ency(unittest.TestCase):
     def test_list_pages_have_elite_css_and_class(self):
         for rel in LISTS:
             html = (ROOT / rel).read_text(encoding="utf-8")
-            self.assertIn("wk-ency.css?v=491e13", html, rel)
+            self.assertIn("wk-ency.css?v=491e21", html, rel)
             self.assertIn("wk-elite-ency", html, rel)
             self.assertIn('rel="canonical"', html)
 
@@ -142,8 +142,9 @@ class RefonteEtape06Ency(unittest.TestCase):
         self.assertIn("--wk-elite-bg", css)
         self.assertIn("#07131f", css)
         self.assertIn("wk-table-wrap", css)
-        self.assertIn("wk-rarity-legendary", css)
         design = (WIKI / "wk-design.css").read_text(encoding="utf-8")
+        self.assertIn("wk-rarity-legendary", design)  # étape 11 : raretés déplacées, globaux
+        self.assertIn("wk-table-wrap", design)
         self.assertRegex(design, r"--wk-bg:\s*#0[Dd]1117")
 
     def test_header_skips_result_thumbs(self):
