@@ -404,3 +404,6 @@ Corrections mobile / fiche / densité sur `feature/elite-13-nav`, jeton header 4
 
 ## Étape 13c — Corrige vestiges / poster / nav (2026-12-01, Europe/Paris)
 Corrections ciblées sur `feature/elite-13-nav`, jeton header 491e24. Vestige flyout masqué, carte poster + filtres en repli, menu PC centré. Captures : `/workspace/elite-refonte/captures-etape13c/`. Voir RAPPORT-etape13c.md. Pas de déploiement.
+
+## Étape 13d — Données de fiche sourcées (2026-12-01, Europe/Paris)
+Métadonnées de zones (`wiki/data/zones-meta.json`, script `build_zones_meta.py`) depuis forever-db GPL-3.0, affichage sourcé dans le chrome partagé, jeton 491e25. Captures : `/workspace/elite-refonte/captures-etape13d/`. Voir RAPPORT-etape13d.md. Pas de déploiement.

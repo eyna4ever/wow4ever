@@ -2,7 +2,7 @@
  * Étape 13 : bandeau compact, menus de catégories, rail rétractable.
  * Réutilise le header existant, les URLs et les données publiées. Aucune donnée inventée.
  */
-const VER = '491e24';
+const VER = '491e25';
 const RAIL_KEY = 'wk-rail';
 const ROOT = new URL('.', import.meta.url);
 
@@ -580,6 +580,204 @@ function compactMapFilters(map, lang) {
   det.append(sum, filters);
 }
 
+
+let ZONES_META = null;
+async function loadZonesMeta() {
+  if (ZONES_META) return ZONES_META;
+  try {
+    ZONES_META = await fetch(new URL('data/zones-meta.json?v=' + VER, ROOT).href, { credentials: 'same-origin' }).then((r) => r.ok ? r.json() : null);
+  } catch {
+    ZONES_META = null;
+  }
+  return ZONES_META;
+}
+
+function zoneSlugFromPath() {
+  const m = location.pathname.match(/\/zones\/([^/]+)/);
+  if (!m) return null;
+  const slug = m[1];
+  if (/^(liste-des-zones|zones-forever|lieux-nommes-acces|named-places-access|zone-list|forever-zones)?$/.test(slug)) return null;
+  return slug;
+}
+
+function applyZoneCrumbs(lang, meta, entry) {
+  const crumbs = document.querySelector('.v2-crumbs');
+  if (!crumbs || !entry) return;
+  const ol = crumbs.querySelector('ol');
+  if (!ol) return;
+  const home = lang === 'en' ? '/en/' : '/fr/';
+  const monde = (meta.monde && meta.monde[lang]) || (lang === 'en'
+    ? { label: 'World', href: '/en/guides/world-atlas/' }
+    : { label: 'Monde', href: '/fr/guides/atlas-mondial/' });
+  const cont = entry.continent;
+  const title = entry.name?.[lang] || document.querySelector('#page-title, h1')?.textContent?.trim() || '';
+  const li = (inner) => { const el = document.createElement('li'); el.append(inner); return el; };
+  const a = (href, text) => { const n = document.createElement('a'); n.href = href; n.textContent = text; return n; };
+  const sp = (text, current) => { const n = document.createElement('span'); n.textContent = text; if (current) n.setAttribute('aria-current', 'page'); return n; };
+  ol.replaceChildren();
+  ol.append(li(a(home, t(lang, 'Accueil', 'Home'))));
+  ol.append(li(a(monde.href, monde.label)));
+  if (cont) {
+    const label = cont[lang] || cont.fr;
+    if (cont['href_' + lang]) ol.append(li(a(cont['href_' + lang], label)));
+    else ol.append(li(sp(label)));
+  }
+  ol.append(li(sp(title, true)));
+}
+
+function row(label, valueNode, source) {
+  const li = document.createElement('li');
+  const lab = document.createElement('span');
+  lab.className = 'wk-key-label';
+  lab.textContent = label;
+  const val = document.createElement('span');
+  val.className = 'wk-key-value';
+  if (typeof valueNode === 'string') val.textContent = valueNode;
+  else val.append(valueNode);
+  if (source) {
+    li.title = source;
+    li.setAttribute('data-wk-source', source);
+  }
+  li.append(lab, val);
+  return li;
+}
+
+function applyZoneFactCard(lang, entry) {
+  let card = document.querySelector('.wk-v13-card');
+  if (!card) {
+    card = document.createElement('aside');
+    card.className = 'wk-v13-card';
+    const rail = document.querySelector('.v2-rail .v39-sticky, .v2-rail, #wk-rail');
+    const band = document.querySelector('.wk-v13-fiche-band');
+    const hero = document.querySelector('.wk-v13-fiche-hero, .wk-title-panel');
+    if (rail) rail.insertBefore(card, rail.firstChild);
+    else if (band) band.append(card);
+    else if (hero && hero.parentElement) hero.parentElement.insertBefore(card, hero.nextSibling);
+    else return;
+  }
+  const h = card.querySelector('h2') || document.createElement('h2');
+  h.textContent = entry.name?.[lang] || document.querySelector('#page-title, h1')?.textContent?.trim() || '';
+  if (!h.parentElement) card.prepend(h);
+  let list = card.querySelector('ul.wk-key-rows');
+  if (!list) {
+    list = document.createElement('ul');
+    list.className = 'wk-key-rows';
+    h.after(list);
+  }
+  const keepVisual = card.querySelector('.wk-v13-card-visual');
+  list.replaceChildren();
+  if (entry.continent) list.append(row(t(lang, 'Continent', 'Continent'), entry.continent[lang] || entry.continent.fr, entry.continent.source));
+  if (entry.faction) list.append(row(t(lang, 'Faction principale', 'Main faction'), entry.faction[lang] || entry.faction.fr, entry.faction.source));
+  if (typeof entry.level_min === 'number' && typeof entry.level_max === 'number') {
+    list.append(row(t(lang, 'Niveau conseillé', 'Recommended level'), entry.level_min + ' – ' + entry.level_max, entry.level_source || entry.level_method));
+  }
+  if (entry.capital) {
+    const cap = entry.capital;
+    const href = cap['href_' + lang] || cap.href_fr || cap.href_en;
+    let node;
+    if (href) {
+      node = document.createElement('a');
+      node.href = href;
+      node.textContent = cap[lang] || cap.fr;
+    } else node = cap[lang] || cap.fr;
+    list.append(row(t(lang, 'Capitale', 'Capital'), node, cap.source));
+  }
+  if (entry.type) list.append(row(t(lang, 'Type', 'Type'), entry.type[lang] || entry.type.fr, entry.type.source));
+  if (!card.querySelector('.wk-v13-card-visual')) {
+    const heroImg = document.querySelector('.wk-v13-fiche-hero img, .wk-pilot-pano img, .wk-pilot-hero img');
+    if (heroImg && keepVisual === null) {
+      const vis = document.createElement('div');
+      vis.className = 'wk-v13-card-visual';
+      const img = document.createElement('img');
+      img.src = heroImg.currentSrc || heroImg.src;
+      img.alt = heroImg.alt || '';
+      img.width = 320;
+      img.height = 110;
+      vis.append(img);
+      card.append(vis);
+    }
+  }
+  if (list.children.length) document.body.classList.add('wk-v13-has-card');
+}
+
+function applyZonePlaces(lang, entry) {
+  const places = entry.key_places;
+  if (!places || !places.length) return;
+  let box = document.querySelector('.wk-v13-lieux');
+  const band = document.querySelector('.wk-v13-fiche-band');
+  const hero = document.querySelector('.wk-v13-fiche-hero, .wk-title-panel');
+  if (!box) {
+    box = document.createElement('section');
+    box.className = 'wk-v13-lieux';
+    if (band) band.append(box);
+    else if (hero && hero.parentElement) hero.parentElement.insertBefore(box, hero.nextSibling);
+    else return;
+  }
+  box.replaceChildren();
+  const h = document.createElement('h2');
+  h.textContent = t(lang, 'Lieux principaux', 'Main locations');
+  box.append(h);
+  const primary = places.filter((p) => p.priority === 1);
+  const secondary = places.filter((p) => p.priority !== 1);
+  const ul = document.createElement('ul');
+  const appendPlace = (p, into) => {
+    const li = document.createElement('li');
+    const href = p['href_' + lang] || p.href_fr || p.href_en;
+    const name = p[lang] || p.fr || p.en;
+    if (href) {
+      const a = document.createElement('a');
+      a.href = href;
+      const strong = document.createElement('strong');
+      strong.textContent = name;
+      a.append(strong);
+      li.append(a);
+    } else {
+      const strong = document.createElement('strong');
+      strong.textContent = name;
+      li.append(strong);
+    }
+    if (p.summary) {
+      const sm = document.createElement('p');
+      sm.className = 'wk-v13-place-sum';
+      sm.textContent = p.summary[lang] || p.summary.fr || p.summary;
+      li.append(sm);
+    } else if (p.kind && p.kind !== 'sous-zone') {
+      const sm = document.createElement('p');
+      sm.className = 'wk-v13-place-kind';
+      const kinds = { ville: t(lang, 'Ville', 'City'), village: t(lang, 'Village', 'Village'), donjon: t(lang, 'Donjon', 'Dungeon'), hub: t(lang, 'Relais de vol', 'Flight hub') };
+      sm.textContent = kinds[p.kind] || '';
+      if (sm.textContent) li.append(sm);
+    }
+    if (p.source) li.title = p.source;
+    into.append(li);
+  };
+  primary.forEach((p) => appendPlace(p, ul));
+  if (ul.children.length) box.append(ul);
+  if (secondary.length) {
+    const det = document.createElement('details');
+    det.className = 'wk-v13-lieux-more';
+    const sum = document.createElement('summary');
+    sum.textContent = t(lang, 'Autres lieux de la zone', 'Other locations in the zone');
+    const ul2 = document.createElement('ul');
+    secondary.forEach((p) => appendPlace(p, ul2));
+    det.append(sum, ul2);
+    box.append(det);
+  }
+}
+
+async function applyZoneMeta(lang) {
+  const slug = zoneSlugFromPath();
+  if (!slug) return;
+  const meta = await loadZonesMeta();
+  if (!meta || !meta.zones) return;
+  const id = (meta.slugs && meta.slugs[slug]) || slug;
+  const entry = meta.zones[id];
+  if (!entry) return;
+  applyZoneCrumbs(lang, meta, entry);
+  applyZoneFactCard(lang, entry);
+  applyZonePlaces(lang, entry);
+}
+
 function adaptZonePresentation(lang) {
   const layout = document.querySelector('.v39-layout, main');
   if (!layout) return;
@@ -785,6 +983,7 @@ async function enhance() {
   buildRail(header, lang, built.cats, built.closeAll);
   relocateDensity(lang);
   adaptZonePresentation(lang);
+  await applyZoneMeta(lang);
   setTimeout(() => relocateDensity(lang), 0);
 }
 

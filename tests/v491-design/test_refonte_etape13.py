@@ -14,12 +14,12 @@ APP = (ROOT / "community/app.py").read_text(encoding="utf-8")
 
 class RefonteEtape13(unittest.TestCase):
     def test_shared_module_is_versioned_and_loaded(self):
-        self.assertIn("import('./wk-nav-v13.js?v=491e24')", HEADER)
-        self.assertIn("const VER = '491e24'", NAV)
+        self.assertIn("import('./wk-nav-v13.js?v=491e25')", HEADER)
+        self.assertIn("const VER = '491e25'", NAV)
         self.assertIn("wk-nav-v13.css?v=", NAV)
         home = (WIKI / "fr/index.html").read_text(encoding="utf-8")
-        self.assertIn("wk-header.js?v=491e24", home)
-        self.assertIn("wk-header.js?v=491e24", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
+        self.assertIn("wk-header.js?v=491e25", home)
+        self.assertIn("wk-header.js?v=491e25", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
 
     def test_rail_pref_and_keyboard(self):
         self.assertIn("localStorage", NAV)
@@ -69,8 +69,10 @@ class RefonteEtape13(unittest.TestCase):
         self.assertIn("function relocateDensity", NAV)
         self.assertIn("wk-v13-density-slot", NAV)
         self.assertIn("wanted = /^(Continent|Type|Localisation|Continent|Type|Location)$/i", NAV)
-        self.assertNotIn("Niveau conseillé", NAV)
-        self.assertNotIn("Faction principale", NAV)
+        # Étape 13d : ces libellés sont désormais affichés seulement s'ils sont sourcés (zones-meta).
+        self.assertIn("data/zones-meta.json", NAV)
+        self.assertNotIn("1-15", NAV)
+        self.assertNotIn("1 – 15", NAV)
         self.assertIn("overflow-x: hidden", CSS)
         self.assertNotIn("gamepad", CSS.lower())
         self.assertNotIn("Outreterre", NAV)
@@ -83,6 +85,54 @@ class RefonteEtape13(unittest.TestCase):
         self.assertIn("justify-content: center !important", CSS)
         self.assertIn("border-radius: 14px", CSS)
         self.assertNotIn("Outreterre", NAV)
+        self.assertNotIn("gamepad", NAV.lower())
+
+    def test_etape13d_zones_meta_is_sourced_and_forever_only(self):
+        import json, re, subprocess, sys
+        meta_path = WIKI / "data/zones-meta.json"
+        self.assertTrue(meta_path.is_file())
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        self.assertEqual(meta["version"], "491e25")
+        self.assertIn("GPL-3.0", meta["forever_db"]["licence"])
+        self.assertIn("build_zones_meta.py", meta["method"]["fr"])
+        forbidden = re.compile(
+            r"Outreterre|\bOutland\b|Hellfire Peninsula|Zangarmarsh|Nagrand|"
+            r"Utgarde|\\bWrath\\b|Firelands|Molten Front|Brawl'gar|Dragon Soul|"
+            r"Well of Eternity|Culling of Stratholme",
+            re.I,
+        )
+        blob = json.dumps(meta, ensure_ascii=False)
+        self.assertIsNone(forbidden.search(blob), forbidden.search(blob).group(0) if forbidden.search(blob) else "")
+        self.assertGreaterEqual(len(meta["zones"]), 50)
+        for zid, z in meta["zones"].items():
+            for fld in ("faction", "capital", "type", "continent"):
+                if fld in z:
+                    self.assertTrue(z[fld].get("source"), f"{zid}.{fld} sans source")
+            if "level_min" in z:
+                self.assertLessEqual(z["level_min"], z["level_max"], zid)
+                self.assertTrue(z.get("level_source"), f"{zid} level sans source")
+            for place in z.get("key_places") or []:
+                self.assertTrue(place.get("source"), f"{zid} lieu sans source")
+                self.assertIsNone(forbidden.search(place["en"] + place["fr"]))
+        duro = meta["zones"]["durotar"]
+        self.assertEqual(duro["faction"]["id"], "horde")
+        self.assertEqual(duro["level_min"], 1)
+        self.assertGreaterEqual(duro["level_max"], 10)
+        self.assertLessEqual(duro["level_max"], 16)
+        self.assertEqual(duro["capital"]["id"], "orgrimmar")
+        elw = meta["zones"]["foret-d-elwynn"]
+        self.assertEqual(elw["faction"]["id"], "alliance")
+        self.assertEqual(elw["capital"]["id"], "hurlevent")
+        # capital cities must not invent a level range
+        self.assertNotIn("level_min", meta["zones"]["orgrimmar"])
+        self.assertIn("function applyZoneMeta", NAV)
+        self.assertIn("data/zones-meta.json", NAV)
+        self.assertIn("'data/zones-meta.json'", APP)
+        sources = (WIKI / "fr/sources-et-licences/index.html").read_text(encoding="utf-8")
+        self.assertIn("noindex", sources)
+        self.assertIn("zones-meta.json", sources)
+        self.assertIn("GNU GPL v3", sources)
+        self.assertIn("build_zones_meta.py", sources)
         self.assertNotIn("gamepad", NAV.lower())
 
 if __name__ == "__main__":

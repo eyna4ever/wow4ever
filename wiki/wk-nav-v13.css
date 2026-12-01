@@ -1352,3 +1352,35 @@ html.wk-v13 .wk-v13-fiche-band .leaflet-container {
     min-height: 18rem !important;
   }
 }
+
+
+/* Étape 13d : encart fiche sourcé, lieux principaux */
+html.wk-v13 .wk-v13-card .wk-key-rows { list-style: none; margin: 0; padding: 0; }
+html.wk-v13 .wk-v13-card .wk-key-rows li {
+  display: flex;
+  justify-content: space-between;
+  gap: .6rem;
+  align-items: baseline;
+  padding: .35rem 0;
+  border-bottom: 1px solid rgba(185,151,66,.22);
+  min-height: 32px;
+}
+html.wk-v13 .wk-v13-card .wk-key-label { color: var(--wk-v13-muted, #bfc6d4); font-size: .82rem; }
+html.wk-v13 .wk-v13-card .wk-key-value { font-weight: 650; text-align: right; }
+html.wk-v13 .wk-v13-lieux ul { list-style: none; margin: 0; padding: 0; }
+html.wk-v13 .wk-v13-lieux li { padding: .28rem 0; min-height: 32px; }
+html.wk-v13 .wk-v13-place-kind,
+html.wk-v13 .wk-v13-place-sum {
+  margin: .1rem 0 0;
+  font-size: .8rem;
+  color: var(--wk-v13-muted, #bfc6d4);
+}
+html.wk-v13 .wk-v13-lieux-more { margin-top: .45rem; }
+html.wk-v13 .wk-v13-lieux-more > summary {
+  cursor: pointer;
+  color: var(--wk-v13-gold);
+  font-weight: 650;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
