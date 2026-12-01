@@ -1,0 +1,250 @@
+{
+  "token": "491e09",
+  "catalog_total": 62911,
+  "catalog_counts": {
+    "npc": 12603,
+    "quest": 6316,
+    "item": 26274,
+    "object": 9794,
+    "poi": 464,
+    "vendor": 106,
+    "creature": 2668,
+    "zone": 75,
+    "recipe": 4011,
+    "instance": 37,
+    "pet": 113,
+    "trainer": 30,
+    "treasure": 58,
+    "toy": 17,
+    "ore": 21,
+    "herb": 17,
+    "mount": 271,
+    "service": 25,
+    "settlement": 9,
+    "transport": 2
+  },
+  "published": {
+    "fr": {
+      "zones": 54,
+      "donjons-raids": 26,
+      "creatures": 1032,
+      "objets": 1899,
+      "quetes": 23,
+      "metiers": 28,
+      "jcj": 6,
+      "actualites": 21,
+      "classes": 11,
+      "races": 11,
+      "guides": 19,
+      "glossaire": 3
+    },
+    "en": {
+      "zones": 54,
+      "dungeons-raids": 26,
+      "creatures": 1032,
+      "items": 1899,
+      "quests": 23,
+      "professions": 28,
+      "pvp": 6,
+      "news": 21,
+      "classes": 11,
+      "races": 11,
+      "guides": 19,
+      "glossary": 3
+    }
+  },
+  "news_fr": [
+    {
+      "title": "Forever: Blizzard retire l’or et suspend des comptes après l’abus de butin au Repaire des Noiregueules",
+      "kicker": "Actualités",
+      "date": "2026-11-17",
+      "date_label": "17 novembre 2026",
+      "summary": "Le 17 novembre, Blizzard a expliqué sur les forums officiels de World of Warcraft: Forever comment il traite l’abus d’un bug de butin dans le donjon Repaire des Noiregueules (Blackmaw Hold): retrait de l’or obtenu de…",
+      "sources": [
+        {
+          "href": "https://us.forums.blizzard.com/en/wow/t/2419757",
+          "label": "Actions For Blackmaw Hold Abuse - November 17"
+        },
+        {
+          "href": "https://eu.forums.blizzard.com/en/wow/t/643759",
+          "label": "Actions For Blackmaw Hold Abuse - 17 November"
+        }
+      ],
+      "href": "../fr/actualites/sanctions-abus-blackmaw-hold/",
+      "slug": "sanctions-abus-blackmaw-hold"
+    },
+    {
+      "title": "Correctifs Forever du 5 au 23 novembre: XP en donjon, classes, objets et quêtes",
+      "kicker": "Actualités",
+      "date": "2026-11-25",
+      "date_label": "25 novembre 2026",
+      "summary": "Blizzard tient une page cumulative de correctifs Forever, désormais titrée « WoW: Forever Hotfixes - November 23, 2026 ». Elle couvre les lots des 5, 6, 8, 9, 10, 11, 13, 16, 17, 19, 20 et 23 novembre. La page…",
+      "sources": [
+        {
+          "href": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-13-2026",
+          "label": "WoW: Forever Hotfixes - November 13, 2026"
+        },
+        {
+          "href": "https://us.forums.blizzard.com/en/wow/t/2403040",
+          "label": "WoW: Forever Hotfixes - November 11, 2026 (Kaivax, including Auction House postponement)"
+        }
+      ],
+      "href": "../fr/actualites/correctifs-forever-5-et-6-novembre/",
+      "slug": "correctifs-forever-5-et-6-novembre"
+    },
+    {
+      "title": "Les nouvelles officielles de WoW: Forever",
+      "kicker": "Actualités",
+      "date": "2026-11-14",
+      "date_label": "14 novembre 2026",
+      "summary": "Blizzard rassemble désormais au moins deux nouvelles officielles narrées pour WoW: Forever. « Unbowed », publiée le 26 octobre, suit Cormack, ancien Croisé écarlate devenu Réprouvé. Le 13 novembre, « Le prix de…",
+      "sources": [
+        {
+          "href": "https://news.blizzard.com/en-us/article/24313105/watch-the-wow-forever-short-story-unbowed",
+          "label": "Watch the WoW: Forever Short Story, “Unbowed”"
+        },
+        {
+          "href": "https://news.blizzard.com/fr-fr/article/24316096",
+          "label": "Découvrez la nouvelle « Le prix de l'honneur » de WoW: Forever"
+        }
+      ],
+      "href": "../fr/actualites/nouvelle-unbowed/",
+      "slug": "nouvelle-unbowed"
+    },
+    {
+      "title": "Équilibrage des classes du 10 novembre: chaman Amélioration, démoniste Affliction et familiers",
+      "kicker": "Actualités",
+      "date": "2026-11-14",
+      "date_label": "14 novembre 2026",
+      "summary": "Blizzard avait annoncé le 6 novembre, sur les forums officiels, une série d’ajustements de classes pour le mardi 10 novembre, visant les familiers tanks, le démoniste Affliction et le chaman Amélioration. Ces mesures…",
+      "sources": [
+        {
+          "href": "https://us.forums.blizzard.com/en/wow/t/2404092",
+          "label": "Class Tuning Incoming - November 10"
+        },
+        {
+          "href": "https://eu.forums.blizzard.com/en/wow/t/640100",
+          "label": "Class Tuning Incoming - 10 November"
+        }
+      ],
+      "href": "../fr/actualites/equilibrage-classes-10-novembre/",
+      "slug": "equilibrage-classes-10-novembre"
+    },
+    {
+      "title": "Forever: Blizzard durcit la création de personnages pour équilibrer les factions en JcJ",
+      "kicker": "Actualités",
+      "date": "2026-11-12",
+      "date_label": "12 novembre 2026",
+      "summary": "Dans la nuit du 9 au 10 novembre, Blizzard a annoncé sur les forums officiels de World of Warcraft: Forever un changement du système de création de personnages sur les règles JcJ. L’objectif est de rapprocher…",
+      "sources": [
+        {
+          "href": "https://us.forums.blizzard.com/en/wow/t/2408781",
+          "label": "PvP Faction Balance Updates - November 10"
+        },
+        {
+          "href": "https://eu.forums.blizzard.com/en/wow/t/641169",
+          "label": "PvP Faction Balance Updates - 11 November"
+        }
+      ],
+      "href": "../fr/actualites/equilibre-des-factions-jcj/",
+      "slug": "equilibre-des-factions-jcj"
+    }
+  ],
+  "news_en": [
+    {
+      "title": "Forever: Blizzard removes gold and suspends accounts after the Blackmaw Hold loot abuse",
+      "kicker": "News",
+      "date": "2026-11-17",
+      "date_label": "17 November 2026",
+      "summary": "On November 17, Blizzard explained on the official World of Warcraft: Forever forums how it is handling the abuse of a loot bug in the Blackmaw Hold dungeon: removal of gold earned through the exploit and account…",
+      "sources": [
+        {
+          "href": "https://us.forums.blizzard.com/en/wow/t/2419757",
+          "label": "Actions For Blackmaw Hold Abuse - November 17"
+        },
+        {
+          "href": "https://eu.forums.blizzard.com/en/wow/t/643759",
+          "label": "Actions For Blackmaw Hold Abuse - 17 November"
+        }
+      ],
+      "href": "../en/news/blackmaw-hold-abuse-actions/",
+      "slug": "blackmaw-hold-abuse-actions"
+    },
+    {
+      "title": "Forever hotfixes, November 5–23: dungeon XP, classes, items and quests",
+      "kicker": "News",
+      "date": "2026-11-25",
+      "date_label": "25 November 2026",
+      "summary": "Blizzard keeps a cumulative Forever hotfix page, now titled “WoW: Forever Hotfixes - November 23, 2026”. It covers the November 5, 6, 8, 9, 10, 11, 13, 16, 17, 19, 20 and 23 batches. The French page of article…",
+      "sources": [
+        {
+          "href": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-13-2026",
+          "label": "WoW: Forever Hotfixes - November 13, 2026"
+        },
+        {
+          "href": "https://us.forums.blizzard.com/en/wow/t/2403040",
+          "label": "WoW: Forever Hotfixes - November 11, 2026 (Kaivax, including Auction House postponement)"
+        }
+      ],
+      "href": "../en/news/forever-hotfixes-november-5-6/",
+      "slug": "forever-hotfixes-november-5-6"
+    },
+    {
+      "title": "Official WoW: Forever short stories",
+      "kicker": "News",
+      "date": "2026-11-14",
+      "date_label": "14 November 2026",
+      "summary": "Blizzard now has at least two official narrated short stories for WoW: Forever. “Unbowed”, published on October 26, follows Cormack, a former Scarlet Crusader raised as Forsaken. On November 13, “Cost of Honor”, told…",
+      "sources": [
+        {
+          "href": "https://news.blizzard.com/en-us/article/24313105/watch-the-wow-forever-short-story-unbowed",
+          "label": "Watch the WoW: Forever Short Story, “Unbowed”"
+        },
+        {
+          "href": "https://news.blizzard.com/en-us/article/24316096",
+          "label": "Watch the WoW: Forever Short Story, “Cost of Honor”"
+        }
+      ],
+      "href": "../en/news/short-story-unbowed/",
+      "slug": "short-story-unbowed"
+    },
+    {
+      "title": "November 10 class tuning: Enhancement Shaman, Affliction Warlock and pets",
+      "kicker": "News",
+      "date": "2026-11-14",
+      "date_label": "14 November 2026",
+      "summary": "On November 6, on the official forums, Blizzard announced a set of class adjustments for Tuesday, November 10, aimed at tank pets, Affliction Warlock and Enhancement Shaman. The numbers now appear in the official…",
+      "sources": [
+        {
+          "href": "https://us.forums.blizzard.com/en/wow/t/2404092",
+          "label": "Class Tuning Incoming - November 10"
+        },
+        {
+          "href": "https://eu.forums.blizzard.com/en/wow/t/640100",
+          "label": "Class Tuning Incoming - 10 November"
+        }
+      ],
+      "href": "../en/news/class-tuning-november-10/",
+      "slug": "class-tuning-november-10"
+    },
+    {
+      "title": "Forever: Blizzard tightens character creation to balance PvP factions",
+      "kicker": "News",
+      "date": "2026-11-12",
+      "date_label": "12 November 2026",
+      "summary": "Overnight from November 9 to 10, Blizzard announced on the official World of Warcraft: Forever forums a change to character creation on PvP rulesets. The goal is to bring the Alliance and the Horde as close as…",
+      "sources": [
+        {
+          "href": "https://us.forums.blizzard.com/en/wow/t/2408781",
+          "label": "PvP Faction Balance Updates - November 10"
+        },
+        {
+          "href": "https://eu.forums.blizzard.com/en/wow/t/641169",
+          "label": "PvP Faction Balance Updates - 11 November"
+        }
+      ],
+      "href": "../en/news/pvp-faction-balance/",
+      "slug": "pvp-faction-balance"
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+/* Elite-04 homepage dashboard — loaded only on the three home pages. */
+/* Extends .wk-ds-* from wk-design.css. Does not redefine .wk-panel. */
+
+.wk-home-dash {
+  max-width: 88rem;
+  margin: 0 auto;
+  padding: var(--wk-elite-pad, 1rem) clamp(0.75rem, 2vw, 1.5rem) 2.5rem;
+}
+
+.wk-home-dash-head {
+  margin-bottom: var(--wk-elite-gap, 1rem);
+}
+
+.wk-home-dash .wk-home-line {
+  margin: 0.15rem 0 0.85rem;
+  font-size: clamp(1.15rem, 1.6vw, 1.55rem);
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--wk-elite-text, var(--wk-text));
+  max-width: 46rem;
+}
+
+.wk-home-dash .wk-ds-box-title {
+  margin: 0 0 0.55rem;
+  font-size: 0.95rem;
+  font-weight: 650;
+  color: var(--wk-elite-gold, var(--wk-gold));
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.wk-home-dash .wk-ds-note {
+  margin: 0 0 0.7rem;
+  font-size: 0.82rem;
+  color: var(--wk-elite-muted, var(--wk-muted));
+  max-width: 42rem;
+}
+
+.wk-home-dash .wk-ds-note a {
+  color: var(--wk-elite-link, var(--wk-blue));
+}
+
+.wk-home-search {
+  margin: 0.4rem 0 0.75rem;
+}
+
+.wk-home-search-fallback {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+}
+
+/* Reuse the existing hero search look, constrained to the header box */
+.wk-home-dash .v39-hero-search,
+.wk-home-dash [data-wk-search-mount] .wk-search-inline {
+  max-width: 46rem;
+}
+
+.wk-ds-ico {
+  width: 1.15rem;
+  height: 1.15rem;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+  flex: 0 0 auto;
+  color: var(--wk-elite-gold, var(--wk-gold));
+}
+
+.wk-home-dash .wk-ds-tile {
+  align-items: flex-start;
+  gap: 0.45rem;
+  min-height: 0;
+  padding: 0.55rem 0.6rem;
+}
+
+.wk-home-dash .wk-ds-tile-name {
+  font-weight: 650;
+  font-size: 0.88rem;
+  color: var(--wk-elite-text, var(--wk-text));
+}
+
+.wk-home-dash .wk-ds-tile-counts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  color: var(--wk-elite-muted, var(--wk-muted));
+}
+
+.wk-home-dash .wk-ds-tile-counts strong {
+  font-weight: 650;
+  color: var(--wk-elite-text, var(--wk-text));
+}
+
+.wk-dash-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wk-dash-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  align-items: baseline;
+  padding: 0.4rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--wk-elite-line, #6a869c) 40%, transparent);
+}
+
+.wk-dash-list li:first-child { border-top: 0; padding-top: 0; }
+
+.wk-dash-list a {
+  color: var(--wk-elite-text, var(--wk-text));
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.wk-dash-list a:hover,
+.wk-dash-list a:focus-visible {
+  color: var(--wk-elite-gold, var(--wk-gold));
+  text-decoration: underline;
+}
+
+.wk-home-dash .wk-ds-news {
+  align-items: start;
+}
+
+.wk-home-dash .wk-ds-meta-date {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--wk-elite-muted, var(--wk-muted));
+}
+
+.wk-home-dash .wk-ds-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.wk-home-dash .wk-ds-action[disabled],
+.wk-home-dash .wk-ds-action[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.wk-dash-customize summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.wk-dash-customize summary::-webkit-details-marker { display: none; }
+
+.wk-dash-customize[open] summary { margin-bottom: 0.5rem; }
+
+.wk-dash-registry {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.wk-dash-registry label {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.wk-ds-widget-hidden { display: none !important; }
+
+.wk-dash-move {
+  margin-left: auto;
+  display: flex;
+  gap: 0.2rem;
+}
+
+.wk-dash-move button {
+  background: transparent;
+  border: 1px solid var(--wk-elite-line, #6a869c);
+  color: inherit;
+  border-radius: 4px;
+  padding: 0.1rem 0.4rem;
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+
+.wk-dash-move button:focus-visible {
+  outline: 3px solid #8bd1ff;
+  outline-offset: 2px;
+}
+
+/* 2-col around 768 — already 1100px in the DS. Keep a slightly earlier 2-col for tablets. */
+@media (max-width: 1100px) {
+  .wk-home-dash .wk-ds-dashboard {
+    grid-template-columns: 1fr 1fr;
+  }
+  .wk-home-dash .wk-ds-dashboard > [data-wk-dash-col="center"] {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .wk-home-dash .wk-ds-dashboard,
+  .wk-home-dash .wk-ds-dashboard > [data-wk-dash-col="center"] {
+    grid-template-columns: 1fr;
+    grid-column: auto;
+    order: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .wk-home-dash { padding-inline: 0.75rem; }
+  .wk-home-dash .wk-ds-catgrid { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 1101px) {
+  .wk-home-dash .wk-ds-dashboard {
+    grid-template-columns: minmax(0, 27fr) minmax(0, 46fr) minmax(0, 27fr);
+  }
+}
+
+/* News rows: metadata stack on the left, title + summary on the right.
+   Overrides the 3-track auto-width DS grid, which grows with long source labels. */
+.wk-home-dash .wk-ds-news {
+  display: grid;
+  grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr);
+  column-gap: 0.85rem;
+  row-gap: 0.2rem;
+  align-items: start;
+  min-width: 0;
+}
+.wk-home-dash .wk-ds-cat {
+  grid-column: 1;
+  justify-self: start;
+  white-space: nowrap;
+}
+.wk-home-dash .wk-ds-meta {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wk-home-dash .wk-ds-meta a {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.wk-home-dash .wk-ds-news-content {
+  grid-column: 2;
+  grid-row: 1 / span 8;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wk-home-dash .wk-ds-news-title {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .wk-home-dash .wk-ds-news {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wk-home-dash .wk-ds-cat,
+  .wk-home-dash .wk-ds-meta,
+  .wk-home-dash .wk-ds-news-content {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}

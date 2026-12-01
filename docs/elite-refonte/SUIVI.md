@@ -29,8 +29,8 @@ Interdits toujours en vigueur : pas de déploiement, pas de merge, pas de `send.
 |---|---|---|
 | 01 | Sauvegarde + inventaire ciblé | **FAIT et validé** par Mathieu (1B, 2C, 3A, 4 Oui). |
 | 02 | Design system (tokens, préfixe, sans reset global, sans collision) | **FAIT** — 1er déc. 2026, Europe/Paris. |
-| 03 | En-tête + navigation | **FAIT** — 1er déc. 2026, Europe/Paris. En attente de validation Mathieu. |
-| 04 | Dashboard / accueil | à faire |
+| 03 | En-tête + navigation | **FAIT et validé** par Mathieu (Oui, 1er déc. 2026). |
+| 04 | Dashboard / accueil | **FAIT** — 1er déc. 2026, Europe/Paris. En attente de validation Mathieu. |
 | 05 | Actualités (sans images, métadonnées à gauche) | à faire |
 | 06 | Encyclopédie / recherche | à faire |
 | 07 | Fiches | à faire |
@@ -75,3 +75,37 @@ Voir la section « Écarts » du rapport et `INVENTAIRE.md` § Ressources manqua
 - Étape 02 (accueil inchangé + page de test) : `/workspace/elite-refonte/captures-etape02/`
 - Étape 03 (nouvel en-tête) : `/workspace/elite-refonte/captures-etape03/`
 - Comparaisons maquette : `comparaison-header-1648-maquette.png`, `comparaison-header-390-maquette.png`
+
+- 2026-12-01, Europe/Paris — Étape 04 : accueil transformé en tableau de bord (trois colonnes 27/46/27, panneaux `.wk-ds-box`). Compteurs réels décision 2C (fiches publiées + totaux catalogue, libellés distincts ; Métiers = 28 fiches, pas les 4 011 recettes). Actualités en lignes compactes sans image, métadonnées à gauche, sources cliquables (libellé = nom d’hôte, titre complet en `title`). Outils existants seulement (Atlas, talents, leveling). Événements et état des services masqués (pas de source vérifiable). Espace personnel anonyme = connexion Discord `/account/`, pas de faux profil. Données générées au build par `pipeline/scripts/build-elite04-dashboard.py` (JSON `wiki/assets/dashboard/dashboard-491e09.json`). CSS/JS dashboard chargés seulement sur les trois accueil, jeton `491e09` (en-tête/DS restent `491e08`, pas de bump des 6 300 HTML). SEO title/description/canonical/hreflang inchangés. CSP inchangée. Pas de déploiement, `main` intact.
+
+## Captures étape 04
+
+`/workspace/elite-refonte/captures-etape04/` : `accueil-{1648x928,1440x900,768x1024,390x844,3840x2160}.png`, `accueil-en-1648x928.png`, `accueil-1648x928-zoom200.png`, `header-1648x928.png`, `accueil-recherche-gamon-1648x928.png`, `actualites-recherche-gamon-1648x928.png`, `comparaison-1648-maquette.png`, `comparaison-390-maquette.png`, `perf-avant.json`, `perf-apres.json`, `rapport-etape04.json`.
+
+## Performance accueil FR (mesurée localement, 1648×928)
+
+| | Avant (portail étape 03) | Après (dashboard étape 04) |
+|---|---|---|
+| HTML | 59 800 octets | 30 674 octets (transfert 30 974) |
+| Poids total des réponses | 696 019 octets (22 requêtes) | 553 392 octets (20 requêtes) |
+| dont images | 356 284 | 229 644 (plus de vignettes d’accueil ; reste l’art d’en-tête) |
+| FCP approx. | 196 ms | 88 ms |
+| LCP approx. | non observé (hook absent) | 124 ms |
+
+Pas d’annonce de gain LCP avant/après : le LCP n’avait pas été hooké sur la mesure « avant ». Les poids HTML et total sont des mesures effectives.
+
+## Écarts graphiques (étape 04, hors données)
+
+- Le h1 conserve le texte SEO existant, plus long que le titre de la maquette.
+- Le sélecteur de densité et la note sur fiches/catalogue occupent un espace absent de la maquette.
+- Les tuiles affichent deux dénombrements (2C), donc plus de texte que les gros chiffres uniques de la maquette.
+- Libellés des sources = noms d’hôte (lisibilité) ; le titre officiel de la source est dans l’attribut `title`.
+- Événements et « état des services » absents (aucune source vérifiable), contrairement à la maquette.
+- Espace personnel : CTA de connexion réelle, pas le faux profil de la maquette.
+- Tableau plafonné à 88rem : à 4K il reste centré, le mode TV agrandit typo et espacements sans étirer en pleine largeur.
+- Tuiles en 1 colonne sous 480 px (lisibilité des compteurs), 2 colonnes vers 768, 3 colonnes en desktop.
+- Déplacement des widgets : masquage et réordonnancement dans la même colonne (registre `localStorage`) ; pas de glisser-déposer inter-colonnes.
+- Favoris encyclopédie : pas d’API publique ; mention honnête que suivis/favoris de discussions sont sur le forum après connexion.
+- Armurerie : bouton désactivé « non disponible », pas de lien mort.
+- Les écussons d’en-tête restent inspirés de Warcraft, non officiels (droits à vérifier avant production).
+- Index actualités : les images restent (retrait prévu à l’étape 05).
