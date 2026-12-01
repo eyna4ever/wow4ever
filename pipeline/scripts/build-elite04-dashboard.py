@@ -17,8 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 WIKI = ROOT / "wiki"
-TOKEN = "491e09"
-OUT_JSON = WIKI / "assets/dashboard/dashboard-491e09.json"
+TOKEN = "491e10"
+OUT_JSON = WIKI / "assets/dashboard/dashboard-491e10.json"
 
 ICONS = {
     "zones": '<svg class="wk-ds-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 19 6-11 4 6 3-4 5 9z"/><path d="M14.5 6.5a1.6 1.6 0 1 0 0-.1"/></svg>',
@@ -358,14 +358,18 @@ def render_tiles(lang, prefix, catalog, t):
         label = SECTION_LABELS[lang][sid]
         href = f"{prefix}{lang}/{folder}/"
         published = page_count(lang, folder)
-        count_html = [f'<span>{escape(t["published"])} <strong>{fmt_num(published, lang)}</strong></span>']
+        pub_short = "Fiches" if lang == "fr" else "Sheets"
+        count_html = [
+            f'<span data-short="{escape(pub_short)}">{escape(t["published"])} <strong>{fmt_num(published, lang)}</strong></span>'
+        ]
         for key, _a, _b in cat_keys:
             n = counts.get(key)
             if n is None:
                 continue
             name = CAT_NAMES[lang][key]
+            cat_short = ("Catalogue \u00b7 " if lang == "fr" else "Catalog \u00b7 ") + name
             count_html.append(
-                f'<span>{escape(t["catalog"])} ({escape(name)}) <strong>{fmt_num(n, lang)}</strong></span>'
+                f'<span data-short="{escape(cat_short)}">{escape(t["catalog"])} ({escape(name)}) <strong>{fmt_num(n, lang)}</strong></span>'
             )
         bits.append(
             f'<a class="wk-ds-tile" href="{escape(href)}">{ICONS[icon]}'
@@ -432,7 +436,7 @@ def original_home_html(rel_path):
     import subprocess
     rel = str(rel_path)
     try:
-        raw = subprocess.check_output(["git", "show", f"HEAD:{rel}"], cwd=str(ROOT))
+        raw = subprocess.check_output(["git", "show", f"3e177942097c9cde68d9fa72573fd205af208ea7:{rel}"], cwd=str(ROOT))
         return raw.decode("utf-8")
     except Exception:
         return (ROOT / rel_path).read_text(encoding="utf-8")
@@ -617,6 +621,7 @@ def patch_index(path, lang, prefix, catalog):
         raise SystemExit(f"main not found in {path}")
     end = end + len("</main>")
     css_href = f"{prefix}wk-dashboard.css?v={TOKEN}"
+    raw = __import__("re").sub(r"wk-dashboard\.css\?v=[^"]+", f"wk-dashboard.css?v={TOKEN}", raw)
     if css_href not in raw:
         needle = f'<link rel="stylesheet" href="{prefix}wk-design.css?v=491e08">'
         if needle not in raw:

@@ -269,3 +269,340 @@
     grid-row: auto;
   }
 }
+
+/* ========================================================================
+   V49.1 elite-refonte étape 04b — ergonomie téléphone (accueil seulement).
+   Toutes les règles ci-dessous sont bornées à max-width: 800px.
+   Le rendu desktop (≥ 1101 px, donc 1440 et 1648) reste celui de l’étape 04.
+   ======================================================================== */
+@media (max-width: 800px) {
+  .wk-home-dash {
+    --wk-dash-tap: 44px;
+    display: flex;
+    flex-direction: column;
+    padding-top: 0.65rem;
+    padding-inline: max(0.7rem, env(safe-area-inset-left)) max(0.7rem, env(safe-area-inset-right));
+    padding-bottom: max(2.5rem, calc(4rem + env(safe-area-inset-bottom)));
+    font-size: 16px;
+  }
+
+  /* En-tête d’accueil plus compact, WOWKIPEDIA conservé, cibles 44px. */
+  html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art {
+    --wk-art-min: 56px;
+  }
+  .wk-header.is-elite-art .wk-bar {
+    padding-top: max(4px, env(safe-area-inset-top));
+    padding-bottom: 4px;
+    padding-left: max(6px, env(safe-area-inset-left));
+    padding-right: max(6px, env(safe-area-inset-right));
+  }
+  .wk-header.is-elite-art .wk-search-open,
+  .wk-header.is-elite-art .v39-search,
+  .wk-header.is-elite-art .wk-lang,
+  .wk-header.is-elite-art .wk-discord,
+  .wk-header.is-elite-art .wk-menu-toggle,
+  .wk-header.is-elite-art [data-wk-nav-toggle] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .wk-header.is-elite-art .wk-wordmark,
+  .wk-header.is-elite-art .v24-brand .wk-wordmark {
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    overflow: visible;
+  }
+
+  /* Ordre pouce : recherche, catégories, actus, outils, accès rapides, puis le reste. */
+  .wk-home-dash-head,
+  .wk-ds-dashboard,
+  .wk-ds-column {
+    display: contents;
+  }
+  #wk-home-search { order: 1; }
+  #hero-title { order: 2; }
+  .wk-home-dash-head > .wk-ds-meta, .wk-home-dash > p.wk-ds-meta { display: none !important; }
+  [data-wk-widget="categories"] { order: 3; }
+  [data-wk-widget="news"] { order: 4; }
+  [data-wk-widget="tools"] { order: 5; }
+  [data-wk-widget="quicklinks"] { order: 6; }
+  [data-wk-widget="account"] { order: 7; }
+  [data-wk-widget="guides"] { order: 8; }
+  [data-wk-widget="updates"] { order: 9; }
+  [data-wk-widget="community"] { order: 10; }
+  [data-wk-widget="customize"] { order: 11; }
+  .wk-ds-density { order: 12; margin: 0.5rem 0 0; }
+  .wk-dash-top { order: 13; }
+
+  /* Recherche pleine largeur, 44 px, 16 px (pas de zoom iOS/Android). */
+  .wk-home-search,
+  html[data-theme=wow] .wk-home-search {
+    width: 100%;
+    max-width: none;
+    margin: 0.35rem 0 0.5rem;
+  }
+  .wk-home-dash [data-wk-search-mount] .wk-search-inline,
+  .wk-home-dash .wk-search-home,
+  .wk-home-dash .v39-hero-search {
+    max-width: none;
+    width: 100%;
+    min-height: var(--wk-dash-tap);
+  }
+  .wk-home-dash #wk-search-input,
+  .wk-home-dash .wk-search-inline input,
+  .wk-home-dash .wk-search-home input,
+  .wk-home-dash input[type="search"] {
+    font-size: 16px !important;
+    line-height: 1.25;
+    min-height: var(--wk-dash-tap);
+    width: 100%;
+  }
+  .wk-home-dash .wk-search-form {
+    min-height: var(--wk-dash-tap);
+    padding: 0.2rem 0.65rem;
+  }
+  /* L’aide sous le champ n’est plus prioritaire : le placeholder suffit. */
+  .wk-home-dash .wk-search-hint,
+  .wk-home-dash #wk-search-hint,
+  .wk-home-dash .wk-search-status:empty {
+    display: none;
+  }
+  .wk-home-search-fallback { font-size: 0.95rem; }
+
+  #hero-title.wk-home-line {
+    font-size: 1rem;
+    line-height: 1.35;
+    margin: 0.15rem 0 0.55rem;
+    max-width: none;
+  }
+
+  /* Tuiles 2 colonnes, cibles 44 px, compteurs courts. */
+  .wk-home-dash .wk-ds-catgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .wk-home-dash .wk-ds-tile {
+    min-height: var(--wk-dash-tap);
+    padding: 0.6rem 0.55rem;
+    gap: 0.25rem;
+    text-align: start;
+  }
+  .wk-home-dash .wk-ds-tile-name {
+    font-size: 16px;
+  }
+  .wk-home-dash .wk-ds-tile-counts {
+    font-size: 14px;
+    gap: 0.05rem;
+  }
+  .wk-home-dash .wk-ds-tile-counts span[data-short] {
+    font-size: 0;
+    line-height: 0;
+  }
+  .wk-home-dash .wk-ds-tile-counts span[data-short]::before {
+    content: attr(data-short) " ";
+    font-size: 14px;
+    line-height: 1.25;
+    color: var(--wk-elite-muted, var(--wk-muted));
+  }
+  .wk-home-dash .wk-ds-tile-counts span[data-short] strong {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  /* Actualités : catégorie + date sur une ligne, titre dessous. */
+  .wk-home-dash .wk-ds-news {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.5rem;
+    row-gap: 0.15rem;
+    padding: 0.65rem 0;
+  }
+  .wk-home-dash .wk-ds-cat {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+  }
+  .wk-home-dash .wk-ds-meta {
+    grid-column: 2;
+    grid-row: 1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.65rem;
+    align-self: center;
+  }
+  .wk-home-dash .wk-ds-meta time { display: inline; }
+  .wk-home-dash .wk-ds-meta a { display: none; } /* sources sous le titre pour ne pas casser la 1re ligne */
+  .wk-home-dash .wk-ds-news-content {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .wk-home-dash .wk-ds-news-title {
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .wk-home-dash .wk-ds-news-content p {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 14px;
+    margin-top: 0.15rem;
+  }
+  /* Sources après le résumé, en ligne. */
+  .wk-home-dash .wk-ds-news-content::after {
+    /* sources stay in .wk-ds-meta; reveal them after title via flow */
+  }
+  .wk-home-dash .wk-ds-meta {
+    /* allow sources on a wrapped second line of the meta row if space; hidden above. Re-show after content with a small list via JS? Keep clickable sources visible: */
+  }
+}
+
+/* Sources clickable under the title on small screens: place meta links after content using a second copy is not needed if we allow them on a third grid row. */
+@media (max-width: 800px) {
+  .wk-home-dash .wk-ds-news {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .wk-home-dash .wk-ds-meta a {
+    display: inline;
+    font-size: 14px;
+  }
+  /* Keep only time on row 1; sources go to row 3 under the title */
+  .wk-home-dash .wk-ds-news > .wk-ds-meta {
+    display: contents;
+  }
+  .wk-home-dash .wk-ds-meta time {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    font-size: 14px;
+  }
+  .wk-home-dash .wk-ds-meta a {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    display: inline;
+    margin-right: 0.75rem;
+  }
+  .wk-home-dash .wk-ds-meta .wk-ds-meta-date { display: none; }
+
+  .wk-home-dash .wk-ds-box {
+    padding: 0.7rem 0.75rem;
+  }
+  .wk-home-dash .wk-ds-box-title,
+  .wk-home-dash .wk-dash-fold-btn {
+    font-size: 0.95rem;
+    min-height: var(--wk-dash-tap, 44px);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .wk-home-dash .wk-ds-note { font-size: 14px; }
+
+  .wk-home-dash .wk-ds-action,
+  .wk-home-dash .wk-ds-quick .wk-ds-action,
+  .wk-dash-list a,
+  .wk-dash-fold-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.55rem 0.9rem;
+    font-size: 16px;
+  }
+  .wk-dash-list li { padding: 0.15rem 0; }
+  .wk-dash-list a { display: inline-flex; align-items: center; }
+
+  /* Pas de survol requis : l’état actif/focus suffit. */
+  .wk-home-dash .wk-ds-tile:hover,
+  .wk-home-dash .wk-ds-action:hover,
+  .wk-dash-list a:hover { /* keep color change also on :active */ }
+  .wk-home-dash .wk-ds-tile:active,
+  .wk-home-dash .wk-ds-action:active,
+  .wk-dash-list a:active,
+  .wk-home-dash .wk-ds-news-title:active {
+    color: var(--wk-elite-gold, var(--wk-gold));
+  }
+
+  /* Sections repliables (bouton injecté en JS). */
+  .wk-dash-fold-btn {
+    width: 100%;
+    margin: 0 0 0.4rem;
+    padding: 0 0.1rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: start;
+    color: var(--wk-elite-gold, var(--wk-gold));
+    cursor: pointer;
+  }
+  .wk-dash-fold-btn::before {
+    content: "▾";
+    display: inline-block;
+    width: 1.1em;
+    transition: transform 0.15s ease;
+  }
+  .wk-dash-fold-btn[aria-expanded="false"]::before { content: "▸"; }
+  .wk-home-dash .wk-ds-box-title:has(+ .wk-dash-fold-btn),
+  .wk-home-dash .wk-ds-box-title.wk-dash-fold-hidden { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .wk-dash-fold-btn::before { transition: none; }
+  }
+
+  /* Bouton haut de page. */
+  .wk-dash-top {
+    position: fixed;
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    z-index: 40;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.5rem 0.8rem;
+    border: 1px solid var(--wk-elite-gold, var(--wk-gold));
+    border-radius: 999px;
+    background: var(--wk-elite-panel, #07131f);
+    color: var(--wk-elite-gold, var(--wk-gold));
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+    box-shadow: 0 4px 16px #0008;
+  }
+  .wk-dash-top[hidden] { display: none !important; }
+  .wk-dash-top:focus-visible {
+    outline: 3px solid #8bd1ff;
+    outline-offset: 2px;
+  }
+}
+
+
+/* 360 px : le mot WOWKIPEDIA ne doit pas passer sous FR/EN. */
+@media (max-width: 370px) {
+  html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-wordmark,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art .v24-brand .wk-wordmark,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-wordmark {
+    font-size: 16px;
+    letter-spacing: 0;
+  }
+  html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-crest,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-crest,
+  html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-logo,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-logo { display: none; }
+  html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-lang,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-lang {
+    padding-left: 0.35rem;
+    padding-right: 0.35rem;
+  }
+  html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-brand,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art .v24-brand {
+    overflow: hidden;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+}
+
+/* Desktop and large tablet: never show the back-to-top control. */
+@media (min-width: 801px) {
+  .wk-dash-top { display: none !important; }
+  .wk-dash-fold-btn { display: none !important; }
+}

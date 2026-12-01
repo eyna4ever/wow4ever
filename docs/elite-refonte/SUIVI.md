@@ -109,3 +109,9 @@ Pas d’annonce de gain LCP avant/après : le LCP n’avait pas été hooké sur
 - Armurerie : bouton désactivé « non disponible », pas de lien mort.
 - Les écussons d’en-tête restent inspirés de Warcraft, non officiels (droits à vérifier avant production).
 - Index actualités : les images restent (retrait prévu à l’étape 05).
+
+- 2026-12-01, Europe/Paris — Retouche mobile de l’accueil (étape 04, pas l’étape 05). Demandée par Mathieu (usage Android, téléphone). Recherche pleine largeur (≥ 44 px, texte 16 px) tout en haut ; ordre pouce : recherche, catégories, actus, outils, accès rapides, puis espace perso ; tuiles 2 colonnes et compteurs courts (`data-short`) ; actus en catégorie+date puis titre ; sections secondaires repliables (details accessibles via bouton, JS uniquement sous 800 px) ; en-tête compact (56–58 px) avec « WOWKIPEDIA » entier (logo W masqué seulement sous 370 px pour éviter le chevauchement avec FR/EN) ; bouton « Haut de page » ; safe-area ; pas de survol requis. Toutes les règles sont dans `@media (max-width: 800px)` / `370px`. Contrôle pixel à pixel : accueil desktop 1648×928 et 1440×900 **identiques** aux captures de l’étape 04. Jeton dashboard `491e10`. SEO/CSP inchangés. Pas de déploiement.
+
+## Captures mobile
+
+`/workspace/elite-refonte/captures-mobile/` : `avant-360x800.png`, `avant-390x844.png` (état étape 04), `apres-360x800.png`, `apres-390x844.png`, `apres-412x915.png`, `apres-768x1024.png`, `apres-390x844-zoom200.png`, `apres-360-header.png`, `apres-390-header.png`, `apres-390-actus.png`, `apres-390-haut-de-page.png`, `apres-390-recherche-gamon.png`, `controle-desktop-1648x928.png`, `controle-desktop-1440x900.png` (identiques aux captures étape 04), `rapport-mobile.json`.
