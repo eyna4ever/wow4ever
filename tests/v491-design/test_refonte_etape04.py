@@ -38,8 +38,8 @@ class RefonteEtape04Dashboard(unittest.TestCase):
             self.assertRegex(html, r"wk-dashboard\.css\?v=491e1\d", p)
             self.assertIn("wk-dashboard.js?v=491e10", html, p)
             self.assertIn("wk-density.js?v=491e10", html, p)
-            self.assertIn("wk-header.js?v=491e31", html, p)
-            self.assertIn("wk-design.css?v=491e31", html, p)
+            self.assertIn("wk-header.js?v=491e32", html, p)
+            self.assertIn("wk-design.css?v=491e32", html, p)
 
     def test_uses_ds_box_not_wk_panel_in_main(self):
         for p, html in self.pages.items():

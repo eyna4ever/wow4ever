@@ -152,7 +152,11 @@ html.wk-v13 .wk-v13-armory {
   cursor: not-allowed;
 }
 html.wk-v13 .wk-v13-armory[disabled],
-html.wk-v13 .wk-v13-armory[aria-disabled="true"] { opacity: .9; }
+html.wk-v13 .wk-v13-armory[aria-disabled="true"] { opacity: .9; color: var(--wk-v13-text, var(--wk-elite-text, #eeeae2)); }
+html.wk-v13 .wk-v13-armory[disabled] .wk-v13-armory-label,
+html.wk-v13 .wk-v13-armory[aria-disabled="true"] .wk-v13-armory-label{
+  color: var(--wk-v13-text, var(--wk-elite-text, #eeeae2));
+}
 html.wk-v13 .wk-v13-armory svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 
 /* Catégories */

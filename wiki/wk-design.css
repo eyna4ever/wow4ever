@@ -2302,3 +2302,49 @@ html[data-theme=wow] body.v39 textarea::placeholder{
   color:var(--wk-elite-muted, #b8c5d0);
   opacity:1;
 }
+
+
+/* ========================================================================
+   V49.1 elite-refonte étape 18 — contraste AA global (jetons / composants
+   partagés). Direction artistique ÉLITE conservée. CSP inchangée.
+   ======================================================================== */
+
+/* CTA primaire or : la règle des liens (body.v2/v39 a → --wk-link #8CB8FF)
+   gagnait sur .wk-ds-action.is-primary (1,14:1). */
+html[data-theme=wow] body.v2 a.wk-ds-action.is-primary,
+html[data-theme=wow] body.v39 a.wk-ds-action.is-primary,
+html[data-theme=wow] body.is-home a.wk-ds-action.is-primary,
+html[data-theme=wow] body.v2 .wk-home-dash a.wk-ds-action.is-primary,
+html[data-theme=wow] body.v39 .wk-home-dash a.wk-ds-action.is-primary,
+html[data-theme=wow] body.is-home .wk-home-dash a.wk-ds-action.is-primary{
+  color:var(--wk-elite-ink, #07131f);
+  background:var(--wk-elite-gold, #e9bd42);
+  border-color:var(--wk-elite-gold, #e9bd42);
+}
+html[data-theme=wow] body.v2 a.wk-ds-action.is-primary:hover,
+html[data-theme=wow] body.v2 a.wk-ds-action.is-primary:focus-visible,
+html[data-theme=wow] body.v39 a.wk-ds-action.is-primary:hover,
+html[data-theme=wow] body.v39 a.wk-ds-action.is-primary:focus-visible,
+html[data-theme=wow] body.is-home a.wk-ds-action.is-primary:hover,
+html[data-theme=wow] body.is-home a.wk-ds-action.is-primary:focus-visible,
+html[data-theme=wow] body.v2 .wk-home-dash a.wk-ds-action.is-primary:hover,
+html[data-theme=wow] body.v2 .wk-home-dash a.wk-ds-action.is-primary:focus-visible,
+html[data-theme=wow] body.v39 .wk-home-dash a.wk-ds-action.is-primary:hover,
+html[data-theme=wow] body.v39 .wk-home-dash a.wk-ds-action.is-primary:focus-visible,
+html[data-theme=wow] body.is-home .wk-home-dash a.wk-ds-action.is-primary:hover,
+html[data-theme=wow] body.is-home .wk-home-dash a.wk-ds-action.is-primary:focus-visible{
+  color:var(--wk-elite-ink, #07131f);
+  background:var(--wk-elite-gold, #e9bd42);
+  filter:brightness(1.08);
+}
+
+/* Pastilles d’actualité dans l’encadré : fond parchemin + encre claire (1,0:1). */
+html[data-theme=wow] body.v39 .v16-tag,
+html[data-theme=wow] body.v2 .v16-tag,
+html[data-theme=wow] body.v39 .v39-infobox .v16-tag,
+html[data-theme=wow] body.v39 .v2-infocard .v16-tag,
+html[data-theme="wow"] body.v39.v39-infobox.v16-tag{
+  background:var(--wk-elite-raised, #142b3c);
+  border-color:var(--wk-elite-border, #b99742);
+  color:var(--wk-elite-text, #eeeae2);
+}

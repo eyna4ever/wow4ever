@@ -60,6 +60,10 @@
     "traits-raciaux-derniere-passe-avant-le-lancement-26-27-octobre": {
       "date": "2026-10-30",
       "date_label": "30 octobre 2026"
+    },
+    "ion-hazzikostas-producteur-executif-de-wow": {
+      "date": "2026-11-30",
+      "date_label": "30 novembre 2026"
     }
   },
   "en": {
@@ -122,6 +126,10 @@
     "racial-traits-final-pass-before-launch-october-26-27": {
       "date": "2026-10-30",
       "date_label": "30 October 2026"
+    },
+    "ion-hazzikostas-wow-executive-producer": {
+      "date": "2026-11-30",
+      "date_label": "30 November 2026"
     }
   }
 }

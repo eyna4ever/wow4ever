@@ -57,7 +57,7 @@ class ForumEliteStyle(unittest.TestCase):
     def test_index_has_table_sidebar_filters_and_density(self):
         html = self.get('/community/').get_data(as_text=True)
         self.assertIn('wk-forum.css?v=491e21', html)
-        self.assertIn('wk-design.css?v=491e31', html)
+        self.assertIn('wk-design.css?v=491e32', html)
         self.assertIn('wk-density.js?v=491e10', html)
         self.assertIn('class="v2-wrap community-main wk-ds-shell"', html)
         self.assertIn('data-wk-density="confort"', html)
@@ -122,7 +122,7 @@ class ForumEliteStyle(unittest.TestCase):
     def test_static_asset_served(self):
         self.assertEqual(self.get('/community/static/wk-forum.css').status_code, 200)
         self.assertEqual(self.get('/wk-density.js?v=491e10').status_code, 200)
-        self.assertEqual(self.get('/wk-design.css?v=491e31').status_code, 200)
+        self.assertEqual(self.get('/wk-design.css?v=491e32').status_code, 200)
 
 
 if __name__ == '__main__':
