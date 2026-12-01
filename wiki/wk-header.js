@@ -1013,4 +1013,4 @@ enhanceEliteFiches();
   (document.body || document.documentElement).appendChild(s);
 })();
 
-import('./wk-nav-v13.js?v=491e27');
+import('./wk-nav-v13.js?v=491e28');

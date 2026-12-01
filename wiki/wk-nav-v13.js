@@ -2,7 +2,7 @@
  * Étape 13 : bandeau compact, menus de catégories, rail rétractable.
  * Réutilise le header existant, les URLs et les données publiées. Aucune donnée inventée.
  */
-const VER = '491e27';
+const VER = '491e28';
 const RAIL_KEY = 'wk-rail';
 const ROOT = new URL('.', import.meta.url);
 
@@ -30,6 +30,14 @@ const ICONS = {
   metiers: '<path d="M8 4h8v3l-2 2v4l4 7H6l4-7V9L8 7z"/>',
   guides: '<path d="M5 4h6a3 3 0 0 1 3 3v13H8a3 3 0 0 0-3 3V4zM13 7h6v13a3 3 0 0 0-3-3h-3"/>',
   outils: '<circle cx="9" cy="12" r="3.2"/><path d="M9 4v2M9 18v2M3.5 7.5l1.6 1.6M13 15l1.6 1.6M3.5 16.5 5 15M13 9l1.6-1.6M19 11h-3.2"/>',
+  forum: '<path d="M5 6h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>',
+  continent: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.8 2.8 2.8 13.2 0 16M12 4c-2.8 2.8-2.8 13.2 0 16"/>',
+  faction: '<path d="M6 4h8v8l-4 2-4-2V4zM18 7h.01M18 10v7"/>',
+  niveau: '<path d="M5 18V10M11 18V6M17 18v-8"/><path d="M4 18h16"/>',
+  capitale: '<path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>',
+  type: '<path d="M4 17 12 6l8 11H4z"/>',
+  horde: '<circle cx="12" cy="12" r="8"/><path d="M8 14c1.2 2 6.8 2 8 0M9 10h.01M15 10h.01"/>',
+  alliance: '<path d="M12 3 5 6v5c0 5 3.2 8 7 10 3.8-2 7-5 7-10V6z"/>',
 };
 
 function langOf(header) {
@@ -533,8 +541,9 @@ function buildRail(header, lang, cats, closeNav) {
   }
   const forum = document.createElement('a');
   forum.href = '/community/';
-  forum.textContent = t(lang, 'Forum', 'Forum');
   forum.setAttribute('data-community-link', '');
+  forum.append(svg(ICONS.forum), document.createTextNode(t(lang, 'Forum', 'Forum')));
+  forum.setAttribute('aria-label', t(lang, 'Forum', 'Forum'));
   foot.append(forum);
 
   rail.append(toggle, nav, foot);
@@ -625,8 +634,13 @@ function applyZoneCrumbs(lang, meta, entry) {
   ol.append(li(sp(title, true)));
 }
 
-function row(label, valueNode, source) {
+function row(label, valueNode, source, icon) {
   const li = document.createElement('li');
+  if (icon) {
+    const ic = svg(icon);
+    ic.classList.add('wk-key-icon');
+    li.append(ic);
+  }
   const lab = document.createElement('span');
   lab.className = 'wk-key-label';
   lab.textContent = label;
@@ -656,7 +670,15 @@ function applyZoneFactCard(lang, entry) {
     else return;
   }
   const h = card.querySelector('h2') || document.createElement('h2');
-  h.textContent = entry.name?.[lang] || document.querySelector('#page-title, h1')?.textContent?.trim() || '';
+  h.replaceChildren();
+  const fname = (entry.faction && (entry.faction.id || '')).toLowerCase();
+  if (fname === 'horde' || fname === 'alliance') {
+    const mark = svg(ICONS[fname]);
+    mark.classList.add('wk-v13-faction-mark');
+    mark.setAttribute('aria-hidden', 'true');
+    h.append(mark);
+  }
+  h.append(document.createTextNode(entry.name?.[lang] || document.querySelector('#page-title, h1')?.textContent?.trim() || ''));
   if (!h.parentElement) card.prepend(h);
   let list = card.querySelector('ul.wk-key-rows');
   if (!list) {
@@ -666,10 +688,10 @@ function applyZoneFactCard(lang, entry) {
   }
   const keepVisual = card.querySelector('.wk-v13-card-visual');
   list.replaceChildren();
-  if (entry.continent) list.append(row(t(lang, 'Continent', 'Continent'), entry.continent[lang] || entry.continent.fr, entry.continent.source));
-  if (entry.faction) list.append(row(t(lang, 'Faction principale', 'Main faction'), entry.faction[lang] || entry.faction.fr, entry.faction.source));
+  if (entry.continent) list.append(row(t(lang, 'Continent', 'Continent'), entry.continent[lang] || entry.continent.fr, entry.continent.source, ICONS.continent));
+  if (entry.faction) list.append(row(t(lang, 'Faction principale', 'Main faction'), entry.faction[lang] || entry.faction.fr, entry.faction.source, ICONS.faction));
   if (typeof entry.level_min === 'number' && typeof entry.level_max === 'number') {
-    list.append(row(t(lang, 'Niveau conseillé', 'Recommended level'), entry.level_min + ' – ' + entry.level_max, entry.level_source || entry.level_method));
+    list.append(row(t(lang, 'Niveau conseillé', 'Recommended level'), entry.level_min + ' – ' + entry.level_max, entry.level_source || entry.level_method, ICONS.niveau));
   }
   const capOrHub = entry.capital || entry.hub;
   if (capOrHub) {
@@ -683,9 +705,9 @@ function applyZoneFactCard(lang, entry) {
     } else node = cap[lang] || cap.fr;
     const isHubOnly = !entry.capital && entry.hub;
     const label = isHubOnly ? t(lang, 'Localité principale', 'Main settlement') : t(lang, 'Capitale', 'Capital');
-    list.append(row(label, node, cap.source));
+    list.append(row(label, node, cap.source, ICONS.capitale));
   }
-  if (entry.type) list.append(row(t(lang, 'Type', 'Type'), entry.type[lang] || entry.type.fr, entry.type.source));
+  if (entry.type) list.append(row(t(lang, 'Type', 'Type'), entry.type[lang] || entry.type.fr, entry.type.source, ICONS.type));
   if (!card.querySelector('.wk-v13-card-visual')) {
     const heroImg = document.querySelector('.wk-v13-fiche-hero img, .wk-pilot-pano img, .wk-pilot-hero img');
     if (heroImg && keepVisual === null) {
@@ -782,6 +804,73 @@ function applyZonePlaces(lang, entry) {
 }
 
 
+
+function panoOf(hero) {
+  return hero?.querySelector('.wk-pilot-pano, .v39-figure.wk-pilot-pano, .v39-figure')
+    || document.querySelector('.wk-v13-aside-pano .wk-pilot-pano, .wk-v13-aside-pano .v39-figure');
+}
+
+/** Maquette : titre + texte à gauche, panorama au-dessus de l’encart à droite (≥1100 px). */
+function arrangeZoneSommaire() {
+  const hero = document.querySelector('.wk-v13-fiche-hero');
+  if (!hero) return;
+  const pano = panoOf(hero);
+  const card = document.querySelector('.wk-v13-card');
+  const aside = card?.parentElement || document.querySelector('.v2-rail .v39-sticky, .v2-rail, .v39-layout > aside');
+  if (!pano) return;
+  const wide = window.matchMedia('(min-width: 1100px)').matches;
+  let host = document.querySelector('.wk-v13-aside-pano');
+  if (wide && aside && card) {
+    if (!host) {
+      host = document.createElement('div');
+      host.className = 'wk-v13-aside-pano';
+    }
+    if (host.parentElement !== aside) aside.insertBefore(host, card);
+    if (pano.parentElement !== host) host.append(pano);
+    const heroImg = pano.querySelector('img');
+    const src = heroImg && (heroImg.currentSrc || heroImg.getAttribute('src'));
+    if (src) {
+      host.style.backgroundImage = 'url("' + src.replace(/"/g, '') + '")';
+      host.style.backgroundSize = 'cover';
+      host.style.backgroundPosition = 'center';
+    }
+    hero.classList.add('is-copy-only');
+    hero.style.backgroundImage = '';
+    document.body.classList.add('wk-v13-sommaire-split');
+  } else {
+    const copy = hero.querySelector('.wk-v13-hero-copy');
+    if (copy && pano.parentElement !== hero) hero.insertBefore(pano, copy);
+    else if (pano.parentElement !== hero) hero.append(pano);
+    if (host) host.remove();
+    hero.classList.remove('is-copy-only');
+    document.body.classList.remove('wk-v13-sommaire-split');
+    const heroImg = pano.querySelector('img');
+    const src = heroImg && (heroImg.currentSrc || heroImg.getAttribute('src'));
+    if (src) {
+      hero.style.backgroundImage = 'url("' + src + '")';
+      hero.style.backgroundSize = 'cover';
+      hero.style.backgroundPosition = 'center';
+    }
+  }
+}
+
+
+function enhanceLazyImages() {
+  document.querySelectorAll('main img:not([loading])').forEach((img) => {
+    if (img.getAttribute('fetchpriority') === 'high') return;
+    if (img.closest('.wk-v13-fiche-hero, .wk-v13-aside-pano, .wk-v13-card, .wk-header')) return;
+    img.loading = 'lazy';
+    if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
+  });
+}
+
+function enhanceSheets() {
+  document.querySelectorAll('.v2-infocard, .v39-infobox').forEach((el) => {
+    if (el.classList.contains('wk-v13-card')) return;
+    el.classList.add('wk-v13-sheet');
+  });
+}
+
 function fitZoneMap() {
   document.querySelectorAll('.wk-v13-fiche-band .wk-map-frame, .wk-v13-fiche-band .wk-map .leaflet-container').forEach((frame) => {
     const scene = frame.querySelector('.wk-map-scene, .wk-map-tiles, .leaflet-pane, .leaflet-container');
@@ -817,6 +906,7 @@ async function applyZoneMeta(lang) {
   applyZoneCrumbs(lang, meta, entry);
   applyZoneFactCard(lang, entry);
   applyZonePlaces(lang, entry);
+  arrangeZoneSommaire();
 }
 
 function adaptZonePresentation(lang) {
@@ -1106,9 +1196,12 @@ async function enhance() {
   relocateDensity(lang);
   adaptZonePresentation(lang);
   await applyZoneMeta(lang);
+  arrangeZoneSommaire();
+  enhanceSheets();
+  enhanceLazyImages();
   enhanceResponsive();
   setTimeout(() => relocateDensity(lang), 0);
-  window.addEventListener('resize', () => { enhanceResponsive(); fitZoneMap(); });
+  window.addEventListener('resize', () => { enhanceResponsive(); arrangeZoneSommaire(); fitZoneMap(); });
 }
 
 injectCss();

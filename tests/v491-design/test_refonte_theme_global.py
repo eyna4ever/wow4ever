@@ -76,12 +76,12 @@ class ThemeGlobal(unittest.TestCase):
             if rel == "design-system/index.html":
                 self.assertIn("wk-ds-shell", t)
                 continue
-            if "wk-header.js?v=491e27" not in t:
+            if "wk-header.js?v=491e28" not in t:
                 missing.append(rel)
         self.assertEqual(missing, [])
 
     def test_community_base_and_allowlist(self):
-        self.assertIn("wk-header.js?v=491e27", BASE)
+        self.assertIn("wk-header.js?v=491e28", BASE)
         self.assertIn('class="v2-wrap community-main wk-ds-shell"', BASE)
         self.assertIn("wk-density.js?v=491e10", BASE)
         for name in ("wk-elite-shell.js", "wk-theme-global.css", "wk-density.js"):

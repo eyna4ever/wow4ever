@@ -413,3 +413,7 @@ Corrections visuelles (bande noire mobile, vide PC sous la carte) et enrichissem
 
 ## Étape 13f — Tableaux, fil d’Ariane, lieux 1024 (2026-12-01, Europe/Paris)
 Tableaux en cartes / défilement interne (composant partagé), fil d’Ariane lisible à 360 px, lieux visibles à 1024 px, jeton 491e27, branche `feature/elite-13-nav`. Captures : `/workspace/elite-refonte/captures-etape13f/`. Voir RAPPORT-etape13f.md. Pas de déploiement.
+
+## Étape 14 — Finalisation (2026-12-01, Europe/Paris)
+
+Branche `feature/elite-14-finalisation` depuis elite-13-nav @ bd2907120, jeton 491e28. P1 sommaire fidèle à la maquette + bandeau/rail + fiches harmonisées ; P2 forum `/fr/forum/` → `/community/`, cache 491e28, lazy-load, revue des droits (non tranchés) ; P3 non traité (pas de nouvelle source). Captures : `/workspace/elite-refonte/captures-etape14/`. Prévisualisation locale http://127.0.0.1:8014/ . Voir RAPPORT-etape14.md. **Pas de fusion main, pas de déploiement.**

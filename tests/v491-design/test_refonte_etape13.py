@@ -14,12 +14,12 @@ APP = (ROOT / "community/app.py").read_text(encoding="utf-8")
 
 class RefonteEtape13(unittest.TestCase):
     def test_shared_module_is_versioned_and_loaded(self):
-        self.assertIn("import('./wk-nav-v13.js?v=491e27')", HEADER)
-        self.assertIn("const VER = '491e27'", NAV)
+        self.assertIn("import('./wk-nav-v13.js?v=491e28')", HEADER)
+        self.assertIn("const VER = '491e28'", NAV)
         self.assertIn("wk-nav-v13.css?v=", NAV)
         home = (WIKI / "fr/index.html").read_text(encoding="utf-8")
-        self.assertIn("wk-header.js?v=491e27", home)
-        self.assertIn("wk-header.js?v=491e27", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
+        self.assertIn("wk-header.js?v=491e28", home)
+        self.assertIn("wk-header.js?v=491e28", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
 
     def test_rail_pref_and_keyboard(self):
         self.assertIn("localStorage", NAV)
