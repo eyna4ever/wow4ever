@@ -14,12 +14,12 @@ APP = (ROOT / "community/app.py").read_text(encoding="utf-8")
 
 class RefonteEtape13(unittest.TestCase):
     def test_shared_module_is_versioned_and_loaded(self):
-        self.assertIn("import('./wk-nav-v13.js?v=491e25')", HEADER)
-        self.assertIn("const VER = '491e25'", NAV)
+        self.assertIn("import('./wk-nav-v13.js?v=491e26')", HEADER)
+        self.assertIn("const VER = '491e26'", NAV)
         self.assertIn("wk-nav-v13.css?v=", NAV)
         home = (WIKI / "fr/index.html").read_text(encoding="utf-8")
-        self.assertIn("wk-header.js?v=491e25", home)
-        self.assertIn("wk-header.js?v=491e25", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
+        self.assertIn("wk-header.js?v=491e26", home)
+        self.assertIn("wk-header.js?v=491e26", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
 
     def test_rail_pref_and_keyboard(self):
         self.assertIn("localStorage", NAV)
@@ -92,7 +92,7 @@ class RefonteEtape13(unittest.TestCase):
         meta_path = WIKI / "data/zones-meta.json"
         self.assertTrue(meta_path.is_file())
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
-        self.assertEqual(meta["version"], "491e25")
+        self.assertEqual(meta["version"], "491e26")
         self.assertIn("GPL-3.0", meta["forever_db"]["licence"])
         self.assertIn("build_zones_meta.py", meta["method"]["fr"])
         forbidden = re.compile(
@@ -134,6 +134,67 @@ class RefonteEtape13(unittest.TestCase):
         self.assertIn("GNU GPL v3", sources)
         self.assertIn("build_zones_meta.py", sources)
         self.assertNotIn("gamepad", NAV.lower())
+
+    def test_etape13e_map_fill_compact_places_and_enriched_meta(self):
+        import json, re
+        self.assertIn("function fitZoneMap", NAV)
+        self.assertIn("Voir tous les lieux", NAV)
+        self.assertIn("See all locations", NAV)
+        self.assertIn("aspect-ratio: 1002 / 668", CSS)
+        self.assertIn("function applyZonePlaces", NAV)
+        # later 13e rules must cancel the earlier forced 18rem/26rem/36rem heights
+        self.assertIn("Étape 13e", CSS)
+        self.assertIn("min-height: 0 !important", CSS)
+        self.assertIn("height: auto !important", CSS)
+        self.assertIn("aspect-ratio: 1002 / 668", CSS)
+        meta = json.loads((WIKI / "data/zones-meta.json").read_text(encoding="utf-8"))
+        self.assertEqual(meta["version"], "491e26")
+        blob = json.dumps(meta, ensure_ascii=False)
+        self.assertNotIn("Marshal's Stand", blob)
+        self.assertNotIn("Wowhead", blob)
+        self.assertIn("Classic_zones", meta["method"]["fr"])
+        for zid, z in meta["zones"].items():
+            for fld in ("faction", "capital", "hub", "type", "continent"):
+                if fld in z:
+                    self.assertTrue(z[fld].get("source"), f"{zid}.{fld} sans source")
+            fac = z.get("faction") or {}
+            if fac.get("id") == "contested":
+                src = (fac.get("source") or "") + " " + (fac.get("en") or "")
+                self.assertRegex(src, r"Contested", msg=f"{zid} Contestée sans source explicite")
+            if "level_min" in z:
+                self.assertLessEqual(z["level_min"], z["level_max"], zid)
+            for place in z.get("key_places") or []:
+                self.assertTrue(place.get("source"), f"{zid} lieu sans source")
+                if place.get("summary"):
+                    self.assertTrue(place["summary"].get("source") or place.get("source"), f"{zid} résumé sans source")
+        duro = meta["zones"]["durotar"]
+        self.assertEqual(duro["faction"]["id"], "horde")
+        self.assertEqual(duro["capital"]["id"], "orgrimmar")
+        self.assertEqual((duro.get("hub") or {}).get("en"), "Razor Hill")
+        elw = meta["zones"]["foret-d-elwynn"]
+        self.assertEqual(elw["capital"]["id"], "hurlevent")
+        self.assertRegex((elw.get("hub") or {}).get("en") or "", r"Goldshire")
+        tel = meta["zones"]["teldrassil"]
+        self.assertEqual(tel["capital"]["en"], "Darnassus")
+        self.assertEqual(tel["faction"]["id"], "alliance")
+        ash = meta["zones"]["orneval"]
+        self.assertEqual(ash["faction"]["id"], "contested")
+        self.assertIn("Contested", ash["faction"]["source"])
+        self.assertEqual((ash.get("hub") or {}).get("en"), "Astranaar")
+        self.assertNotIn("faction", meta["zones"]["shen-dralas"])
+        self.assertNotIn("faction", meta["zones"]["mont-hyjal"])
+        sources = (WIKI / "fr/sources-et-licences/index.html").read_text(encoding="utf-8")
+        self.assertIn("noindex", sources)
+        self.assertIn("Classic zones", sources)
+        self.assertIn("CC BY-SA", sources)
+        self.assertIn("warcraft.wiki.gg", sources)
+        self.assertIn("Wowhead n'est pas utilisé", sources)
+        sources_en = (WIKI / "en/sources-and-licences/index.html").read_text(encoding="utf-8")
+        self.assertIn("noindex", sources_en)
+        self.assertIn("CC BY-SA", sources_en)
+        self.assertNotIn("gamepad", NAV.lower())
+        self.assertNotIn("gamepad", CSS.lower())
+
 
 if __name__ == "__main__":
     unittest.main()

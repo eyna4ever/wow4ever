@@ -407,3 +407,6 @@ Corrections ciblées sur `feature/elite-13-nav`, jeton header 491e24. Vestige fl
 
 ## Étape 13d — Données de fiche sourcées (2026-12-01, Europe/Paris)
 Métadonnées de zones (`wiki/data/zones-meta.json`, script `build_zones_meta.py`) depuis forever-db GPL-3.0, affichage sourcé dans le chrome partagé, jeton 491e25. Captures : `/workspace/elite-refonte/captures-etape13d/`. Voir RAPPORT-etape13d.md. Pas de déploiement.
+
+## Étape 13e — Carte, lieux, méta (2026-12-01, Europe/Paris)
+Corrections visuelles (bande noire mobile, vide PC sous la carte) et enrichissement sourcé des fiches de zone (faction 17→45, capitale 5→6, hub 41/50) sur `feature/elite-13-nav`, jeton header 491e26. Captures : `/workspace/elite-refonte/captures-etape13e/`. Voir RAPPORT-etape13e.md. Pas de déploiement.

@@ -1,0 +1,313 @@
+{{Zones}}
+
+'''Zones''' are areas of the [[map]] with designated themes, [[mob]]s, and scenery. These areas have borders and though invisible, they define areas.<ref>''[[World of Warcraft Official Strategy Guide]]'', pg. 9</ref> They may contain [[subzone]]s, [[City|cities]], other [[settlement]]s, and [[instance]]s. For example, the zone of [[Dun Morogh (Classic)|Dun Morogh]] contains the subzone of [[Coldridge Valley]], the city [[Ironforge]], the town [[Kharanos]], and the instance [[Gnomeregan (instance)|Gnomeregan]].
+
+''[[World of Warcraft: Classic|Classic]] [[World of Warcraft]]'' consists only of two [[continent]]s—[[Eastern Kingdoms]] and [[Kalimdor]]—which are sometimes divided into other sections which are also called continents, and further divided into smaller sections in-game known as '''zones'''.<ref>''[[World of Warcraft Official Strategy Guide]]'', pg. 212</ref>
+
+For a graphical list, see [[Zones by level (Classic)|Zones by level]].
+
+==Zones by continent==
+===Eastern Kingdoms===
+{| class="darktable sortable" cellpadding="4"
+|-
+! Region || Level || PvP Status || Key Towns || Notes || Map
+|-
+| [[Dun Morogh (Classic)|Dun Morogh]]
+| 1-10
+| [[Alliance]]
+| {{alliance}}[[Gol'Bolar Quarry]], {{alliance}}[[Kharanos]], ({{alliance}}[[Ironforge]])
+| [[Dwarf]] and [[gnome]] starting zone.
+| [[:File:WorldMap-DunMorogh-old.jpg|WP]]
+|-
+|[[Elwynn Forest (Classic)|Elwynn Forest]]
+| 1-10
+| [[Alliance]]
+| {{alliance}}[[Eastvale Logging Camp]], {{alliance}}[[Goldshire]], ({{alliance}}[[Stormwind City]])
+| [[Human]] starting zone, [[Stormwind Stockade (Classic)|The Stockade]] instance, [[Darkmoon Faire (Classic)|Darkmoon Faire]] site.
+| [[:File:WorldMap-Elwynn-old.jpg|WP]]
+|-
+| [[Tirisfal Glades (Classic)|Tirisfal Glades]]
+| 1-10
+| [[Horde]]
+| {{horde}}[[Brill]], ({{horde}}[[Undercity]])
+| [[Undead]] starting zone, [[Scarlet Monastery (Classic)|Scarlet Monastery]] instance, [[zeppelin]]s to [[Durotar (Classic)|Durotar]] and [[Grom'gol Base Camp]] ([[Stranglethorn Vale (Classic)|Stranglethorn Vale]]).
+| [[:File:WorldMap-Tirisfal-old.jpg|WP]]
+|-
+| [[Westfall (Classic)|Westfall]]
+| 10-20
+| [[Alliance]]
+| {{alliance}}[[Furlbrow's Pumpkin Farm]], {{alliance}}[[Moonbrook]], {{alliance}}[[Sentinel Hill]] 
+| Human secondary zone, [[Deadmines (Classic)|Deadmines]] instance.
+| [[:File:WorldMap-Westfall-old.jpg|WP]]
+|-
+| [[Loch Modan (Classic)|Loch Modan]]
+| 10-20
+| [[Alliance]]
+| {{alliance}}[[Farstrider Lodge|The Farstrider Lodge]], {{alliance}}[[Thelsamar]]
+| Dwarf and Gnome secondary zone.
+| [[:File:WorldMap-LochModan-old.jpg|WP]]
+|-
+|[[Silverpine Forest (Classic)|Silverpine Forest]]
+| 10-20
+| [[Horde]]
+| {{horde}}[[Sepulcher|The Sepulcher]]
+| Undead secondary zone, [[Shadowfang Keep (Classic)|Shadowfang Keep]] instance.
+| [[:File:WorldMap-Silverpine-old.jpg|WP]]
+|-
+| [[Redridge Mountains (Classic)|Redridge Mountains]]
+| 15-25
+| Contested
+| {{alliance}}[[Lakeshire]]
+| Human favored.
+| [[:File:WorldMap-Redridge-old.jpg|WP]]
+|-
+| [[Duskwood (Classic)|Duskwood]]
+| 18-30
+| Contested
+| {{alliance}}[[Darkshire]]
+| Human favored, [[Twilight Grove]] - [[Emerald Dream]] portal.
+| [[:File:WorldMap-Duskwood-old.jpg|WP]]
+|-
+|[[Wetlands (Classic)|Wetlands]]
+| 20-30
+| Contested
+| {{alliance}}[[Menethil Harbor]]
+| Dwarf and human favored; [[Boat|boats]] to [[Theramore Isle]] ([[Dustwallow Marsh (Classic)|Dustwallow Marsh]]) and [[Auberdine]] ([[Darkshore (Classic)|Darkshore]]).
+| [[:File:WorldMap-Wetlands-old.jpg|WP]]
+|-
+|[[Hillsbrad Foothills (Classic)|Hillsbrad Foothills]]
+| 20-35
+| Contested
+| {{Alliance}}[[Southshore]], {{horde}}[[Tarren Mill]]
+| Undead favored.
+| [[:File:WorldMap-Hillsbrad.jpg|WP]]
+|-
+| [[Arathi Highlands (Classic)|Arathi Highlands]]
+| 30-40
+| Contested
+| {{horde}}[[Hammerfall]], {{alliance}}[[Refuge Point]]
+|[[Arathi Basin]] battleground.
+| [[:File:WorldMap-Arathi-old.jpg|WP]]
+|-
+|[[Alterac Mountains (Classic)|Alterac Mountains]]
+|30-40
+|Contested
+|
+|[[Alterac Valley]] battleground.
+|
+|-
+|[[Stranglethorn Vale (Classic)|Stranglethorn Vale]]
+| 30-45
+| Contested
+| {{Neutral Icon Small}}[[Booty Bay]], {{alliance}}[[Rebel Camp]], {{horde}}[[Grom'gol Base Camp]]
+| [[Boat]] to [[Ratchet]] ([[Barrens (Classic)|The Barrens]]) from [[Booty Bay]] and [[zeppelin]]s to [[Durotar (Classic)|Durotar]] and [[Tirisfal Glades (Classic)|Tirisfal Glades]] from [[Grom'gol Base Camp]].
+| [[:File:WorldMap-Stranglethorn.jpg|WP]]
+|-
+|[[Badlands (Classic)|Badlands]]
+| 35-45
+| Contested
+| {{horde}}[[Kargath]]
+| Horde favored, [[Uldaman]] instance.
+| [[:File:WorldMap-Badlands-old.jpg|WP]]
+|-
+|[[Swamp of Sorrows (Classic)|Swamp of Sorrows]]
+| 35-45
+| Contested
+| {{horde}}[[Stonard]]
+| Horde favored, [[Temple of Atal'Hakkar (Classic)|Temple of Atal'Hakkar]] instance.
+| [[:File:WorldMap-SwampOfSorrows-old.jpg|WP]]
+|-
+| [[Hinterlands (Classic)|The Hinterlands]]
+| 40-50
+| Contested
+| {{alliance}}[[Aerie Peak]], {{horde}}[[Revantusk Village]]
+| [[Seradane]] - [[Emerald Dream]] portal.
+| [[:File:WorldMap-Hinterlands-old.jpg|WP]]
+|-
+| [[Searing Gorge (Classic)|Searing Gorge]]
+| 45-50
+| Contested
+| {{Neutral Icon Small}}[[Thorium Point]]
+| Several instances (in [[Blackrock Mountain]]).
+| [[:File:WorldMap-SearingGorge-old.jpg|WP]]
+|-
+| [[Blasted Lands (Classic)|The Blasted Lands]]
+| 45-55
+| Contested
+| {{alliance}}[[Nethergarde Keep]]
+|[[Dark Portal]] location. World Boss - [[Lord Kazzak (tactics)|Lord Kazzak]].
+| [[:File:WorldMap-BlastedLands-old.jpg|WP]]
+|-
+| [[Burning Steppes (Classic)|Burning Steppes]]
+| 50-58
+| Contested
+| {{horde}}[[Flame Crest]], {{alliance}}[[Morgan's Vigil]]
+| Several instances (in [[Blackrock Mountain]]).
+| [[:File:WorldMap-BurningSteppes-old.jpg|WP]]
+|-
+| [[Western Plaguelands (Classic)|Western Plaguelands]]
+| 51-58
+| Contested
+| {{alliance}}[[Chillwind Camp]], {{horde}}[[The Bulwark]]
+| [[Scholomance (Classic)|Scholomance]] instance.
+| [[:File:WorldMap-WesternPlaguelands-old.jpg|WP]]
+|-
+|[[Eastern Plaguelands (Classic)|Eastern Plaguelands]]
+| 53-60
+| Contested
+|{{Neutral Icon Small}}[[Light's Hope Chapel]]
+|[[Stratholme (Classic)|Stratholme]] instance. [[Naxxramas (Classic)|Naxxramas]] raid. [[A Game of Towers]] [[World PvP]].
+|[[:File:WorldMap-EasternPlaguelands-old.jpg|WP]]
+|-
+| [[Blackrock Mountain]]
+| 49-60
+| Contested
+| 
+|[[Blackrock Depths]], [[Lower Blackrock Spire]], [[Upper Blackrock Spire (Classic)|Upper Blackrock Spire]], [[Molten Core]], [[Blackwing Lair]] instances.
+| -
+|-
+| [[Deadwind Pass (Classic)|Deadwind Pass]]
+| 55-60
+| Contested
+| 
+| 
+| [[:File:WorldMap-DeadwindPass-old.jpg|WP]]
+|}
+
+===Kalimdor===
+{| class="darktable sortable" cellpadding="4"
+|-
+! Region || Level || PvP Status || Key Towns || Notes || Map
+|-
+|[[Durotar (Classic)|Durotar]]
+| 1-10
+| [[Horde]]
+| {{horde}}[[Razor Hill]], {{horde}}[[Sen'jin Village]], ({{horde}}[[Orgrimmar]])
+| [[Orc]] and [[trolls|troll]] starting zone; [[Ragefire Chasm (Classic)|Ragefire Chasm]] instance in [[Orgrimmar]], [[zeppelin]]s to [[Tirisfal Glades (Classic)|Tirisfal Glades]], [[Grom'gol Base Camp]] ([[Stranglethorn Vale (Classic)|Stranglethorn Vale]])
+| [[:File:WorldMap-Durotar-old.jpg|WP]]
+|-
+| [[Mulgore (Classic)|Mulgore]]
+| 1-10
+| [[Horde]]
+| {{horde}}[[Bloodhoof Village]], ({{horde}}[[Thunder Bluff]])
+| [[Tauren]] starting zone, [[Darkmoon Faire (Classic)|Darkmoon Faire]] site.
+| [[:File:WorldMap-Mulgore-old.jpg|WP]]
+|-
+| [[Teldrassil (Classic)|Teldrassil]]
+| 1-10
+| [[Alliance]]
+| {{alliance}}[[Dolanaar]], ({{alliance}}[[Darnassus]])
+| [[Night elf]] starting zone. Free pre-activated [[Flight Path]] to [[Rut'theran Village]] and [[Auberdine]] ([[Darkshore (Classic)|Darkshore]]).
+| [[:File:WorldMap-Teldrassil-old.jpg|WP]]
+|-
+|[[Darkshore (Classic)|Darkshore]]
+| 10-20
+| [[Alliance]]
+| {{alliance}}[[Auberdine]]
+| Night elf secondary zone. Players can take the [[Flight Path]] directly from [[Rut'theran Village]] ([[Teldrassil]]) to Auberdine for free without having visited it first. Boats to Rut'theran Village and [[Menethil Harbor]] ([[Wetlands (Classic)|Wetlands]])
+| [[:File:WorldMap-Darkshore-old.jpg|WP]]
+|-
+|[[Barrens (Classic)|The Barrens]]
+| 10-25
+| [[Horde]]
+| {{Neutral Icon Small}}[[Ratchet]], {{horde}}[[Crossroads|The Crossroads]], {{horde}}[[Camp Taurajo]]
+| Orc, Troll and Tauren secondary zone. [[Wailing Caverns]], [[Razorfen Kraul (Classic)|Razorfen Kraul]] and [[Razorfen Downs (Classic)|Razorfen Downs]] instances, [[Warsong Gulch]] battleground.
+| [[:File:WorldMap-Barrens-old.jpg|WP]]
+|-
+|[[Stonetalon Mountains (Classic)|Stonetalon Mountains]]
+| 15-27
+| Contested
+|{{alliance}}[[Stonetalon Peak]], {{horde}}[[Sun Rock Retreat]]
+| 
+| [[:File:WorldMap-StonetalonMountains-old.jpg|WP]]
+|-
+|[[Ashenvale (Classic)|Ashenvale]]
+| 18-30
+| Contested
+| {{alliance}}[[Astranaar]], {{alliance}}[[Forest Song]], {{horde}}[[Splintertree Post]], {{horde}}[[Zoram'gar Outpost]]
+| [[Blackfathom Deeps (Classic)|Blackfathom Deeps]] instance, [[Warsong Gulch]] battleground, [[Bough Shadow]] - [[Emerald Dream]] portal.
+| [[:File:WorldMap-Ashenvale-old.jpg|WP]]
+|-
+|[[Thousand Needles (Classic)|Thousand Needles]]
+| 25-35
+| Contested
+| {{horde}}[[Freewind Post]], {{horde}}[[Darkcloud Pinnacle]]
+| Horde favored, contains the largest [[Grimtotem]] base in Kalimdor.
+| [[:File:WorldMap-ThousandNeedles-old.jpg|WP]]
+|-
+| [[Desolace (Classic)|Desolace]]
+| 30-40
+| Contested
+| {{alliance}}[[Nijel's Point]], {{horde}}[[Shadowprey Village]]
+| Horde favored, [[Maraudon]] instance.
+| [[:File:WorldMap-Desolace-old.jpg|WP]]
+|-
+| [[Dustwallow Marsh (Classic)|Dustwallow Marsh]]
+| 35-40
+| Contested
+| {{alliance}}[[Theramore]], {{horde}}[[Brackenwall Village]]
+| [[Onyxia's Lair (Classic)|Onyxia's Lair]] instance. [[Boat]] to [[Menethil Harbor]] ([[Wetlands (Classic)|Wetlands]]) from [[Theramore Isle]].
+| [[:File:WorldMap-Dustwallow-old.jpg|WP]]
+|-
+| [[Feralas (Classic)|Feralas]]
+| 40-50
+| Contested
+| {{alliance}}[[Feathermoon Stronghold (Classic)|Feathermoon Stronghold]], {{horde}}[[Camp Mojache]]
+| [[Dire Maul]] instance, [[Dream Bough]] - [[Emerald Dream]] portal.
+| [[:File:WorldMap-Feralas-old.jpg|WP]]
+|-
+| [[Tanaris (Classic)|Tanaris]]
+| 40-50
+| Contested
+| {{Neutral Icon Small}}[[Gadgetzan]]
+| [[Zul'Farrak]] instance.
+| [[:File:WorldMap-Tanaris-old.jpg|WP]]
+|-
+|[[Azshara (Classic)|Azshara]]
+| 45-55
+| Contested
+|{{alliance}}[[Talrendis Point]], {{horde}}[[Valormok]]
+|World Boss - [[Azuregos (tactics)|Azuregos]].
+| [[:File:WorldMap-Aszhara-old.jpg|WP]]
+|-
+| [[Un'Goro Crater (Classic)|Un'Goro Crater]]
+| 48-55
+| Contested
+| {{Neutral Icon Small}}[[Marshal's Stand]]
+| 
+| [[:File:WorldMap-UngoroCrater-old.jpg|WP]]
+|-
+| [[Felwood (Classic)|Felwood]]
+| 48-55
+| Contested
+| {{alliance}}[[Talonbranch Glade]], {{horde}}[[Bloodvenom Post]]
+| 
+| [[:File:WorldMap-Felwood-old.jpg|WP]]
+|-
+| [[Winterspring (Classic)|Winterspring]]
+| 53-60
+| Contested
+| {{Neutral Icon Small}}[[Everlook]]
+| 
+| [[:File:WorldMap-Winterspring-old.jpg|WP]]
+|-
+| [[Silithus (Classic)|Silithus]]
+| 55-60
+| Contested
+| {{Neutral Icon Small}}[[Cenarion Hold]]
+| [[Ruins of Ahn'Qiraj]] and [[Temple of Ahn'Qiraj]] instances. [[The Silithyst Must Flow]] [[World PvP]].
+| [[:File:WorldMap-Silithus-old.jpg|WP]]
+|-
+| [[Moonglade]]
+| N/A
+| Contested
+| {{Neutral Icon Small}}[[Nighthaven]]
+| [[Druid]] favored; almost mobless zone,<br/>except [[Eranikus]] (summoned, with mobs) and [[Omen]] ([[Lunar Festival]] only).
+| [[:File:WorldMap-Moonglade-old.jpg|WP]]
+|}
+
+==References==
+{{Reflist}}
+
+[[Category:Classic]]
+[[Category:Zones|Classic]]

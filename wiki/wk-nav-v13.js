@@ -2,7 +2,7 @@
  * Étape 13 : bandeau compact, menus de catégories, rail rétractable.
  * Réutilise le header existant, les URLs et les données publiées. Aucune donnée inventée.
  */
-const VER = '491e25';
+const VER = '491e26';
 const RAIL_KEY = 'wk-rail';
 const ROOT = new URL('.', import.meta.url);
 
@@ -671,8 +671,9 @@ function applyZoneFactCard(lang, entry) {
   if (typeof entry.level_min === 'number' && typeof entry.level_max === 'number') {
     list.append(row(t(lang, 'Niveau conseillé', 'Recommended level'), entry.level_min + ' – ' + entry.level_max, entry.level_source || entry.level_method));
   }
-  if (entry.capital) {
-    const cap = entry.capital;
+  const capOrHub = entry.capital || entry.hub;
+  if (capOrHub) {
+    const cap = capOrHub;
     const href = cap['href_' + lang] || cap.href_fr || cap.href_en;
     let node;
     if (href) {
@@ -680,7 +681,9 @@ function applyZoneFactCard(lang, entry) {
       node.href = href;
       node.textContent = cap[lang] || cap.fr;
     } else node = cap[lang] || cap.fr;
-    list.append(row(t(lang, 'Capitale', 'Capital'), node, cap.source));
+    const isHubOnly = !entry.capital && entry.hub;
+    const label = isHubOnly ? t(lang, 'Localité principale', 'Main settlement') : t(lang, 'Capitale', 'Capital');
+    list.append(row(label, node, cap.source));
   }
   if (entry.type) list.append(row(t(lang, 'Type', 'Type'), entry.type[lang] || entry.type.fr, entry.type.source));
   if (!card.querySelector('.wk-v13-card-visual')) {
@@ -717,8 +720,21 @@ function applyZonePlaces(lang, entry) {
   const h = document.createElement('h2');
   h.textContent = t(lang, 'Lieux principaux', 'Main locations');
   box.append(h);
-  const primary = places.filter((p) => p.priority === 1);
-  const secondary = places.filter((p) => p.priority !== 1);
+  const rank = (p) => {
+    const k = { ville: 0, hub: 1, village: 2, donjon: 3, 'sous-zone': 4 };
+    const keyTown = p.key_town ? 0 : 1;
+    return [p.priority || 9, keyTown, k[p.kind] ?? 5, (p.fr || p.en || '')];
+  };
+  const sorted = [...places].sort((a, b) => {
+    const ra = rank(a), rb = rank(b);
+    for (let i = 0; i < ra.length; i += 1) {
+      if (ra[i] < rb[i]) return -1;
+      if (ra[i] > rb[i]) return 1;
+    }
+    return 0;
+  });
+  const primary = sorted.slice(0, 6);
+  const secondary = sorted.slice(6);
   const ul = document.createElement('ul');
   const appendPlace = (p, into) => {
     const li = document.createElement('li');
@@ -757,12 +773,37 @@ function applyZonePlaces(lang, entry) {
     const det = document.createElement('details');
     det.className = 'wk-v13-lieux-more';
     const sum = document.createElement('summary');
-    sum.textContent = t(lang, 'Autres lieux de la zone', 'Other locations in the zone');
+    sum.textContent = t(lang, 'Voir tous les lieux', 'See all locations');
     const ul2 = document.createElement('ul');
     secondary.forEach((p) => appendPlace(p, ul2));
     det.append(sum, ul2);
     box.append(det);
   }
+}
+
+
+function fitZoneMap() {
+  document.querySelectorAll('.wk-v13-fiche-band .wk-map-frame, .wk-v13-fiche-band .wk-map .leaflet-container').forEach((frame) => {
+    const scene = frame.querySelector('.wk-map-scene, .wk-map-tiles, .leaflet-pane, .leaflet-container');
+    if (scene && frame.classList.contains('leaflet-container') === false) {
+      scene.style.inset = '0';
+      scene.style.width = '100%';
+      scene.style.height = '100%';
+    }
+    if (window.L && frame._leaflet_id && frame.invalidateSize) {
+      try { frame.invalidateSize(); } catch { /* ignore */ }
+    }
+    const map = frame._leafletMap || frame.leafletMap;
+    if (map && typeof map.invalidateSize === 'function') {
+      try { map.invalidateSize(); } catch { /* ignore */ }
+    }
+  });
+  document.querySelectorAll('.wk-v13-fiche-band .wk-map').forEach((box) => {
+    const inst = box._leaflet || box.leaflet;
+    if (inst && typeof inst.invalidateSize === 'function') {
+      try { inst.invalidateSize(); } catch { /* ignore */ }
+    }
+  });
 }
 
 async function applyZoneMeta(lang) {

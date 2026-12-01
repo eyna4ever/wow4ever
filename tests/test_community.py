@@ -934,7 +934,7 @@ class CommunityTest(unittest.TestCase):
                 self.assertIn('<link rel="stylesheet" href="/community/static/forum-v2.css">',text)
                 self.assertIn('<link rel="stylesheet" href="/wk-design.css?v=491e21">',text)
                 self.assertIn('<link rel="stylesheet" href="/community/static/wk-forum.css?v=491e21">',text)
-                self.assertIn('<script type="module" src="/wk-header.js?v=491e25"></script>',text)
+                self.assertIn('<script type="module" src="/wk-header.js?v=491e26"></script>',text)
                 self.assertIn('wk-density.js?v=491e10',text)
                 self.assertIn('<body class="v2 community">',text)
                 self.assertIn('<footer class="v2-footer">',text)

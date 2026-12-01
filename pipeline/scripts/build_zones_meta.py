@@ -50,7 +50,7 @@ SETTLEMENT = re.compile(
     r"valley of trials|northshire valley)$",
     re.I,
 )
-TOKEN = "491e25"
+TOKEN = "491e26"
 
 
 def slugify(name: str) -> str:
@@ -139,6 +139,69 @@ def aliases(en_name: str) -> set[str]:
     return out
 
 
+
+def parse_classic_zones(path: Path) -> dict[str, dict]:
+    """Parse Warcraft Wiki Classic_zones table (CC-BY-SA). Returns by English zone name."""
+    if not path.exists():
+        return {}
+    text = path.read_text(encoding="utf-8")
+    out: dict[str, dict] = {}
+    # Split rows starting with | [[
+    rows = re.split(r"\n\|-", text)
+    for row in rows:
+        # region name
+        m = re.search(r"\[\[(?:[A-Z][^\]|]*\|)?([^\]|]+?)(?: \(Classic\))?\]\]", row)
+        if not m:
+            continue
+        name = m.group(1).strip()
+        if name in {"Alliance", "Horde", "Contested", "Eastern Kingdoms", "Kalimdor", "Classic"}:
+            continue
+        # PvP status: a line that is exactly Alliance, Horde or Contested (with optional link)
+        status = None
+        if re.search(r"^\|\s*\[\[Alliance\]\]\s*$", row, re.M) or re.search(r"^\|\s*Alliance\s*$", row, re.M):
+            status = "alliance"
+        elif re.search(r"^\|\s*\[\[Horde\]\]\s*$", row, re.M) or re.search(r"^\|\s*Horde\s*$", row, re.M):
+            status = "horde"
+        elif re.search(r"Contested", row):
+            # "Contested" appears in the PvP Status cell; also in notes rarely
+            # Prefer a short cell
+            if re.search(r"^\|\s*Contested\s*$", row, re.M) or re.search(r"^\|\s*\[\[Contested territory\|Contested\]\]", row, re.M):
+                status = "contested"
+            elif re.search(r"^\|\s*Contested\b", row, re.M):
+                status = "contested"
+        towns = []
+        # {{alliance}}[[Goldshire]], ({{alliance}}[[Stormwind City]])
+        for tm in re.finditer(
+            r"(\()?\{\{(?:alliance|Alliance|horde|Horde|Neutral Icon Small|Neutral)\}\}\s*\[\[(?:[^\]|]+\|)?([^\]|]+?)\]\](\))?",
+            row,
+            re.I,
+        ):
+            town = tm.group(2).strip()
+            # drop pipe leftovers already handled
+            if "|" in town:
+                town = town.split("|")[-1].strip()
+            towns.append({
+                "en": town,
+                "capital_hint": bool(tm.group(1) or tm.group(3)),  # parenthesized
+                "raw": tm.group(0),
+            })
+        # also bare [[Town]] after a faction icon might be missed; already covered
+        if not status and not towns:
+            continue
+        # normalize common names
+        aliases = {
+            "barrens": "The Barrens",
+            "the barrens": "The Barrens",
+            "hinterlands": "The Hinterlands",
+            "the hinterlands": "The Hinterlands",
+            "the blasted lands": "Blasted Lands",
+            "blasted lands": "Blasted Lands",
+        }
+        key = aliases.get(name.lower(), name)
+        out[key.lower()] = {"name": key, "pvp": status, "towns": towns}
+    return out
+
+
 def main_cluster(vals: list[int], max_gap: int = 3) -> list[int] | None:
     """Largest cluster of levels separated by at most max_gap; tie → lower cluster."""
     if not vals:
@@ -171,6 +234,8 @@ def build(db_path: Path, wiki: Path, out_path: Path) -> dict:
     dng: dict = data.get("dng", {})
     meta_db = data.get("meta", {})
     routes = load_wiki_routes(wiki)
+    classic_path = ROOT / "pipeline/data/classic-zones-warcraft-wiki-gg.wikitext"
+    classic = parse_classic_zones(classic_path)
 
     children: dict[int, set[int]] = defaultdict(set)
     by_name: dict[str, list[int]] = defaultdict(list)
@@ -357,7 +422,7 @@ def build(db_path: Path, wiki: Path, out_path: Path) -> dict:
                     "source": "forever-db:area.factionGroupMask=2 (table AreaTable du client Forever)",
                     "confiance": "elevee",
                 }
-            # mask 0: contested / unspecified — do not invent a label
+            # mask 0: do not invent a label here; Classic_zones may add "Contestée" later if explicit
 
         # Levels: main cluster of quest levels; fallback creature cluster if < 3 quests
         qv: list[int] = []
@@ -452,6 +517,117 @@ def build(db_path: Path, wiki: Path, out_path: Path) -> dict:
             entry["capital"] = cap_obj
             entry["sources"].append("forever-db:taxi")
 
+        cz = classic.get(en.lower()) or classic.get(en.lower().replace("the ", "", 1))
+        if not cz:
+            for k, v in classic.items():
+                if en.lower() == k or en.lower().endswith(k) or k.endswith(en.lower()):
+                    cz = v
+                    break
+                if aliases(en) & {k, v["name"].lower()}:
+                    cz = v
+                    break
+        # Contested: only if the Classic_zones table says so explicitly, and AreaTable has no faction mask
+        if cz and cz.get("pvp") == "contested" and "faction" not in entry:
+            entry["faction"] = {
+                "id": "contested",
+                "fr": "Contestée",
+                "en": "Contested",
+                "source": "warcraft.wiki.gg/wiki/Classic_zones (CC-BY-SA), colonne « PvP Status » = Contested ; recoupé avec forever-db AreaTable (factionGroupMask=0)",
+                "confiance": "elevee",
+            }
+            entry["sources"].append("warcraft.wiki.gg:Classic_zones (CC-BY-SA)")
+
+        # Capital from parenthesized key towns (e.g. (Darnassus), (Stormwind City)) if present in Forever atlas
+        if "capital" not in entry and cz:
+            for town in cz.get("towns") or []:
+                if not town.get("capital_hint"):
+                    continue
+                tname = town["en"].lower().replace(" city", "")
+                for cn, capz in cap_names.items():
+                    if tname == cn or tname == capz["name"]["en"].lower().replace(" city", ""):
+                        ch = hrefs_for(capz["name"]["en"], capz["name"]["fr"], routes, [capz["id"]])
+                        cap_obj = {
+                            "id": capz["id"],
+                            "fr": capz["name"]["fr"],
+                            "en": capz["name"]["en"],
+                            "source": "warcraft.wiki.gg/wiki/Classic_zones (CC-BY-SA), « Key Towns » : ({0}) ; ville présente dans l'atlas Forever".format(capz["name"]["en"]),
+                            "confiance": "elevee",
+                        }
+                        if "fr" in ch:
+                            cap_obj["href_fr"] = ch["fr"]
+                        if "en" in ch:
+                            cap_obj["href_en"] = ch["en"]
+                        entry["capital"] = cap_obj
+                        capital = capz
+                        entry["sources"].append("warcraft.wiki.gg:Classic_zones (CC-BY-SA)")
+                        break
+                if "capital" in entry:
+                    break
+
+        # In-zone main settlement (hub) from first Key Town that exists in forever-db, if no capital already...
+        # Always record hub when a key town in the zone exists in forever-db (even if capital is set).
+        def find_area_named(tname: str):
+            target = tname.lower().replace("the ", "", 1).strip()
+            for k, rec in area.items():
+                rec_n = rec[0].lower().replace("the ", "", 1).strip()
+                if rec_n == target:
+                    return int(k), rec
+            return None
+
+        def settlement_score(tname: str, has_taxi: bool) -> int:
+            n = tname.lower()
+            if re.search(r"\b(farm|pumpkin|quarry|vineyard|logging camp|barracks)\b", n):
+                base = 5
+            elif re.search(r"\b(village|town|shire|hill|harbor|harbour|crossroads|city|abbey|isle)\b", n) or n in {
+                "goldshire", "razor hill", "dolanaar", "auberdine", "thelsamar", "brill", "kharanos",
+                "astranaar", "gadgetzan", "theramore", "everlook", "nighthaven", "cenarion hold",
+            }:
+                base = 80
+            elif re.search(r"\b(camp|post|retreat|point|chapel|keep)\b", n):
+                base = 40
+            else:
+                base = 30
+            return base + (100 if has_taxi else 0)
+
+        if "hub" not in entry:
+            candidates = []
+            if cz:
+                for town in cz.get("towns") or []:
+                    if town.get("capital_hint"):
+                        continue
+                    tname = town["en"]
+                    found_area = find_area_named(tname)
+                    in_taxi = any(tname.lower().replace("the ", "") in h.lower().replace("the ", "") or h.lower().replace("the ", "") in tname.lower().replace("the ", "") for h in taxi_hubs)
+                    if not found_area and not in_taxi:
+                        continue
+                    score = settlement_score(tname, in_taxi)
+                    candidates.append((score, tname, found_area, "warcraft.wiki.gg/wiki/Classic_zones (CC-BY-SA), « Key Towns » : {0} ; présent dans forever-db (AreaTable ou nœud de vol)".format(tname)))
+            if not candidates:
+                for h in taxi_hubs:
+                    if capital and h.lower() in {capital["name"]["en"].lower(), capital["name"]["en"].replace(" City", "").lower()}:
+                        continue
+                    if find_area_named(h) or True:
+                        candidates.append((settlement_score(h, True), h, find_area_named(h), "forever-db:taxi (nœud de vol « {0}, {1} »)".format(h, en)))
+            if candidates:
+                candidates.sort(key=lambda c: -c[0])
+                score, tname, found_area, src = candidates[0]
+                href = hrefs_for(tname, loc_lookup_by_name(tname, loc_fr, area) or tname, routes)
+                hub_obj = {
+                    "fr": (loc_lookup_by_name(tname, loc_fr, area) or tname),
+                    "en": found_area[1][0] if found_area else tname,
+                    "source": src,
+                    "confiance": "elevee",
+                }
+                if "fr" in href:
+                    hub_obj["href_fr"] = href["fr"]
+                if "en" in href:
+                    hub_obj["href_en"] = href["en"]
+                entry["hub"] = hub_obj
+                if "warcraft.wiki.gg" in src:
+                    entry["sources"].append("warcraft.wiki.gg:Classic_zones (CC-BY-SA)")
+                else:
+                    entry["sources"].append("forever-db:taxi")
+
         # Key places
         places = []
         seen_names = set()
@@ -459,7 +635,7 @@ def build(db_path: Path, wiki: Path, out_path: Path) -> dict:
         def add_place(name_en: str, name_fr: str, kind: str, source: str, priority: int, href: dict | None = None, area_id: int | None = None):
             if not name_en or DROP_PLACE.search(name_en) or FORBIDDEN.search(name_en):
                 return
-            key = name_en.lower()
+            key = re.sub(r"^the ", "", name_en.lower()).strip()
             if key in seen_names:
                 return
             seen_names.add(key)
@@ -548,6 +724,52 @@ def build(db_path: Path, wiki: Path, out_path: Path) -> dict:
                 prio = 1 if (is_settl or (isinstance(explvl, int) and explvl > 0)) else 2
                 add_place(nm, area_name_fr(cid, nm), kind, "forever-db:area (sous-zone fille, AreaTable du client Forever)", prio, area_id=cid)
 
+        # Mark Classic_zones key towns and add a one-sentence factual summary when sourced
+        if cz:
+            town_names = {tw["en"].lower().replace("the ", ""): tw for tw in cz.get("towns") or []}
+            for item in places:
+                en_n = (item.get("en") or "").lower().replace("the ", "")
+                fr_n = item.get("fr") or item.get("en")
+                tw = town_names.get(en_n)
+                if not tw:
+                    # tight alias only (not "Razor Hill" inside "Razor Hill Barracks")
+                    tw = next((v for k, v in town_names.items() if k == en_n or k.replace("'", "") == en_n.replace("'", "")), None)
+                if tw:
+                    item["key_town"] = True
+                    item["priority"] = 1
+                    if item.get("kind") == "sous-zone":
+                        item["kind"] = "village"
+                    if not item.get("summary"):
+                        item["summary"] = {
+                            "fr": "Localité principale de {0}.".format(fr),
+                            "en": "Main settlement of {0}.".format(en),
+                        }
+            if any(p.get("key_town") for p in places):
+                entry["sources"].append("warcraft.wiki.gg:Classic_zones (CC-BY-SA)")
+
+        # Short factual summaries for capitals / flight hubs already in the list
+        for item in places:
+            if item.get("summary"):
+                continue
+            if item.get("kind") == "ville" and entry.get("capital") and item.get("en", "").lower() in {
+                (entry["capital"]["en"] or "").lower(),
+                (entry["capital"]["en"] or "").lower().replace(" city", ""),
+            }:
+                item["summary"] = {
+                    "fr": "Ville capitale de cette zone.",
+                    "en": "Capital city of this zone.",
+                }
+            elif item.get("kind") == "hub":
+                item["summary"] = {
+                    "fr": "Relais de vol de la zone.",
+                    "en": "Flight hub in this zone.",
+                }
+            elif item.get("kind") == "donjon":
+                item["summary"] = {
+                    "fr": "Donjon de cette zone.",
+                    "en": "Dungeon in this zone.",
+                }
+
         if places:
             entry["key_places"] = places
             entry["sources"].append("forever-db:area|dng|taxi")
@@ -582,6 +804,11 @@ def build(db_path: Path, wiki: Path, out_path: Path) -> dict:
                 "Les villes capitales n'affichent pas de plage (les quêtes de ville vont de 1 à 60 et ne forment pas un niveau conseillé). "
                 "Capitale/hub : nœud de vol forever-db libellé « Ville, Zone » dont la ville est une capitale déjà identifiée dans l'atlas. "
                 "Type : flags AreaTable (312 = ville, sinon zone). "
+                "Complément CC-BY-SA (warcraft.wiki.gg/wiki/Classic_zones, recoupé avec forever-db) : "
+                "la mention explicite « Contested » de la colonne PvP Status peut afficher « Contestée » si AreaTable n'a pas de masque 2/4 ; "
+                "les Key Towns entre parenthèses (Darnassus, …) peuvent fournir une capitale ; "
+                "une Key Town ou un nœud de vol présent dans forever-db peut fournir une localité principale (hub). "
+                "Les descriptions des lieux sont des phrases factuelles reformulées (pas de copie de texte protégé). "
                 "Lieux principaux : capitale associée, nœuds de vol, donjons dont l'aire parente est la zone, sous-zones filles du client "
                 "(hors UNUSED / mers génériques). Description seulement si une source en fournit une (aucune ici : libellé et type uniquement). "
                 "Liens uniquement vers des fiches déjà publiées. Tout contenu d'une autre extension est exclu."
@@ -608,9 +835,11 @@ def build(db_path: Path, wiki: Path, out_path: Path) -> dict:
 
 
 def loc_lookup_by_name(en_name: str, loc_fr: dict, area: dict) -> str | None:
+    target = en_name.lower().replace("the ", "", 1).strip()
     for k, v in area.items():
-        if v[0].lower() == en_name.lower():
-            return loc_fr.get(str(k)) or en_name
+        rec_n = v[0].lower().replace("the ", "", 1).strip()
+        if rec_n == target:
+            return loc_fr.get(str(k)) or v[0]
     return None
 
 
@@ -624,7 +853,7 @@ def coverage(payload: dict) -> None:
     def has(field):
         return sum(1 for z in zs.values() if field in z)
     print(f"zones {n}")
-    for f in ("faction", "level_min", "capital", "type", "key_places", "continent"):
+    for f in ("faction", "level_min", "capital", "hub", "type", "key_places", "continent"):
         print(f"  {f}: {has(f)}/{n}")
     # sample
     for zid in ("durotar", "foret-d-elwynn", "mulgore", "les-tarides", "mont-hyjal", "shen-dralas", "ile-de-zephras", "orgrimmar"):

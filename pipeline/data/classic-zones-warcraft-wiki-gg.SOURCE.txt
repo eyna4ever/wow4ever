@@ -1,0 +1,5 @@
+Source: https://warcraft.wiki.gg/wiki/Classic_zones
+API: https://warcraft.wiki.gg/api.php?action=parse&page=Classic_zones&prop=wikitext
+Licence: CC-BY-SA (Warcraft Wiki / Wowpedia community)
+Retrieved: 2026-12-01
+Usage: PvP Status and Key Towns only, reformulated; cross-checked against forever-db.
