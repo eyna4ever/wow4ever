@@ -2,7 +2,7 @@
  * Étape 13 : bandeau compact, menus de catégories, rail rétractable.
  * Réutilise le header existant, les URLs et les données publiées. Aucune donnée inventée.
  */
-const VER = '491e26';
+const VER = '491e27';
 const RAIL_KEY = 'wk-rail';
 const ROOT = new URL('.', import.meta.url);
 
@@ -995,6 +995,86 @@ function relocateDensity(lang) {
   switches.forEach((fs) => { if (!details.contains(fs)) details.append(fs); });
 }
 
+
+function enhanceTables() {
+  const root = document.querySelector('main, #main-content, .v39-main, article') || document.body;
+  const tables = [...root.querySelectorAll('table')].filter((t) => !t.closest('header, footer, nav, #wk-nav, .wk-v13-flyout'));
+  tables.forEach((table) => {
+    if (table.dataset.wkV13Table === '1') {
+      refreshTableMode(table);
+      return;
+    }
+    table.dataset.wkV13Table = '1';
+    let wrap = table.closest('.wk-table-wrap, .wk-ds-table-wrap, .wk-loot, .wk-v13-table-wrap');
+    if (!wrap) {
+      wrap = document.createElement('div');
+      wrap.className = 'wk-table-wrap wk-v13-table-wrap';
+      table.parentNode.insertBefore(wrap, table);
+      wrap.append(table);
+    }
+    wrap.classList.add('wk-v13-table-wrap');
+    const heads = [...table.querySelectorAll('thead th')].map((th) => (th.innerText || '').replace(/\s+/g, ' ').trim());
+    [...table.querySelectorAll('tbody tr, tfoot tr')].forEach((tr) => {
+      const cells = [...tr.children];
+      cells.forEach((cell, i) => {
+        if (!cell.getAttribute('data-wk-label') && heads[i]) cell.setAttribute('data-wk-label', heads[i]);
+      });
+    });
+    if (!wrap.querySelector('.wk-v13-table-hint')) {
+      const hint = document.createElement('p');
+      hint.className = 'wk-v13-table-hint';
+      hint.hidden = true;
+      const lang = document.documentElement.lang || (document.querySelector('[data-wk-header]') && langOf(document.querySelector('[data-wk-header]'))) || 'fr';
+      const isEn = String(lang).toLowerCase().startsWith('en');
+      hint.textContent = isEn ? 'Swipe sideways to see the whole table.' : 'Faites glisser latéralement pour voir tout le tableau.';
+      wrap.append(hint);
+    }
+    refreshTableMode(table);
+  });
+  enhanceScrollRow(document.querySelectorAll('.v39-tabs, nav.v39-tabs, .wk-tabs'));
+}
+
+function refreshTableMode(table) {
+  const wrap = table.closest('.wk-v13-table-wrap, .wk-table-wrap, .wk-ds-table-wrap, .wk-loot');
+  if (!wrap) return;
+  const cols = table.querySelectorAll('thead th').length || table.querySelector('tr')?.children.length || 0;
+  const vw = window.innerWidth || document.documentElement.clientWidth;
+  const useCards = vw <= 699 && cols >= 3;
+  wrap.classList.toggle('wk-v13-is-cards', useCards);
+  table.classList.toggle('wk-v13-is-cards', useCards);
+  const hint = wrap.querySelector('.wk-v13-table-hint');
+  if (hint) {
+    const overflow = !useCards && wrap.scrollWidth > wrap.clientWidth + 2;
+    hint.hidden = !overflow;
+    wrap.classList.toggle('wk-v13-is-scroll', overflow);
+  }
+}
+
+function enhanceScrollRow(nodes) {
+  nodes.forEach((el) => {
+    if (!el) return;
+    el.classList.add('wk-v13-scroll-row');
+    const overflow = el.scrollWidth > el.clientWidth + 2;
+    el.classList.toggle('wk-v13-is-scroll', overflow);
+    if (overflow && !el.querySelector(':scope > .wk-v13-table-hint')) {
+      const hint = document.createElement('p');
+      hint.className = 'wk-v13-table-hint';
+      const lang = document.documentElement.lang || 'fr';
+      hint.textContent = String(lang).toLowerCase().startsWith('en')
+        ? 'Swipe sideways to see every tab.'
+        : 'Faites glisser latéralement pour voir tous les onglets.';
+      el.append(hint);
+    } else if (!overflow) {
+      const h = el.querySelector(':scope > .wk-v13-table-hint');
+      if (h) h.remove();
+    }
+  });
+}
+
+function enhanceResponsive() {
+  enhanceTables();
+}
+
 async function enhance() {
   injectCss();
   const header = document.querySelector('[data-wk-header]');
@@ -1003,6 +1083,7 @@ async function enhance() {
   header.dataset.wkV13 = '1';
   document.documentElement.classList.add('wk-v13');
   document.body.classList.add('wk-v13');
+  enhanceResponsive();
   markMobile();
   syncChromeHeight();
   window.matchMedia('(max-width: 899px)').addEventListener?.('change', () => { markMobile(); syncChromeHeight(); });
@@ -1025,7 +1106,9 @@ async function enhance() {
   relocateDensity(lang);
   adaptZonePresentation(lang);
   await applyZoneMeta(lang);
+  enhanceResponsive();
   setTimeout(() => relocateDensity(lang), 0);
+  window.addEventListener('resize', () => { enhanceResponsive(); fitZoneMap(); });
 }
 
 injectCss();

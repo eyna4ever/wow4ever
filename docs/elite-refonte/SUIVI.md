@@ -410,3 +410,6 @@ Métadonnées de zones (`wiki/data/zones-meta.json`, script `build_zones_meta.py
 
 ## Étape 13e — Carte, lieux, méta (2026-12-01, Europe/Paris)
 Corrections visuelles (bande noire mobile, vide PC sous la carte) et enrichissement sourcé des fiches de zone (faction 17→45, capitale 5→6, hub 41/50) sur `feature/elite-13-nav`, jeton header 491e26. Captures : `/workspace/elite-refonte/captures-etape13e/`. Voir RAPPORT-etape13e.md. Pas de déploiement.
+
+## Étape 13f — Tableaux, fil d’Ariane, lieux 1024 (2026-12-01, Europe/Paris)
+Tableaux en cartes / défilement interne (composant partagé), fil d’Ariane lisible à 360 px, lieux visibles à 1024 px, jeton 491e27, branche `feature/elite-13-nav`. Captures : `/workspace/elite-refonte/captures-etape13f/`. Voir RAPPORT-etape13f.md. Pas de déploiement.

@@ -130,7 +130,7 @@ class PositionsAtlas(unittest.TestCase):
         atlas = (WIKI / "fr/guides/atlas-mondial/index.html").read_text(encoding="utf-8")
         header = (WIKI / "wk-header.js").read_text(encoding="utf-8")
         cat = (WIKI / "wk-search-catalog.mjs").read_text(encoding="utf-8")
-        self.assertIn("wk-header.js?v=491e26", home)
+        self.assertIn("wk-header.js?v=491e27", home)
         self.assertIn("wk-design.css?v=491e21", home)
         self.assertIn("wk-density.js", home)
         self.assertIn("wk-atlas.css?v=491e22", atlas)

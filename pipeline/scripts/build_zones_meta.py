@@ -50,7 +50,7 @@ SETTLEMENT = re.compile(
     r"valley of trials|northshire valley)$",
     re.I,
 )
-TOKEN = "491e26"
+TOKEN = "491e27"
 
 
 def slugify(name: str) -> str:

@@ -1514,3 +1514,269 @@ html.wk-v13 .wk-v13-lieux-more > summary {
     gap: .15rem .85rem;
   }
 }
+
+
+/* Étape 13f : tableaux et onglets lisibles sans débordement de page ;
+   fil d’Ariane qui revient proprement à la ligne ; lieux visibles à 768–1100. */
+html.wk-v13,
+html.wk-v13 body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+html.wk-v13 .wk-v13-table-wrap,
+html.wk-v13 .wk-table-wrap,
+html.wk-v13 .wk-ds-table-wrap,
+html.wk-v13 .wk-loot {
+  position: relative;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-color: rgba(185,151,66,.7) transparent;
+}
+html.wk-v13 .wk-v13-table-wrap > table,
+html.wk-v13 .wk-table-wrap > table,
+html.wk-v13 .wk-ds-table-wrap > table,
+html.wk-v13 .wk-loot table,
+html.wk-v13 table.wk-ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 0;
+}
+html.wk-v13 .wk-v13-table-wrap:not(.wk-v13-is-cards) > table,
+html.wk-v13 .wk-table-wrap:not(.wk-v13-is-cards) > table,
+html.wk-v13 table.wk-ds-table {
+  min-width: min(100%, 28rem);
+}
+html.wk-v13 .wk-v13-table-wrap thead th,
+html.wk-v13 .wk-table-wrap thead th,
+html.wk-v13 table.wk-ds-table thead th {
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+  vertical-align: bottom;
+  line-height: 1.3;
+}
+html.wk-v13 .wk-v13-table-wrap td,
+html.wk-v13 .wk-table-wrap td,
+html.wk-v13 table.wk-ds-table td {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+/* Colonnes courtes (Type, Date, comptes) : ne pas couper le mot */
+html.wk-v13 .wk-v13-table-wrap:not(.wk-v13-is-cards) th:nth-child(2),
+html.wk-v13 .wk-v13-table-wrap:not(.wk-v13-is-cards) td:nth-child(2),
+html.wk-v13 .wk-v13-table-wrap:not(.wk-v13-is-cards) th:last-child,
+html.wk-v13 .wk-v13-table-wrap:not(.wk-v13-is-cards) td:last-child,
+html.wk-v13 .wk-table-wrap:not(.wk-v13-is-cards) th:nth-child(2),
+html.wk-v13 .wk-table-wrap:not(.wk-v13-is-cards) td:nth-child(2),
+html.wk-v13 .wk-table-wrap:not(.wk-v13-is-cards) th:last-child,
+html.wk-v13 .wk-table-wrap:not(.wk-v13-is-cards) td:last-child,
+html.wk-v13 table.wk-ds-table:not(.wk-v13-is-cards) thead th:nth-child(2),
+html.wk-v13 table.wk-ds-table:not(.wk-v13-is-cards) td:nth-child(2),
+html.wk-v13 table.wk-ds-table:not(.wk-v13-is-cards) thead th:last-child,
+html.wk-v13 table.wk-ds-table:not(.wk-v13-is-cards) td:last-child {
+  white-space: nowrap;
+  width: 1%;
+}
+html.wk-v13 .wk-v13-table-wrap a,
+html.wk-v13 .wk-table-wrap a,
+html.wk-v13 .wk-loot a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+html.wk-v13 .wk-v13-table-hint {
+  margin: 0;
+  padding: .35rem .7rem .5rem;
+  font-size: .8rem;
+  color: var(--wk-v13-muted, #bfc6d4);
+  text-align: end;
+}
+html.wk-v13 .wk-v13-is-scroll {
+  box-shadow: inset -18px 0 16px -16px rgba(0,0,0,.55);
+}
+
+/* Cartes empilées sous 700 px (classe posée par le JS) */
+html.wk-v13 .wk-v13-is-cards {
+  overflow: visible !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html.wk-v13 .wk-v13-is-cards > table,
+html.wk-v13 table.wk-v13-is-cards {
+  min-width: 0 !important;
+  width: 100% !important;
+  border: 0;
+}
+html.wk-v13 .wk-v13-is-cards thead {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  border: 0 !important;
+}
+html.wk-v13 .wk-v13-is-cards tbody,
+html.wk-v13 .wk-v13-is-cards thead,
+html.wk-v13 .wk-v13-is-cards tfoot {
+  display: block;
+}
+html.wk-v13 .wk-v13-is-cards tbody tr {
+  display: block;
+  margin: 0 0 .75rem;
+  padding: .55rem .8rem .65rem;
+  border: 1px solid rgba(185,151,66,.55);
+  border-radius: 10px;
+  background: var(--wk-elite-panel, #0b1c2a);
+}
+html.wk-v13 .wk-v13-is-cards tbody th,
+html.wk-v13 .wk-v13-is-cards tbody td {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, 7.2rem) minmax(0, 1fr);
+  gap: .25rem .7rem;
+  align-items: center;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  padding: .3rem 0 !important;
+  min-height: 44px;
+  width: auto !important;
+  white-space: normal !important;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+html.wk-v13 .wk-v13-is-cards tbody th::before,
+html.wk-v13 .wk-v13-is-cards tbody td::before {
+  content: attr(data-wk-label);
+  color: var(--wk-v13-gold, #e9bd42);
+  font-weight: 650;
+  font-size: .78rem;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+html.wk-v13 .wk-v13-is-cards tbody tr > :first-child {
+  grid-template-columns: minmax(0, 1fr);
+  font-weight: 700;
+  font-size: 1rem;
+  padding-bottom: .5rem !important;
+  margin-bottom: .2rem;
+  border-bottom: 1px solid rgba(185,151,66,.22) !important;
+}
+html.wk-v13 .wk-v13-is-cards tbody tr > :first-child::before {
+  content: none;
+}
+html.wk-v13 .wk-v13-is-cards caption {
+  display: block;
+  padding: .2rem .2rem .55rem;
+  text-align: start;
+}
+
+/* Onglets : défilement interne, libellés entiers, cibles 44 px */
+html.wk-v13 .v39-tabs,
+html.wk-v13 nav.v39-tabs,
+html.wk-v13 .wk-v13-scroll-row {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+html.wk-v13 .v39-tabs ul,
+html.wk-v13 nav.v39-tabs ul {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  min-width: 100%;
+  gap: .15rem;
+}
+html.wk-v13 .v39-tabs a,
+html.wk-v13 .v39-tabs [aria-current],
+html.wk-v13 nav.v39-tabs a {
+  white-space: nowrap !important;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding-inline: .7rem;
+}
+
+/* Fil d’Ariane : un item reste entier, retour à la ligne entre les items */
+html.wk-v13 .v2-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 0;
+  max-width: 100%;
+}
+html.wk-v13 .v2-crumbs li {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+}
+html.wk-v13 .v2-crumbs a,
+html.wk-v13 .v2-crumbs [aria-current] {
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  white-space: nowrap;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+@media (max-width: 430px) {
+  html.wk-v13 .v2-crumbs { font-size: .88rem; }
+  html.wk-v13 .v2-crumbs li+li::before { margin: 0 6px; }
+  html.wk-v13[data-theme=wow] body.v39 .v2-crumbs li:last-child {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  html.wk-v13 .v2-crumbs li:last-child [aria-current],
+  html.wk-v13 .v2-crumbs li:last-child span,
+  html.wk-v13 .v2-crumbs li:last-child a {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* 768–1100 : carte et lieux côte à côte, hero compact, lieux au-dessus du pli */
+@media (min-width: 768px) and (max-width: 1100px) {
+  html.wk-v13 .wk-v13-fiche-hero img,
+  html.wk-v13 .wk-v13-fiche-hero .wk-pilot-pano img,
+  html.wk-v13 .wk-v13-fiche-hero .v39-figure img,
+  html.wk-v13[data-theme=wow] body.wk-pilot-zone .wk-v13-fiche-hero .wk-pilot-pano img {
+    height: 140px !important;
+    max-height: 140px !important;
+    object-fit: cover;
+  }
+  html.wk-v13.wk-v13-mobile .wk-v13-fiche-band,
+  html.wk-v13 .v39-main > .wk-v13-fiche-band,
+  html.wk-v13 .wk-v13-fiche-band {
+    display: grid !important;
+    grid-template-columns: minmax(16rem, 1.25fr) minmax(14rem, 1fr) !important;
+    gap: .75rem 1rem !important;
+    align-items: start !important;
+  }
+  html.wk-v13 .wk-v13-fiche-band > .wk-panel-map,
+  html.wk-v13 .wk-v13-fiche-band > .wk-pilot-card.wk-panel-map {
+    grid-column: 1 !important;
+  }
+  html.wk-v13 .wk-v13-fiche-band > .wk-v13-lieux {
+    grid-column: 2 !important;
+  }
+  html.wk-v13 .wk-v13-lieux > ul {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: .1rem;
+  }
+  html.wk-v13 .wk-v13-place-sum { display: none; }
+}

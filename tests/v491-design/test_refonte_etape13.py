@@ -14,12 +14,12 @@ APP = (ROOT / "community/app.py").read_text(encoding="utf-8")
 
 class RefonteEtape13(unittest.TestCase):
     def test_shared_module_is_versioned_and_loaded(self):
-        self.assertIn("import('./wk-nav-v13.js?v=491e26')", HEADER)
-        self.assertIn("const VER = '491e26'", NAV)
+        self.assertIn("import('./wk-nav-v13.js?v=491e27')", HEADER)
+        self.assertIn("const VER = '491e27'", NAV)
         self.assertIn("wk-nav-v13.css?v=", NAV)
         home = (WIKI / "fr/index.html").read_text(encoding="utf-8")
-        self.assertIn("wk-header.js?v=491e26", home)
-        self.assertIn("wk-header.js?v=491e26", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
+        self.assertIn("wk-header.js?v=491e27", home)
+        self.assertIn("wk-header.js?v=491e27", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
 
     def test_rail_pref_and_keyboard(self):
         self.assertIn("localStorage", NAV)
@@ -92,7 +92,7 @@ class RefonteEtape13(unittest.TestCase):
         meta_path = WIKI / "data/zones-meta.json"
         self.assertTrue(meta_path.is_file())
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
-        self.assertEqual(meta["version"], "491e26")
+        self.assertEqual(meta["version"], "491e27")
         self.assertIn("GPL-3.0", meta["forever_db"]["licence"])
         self.assertIn("build_zones_meta.py", meta["method"]["fr"])
         forbidden = re.compile(
@@ -148,7 +148,7 @@ class RefonteEtape13(unittest.TestCase):
         self.assertIn("height: auto !important", CSS)
         self.assertIn("aspect-ratio: 1002 / 668", CSS)
         meta = json.loads((WIKI / "data/zones-meta.json").read_text(encoding="utf-8"))
-        self.assertEqual(meta["version"], "491e26")
+        self.assertEqual(meta["version"], "491e27")
         blob = json.dumps(meta, ensure_ascii=False)
         self.assertNotIn("Marshal's Stand", blob)
         self.assertNotIn("Wowhead", blob)
@@ -194,6 +194,22 @@ class RefonteEtape13(unittest.TestCase):
         self.assertIn("CC BY-SA", sources_en)
         self.assertNotIn("gamepad", NAV.lower())
         self.assertNotIn("gamepad", CSS.lower())
+
+
+    def test_etape13f_responsive_tables_crumbs_and_grid(self):
+        self.assertIn("function enhanceTables", NAV)
+        self.assertIn("function refreshTableMode", NAV)
+        self.assertIn("wk-v13-is-cards", NAV)
+        self.assertIn("wk-v13-table-hint", NAV)
+        self.assertIn("wk-v13-is-cards", CSS)
+        self.assertIn("Faites glisser latéralement", NAV)
+        self.assertIn("Étape 13f", CSS)
+        self.assertIn("min-width: 768px) and (max-width: 1100px)", CSS)
+        self.assertIn("white-space: nowrap", CSS)
+        self.assertNotIn("gamepad", NAV.lower())
+        self.assertNotIn("gamepad", CSS.lower())
+        self.assertNotIn("Outreterre", NAV)
+        self.assertIn("overflow-wrap: normal !important", CSS)
 
 
 if __name__ == "__main__":
