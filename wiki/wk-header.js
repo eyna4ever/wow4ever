@@ -1,3 +1,14 @@
+
+(function injectEliteEncyCss() {
+  if (document.getElementById("wk-ency-css") || document.querySelector('link[href*="wk-ency.css"]')) return;
+  const link = document.createElement("link");
+  link.id = "wk-ency-css";
+  link.rel = "stylesheet";
+  try { link.href = new URL("wk-ency.css?v=491e13", import.meta.url).href; }
+  catch { link.href = "/wk-ency.css?v=491e13"; }
+  document.head.appendChild(link);
+})();
+
 /**
  * Wowkipedia shared header behaviour (lots L1/L1b): mega-menu disclosures, mobile accordion drawer and search overlay.
  * Progressive enhancement: without JavaScript the menu stays a plain list and the magnifier links to the
@@ -102,24 +113,13 @@ function decorateResult(link, {thumb, category, type} = {}, indexURL) {
   link.setAttribute('role', 'option');
   if (category) link.dataset.cat = category;
   if (type) link.dataset.type = type;
-  if (thumb) {
-    const img = document.createElement('img');
-    img.className = 'wk-result-thumb';
-    img.alt = '';
-    img.width = 40;
-    img.height = 40;
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    img.src = new URL(thumb, indexURL).href;
-    link.prepend(img);
-  } else {
-    const ico = document.createElement('span');
-    ico.className = 'wk-result-ico';
-    ico.setAttribute('aria-hidden', 'true');
-    if (type) ico.dataset.type = type;
-    if (category) ico.dataset.cat = category;
-    link.prepend(ico);
-  }
+  // Étape 06 : icônes fonctionnelles seulement (pas de vignette d'ambiance).
+  const ico = document.createElement('span');
+  ico.className = 'wk-result-ico';
+  ico.setAttribute('aria-hidden', 'true');
+  if (type) ico.dataset.type = type;
+  if (category) ico.dataset.cat = category;
+  link.prepend(ico);
 }
 
 function syncCombobox(input, resultsEl, open) {
@@ -336,6 +336,8 @@ if (header && !header.dataset.wkReady) {
         const title = document.createElement('strong'); highlight(title, item.name, found.terms);
         const bits = [];
         if (item.zone) bits.push(item.zone);
+        if (item.location && item.location !== item.zone) bits.push(item.location);
+        if (item.utility) bits.push(item.utility);
         if (!item.href && item.type === 'npc') bits.push(t('position non documentée', 'undocumented position'));
         const text = document.createElement('span'); text.className = 'wk-result-text'; text.textContent = bits.join(' · ');
         link.append(kind, title, text); li.append(link); list.append(li);

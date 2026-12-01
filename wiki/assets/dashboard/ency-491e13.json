@@ -1,0 +1,366 @@
+{
+  "token": "491e13",
+  "pages": [
+    {
+      "path": "wiki/fr/encyclopedie/index.html",
+      "cards_to_table": 0,
+      "rows_to_table": 0,
+      "deco_stripped": 0,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "Encyclopédie — Wowkipedia",
+        "description": "Catégories et fiches publiées de l’encyclopédie Wowkipedia.",
+        "canonical": "https://wowkipedia.com/fr/encyclopedie/"
+      }
+    },
+    {
+      "path": "wiki/en/encyclopedia/index.html",
+      "cards_to_table": 0,
+      "rows_to_table": 0,
+      "deco_stripped": 0,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "Encyclopedia — Wowkipedia",
+        "description": "Published categories and sheets of the Wowkipedia encyclopedia.",
+        "canonical": "https://wowkipedia.com/en/encyclopedia/"
+      }
+    },
+    {
+      "path": "wiki/fr/le-jeu/index.html",
+      "cards_to_table": 0,
+      "rows_to_table": 0,
+      "deco_stripped": 9,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "Le jeu — Wowkipedia",
+        "description": "Tout ce que Blizzard a présenté de World of Warcraft: Forever: classes, races, zones, donjons et raids, créatures, quêtes, JcJ, métiers et objets.",
+        "canonical": "https://wowkipedia.com/fr/le-jeu/"
+      }
+    },
+    {
+      "path": "wiki/en/the-game/index.html",
+      "cards_to_table": 0,
+      "rows_to_table": 0,
+      "deco_stripped": 9,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "The game — Wowkipedia",
+        "description": "Everything Blizzard has presented about World of Warcraft: Forever: classes, races, zones, dungeons and raids, creatures, quests, PvP, professions and items.",
+        "canonical": "https://wowkipedia.com/en/the-game/"
+      }
+    },
+    {
+      "path": "wiki/fr/wiki/index.html",
+      "cards_to_table": 0,
+      "rows_to_table": 0,
+      "deco_stripped": 0,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "Tout le wiki — Wowkipedia",
+        "description": "Index complet du wiki.",
+        "canonical": "https://wowkipedia.com/fr/wiki/"
+      }
+    },
+    {
+      "path": "wiki/en/wiki/index.html",
+      "cards_to_table": 0,
+      "rows_to_table": 0,
+      "deco_stripped": 0,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "The whole wiki — Wowkipedia",
+        "description": "Full wiki index.",
+        "canonical": "https://wowkipedia.com/en/wiki/"
+      }
+    },
+    {
+      "path": "wiki/fr/zones/index.html",
+      "cards_to_table": 0,
+      "rows_to_table": 53,
+      "deco_stripped": 1,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "Zones — Wowkipedia",
+        "description": "Régions nouvelles ou réinventées de l’Azeroth d’origine.",
+        "canonical": "https://wowkipedia.com/fr/zones/"
+      }
+    },
+    {
+      "path": "wiki/en/zones/index.html",
+      "cards_to_table": 0,
+      "rows_to_table": 53,
+      "deco_stripped": 1,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "Zones — Wowkipedia",
+        "description": "New or reimagined regions of original Azeroth.",
+        "canonical": "https://wowkipedia.com/en/zones/"
+      }
+    },
+    {
+      "path": "wiki/fr/donjons-raids/index.html",
+      "cards_to_table": 0,
+      "rows_to_table": 25,
+      "deco_stripped": 1,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "Donjons et raids — Wowkipedia",
+        "description": "Les neuf donjons du lancement et les trois raids prévus le 9 décembre 2026.",
+        "canonical": "https://wowkipedia.com/fr/donjons-raids/"
+      }
+    },
+    {
+      "path": "wiki/en/dungeons-raids/index.html",
+      "cards_to_table": 0,
+      "rows_to_table": 25,
+      "deco_stripped": 1,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "Dungeons and raids — Wowkipedia",
+        "description": "The nine launch dungeons and the three raids planned for December 9, 2026.",
+        "canonical": "https://wowkipedia.com/en/dungeons-raids/"
+      }
+    },
+    {
+      "path": "wiki/fr/creatures/index.html",
+      "cards_to_table": 0,
+      "rows_to_table": 13,
+      "deco_stripped": 1,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "Créatures — Wowkipedia",
+        "description": "Rubrique encore peu documentée par les sources officielles.",
+        "canonical": "https://wowkipedia.com/fr/creatures/"
+      }
+    },
+    {
+      "path": "wiki/en/creatures/index.html",
+      "cards_to_table": 0,
+      "rows_to_table": 13,
+      "deco_stripped": 1,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "Creatures — Wowkipedia",
+        "description": "A category still thinly covered by official sources.",
+        "canonical": "https://wowkipedia.com/en/creatures/"
+      }
+    },
+    {
+      "path": "wiki/fr/objets/index.html",
+      "cards_to_table": 8,
+      "rows_to_table": 0,
+      "deco_stripped": 1,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "Objets — Wowkipedia",
+        "description": "Itemisation et apparences, dans la limite de ce que Blizzard a détaillé.",
+        "canonical": "https://wowkipedia.com/fr/objets/"
+      }
+    },
+    {
+      "path": "wiki/en/items/index.html",
+      "cards_to_table": 8,
+      "rows_to_table": 0,
+      "deco_stripped": 1,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "Items — Wowkipedia",
+        "description": "Itemization and appearances, within what Blizzard has detailed.",
+        "canonical": "https://wowkipedia.com/en/items/"
+      }
+    },
+    {
+      "path": "wiki/fr/quetes/index.html",
+      "cards_to_table": 22,
+      "rows_to_table": 0,
+      "deco_stripped": 1,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "Quêtes et progression — Wowkipedia",
+        "description": "Progression, héritage et suites de quêtes documentées.",
+        "canonical": "https://wowkipedia.com/fr/quetes/"
+      }
+    },
+    {
+      "path": "wiki/en/quests/index.html",
+      "cards_to_table": 22,
+      "rows_to_table": 0,
+      "deco_stripped": 1,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "Quests and progression — Wowkipedia",
+        "description": "Progression, legacy and documented questlines.",
+        "canonical": "https://wowkipedia.com/en/quests/"
+      }
+    },
+    {
+      "path": "wiki/fr/metiers/index.html",
+      "cards_to_table": 0,
+      "rows_to_table": 27,
+      "deco_stripped": 1,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "Métiers — Wowkipedia",
+        "description": "Métiers, campement et plans d’artisanat.",
+        "canonical": "https://wowkipedia.com/fr/metiers/"
+      }
+    },
+    {
+      "path": "wiki/en/professions/index.html",
+      "cards_to_table": 0,
+      "rows_to_table": 27,
+      "deco_stripped": 1,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "Professions — Wowkipedia",
+        "description": "Professions, camping and crafting blueprints.",
+        "canonical": "https://wowkipedia.com/en/professions/"
+      }
+    },
+    {
+      "path": "wiki/fr/classes/index.html",
+      "cards_to_table": 10,
+      "rows_to_table": 0,
+      "deco_stripped": 1,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "Classes — Wowkipedia",
+        "description": "Les classes jouables de World of Warcraft: Forever, d’après les présentations détaillées publiées par Blizzard.",
+        "canonical": "https://wowkipedia.com/fr/classes/"
+      }
+    },
+    {
+      "path": "wiki/en/classes/index.html",
+      "cards_to_table": 10,
+      "rows_to_table": 0,
+      "deco_stripped": 1,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "Classes — Wowkipedia",
+        "description": "The playable classes of World of Warcraft: Forever, based on Blizzard’s published deep dives.",
+        "canonical": "https://wowkipedia.com/en/classes/"
+      }
+    },
+    {
+      "path": "wiki/fr/races/index.html",
+      "cards_to_table": 10,
+      "rows_to_table": 0,
+      "deco_stripped": 1,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "Races — Wowkipedia",
+        "description": "Les Éolides et les évolutions raciales annoncées.",
+        "canonical": "https://wowkipedia.com/fr/races/"
+      }
+    },
+    {
+      "path": "wiki/en/races/index.html",
+      "cards_to_table": 10,
+      "rows_to_table": 0,
+      "deco_stripped": 1,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "Races — Wowkipedia",
+        "description": "The Skyborne and the announced racial changes.",
+        "canonical": "https://wowkipedia.com/en/races/"
+      }
+    },
+    {
+      "path": "wiki/fr/guides/index.html",
+      "cards_to_table": 17,
+      "rows_to_table": 0,
+      "deco_stripped": 1,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "Bien débuter — Wowkipedia",
+        "description": "Préparer son arrivée: ensembles de règles, noms, installation.",
+        "canonical": "https://wowkipedia.com/fr/guides/"
+      }
+    },
+    {
+      "path": "wiki/en/guides/index.html",
+      "cards_to_table": 17,
+      "rows_to_table": 0,
+      "deco_stripped": 1,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "Getting started — Wowkipedia",
+        "description": "Getting ready: rulesets, names, installation.",
+        "canonical": "https://wowkipedia.com/en/guides/"
+      }
+    },
+    {
+      "path": "wiki/fr/glossaire/index.html",
+      "cards_to_table": 2,
+      "rows_to_table": 0,
+      "deco_stripped": 1,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "Glossaire — Wowkipedia",
+        "description": "Les termes propres à World of Warcraft: Forever.",
+        "canonical": "https://wowkipedia.com/fr/glossaire/"
+      }
+    },
+    {
+      "path": "wiki/en/glossary/index.html",
+      "cards_to_table": 2,
+      "rows_to_table": 0,
+      "deco_stripped": 1,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "Glossary — Wowkipedia",
+        "description": "Terms specific to World of Warcraft: Forever.",
+        "canonical": "https://wowkipedia.com/en/glossary/"
+      }
+    },
+    {
+      "path": "wiki/fr/jcj/index.html",
+      "cards_to_table": 5,
+      "rows_to_table": 0,
+      "deco_stripped": 1,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "JcJ — Wowkipedia",
+        "description": "Honneur, rangs, saisons et champ de bataille des îles des Sombrelances.",
+        "canonical": "https://wowkipedia.com/fr/jcj/"
+      }
+    },
+    {
+      "path": "wiki/en/pvp/index.html",
+      "cards_to_table": 5,
+      "rows_to_table": 0,
+      "deco_stripped": 1,
+      "deco_left_in_main": 0,
+      "seo": {
+        "title": "PvP — Wowkipedia",
+        "description": "Honor, ranks, seasons and the Darkspear Islands battleground.",
+        "canonical": "https://wowkipedia.com/en/pvp/"
+      }
+    },
+    {
+      "path": "wiki/fr/zones/liste-des-zones/index.html",
+      "cards_to_table": 0,
+      "rows_to_table": 0,
+      "deco_stripped": 1,
+      "deco_left_in_main": 2,
+      "seo": {
+        "title": "Liste des zones — Wowkipedia",
+        "description": "Index des zones présentes dans la liste de PNJ de la base de données Forever non officielle, consultée le 12 novembre 2026: 51 zones avec une fiche, 2837 PNJ, plus 26 donjons ou raids déjà couverts par une fiche d’instance ou le bestiaire (245 PNJ), et 202 PNJ sans zone indiquée.",
+        "canonical": "https://wowkipedia.com/fr/zones/liste-des-zones/"
+      }
+    },
+    {
+      "path": "wiki/en/zones/zone-list/index.html",
+      "cards_to_table": 0,
+      "rows_to_table": 0,
+      "deco_stripped": 1,
+      "deco_left_in_main": 2,
+      "seo": {
+        "title": "Zone list — Wowkipedia",
+        "description": "Index of zones present in the NPC list of the unofficial Forever database, consulted on 12 November 2026: 51 zones with a sheet, 2837 NPCs, plus 26 dungeons or raids already covered by an instance sheet or the bestiary (245 NPCs), and 202 NPCs with no zone given.",
+        "canonical": "https://wowkipedia.com/en/zones/zone-list/"
+      }
+    }
+  ],
+  "count": 30
+}

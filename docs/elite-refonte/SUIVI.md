@@ -157,3 +157,36 @@ Mesures locales ; le HTML grossit parce que 20 articles sont désormais listés 
 - L’en-tête réel (panorama, écussons et logo fournis par Mathieu) n’est pas le bandeau minimal de la maquette 04.
 - L’accueil n’affiche pas les modules fictifs de la maquette 01 (événements en cours, état des services, faux profil, compteurs maquette). Les lignes d’actus de l’accueil restent des séparateurs dans le panneau, pas des cartes individuelles dorées comme l’index.
 - Les écussons d’en-tête restent inspirés de Warcraft, non officiels (droits à vérifier avant production).
+
+- 2026-12-01, Europe/Paris — Étape 06 : Encyclopédie / recherche (listes et accueil de catégories seulement ; les fiches détaillées restent pour l’étape 07). Fond `#07131f`, panneaux `#0b1c2a`, bordure dorée fine, texte ivoire, jetons `--wk-elite-*` et classes `.wk-ds-*`. Index FR/EN concernés : encyclopédie, le jeu, wiki A–Z, zones (y compris liste-des-zones / zone-list), donjons-raids, créatures, objets, quêtes, métiers, classes, races, guides, glossaire, JcJ. Cartes et lignes converties en tableaux `.wk-ds-table` dans un wrapper `.wk-table-wrap` (défilement horizontal du tableau seulement, pas de débordement de page). Images d’ambiance retirées des mains de liste. Filtre existant `[data-wk-ency-filter]` réutilisé (champs ≥ 44 px, texte 16 px), y compris sur le wiki A–Z et Le jeu ; le formulaire est toujours dans `<main>` (un premier passage l’avait placé après l’en-tête du site sur 4 pages, corrigé). Rail Encyclopédie : bouton mobile compact 44 px, libellé FR « Encyclopédie », il ne pousse plus le contenu. Overlay de recherche existant conservé : icônes fonctionnelles seulement (plus de vignettes décoratives), localisation affichée si `zone`/`location` est connue, utilité seulement si le catalogue la fournit (ce n’est pas le cas aujourd’hui — rien n’est inventé). Couleurs de rareté Warcraft historiques préparées en CSS (`Poor`…`Heirloom`, Rare/Epic légèrement relevés pour l’AA) : les index de catégorie n’ont pas de qualité par objet, donc pas appliquées ici (étape 07). CSS partagé `wk-ency.css?v=491e13` (lien sur les index + injection depuis `wk-header.js` pour l’overlay). Chrome élite limité à `body.wk-elite-ency` pour ne pas retoucher les fiches. SEO/CSP/routes/données inchangés. Pas de déploiement, `main` intact.
+
+## Captures étape 06
+
+`/workspace/elite-refonte/captures-etape06/` : `avant-` / `apres-` pour encyclopédie 360/390/412/768/1440/1648/4K, zones et objets 1648 et 390, le-jeu 1648 et 390, encyclopedia EN 1648, liste-des-zones 1648 et 390, wiki 1648 et 390, recherche Gamon et Durotar, zoom 200 %, tables zones/objets, `comparaison-encyclopedie-1648.png`, `comparaison-encyclopedie-390.png`, `comparaison-zones-1648.png`, `comparaison-zones-390.png`, `comparaison-objets-1648.png`, `comparaison-le-jeu-1648.png`, `comparaison-maquette02-encyclopedie-1648.png`, `perf-avant.json`, `perf-apres.json`, `rapport-etape06.json`.
+
+## Performance (mesurée localement, 1648×928)
+
+| Page | | Avant | Après |
+|---|---|---|---|
+| Encyclopédie | HTML | 48 611 o | 48 683 o |
+|  | Poids total | 558 190 o (17 req.) | 571 017 o (18 req.) — + `wk-ency.css` |
+|  | LCP approx. | 124 ms | 84 ms |
+| Zones | HTML | 39 159 o | 45 565 o (tableaux plus verbeux) |
+|  | Poids total | 575 544 o (18 req.) | 567 899 o (18 req.) |
+|  | dont images | 256 450 o | 229 644 o (plus d’illustration d’ambiance) |
+|  | LCP approx. | 136 ms | 116 ms |
+| Objets | HTML | 27 100 o | 22 693 o |
+|  | Poids total | 598 998 o (20 req.) | 545 027 o (18 req.) |
+|  | dont images | 291 963 o | 229 644 o |
+|  | LCP approx. | 92 ms | 116 ms |
+
+Mesures locales. Le poids baisse sur Zones et Objets grâce au retrait des images décoratives ; l’accueil Encyclopédie grossit légèrement du fait de la feuille `wk-ency.css`. Les LCP restent du même ordre ; pas d’annonce de gain.
+
+## Écarts graphiques (étape 06, hors données)
+
+- La maquette `02-site-global.png` est un collage (fiches objet/zone/quête, talents, recettes, etc.) : ces fiches détaillées sont l’étape 07, non retouchées. Le panneau « Encyclopédie (liste compacte) » de la maquette montre un tableau d’objets avec rareté, iLvl et niveau — données absentes des index de catégorie, donc non affichées.
+- L’en-tête réel (panorama et écussons fournis par Mathieu) n’est pas le bandeau minimal de la maquette.
+- Les pastilles de compteur des groupes (Races, Classes…) restent des badges discrets ; les couleurs fonctionnelles remplies de l’accueil s’appliquent aux kickers d’actus, pas à une taxonomie inventée sur ces listes.
+- Couleurs de rareté prêtes en CSS mais sans markup de qualité sur les index.
+- Utilité dans les suggestions de recherche : non affichée, le catalogue actuel ne fournit pas ce champ.
+- Les écussons d’en-tête restent inspirés de Warcraft, non officiels (droits à vérifier avant production).
