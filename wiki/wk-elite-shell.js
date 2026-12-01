@@ -1,10 +1,18 @@
-/* V49.1 elite-09 : coquille design system (densité + .wk-ds-shell) sur les pages outils.
+/* V49.1 elite-09 : coquille design system (densité + .wk-ds-shell) sur toutes les pages (outils, fiches, index, communauté).
    localStorage 'wk-density' uniquement, déjà géré par wk-density.js. Aucun cookie, aucun réseau. */
 (function () {
   var main = document.getElementById('main-content') || document.getElementById('main');
   if (!main) return;
   main.classList.add('wk-ds-shell');
   if (!main.getAttribute('data-wk-density')) main.setAttribute('data-wk-density', 'confort');
+
+  if (!document.querySelector('link[href*="wk-theme-global.css"]')) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = new URL('wk-theme-global.css?v=491e19', document.currentScript && document.currentScript.src
+      ? document.currentScript.src : location.href).href;
+    document.head.appendChild(l);
+  }
   if (document.querySelector('[data-wk-density-switch]')) return;
 
   var lang = (document.documentElement.lang || 'fr').toLowerCase();

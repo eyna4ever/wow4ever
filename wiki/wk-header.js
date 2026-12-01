@@ -949,3 +949,11 @@ function enhanceEliteFiches() {
 }
 
 enhanceEliteFiches();
+
+/* V49.1 theme-global : coquille + 4 densités sur toutes les pages, composant partagé. */
+(function loadEliteShell() {
+  if (document.querySelector("script[src*=\"wk-elite-shell.js\"]")) return;
+  const s = document.createElement("script");
+  s.src = new URL("wk-elite-shell.js?v=491e19", import.meta.url).href;
+  (document.body || document.documentElement).appendChild(s);
+})();

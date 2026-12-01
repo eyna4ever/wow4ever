@@ -277,3 +277,56 @@ Thème Forever (`--wk-elite-*`) appliqué aux outils **existants** : générateu
 - Playwright OK (leveling, talents, atlas, recettes-forge, Durotar ; 1648 et 390 ; 4 densités leveling). Fond mesuré `rgb(7, 19, 31)`. Dossier : `/workspace/elite-refonte/captures-etape09/`.
 - Les échecs historiques des suites v46/v47/v48 (`wk-header.js?v=42c`, hashes de rebuild, textes d’origine) sont déjà présents sur `feature/elite-08-forum` : non introduits ici.
 
+
+## Thème global (2026-12-01, Europe/Paris)
+
+Branche `feature/elite-theme-global` depuis `feature/elite-09-guides` @ 68d9932fe. **Pas de déploiement**, `main` intact.
+
+Couverture via composants partagés : `wk-header.js?v=491e19` charge `wk-elite-shell.js`, qui pose `.wk-ds-shell` + 4 densités sur `#main-content` / `#main` et injecte `wk-theme-global.css?v=491e19` (fond `--wk-elite-bg`, césure des URL longues). Pas de CSS dupliqué par type de page. Catalogue de recherche (`SEARCH_V=491e08`), Atlas (`VER=491e07`, tuiles inchangées) et logique de positions non modifiés. Écussons toujours absents de `body.community` (droits à vérifier).
+
+### Tableau de couverture (réel)
+
+| Type | FR | EN | Thème élite | Note |
+|---|---|---|---|---|
+| Accueil | oui | oui | oui | déjà coquille depuis l’étape 04 |
+| Actualités (index + fiches) | oui | oui | oui | densité ajoutée sur le `main` |
+| Encyclopédie | oui | oui | oui | |
+| Wiki A–Z | oui | oui | oui | |
+| Le jeu | oui | oui | oui | |
+| Zones (index + fiches) | oui | oui | oui | chrome carte = étape 09 ; densité désormais sur les fiches |
+| Donjons / raids | oui | oui | oui | |
+| Créatures | oui | oui | oui | |
+| Métiers (index, recettes) | oui | oui | oui | calculateur : étape 09 |
+| Objets | oui | oui | oui | |
+| Quêtes | oui | oui | oui | |
+| JcJ | oui | oui | oui | |
+| Classes | oui | oui | oui | |
+| Races | oui | oui | oui | |
+| Guides | oui | oui | oui | |
+| Atlas mondial | oui | oui | oui | étape 09 |
+| Outils leveling / talents | oui | oui | oui | étape 09 |
+| Glossaire | oui | oui | oui | |
+| Recherche (overlay header) | oui | oui | oui | fonctions inchangées |
+| Sources et licences | oui | oui | oui | débordement mobile 390 px corrigé (césure) |
+| Design system (page de test, noindex) | oui | n/a | oui | hors navigation ; CSS global ajouté |
+| Forum | oui | non | oui / partiel | UI communauté FR seulement (écart déjà documenté à l’étape 08) |
+| Compte, confidentialité, notifications, modération, composition, sujets, erreurs | oui | non | oui | héritage `base.html` + shell ; pas de captures visuelles de chaque écran |
+| 404 | non | non | non | aucune page 404 dans le dépôt ; non inventée ; la 404 serveur reste non stylée |
+| Mentions légales hors /privacy/ et sources | n/a | n/a | — | pas d’autre page légale autonome |
+| Écussons header | partiel | partiel | partiel | inchangés, pas étendus au forum ; droits à vérifier |
+
+### Poids
+
+`wk-theme-global.css` ≈ 0,8 ko ; `wk-elite-shell.js` ≈ 2,4 ko (déjà à l’étape 09). Jeton header 491e19 uniquement (design 491e08, SEARCH 491e08, Atlas VER 491e07).
+
+### Écarts honnêtes qui restent
+
+- Pas de 404 thématisée.
+- Espace communauté sans interface EN.
+- Données positions forever-db 491e16 non présentes sur cette branche (la prod actuelle les porte ; CSS `is-focus` déjà préparé à l’étape 09).
+- Instantanés `pipeline/data/internal/head-html` non mis à jour (archives internes, pas des pages publiées).
+- Suites historiques v46/v47/v48 (jeton `42c`, hashes) toujours en échec, déjà sur elite-08.
+- Droits des écussons toujours à vérifier ; pas de déploiement de la refonte.
+
+Captures avant/après : `/workspace/elite-refonte/captures-theme-global/{avant,apres}/`.
+

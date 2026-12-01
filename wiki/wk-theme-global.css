@@ -1,0 +1,25 @@
+/* V49.1 theme-global : filet partagé pour les pages qui ont déjà wk-design
+   mais pas encore la coquille .wk-ds-shell (sources, crédits, fonds, débordements).
+   Jetons --wk-elite-* uniquement. Pas de nouvelle fonction, pas d'art d'écusson. */
+html[data-theme="wow"] body.v2:has(.wk-ds-shell),
+html[data-theme="wow"] body.v39:has(.wk-ds-shell),
+html[data-theme="wow"] body.community:has(.wk-ds-shell){
+  background-color:var(--wk-elite-bg, #07131f);
+  color:var(--wk-elite-text, #eeeae2);
+}
+.wk-ds-shell,
+.wk-ds-shell a,
+.wk-credits,
+.wk-credits a,
+.article-section a{
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
+/* Tables / pre existants : pas de débordement horizontal à 360px. */
+.wk-ds-shell table,
+.wk-ds-shell pre,
+.wk-credits table,
+.wk-credits pre{
+  max-width:100%;
+  overflow-x:auto;
+}
