@@ -1,0 +1,122 @@
+Paquet V49.1 elite-positions (positions forever-db uniquement)
+Branche feature/elite-positions-prod, greffée sur la base en ligne
+feature/elite-06-atlas-fr @ 6009add0 (30/11/2026, Europe/Paris).
+Jeton header / Atlas / CSS positions ?v=491e16.
+Design (wk-design.css) et jeton JSON du catalogue restent en 491e07.
+La refonte (étapes 02–07, jetons 491e08+, wk-density) n’est PAS dans ce paquet
+et ne doit pas être déployée (droits des écussons à vérifier, pas de merge).
+
+Contenu appliqué seulement :
+  — données lazy-load wiki/assets/atlas/positions-forever-491e16/ (index +
+    morceaux par zone, LICENSE-DATA.txt, forme modifiable gzip, GPL-3.0)
+  — JS/CSS Atlas (applySearchFocus, bandeau « Source : forever-db (GPL-3.0). »,
+    repères 44px contre-scalés, voile de zone possible inchangé si pas de pion)
+  — recherche → Atlas (PNJ / créature / objet / quête / poi…, retargetToAtlas)
+  — entrée « Positions de l’Atlas (forever-db) » sur les pages noindex
+    Sources et licences (FR/EN), distincte du forever-db de Polestar
+  — aucun pion communautaire (positions-491e15 non servi)
+  — invalidation de cache mécanique : wk-header.js?v=491e07 → 491e16 sur les
+    6301 HTML (pas un déploiement de la refonte)
+
+Caddyfile, CSP, forum, Raveforge, ForgeCraft : inchangés. Pas de merge sur main.
+
+Base attendue : release elite-06 en ligne (jeton 491e07), détectée via le
+symlink current (surcharge $W491_EXPECT_OLD). Retour arrière vers cette base.
+
+Archive : wow4ever-wiki-v491-elite-positions.tar.gz
+  SHA-256 e9240999b5a8554a492eec9d1b939e40fe03d83da95e914747846fb93058744d
+  6360 fichiers (6301 HTML + modules/CSS/données positions + baseline)
+Script de mise à jour : update-v491-elite-positions.sh
+  SHA-256 fd0d252f02b18fb9c065727df6a52ca0d76e9c9435df81b215c5f3ac8ff6a79f
+Script de retour arrière (modèle) : rollback-v491-elite-positions.sh
+  SHA-256 54a95ed96125386bdcf55351058509981517766287e79c36e7e6cd6077151c2c
+Empreinte wiki attendue après application : 779f9bbc44a7407c2a32aa8c52e3e62eba7c9d61869a511c302f022a5330fd22
+  11832 fichiers wiki, 6301 pages HTML, jeton modules 491e16, design 491e07
+Succès : V491_ELITE_POSITIONS_READY
+Retour arrière : bash /root/wow4ever-rollback-v491-elite-positions.sh
+  (-> WOW4EVER_ROLLBACK_V491_ELITE_POSITIONS_DONE, release elite-06 via current)
+
+W491_RETRY=1 est prévu dans w.sh. Dry-run possible : W491_TEST=1.
+La sauvegarde (release + Caddyfile + sqlite hors dry-run) est vérifiée
+restaurable AVANT la bascule (gzip -t, liste, extraction témoin).
+
+Ce paquet a été préparé hors de Hetzner. send.py n’a PAS été lancé ici
+(computerUse requis pour l’ouverture du port et l’envoi vers 178.104.54.20:8738).
+
+------------------------------------------------------------------------------
+Commandes exactes (computerUse / opérateur)
+
+1) Publier les artefacts sur la release GitHub habituelle (depuis une machine
+   où gh est authentifié sur eyna4ever/wow4ever) :
+
+   gh release upload deploy-v5-20261030 \
+     deploy/v491-elite-positions/wow4ever-wiki-v491-elite-positions.tar.gz \
+     deploy/v491-elite-positions/update-v491-elite-positions.sh \
+     deploy/v491-elite-positions/rollback-v491-elite-positions.sh \
+     --repo eyna4ever/wow4ever \
+     --clobber
+
+   Vérifier les SHA-256 des fichiers téléchargeables avant d’ouvrir le port.
+
+2) Sur la machine de contrôle, dossier /workspace/v491-elite-positions-nc/
+   (w.sh + send.py). send.py envoie w.sh vers 178.104.54.20:8738 :
+
+   cd /workspace/v491-elite-positions-nc
+   python3 send.py
+
+   w.sh (déjà dans le flux) : ferme le port 8738, télécharge le script
+   d’update, vérifie le SHA-256, lance
+   W491_RETRY=1 W491_URL=https://github.com/eyna4ever/wow4ever/releases/download/deploy-v5-20261030/wow4ever-wiki-v491-elite-positions.tar.gz
+   bash /root/u491elitepos.sh
+
+3) Contrôles curl après succès V491_ELITE_POSITIONS_READY
+   (CSP attendue, identique à la prod elite-06 du 2026-12-01, Europe/Paris) :
+
+   CSP='default-src '"'"'none'"'"'; script-src '"'"'self'"'"'; style-src '"'"'self'"'"'; img-src '"'"'self'"'"'; font-src '"'"'self'"'"'; connect-src '"'"'self'"'"'; manifest-src '"'"'self'"'"'; base-uri '"'"'none'"'"'; form-action '"'"'self'"'"'; frame-ancestors '"'"'none'"'"'; object-src '"'"'none'"'"''
+
+   # Accueil
+   curl -sS -D - -o /tmp/wk-home.html --max-redirs 0 https://wowkipedia.com/fr/ | head
+   grep -o 'wk-header.js?v=[^"]*' /tmp/wk-home.html | head -1   # attendu : 491e16
+   grep -o 'wk-design.css?v=[^"]*' /tmp/wk-home.html | head -1  # attendu : 491e07
+   grep -c 'wk-density.js\|491e08\|positions-forever-491e16' /tmp/wk-home.html  # 0
+
+   # Atlas (page + sondes Gamon / Swiftbite — le HTML initial porte le jeton CSS)
+   curl -sS -D - -o /tmp/wk-atlas.html --max-redirs 0 \
+     'https://wowkipedia.com/fr/guides/atlas-mondial/'
+   grep -o 'wk-atlas.css?v=[^"]*' /tmp/wk-atlas.html | head -1   # attendu : 491e16
+   curl -sS -o /dev/null -w '%{http_code}\n' \
+     'https://wowkipedia.com/fr/guides/atlas-mondial/?z=orgrimmar&m=npc:6466&q=Gamon'
+   curl -sS -o /dev/null -w '%{http_code}\n' \
+     'https://wowkipedia.com/fr/guides/atlas-mondial/?z=foret-d-elwynn&m=npc:100&q=Gruff%20Swiftbite'
+   curl -sS -o /dev/null -w '%{http_code}\n' \
+     'https://wowkipedia.com/assets/atlas/positions-forever-491e16/index.json?v=491e16'
+   curl -sS -o /dev/null -w '%{http_code}\n' \
+     'https://wowkipedia.com/assets/atlas/positions-491e15.json'   # attendu : 404
+
+   # Sources et licences (noindex)
+   curl -sS -D - -o /tmp/wk-src.html --max-redirs 0 \
+     https://wowkipedia.com/fr/sources-et-licences/
+   grep -i 'noindex' /tmp/wk-src.html | head
+   grep -F 'foreverfraddons/forever-db' /tmp/wk-src.html | head
+
+   # En-têtes / CSP inchangés (accueil, atlas, sources) :
+   for u in https://wowkipedia.com/fr/ \
+            https://wowkipedia.com/fr/guides/atlas-mondial/ \
+            https://wowkipedia.com/fr/sources-et-licences/; do
+     curl -sS -D - -o /dev/null --max-redirs 0 "$u" | tr -d '\r' \
+       | grep -i '^content-security-policy:'
+   done
+   # doit rester exactement :
+   # content-security-policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'
+
+   # NE JAMAIS toucher à Raveforge. Contrôles de non-régression uniquement :
+   curl -sS -D - -o /dev/null --max-redirs 0 https://raveforge.eu/ | tr -d '\r' | head -8
+   # attendu : HTTP/2 401
+   curl -sS -D - -o /dev/null --max-redirs 0 https://www.raveforge.eu/ | tr -d '\r' | head -8
+   # attendu : HTTP/2 301  location: https://raveforge.eu/
+
+4) Retour arrière (si besoin) :
+
+   bash /root/wow4ever-rollback-v491-elite-positions.sh
+   # succès : WOW4EVER_ROLLBACK_V491_ELITE_POSITIONS_DONE
+   # Puis revérifier wk-header.js?v=491e07 et les mêmes curl CSP / raveforge.

@@ -1,0 +1,26 @@
+/* Recherche → Atlas : lien Fiche secondaire, cibles tactiles 44px. */
+.wk-search-results .has-fiche,
+.wk-cresults .has-fiche{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:stretch;
+  gap:.45rem;
+}
+.wk-search-results .has-fiche .wk-result,
+.wk-cresults .has-fiche .wk-result{flex:1 1 12rem;}
+.wk-search-results .wk-result-fiche,
+.wk-cresults .wk-result-fiche{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  min-width:44px;
+  padding:.4rem .85rem;
+  color:var(--wk-elite-gold,#c9b56a);
+  border:1px solid var(--wk-elite-gold,#c9b56a);
+  border-radius:8px;
+  text-decoration:none;
+  font-size:.85rem;
+  line-height:1.2;
+  background:rgba(7,19,31,.55);
+}

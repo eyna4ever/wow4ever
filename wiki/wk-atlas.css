@@ -54,3 +54,31 @@
   .wk-atlas .wk-map-filters{max-height:28vh}
   .wk-atlas .wk-pin[data-cluster]{width:32px;height:32px;margin:-16px 0 0 -16px;font:700 12px/28px var(--q-serif,serif)}
 }
+
+/* elite-positions: bandeau de provenance + cibles tactiles des repères ciblés */
+.wk-atlas-focus{margin:0 0 .75rem;padding:.65rem .85rem;border:1px solid var(--wk-elite-border,var(--q-gold,#b8913a));border-radius:8px;background:var(--wk-elite-panel,#0b1c2a);color:var(--wk-elite-text,#eeeae2)}
+.wk-atlas-focus p{margin:0 0 .45em;line-height:1.4}
+.wk-atlas-clear-focus{min-height:44px;padding:.35em .85em;border:1px solid var(--wk-elite-border,#b99742);border-radius:8px;background:var(--wk-elite-gold,#e9bd42);color:var(--wk-elite-ink,#07131f);font:inherit;font-weight:650;cursor:pointer}
+.wk-atlas-clear-focus:focus-visible{outline:3px solid var(--wk-elite-gold,#e9bd42);outline-offset:2px}
+#wk-atlas-root.is-focus .wk-pin{
+  width:44px;height:44px;margin:-22px 0 0 -22px;
+  border:2px solid var(--wk-elite-gold,#e9bd42);
+  box-sizing:border-box;
+  transform:scale(calc(1 / var(--wk-atlas-zoom, 1)));
+  transform-origin:center center;
+}
+#wk-atlas-root.is-focus .wk-atlas-status[data-s="estimated"]{color:var(--wk-elite-orange,#efa953);font-weight:650}
+#wk-atlas-root.is-focus .wk-atlas-status[data-s="confirmed"]{color:var(--wk-elite-green,#65d27c);font-weight:650}
+
+/* En mode recherche ciblée, la carte passe avant la légende pour que le repère / le voile soit visible. */
+#wk-atlas-root.is-focus .wk-map,
+#wk-atlas-root.is-possible .wk-map{display:flex;flex-direction:column;}
+#wk-atlas-root.is-focus .wk-atlas-stage-wrap,
+#wk-atlas-root.is-possible .wk-atlas-stage-wrap{order:-2;}
+#wk-atlas-root.is-focus .wk-map-card,
+#wk-atlas-root.is-possible .wk-map-card{order:-1;}
+#wk-atlas-root.is-focus .wk-map-filters,
+#wk-atlas-root.is-possible .wk-map-filters{order:3;}
+
+#wk-atlas-root.is-focus .wk-atlas-status[data-s="forever-db"]{color:var(--wk-elite-gold,#e9bd42);font-weight:650}
+.wk-atlas-status[data-s="forever-db"]{background:rgba(185,151,66,.22)}

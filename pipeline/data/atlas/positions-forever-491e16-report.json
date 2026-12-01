@@ -1,0 +1,635 @@
+{
+  "source_build": "2026-11-30",
+  "source_hash": "b26f7a00791a6224",
+  "token": "491e16",
+  "publication": "forever-db-gpl3",
+  "counts": {
+    "entities": 15369,
+    "points": 122339,
+    "by_kind": {
+      "npc": 8712,
+      "object": 6572,
+      "quest": 85
+    },
+    "maps_with_points": 49,
+    "maps_without_points": [
+      "ile-de-zephras"
+    ]
+  },
+  "import": {
+    "spz_pairs_on_atlas_maps": 118313,
+    "spm_pairs_on_atlas_maps": 43205,
+    "qsp_pairs_on_atlas_maps": 471,
+    "skipped_out_of_range": 0,
+    "skipped_unknown_or_off_atlas_map": 970,
+    "entities_dropped_not_in_catalog": 887
+  },
+  "coverage": [
+    {
+      "map": 1411,
+      "id": "durotar",
+      "name": {
+        "fr": "Durotar",
+        "en": "Durotar"
+      },
+      "entities": 497,
+      "points": 3343
+    },
+    {
+      "map": 1412,
+      "id": "mulgore",
+      "name": {
+        "fr": "Mulgore",
+        "en": "Mulgore"
+      },
+      "entities": 701,
+      "points": 3135
+    },
+    {
+      "map": 1413,
+      "id": "les-tarides",
+      "name": {
+        "fr": "Les Tarides",
+        "en": "The Barrens"
+      },
+      "entities": 1109,
+      "points": 6190
+    },
+    {
+      "map": 1416,
+      "id": "montagnes-d-alterac",
+      "name": {
+        "fr": "Montagnes d'Alterac",
+        "en": "Alterac Mountains"
+      },
+      "entities": 575,
+      "points": 2672
+    },
+    {
+      "map": 1417,
+      "id": "hautes-terres-arathies",
+      "name": {
+        "fr": "Hautes-terres Arathies",
+        "en": "Arathi Highlands"
+      },
+      "entities": 406,
+      "points": 2154
+    },
+    {
+      "map": 1418,
+      "id": "terres-ingrates",
+      "name": {
+        "fr": "Terres ingrates",
+        "en": "Badlands"
+      },
+      "entities": 300,
+      "points": 2209
+    },
+    {
+      "map": 1419,
+      "id": "terres-foudroyees",
+      "name": {
+        "fr": "Terres foudroyées",
+        "en": "Blasted Lands"
+      },
+      "entities": 266,
+      "points": 1956
+    },
+    {
+      "map": 1420,
+      "id": "clairieres-de-tirisfal",
+      "name": {
+        "fr": "Clairières de Tirisfal",
+        "en": "Tirisfal Glades"
+      },
+      "entities": 593,
+      "points": 4059
+    },
+    {
+      "map": 1421,
+      "id": "foret-des-pins-argentes",
+      "name": {
+        "fr": "Forêt des Pins argentés",
+        "en": "Silverpine Forest"
+      },
+      "entities": 433,
+      "points": 2332
+    },
+    {
+      "map": 1422,
+      "id": "maleterres-de-l-ouest",
+      "name": {
+        "fr": "Maleterres de l’ouest",
+        "en": "Western Plaguelands"
+      },
+      "entities": 387,
+      "points": 2000
+    },
+    {
+      "map": 1423,
+      "id": "maleterres-de-l-est",
+      "name": {
+        "fr": "Maleterres de l'est",
+        "en": "Eastern Plaguelands"
+      },
+      "entities": 401,
+      "points": 2872
+    },
+    {
+      "map": 1424,
+      "id": "contreforts-de-hautebrande",
+      "name": {
+        "fr": "Contreforts de Hautebrande",
+        "en": "Hillsbrad Foothills"
+      },
+      "entities": 719,
+      "points": 3090
+    },
+    {
+      "map": 1425,
+      "id": "les-hinterlands",
+      "name": {
+        "fr": "Les Hinterlands",
+        "en": "The Hinterlands"
+      },
+      "entities": 433,
+      "points": 2489
+    },
+    {
+      "map": 1426,
+      "id": "dun-morogh",
+      "name": {
+        "fr": "Dun Morogh",
+        "en": "Dun Morogh"
+      },
+      "entities": 581,
+      "points": 2650
+    },
+    {
+      "map": 1427,
+      "id": "gorge-des-vents-brulants",
+      "name": {
+        "fr": "Gorge des Vents brûlants",
+        "en": "Searing Gorge"
+      },
+      "entities": 213,
+      "points": 1287
+    },
+    {
+      "map": 1428,
+      "id": "steppes-ardentes",
+      "name": {
+        "fr": "Steppes ardentes",
+        "en": "Burning Steppes"
+      },
+      "entities": 199,
+      "points": 1447
+    },
+    {
+      "map": 1429,
+      "id": "foret-d-elwynn",
+      "name": {
+        "fr": "Forêt d'Elwynn",
+        "en": "Elwynn Forest"
+      },
+      "entities": 583,
+      "points": 3336
+    },
+    {
+      "map": 1431,
+      "id": "bois-de-la-penombre",
+      "name": {
+        "fr": "Bois de la Pénombre",
+        "en": "Duskwood"
+      },
+      "entities": 370,
+      "points": 3104
+    },
+    {
+      "map": 1432,
+      "id": "loch-modan",
+      "name": {
+        "fr": "Loch Modan",
+        "en": "Loch Modan"
+      },
+      "entities": 374,
+      "points": 1940
+    },
+    {
+      "map": 1433,
+      "id": "les-carmines",
+      "name": {
+        "fr": "Les Carmines",
+        "en": "Redridge Mountains"
+      },
+      "entities": 335,
+      "points": 2064
+    },
+    {
+      "map": 1434,
+      "id": "vallee-de-strangleronce",
+      "name": {
+        "fr": "Vallée de Strangleronce",
+        "en": "Stranglethorn Vale"
+      },
+      "entities": 625,
+      "points": 3691
+    },
+    {
+      "map": 1435,
+      "id": "marais-des-chagrins",
+      "name": {
+        "fr": "Marais des Chagrins",
+        "en": "Swamp of Sorrows"
+      },
+      "entities": 211,
+      "points": 2256
+    },
+    {
+      "map": 1436,
+      "id": "marche-de-l-ouest",
+      "name": {
+        "fr": "Marche de l'Ouest",
+        "en": "Westfall"
+      },
+      "entities": 339,
+      "points": 2503
+    },
+    {
+      "map": 1437,
+      "id": "les-paluns",
+      "name": {
+        "fr": "Les Paluns",
+        "en": "Wetlands"
+      },
+      "entities": 455,
+      "points": 3646
+    },
+    {
+      "map": 1438,
+      "id": "teldrassil",
+      "name": {
+        "fr": "Teldrassil",
+        "en": "Teldrassil"
+      },
+      "entities": 537,
+      "points": 2218
+    },
+    {
+      "map": 1439,
+      "id": "sombrivage",
+      "name": {
+        "fr": "Sombrivage",
+        "en": "Darkshore"
+      },
+      "entities": 410,
+      "points": 2258
+    },
+    {
+      "map": 1440,
+      "id": "orneval",
+      "name": {
+        "fr": "Orneval",
+        "en": "Ashenvale"
+      },
+      "entities": 556,
+      "points": 3409
+    },
+    {
+      "map": 1441,
+      "id": "mille-pointes",
+      "name": {
+        "fr": "Mille pointes",
+        "en": "Thousand Needles"
+      },
+      "entities": 296,
+      "points": 2541
+    },
+    {
+      "map": 1442,
+      "id": "les-serres-rocheuses",
+      "name": {
+        "fr": "Les Serres-Rocheuses",
+        "en": "Stonetalon Mountains"
+      },
+      "entities": 333,
+      "points": 2108
+    },
+    {
+      "map": 1443,
+      "id": "desolace",
+      "name": {
+        "fr": "Désolace",
+        "en": "Desolace"
+      },
+      "entities": 449,
+      "points": 3394
+    },
+    {
+      "map": 1444,
+      "id": "feralas",
+      "name": {
+        "fr": "Feralas",
+        "en": "Feralas"
+      },
+      "entities": 427,
+      "points": 2792
+    },
+    {
+      "map": 1445,
+      "id": "marecage-d-aprefange",
+      "name": {
+        "fr": "Marécage d'Âprefange",
+        "en": "Dustwallow Marsh"
+      },
+      "entities": 559,
+      "points": 3625
+    },
+    {
+      "map": 1446,
+      "id": "tanaris",
+      "name": {
+        "fr": "Tanaris",
+        "en": "Tanaris"
+      },
+      "entities": 321,
+      "points": 3104
+    },
+    {
+      "map": 1447,
+      "id": "azshara",
+      "name": {
+        "fr": "Azshara",
+        "en": "Azshara"
+      },
+      "entities": 324,
+      "points": 3675
+    },
+    {
+      "map": 1448,
+      "id": "gangrebois",
+      "name": {
+        "fr": "Gangrebois",
+        "en": "Felwood"
+      },
+      "entities": 277,
+      "points": 1637
+    },
+    {
+      "map": 1449,
+      "id": "cratere-d-un-goro",
+      "name": {
+        "fr": "Cratère d'Un'Goro",
+        "en": "Un'Goro Crater"
+      },
+      "entities": 195,
+      "points": 3025
+    },
+    {
+      "map": 1450,
+      "id": "reflet-de-lune",
+      "name": {
+        "fr": "Reflet-de-Lune",
+        "en": "Moonglade"
+      },
+      "entities": 130,
+      "points": 662
+    },
+    {
+      "map": 1451,
+      "id": "silithus",
+      "name": {
+        "fr": "Silithus",
+        "en": "Silithus"
+      },
+      "entities": 298,
+      "points": 2254
+    },
+    {
+      "map": 1452,
+      "id": "berceau-de-l-hiver",
+      "name": {
+        "fr": "Berceau-de-l’Hiver",
+        "en": "Winterspring"
+      },
+      "entities": 294,
+      "points": 1746
+    },
+    {
+      "map": 1453,
+      "id": "hurlevent",
+      "name": {
+        "fr": "Hurlevent",
+        "en": "Stormwind City"
+      },
+      "entities": 1167,
+      "points": 1921
+    },
+    {
+      "map": 1454,
+      "id": "orgrimmar",
+      "name": {
+        "fr": "Orgrimmar",
+        "en": "Orgrimmar"
+      },
+      "entities": 808,
+      "points": 1494
+    },
+    {
+      "map": 1455,
+      "id": "forgefer",
+      "name": {
+        "fr": "Forgefer",
+        "en": "Ironforge"
+      },
+      "entities": 789,
+      "points": 1429
+    },
+    {
+      "map": 1456,
+      "id": "thunder-bluff",
+      "name": {
+        "fr": "Thunder Bluff",
+        "en": "Thunder Bluff"
+      },
+      "entities": 370,
+      "points": 786
+    },
+    {
+      "map": 1457,
+      "id": "darnassus",
+      "name": {
+        "fr": "Darnassus",
+        "en": "Darnassus"
+      },
+      "entities": 314,
+      "points": 820
+    },
+    {
+      "map": 1458,
+      "id": "fossoyeuse",
+      "name": {
+        "fr": "Fossoyeuse",
+        "en": "Undercity"
+      },
+      "entities": 512,
+      "points": 1247
+    },
+    {
+      "map": 1459,
+      "id": "vallee-d-alterac",
+      "name": {
+        "fr": "Vallée d'Alterac",
+        "en": "Alterac Valley"
+      },
+      "entities": 335,
+      "points": 1802
+    },
+    {
+      "map": 2482,
+      "id": "mont-hyjal",
+      "name": {
+        "fr": "Mont Hyjal",
+        "en": "Mount Hyjal"
+      },
+      "entities": 175,
+      "points": 2891
+    },
+    {
+      "map": 2548,
+      "id": "rives-claires",
+      "name": {
+        "fr": "Rives Claires",
+        "en": "Riverglades"
+      },
+      "entities": 292,
+      "points": 4943
+    },
+    {
+      "map": 2652,
+      "id": "shen-dralas",
+      "name": {
+        "fr": "Shen’dralas",
+        "en": "Shen’dralas"
+      },
+      "entities": 23,
+      "points": 133
+    },
+    {
+      "map": 2665,
+      "id": "ile-de-zephras",
+      "name": {
+        "fr": "Île de Zéphras",
+        "en": "Zephras Isle"
+      },
+      "entities": 0,
+      "points": 0
+    }
+  ],
+  "probes": {
+    "npc:100": {
+      "id": "npc:100",
+      "kind": "npc",
+      "name": {
+        "fr": "Gruff Swiftbite",
+        "en": "Gruff Swiftbite"
+      },
+      "source": "forever-db",
+      "licence": "GPL-3.0",
+      "locations": [
+        {
+          "map": 1429,
+          "zone": "foret-d-elwynn",
+          "x": 25.4,
+          "y": 89.8,
+          "source": "forever-db"
+        },
+        {
+          "map": 1429,
+          "zone": "foret-d-elwynn",
+          "x": 26.1,
+          "y": 91.9,
+          "source": "forever-db"
+        },
+        {
+          "map": 1429,
+          "zone": "foret-d-elwynn",
+          "x": 26.4,
+          "y": 86.7,
+          "source": "forever-db"
+        },
+        {
+          "map": 1429,
+          "zone": "foret-d-elwynn",
+          "x": 27.7,
+          "y": 86.0,
+          "source": "forever-db"
+        },
+        {
+          "map": 1429,
+          "zone": "foret-d-elwynn",
+          "x": 27.9,
+          "y": 88.2,
+          "source": "forever-db"
+        }
+      ]
+    },
+    "npc:6466": {
+      "id": "npc:6466",
+      "kind": "npc",
+      "name": {
+        "fr": "Gamon",
+        "en": "Gamon"
+      },
+      "source": "forever-db",
+      "licence": "GPL-3.0",
+      "locations": [
+        {
+          "map": 1454,
+          "zone": "orgrimmar",
+          "x": 53.0,
+          "y": 65.0,
+          "source": "forever-db"
+        },
+        {
+          "map": 1454,
+          "zone": "orgrimmar",
+          "x": 54.0,
+          "y": 68.0,
+          "source": "forever-db"
+        },
+        {
+          "map": 1454,
+          "zone": "orgrimmar",
+          "x": 55.0,
+          "y": 67.0,
+          "source": "forever-db"
+        }
+      ]
+    },
+    "object:36": {
+      "id": "object:36",
+      "kind": "object",
+      "name": {
+        "fr": "Broken Barrel",
+        "en": "Broken Barrel"
+      },
+      "source": "forever-db",
+      "licence": "GPL-3.0",
+      "locations": [
+        {
+          "map": 1436,
+          "zone": "marche-de-l-ouest",
+          "x": 40.5,
+          "y": 47.8,
+          "source": "forever-db"
+        }
+      ]
+    }
+  },
+  "bytes": {
+    "index": 340592,
+    "chunks_total": 14296751,
+    "gzip_export": 939465
+  }
+}

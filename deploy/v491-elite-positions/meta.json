@@ -1,0 +1,19 @@
+{
+  "label": "v491-elite-positions",
+  "branch": "feature/elite-positions-prod",
+  "base": "feature/elite-06-atlas-fr",
+  "base_commit": "6009add0cb2ebc6ab118b5b8cb96896c6a2676e9",
+  "base_label": "elite-06",
+  "token": "491e16",
+  "expect_old_token": "491e07",
+  "tarball": "wow4ever-wiki-v491-elite-positions.tar.gz",
+  "tarball_sha256": "e9240999b5a8554a492eec9d1b939e40fe03d83da95e914747846fb93058744d",
+  "update_sha256": "fd0d252f02b18fb9c065727df6a52ca0d76e9c9435df81b215c5f3ac8ff6a79f",
+  "rollback_sha256": "54a95ed96125386bdcf55351058509981517766287e79c36e7e6cd6077151c2c",
+  "wiki_fingerprint": "779f9bbc44a7407c2a32aa8c52e3e62eba7c9d61869a511c302f022a5330fd22",
+  "files": 6360,
+  "wiki_files": 11832,
+  "html": 6301,
+  "success": "V491_ELITE_POSITIONS_READY",
+  "rollback_done": "WOW4EVER_ROLLBACK_V491_ELITE_POSITIONS_DONE"
+}
