@@ -1,0 +1,139 @@
+/* V49.1 elite-09 : thème Forever (tokens --wk-elite-*) pour les outils existants.
+   Leveling, talents, métiers (calculatrice), Atlas et cartes de zone.
+   N’invente aucune fonction. Compatible avec un futur lazy-load positions (is-focus, --wk-atlas-zoom). */
+.wk-lvl, .wk-tal, .wk-craft{
+  --ink: var(--wk-elite-text, #eeeae2);
+  --ink2: var(--wk-elite-muted, #b8c5d0);
+  --edge: var(--wk-elite-border, #b99742);
+  --gold-d: var(--wk-elite-gold, #e9bd42);
+  color: var(--wk-elite-text, #eeeae2);
+}
+.v2-article .wk-lvl,
+.v2-article .wk-tal,
+.v2-article .wk-craft{color:var(--wk-elite-text,#eeeae2)}
+.wk-lvl h2,.wk-lvl h3,.wk-lvl h4,
+.wk-tal h3,.wk-tal h4,
+.wk-craft h2,.wk-craft h3{color:var(--wk-elite-gold,#e9bd42)}
+.wk-lvl a,.wk-tal a,.wk-craft a{color:var(--wk-elite-blue,#69b9ef)}
+.wk-lvl-note,.wk-lvl-hint,.wk-tal-note,.wk-tal-hint,.wk-craft-status,.wk-craft-empty{color:var(--wk-elite-muted,#b8c5d0)}
+.wk-lvl-remark,.wk-tal-warn,.wk-craft-pending{color:var(--wk-elite-orange,#efa953)}
+
+.wk-lvl .wk-dfilter,
+.wk-tal .wk-dfilter,
+.wk-craft .wk-dfilter,
+.wk-lvl-input,
+.wk-tal-input,
+.wk-craft-input,
+.wk-craft .wk-dmore{
+  min-height: var(--wk-elite-min-tap, 44px);
+  color: var(--wk-elite-text, #eeeae2);
+  border: 1px solid var(--wk-elite-border, #b99742);
+  background: var(--wk-elite-panel, #0b1c2a);
+  border-radius: 8px;
+}
+.wk-lvl .wk-dfilter:hover,.wk-lvl .wk-dfilter:focus-visible,
+.wk-tal .wk-dfilter:hover,.wk-tal .wk-dfilter:focus-visible,
+.wk-craft .wk-dfilter:hover,.wk-craft .wk-dfilter:focus-visible{
+  border-color: var(--wk-elite-gold, #e9bd42);
+  background: var(--wk-elite-raised, #142b3c);
+}
+.wk-lvl .wk-dfilter[aria-pressed="true"],
+.wk-tal .wk-dfilter[aria-pressed="true"],
+.wk-craft .wk-dfilter[aria-pressed="true"]{
+  background: var(--wk-elite-gold, #e9bd42);
+  color: var(--wk-elite-ink, #07131f);
+  border-color: var(--wk-elite-gold, #e9bd42);
+  font-weight: 700;
+}
+.wk-lvl-input,.wk-tal-input,.wk-craft-input,.wk-craft-qty .wk-craft-qty-in{
+  background: var(--wk-elite-bg, #07131f);
+  color: var(--wk-elite-text, #eeeae2);
+  font-size: 16px;
+}
+.wk-lvl-input:focus-visible,.wk-tal-input:focus-visible,
+.wk-lvl .wk-dfilter:focus-visible,.wk-tal .wk-dfilter:focus-visible,
+.wk-craft .wk-dfilter:focus-visible,.wk-tal-btn:focus-visible,.wk-tal-node:focus-visible,
+.wk-lvl-check input:focus-visible{
+  outline: 3px solid var(--wk-elite-focus, #8bd1ff);
+  outline-offset: 2px;
+}
+
+.wk-lvl-card,.wk-tal-card,.wk-craft-card,.wk-craft-basket,.wk-craft-entry,
+.wk-lvl-stage{
+  background: var(--wk-elite-panel, #0b1c2a);
+  border: 1px solid var(--wk-elite-border, #b99742);
+  border-left: 4px solid var(--wk-elite-gold, #e9bd42);
+  color: var(--wk-elite-text, #eeeae2);
+}
+.wk-lvl-bar{accent-color:var(--wk-elite-gold,#e9bd42)}
+.wk-lvl-check input{accent-color:var(--wk-elite-gold,#e9bd42);width:24px;height:24px}
+.wk-lvl-qmeta,.wk-lvl-meta,.wk-lvl-total{color:var(--wk-elite-muted,#b8c5d0)}
+.wk-lvl-qlist .wk-lvl-quest{border-top-color:var(--wk-elite-border,#b99742)}
+
+/* Talents : nœuds lisibles sur fond sombre, cibles tactiles. */
+.wk-tal-node{
+  border-color: var(--wk-elite-border, #b99742);
+  background: var(--wk-elite-raised, #142b3c);
+  color: var(--wk-elite-text, #eeeae2);
+  min-width: var(--wk-elite-min-tap, 44px);
+  min-height: var(--wk-elite-min-tap, 44px);
+}
+.wk-tal-btn{
+  min-height: var(--wk-elite-min-tap, 44px);
+  border: 1px solid var(--wk-elite-border, #b99742);
+  border-radius: 8px;
+  background: var(--wk-elite-gold, #e9bd42);
+  color: var(--wk-elite-ink, #07131f);
+  font-weight: 650;
+}
+
+/* Cartes / Atlas : chrome élite, tuiles et logique de zoom inchangées. */
+.wk-map-filters,
+.wk-atlas .wk-map-filters{
+  background: var(--wk-elite-panel, #0b1c2a);
+  border: 1px solid var(--wk-elite-border, #b99742);
+  color: var(--wk-elite-text, #eeeae2);
+}
+.wk-map-filters legend{color:var(--wk-elite-gold,#e9bd42);font-family:inherit}
+.wk-map-frame,
+.wk-atlas .wk-map-frame{
+  border-color: var(--wk-elite-border, #b99742);
+  box-shadow: 0 0 0 1px var(--wk-elite-ink, #07131f);
+  background: var(--wk-elite-bg, #07131f);
+}
+.wk-map-card,
+.wk-atlas .wk-map-card{
+  background: var(--wk-elite-panel, #0b1c2a);
+  border: 1px solid var(--wk-elite-border, #b99742);
+  color: var(--wk-elite-text, #eeeae2);
+  box-shadow: none;
+}
+.wk-map-card h3,
+.wk-map-card .wk-card-head strong{color:var(--wk-elite-gold,#e9bd42);font-family:inherit}
+.wk-map-credit{color:var(--wk-elite-muted,#b8c5d0)}
+.wk-map-card details{border-top-color:var(--wk-elite-border,#b99742)}
+.wk-preview-note{
+  border: 1px dashed var(--wk-elite-border, #b99742);
+  background: var(--wk-elite-raised, #142b3c);
+  color: var(--wk-elite-muted, #b8c5d0);
+}
+.wk-pin{
+  border-color: var(--wk-elite-ink, #07131f);
+  background: var(--wk-elite-gold, #e9bd42);
+  color: var(--wk-elite-ink, #07131f);
+}
+.wk-pin:focus-visible,.wk-pin[aria-pressed="true"]{
+  outline: 3px solid var(--wk-elite-focus, #8bd1ff);
+  outline-offset: 2px;
+}
+
+/* Compatibilité positions (ne s’active que si le module Atlas pose is-focus / --wk-atlas-zoom). */
+#wk-atlas-root.is-focus .wk-pin{
+  width: 44px; height: 44px; margin: -22px 0 0 -22px;
+  border: 2px solid var(--wk-elite-gold, #e9bd42);
+  box-sizing: border-box;
+  transform: scale(calc(1 / var(--wk-atlas-zoom, 1)));
+  transform-origin: center center;
+}
+#wk-atlas-root.is-focus .wk-atlas-status[data-s="forever-db"],
+.wk-atlas-status[data-s="forever-db"]{color:var(--wk-elite-gold,#e9bd42);font-weight:650}

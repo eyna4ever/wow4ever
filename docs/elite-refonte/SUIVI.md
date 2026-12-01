@@ -258,3 +258,22 @@ Style élite appliqué aux fonctions déjà présentes : navigation latérale de
 - Playwright : 5 largeurs sans débordement horizontal, 4 densités, page sujet desktop + mobile. Rapport : `captures-etape08/report.json`.
 
 Pas de dépendance nouvelle, CSP inchangé (`script-src 'self'`), `wk-density.js` ajouté à la liste blanche des fichiers wiki servis par l’app communauté (sinon 404).
+
+## Étape 09 — Guides / outils (2026-12-01, Europe/Paris)
+
+Branche `feature/elite-09-guides` depuis `feature/elite-08-forum` @ 7f29b4689. **Pas de déploiement**, `main` intact.
+
+Thème Forever (`--wk-elite-*`) appliqué aux outils **existants** : générateur de leveling, simulateur de talents, calculateur de composants des pages recettes, Atlas mondial et cartes de zone. Feuille partagée `wiki/wk-tools.css?v=491e18` (pas de CSS dupliqué par outil). 4 densités et `.wk-ds-shell` sur les pages dédiées (FR/EN) ; le calculateur de métiers injecte aussi `wk-elite-shell.js` sur les pages recettes. Les cartes de zone reçoivent le chrome élite via `wk-map.js` (jeton `491e18`). Aucune fonction ajoutée (faction/race/classe/spé/métiers/niveaux déjà présents). Voile et « aucun pion inventé » de l’Atlas conservés. Règles `is-focus` / `--wk-atlas-zoom` préparées pour rester compatibles avec les positions 491e16, sans importer les données positions sur cette branche.
+
+### Périmètre / écarts
+
+- La maquette 03 bas (générateur leveling « Créer un guide », compteurs fictifs) n’est pas reproduite : l’outil réel conserve ses libellés et ses données sourcées.
+- Densité pas encore sur toutes les fiches de zone (seulement le chrome de la carte) : couverture complète au passage thème global.
+- Écussons : toujours non étendus au-delà de l’en-tête wiki déjà en place (droits à vérifier).
+
+### Tests et captures
+
+- `tests/v491-design/test_refonte_etape09.py` (6 cas) OK.
+- Playwright OK (leveling, talents, atlas, recettes-forge, Durotar ; 1648 et 390 ; 4 densités leveling). Fond mesuré `rgb(7, 19, 31)`. Dossier : `/workspace/elite-refonte/captures-etape09/`.
+- Les échecs historiques des suites v46/v47/v48 (`wk-header.js?v=42c`, hashes de rebuild, textes d’origine) sont déjà présents sur `feature/elite-08-forum` : non introduits ici.
+

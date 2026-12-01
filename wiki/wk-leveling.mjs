@@ -63,6 +63,7 @@ async function start() {
   rootEl.dataset.ready = '1';
   rootEl.append(h('p', {class: 'wk-lvl-note', text: T.loading}));
   document.head.append(h('link', {rel: 'stylesheet', href: new URL('wk-leveling.css?v=47mm2', import.meta.url).href}));
+  document.head.append(h('link', {rel: 'stylesheet', href: new URL('wk-tools.css?v=491e18', import.meta.url).href}));
   let data;
   try { data = await (await fetch(new URL('leveling-data.json?v=47mm2', import.meta.url))).json(); } catch { rootEl.textContent = T.error; return; }
   if (data.v !== 1) { rootEl.textContent = T.error; return; }

@@ -27,6 +27,16 @@ const ZMIN = 1;
 const ZMAX = 3;
 const ZSTEP = 0.5;
 
+(function loadEliteMapChrome() {
+  if (typeof document === 'undefined') return;
+  if (document.querySelector('link[href*="wk-tools.css"]')) return;
+  const l = document.createElement('link');
+  l.rel = 'stylesheet';
+  l.href = new URL('wk-tools.css?v=491e18', import.meta.url).href;
+  document.head.append(l);
+})();
+
+
 function pinName(p, lang) {
   // Official/existing FR only: n_fr or n.fr. Never invent a translation.
   if (p && p.n && typeof p.n === 'object') return p.n[lang] || p.n.fr || p.n.en || '';

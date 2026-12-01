@@ -44,6 +44,8 @@ async function start() {
   const anchor = article.querySelector('#lire-cette-liste') ?? article.querySelector('#en-bref');
   if (anchor) anchor.after(panel); else article.prepend(panel);
   const css = h('link', {rel: 'stylesheet', href: new URL('wk-crafting.css?v=46mm2', import.meta.url).href}); document.head.append(css);
+  document.head.append(h('link', {rel: 'stylesheet', href: new URL('wk-tools.css?v=491e18', import.meta.url).href}));
+  if (!document.querySelector('script[src*="wk-elite-shell.js"]')) document.body.append(h('script', {src: new URL('wk-elite-shell.js?v=491e18', import.meta.url).href}));
   try { data = await (await fetch(new URL('crafting-data.json?v=46mm3', import.meta.url))).json(); } catch { panel.querySelector('.wk-craft-note').textContent = T.error; return; }
   const own = data.professions.findIndex(p => path.endsWith(`/${p.u[lang]}`));
   if (own < 0) { panel.remove(); return; }
