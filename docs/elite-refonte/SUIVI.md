@@ -388,7 +388,7 @@ Captures : `/workspace/elite-refonte/captures-etape11/avant/` et `/workspace/eli
 
 ## Étape 12 — VALIDER (2026-12-01, Europe/Paris)
 
-Autorisation : Mathieu « Oui » (t510u). Branche `feature/elite-12-validation` sur elite-11. **Pas de mise en ligne**, pas de merge `main`.
+Autorisation : Mathieu « Oui » (t510u). Branche `feature/elite-12-validation` (`1d255cc35`) sur elite-11. **Pas de mise en ligne**, pas de merge `main`.
 
 - Greffe positions forever-db 491e16 (hooks header/catalogue/atlas, sources FR/EN, données déjà identiques à la prod). Drapeau `ELITE_HEADER_ART` (défaut true).
 - Tableau d’écarts : `docs/elite-refonte/tableau-ecarts-etape12.md` (et `/workspace/elite-refonte/ecarts-maquettes/`).
