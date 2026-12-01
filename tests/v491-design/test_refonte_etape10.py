@@ -58,7 +58,7 @@ class Elite10Armory(unittest.TestCase):
             self.assertIn('data-wk-density-value="tv"', t)
             self.assertIn("wk-armory.css?v=491e21", t)
             self.assertIn("wk-armory.mjs?v=491e20", t)
-            self.assertIn("wk-header.js?v=491e22", t)
+            self.assertIn("wk-header.js?v=491e23", t)
             self.assertIn("wk-design.css?v=491e21", t)
             self.assertIn("disabled", t)
             self.assertIn("data-wk-armory-root", t)

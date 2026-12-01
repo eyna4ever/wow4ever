@@ -2,7 +2,7 @@
  * Étape 13 : bandeau compact, menus de catégories, rail rétractable.
  * Réutilise le header existant, les URLs et les données publiées. Aucune donnée inventée.
  */
-const VER = '491e22';
+const VER = '491e23';
 const RAIL_KEY = 'wk-rail';
 const ROOT = new URL('.', import.meta.url);
 
@@ -347,7 +347,9 @@ function buildCategories(header, nav, lang, zones) {
   const burger = header.querySelector('#wk-menu-toggle');
   nav.innerHTML = '';
   nav.append(menu);
-  if (burger) nav.parentElement?.insertBefore(burger, nav);
+  const toolsBox = header.querySelector('.wk-tools');
+  if (burger && toolsBox) toolsBox.append(burger);
+  else if (burger) nav.parentElement?.insertBefore(burger, nav);
 
   const tops = [...menu.querySelectorAll('.wk-has-panel > .wk-top')];
   const setPanel = (button, open) => {
@@ -630,7 +632,10 @@ function adaptZonePresentation(lang) {
     band.append(map);
 
     const assoc = document.querySelector('#liens-associes, [id="liens-associes"]');
-    const lieuxLinks = assoc ? [...assoc.querySelectorAll('a[href*="/zones/"]')] : [];
+    const lieuxLinks = [
+      ...(assoc ? assoc.querySelectorAll('a[href*="/zones/"]') : []),
+      ...document.querySelectorAll('.v2-rail a[href*="/zones/"], #wk-rail a[href*="/zones/"], [id="related"] a[href*="/zones/"]'),
+    ];
     if (lieuxLinks.length) {
       const box = document.createElement('section');
       box.className = 'wk-v13-lieux';
@@ -641,6 +646,10 @@ function adaptZonePresentation(lang) {
       lieuxLinks.forEach((a) => {
         const href = a.getAttribute('href');
         if (!href || seen.has(href)) return;
+        try {
+          const path = new URL(href, location.href).pathname.replace(/\/index\.html$/, '/');
+          if (/\/zones\/?$/.test(path) || /\/liste-des-zones\//.test(path) || /\/zones-forever\//.test(path)) return;
+        } catch { /* keep */ }
         seen.add(href);
         const li = document.createElement('li');
         const copy = document.createElement('a');
@@ -652,7 +661,7 @@ function adaptZonePresentation(lang) {
         ul.append(li);
       });
       box.append(h, ul);
-      band.append(box);
+      if (ul.children.length) band.append(box);
     }
 
     const keys = document.querySelector('#donnees-complement, #donnees-cles');
@@ -684,7 +693,12 @@ function adaptZonePresentation(lang) {
         vis.append(img);
         card.append(vis);
       }
-      if (list.children.length) { band.append(card); document.body.classList.add('wk-v13-has-card'); }
+      if (list.children.length) {
+        const rail = document.querySelector('.v2-rail .v39-sticky, .v2-rail, #wk-rail');
+        if (rail) rail.insertBefore(card, rail.firstChild);
+        else band.append(card);
+        document.body.classList.add('wk-v13-has-card');
+      }
     }
   }
 }
@@ -697,6 +711,32 @@ function syncChromeHeight() {
   const header = document.querySelector('header.wk-header, [data-wk-header]');
   const h = header ? Math.round(header.getBoundingClientRect().height) : 104;
   document.documentElement.style.setProperty('--wk-v13-chrome', h + 'px');
+}
+
+
+function relocateDensity(lang) {
+  const switches = [...document.querySelectorAll('[data-wk-density-switch]')];
+  if (!switches.length) return;
+  let slot = document.querySelector('.wk-v13-density-slot');
+  if (!slot) {
+    slot = document.createElement('div');
+    slot.className = 'wk-v13-density-slot';
+    const details = document.createElement('details');
+    details.className = 'wk-v13-density';
+    const sum = document.createElement('summary');
+    sum.textContent = t(lang, 'Affichage', 'Display');
+    details.append(sum);
+    slot.append(details);
+    const footer = document.querySelector('.v2-footer, footer');
+    if (footer) {
+      const inner = footer.querySelector('.v2-footer-inner') || footer;
+      inner.append(slot);
+    } else {
+      document.body.append(slot);
+    }
+  }
+  const details = slot.querySelector('details');
+  switches.forEach((fs) => { if (!details.contains(fs)) details.append(fs); });
 }
 
 async function enhance() {
@@ -726,7 +766,9 @@ async function enhance() {
   const zones = await loadZones();
   const built = buildCategories(header, nav, lang, zones);
   buildRail(header, lang, built.cats, built.closeAll);
+  relocateDensity(lang);
   adaptZonePresentation(lang);
+  setTimeout(() => relocateDensity(lang), 0);
 }
 
 injectCss();

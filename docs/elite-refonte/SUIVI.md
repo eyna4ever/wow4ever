@@ -398,3 +398,6 @@ Autorisation : Mathieu « Oui » (t510u). Branche `feature/elite-12-validation` 
 
 ## Étape 13 — KOA-23 (2026-12-01, Europe/Paris)
 Branche `feature/elite-13-nav` depuis elite-12 @ bdc619be8. Chrome compact partagé (`wk-nav-v13.js/css`, jeton header 491e22). Pas de déploiement, main inchangée (`3efde03f`). Captures : `/workspace/elite-refonte/captures-etape13/`. Voir `RAPPORT-etape13.md` et `tableau-ecarts-etape13.md`.
+
+## Étape 13b — Corrige (2026-12-01, Europe/Paris)
+Corrections mobile / fiche / densité sur `feature/elite-13-nav`, jeton header 491e23. Captures : `/workspace/elite-refonte/captures-etape13b/`. Voir RAPPORT-etape13b.md. Pas de déploiement.
