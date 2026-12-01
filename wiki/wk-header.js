@@ -7,6 +7,97 @@
 import {prepareSearch, searchPrepared, entryTitle, localized, normalizeQuery, detailSnippet, prepareDetails, searchDetails, attachRelations, relatedSuggestions} from './ui-core.mjs?v=491e07';  // v42c: versioned URL (no stale module after an update)
 import {searchCatalog} from './wk-search-catalog.mjs?v=491e07';
 
+
+const HEADER_V = '491e08';
+const headerAsset = name => {
+  const u = new URL('./assets/header/' + name, import.meta.url);
+  u.searchParams.set('v', HEADER_V);
+  return u.href;
+};
+
+function enhanceEliteHeader(header) {
+  if (!header || header.dataset.wkEliteArt === '1') return;
+  if (document.body?.classList.contains('community')) return;
+  const bar = header.querySelector('.wk-bar');
+  const brand = header.querySelector('.wk-brand');
+  if (!bar || !brand) return;
+  header.dataset.wkEliteArt = '1';
+  header.classList.add('is-elite-art');
+
+  const heroes = header.querySelector('.wk-heroes');
+  if (heroes) {
+    heroes.hidden = true;
+    heroes.setAttribute('aria-hidden', 'true');
+  }
+
+  const pic = (webp, png, width, height, className, fetchPriority) => {
+    const picture = document.createElement('picture');
+    const source = document.createElement('source');
+    source.type = 'image/webp';
+    source.srcset = webp;
+    const img = document.createElement('img');
+    img.src = png;
+    img.width = width;
+    img.height = height;
+    img.alt = '';
+    img.decoding = 'async';
+    img.className = className;
+    if (fetchPriority) img.fetchPriority = fetchPriority;
+    picture.append(source, img);
+    return picture;
+  };
+
+  const panorama = document.createElement('div');
+  panorama.className = 'wk-header-panorama';
+  panorama.setAttribute('aria-hidden', 'true');
+  const panPic = pic(
+    headerAsset('panorama-alliance-horde.webp'),
+    headerAsset('panorama-alliance-horde.png'),
+    2172, 178, 'wk-header-panorama-img', 'high'
+  );
+  panorama.append(panPic);
+  header.insertBefore(panorama, bar);
+  panPic.querySelector('img').addEventListener('load', () => {
+    window.dispatchEvent(new Event('resize'));
+  }, {once: true});
+
+  const crest = (name, cls, w, h) => {
+    const el = pic(headerAsset(name + '.webp'), headerAsset(name + '.png'), w, h, 'wk-crest-img');
+    el.className = 'wk-crest ' + cls;
+    el.setAttribute('aria-hidden', 'true');
+    return el;
+  };
+  const alliance = crest('ecusson-alliance', 'wk-crest-alliance', 182, 225);
+  const horde = crest('ecusson-horde', 'wk-crest-horde', 175, 217);
+  const logo = pic(headerAsset('logo-w.webp'), headerAsset('logo-w.png'), 188, 161, 'wk-logo-w');
+  logo.className = 'wk-logo';
+  logo.setAttribute('aria-hidden', 'true');
+  brand.insertBefore(logo, brand.firstChild);
+
+  const search = bar.querySelector('.wk-search-open, .v39-search');
+  const tools = bar.querySelector('.wk-tools');
+  const left = document.createElement('div');
+  left.className = 'wk-art-side wk-art-left';
+  const right = document.createElement('div');
+  right.className = 'wk-art-side wk-art-right';
+  left.append(alliance);
+  if (search) left.append(search);
+  if (tools) right.append(tools);
+  right.append(horde);
+  bar.insertBefore(left, brand);
+  bar.append(right);
+}
+
+if (!document.body?.classList.contains('community')) {
+  const preload = document.createElement('link');
+  preload.rel = 'preload';
+  preload.as = 'image';
+  preload.href = headerAsset('panorama-alliance-horde.webp');
+  preload.type = 'image/webp';
+  document.head.append(preload);
+}
+
+
 function decorateResult(link, {thumb, category, type} = {}, indexURL) {
   link.setAttribute('role', 'option');
   if (category) link.dataset.cat = category;
@@ -42,6 +133,7 @@ function syncCombobox(input, resultsEl, open) {
 
 const header = document.querySelector('[data-wk-header]');
 if (header && !header.dataset.wkReady) {
+  enhanceEliteHeader(header);
   header.dataset.wkReady = '1';
   const lang = header.dataset.lang === 'en' ? 'en' : 'fr';
   const t = (fr, en) => lang === 'en' ? en : fr;
@@ -134,7 +226,7 @@ if (header && !header.dataset.wkReady) {
   const allLink = document.getElementById('wk-search-all');
   const registry = overlay?.dataset.registry ?? '';
   const preview = overlay?.querySelector('form')?.hasAttribute('data-preview');
-  const SEARCH_V = '491e07';
+  const SEARCH_V = '491e08';
   const searchAsset = path => { const u = new URL(path, import.meta.url); u.searchParams.set('v', SEARCH_V); return u; };
   const indexURL = searchAsset('search-index.json');
   const detailURL = searchAsset(`search-detail-${lang}.json`);  // v42b: detailed entries, loaded when the reader types

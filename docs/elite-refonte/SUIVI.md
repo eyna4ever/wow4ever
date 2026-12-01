@@ -27,9 +27,9 @@ Interdits toujours en vigueur : pas de déploiement, pas de merge, pas de `send.
 
 | # | Étape | État |
 |---|---|---|
-| 01 | Sauvegarde + inventaire ciblé | **FAIT** — 1er déc. 2026, Europe/Paris. En attente de validation Mathieu. |
-| 02 | Design system (tokens, préfixe, sans reset global, sans collision) | à faire |
-| 03 | En-tête + navigation | à faire |
+| 01 | Sauvegarde + inventaire ciblé | **FAIT et validé** par Mathieu (1B, 2C, 3A, 4 Oui). |
+| 02 | Design system (tokens, préfixe, sans reset global, sans collision) | **FAIT** — 1er déc. 2026, Europe/Paris. |
+| 03 | En-tête + navigation | **FAIT** — 1er déc. 2026, Europe/Paris. En attente de validation Mathieu. |
 | 04 | Dashboard / accueil | à faire |
 | 05 | Actualités (sans images, métadonnées à gauche) | à faire |
 | 06 | Encyclopédie / recherche | à faire |
@@ -56,3 +56,22 @@ Voir la section « Écarts » du rapport et `INVENTAIRE.md` § Ressources manqua
 ## Journal
 
 - 2026-12-01, Europe/Paris — Étape 01 : branche créée depuis `6009add0`, inventaire ciblé, captures avant, ce fichier. Aucune modification visuelle. `main` intact.
+
+## Décisions Mathieu (après étape 01)
+
+1B — Il fournira panorama / écussons / médaillon W (fournis pour l’étape 03). En attendant (puis désormais) ne rien générer.
+2C — Compteurs = fiches publiées **et** totaux catalogue, libellés distincts (démo sur la page de test ; application accueil = étape 04).
+3A — Étendre `wk-design.css`, ne pas redéfinir `.wk-panel`, nouveaux noms `.wk-ds-*`, jetons `--wk-elite-*` sans écraser les `--wk-*` historiques.
+4 — Retrait des images d’actualités à l’étape 05 seulement.
+
+## Journal
+
+- 2026-12-01, Europe/Paris — Étape 02 : jetons `--wk-elite-*`, composants `.wk-ds-shell` / `.wk-ds-box` / tuiles / lignes d’actu / tableaux / boutons / 4 densités mémorisées (`wk-density.js`, localStorage `wk-density`), `prefers-reduced-motion`, page de test noindex `/design-system/`. Contrastes AA des nouveaux jetons OK. Accueil inchangé (3 tailles identiques pixel à pixel ; 1648 : 120 px / 0,008 %, delta max 17 — négligeable). Trait kit `#344b5c` relevé en `--wk-elite-line:#6a869c` pour 3:1.
+- 2026-12-01, Europe/Paris — Étape 03 : panorama, logo W et écussons fournis par Mathieu intégrés via `wk-header.js` (classe `.is-elite-art`, hors forum `.community`). Wordmark et sous-titre restent du texte HTML. Jeton de cache `491e08`. **Les écussons sont inspirés de Warcraft et non officiels : droits à vérifier avant production.** Sans JS, le bandeau nain/tauren reste. Sous-titre masqué sous 480 px pour garder « WOWKIPEDIA » lisible. Forum non retouché (étape 08). Pas de déploiement.
+
+## Captures
+
+- Avant (étape 01) : `/workspace/elite-refonte/captures-avant/`
+- Étape 02 (accueil inchangé + page de test) : `/workspace/elite-refonte/captures-etape02/`
+- Étape 03 (nouvel en-tête) : `/workspace/elite-refonte/captures-etape03/`
+- Comparaisons maquette : `comparaison-header-1648-maquette.png`, `comparaison-header-390-maquette.png`

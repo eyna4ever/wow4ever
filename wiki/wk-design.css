@@ -1462,3 +1462,546 @@ html[data-theme=wow] body.v39 .v42-pill.is-game{background:var(--wk-panel2);bord
 /* elite-03: catalog hits without a real local target are visible but not links */
 html[data-theme=wow] .wk-result.is-nolink{cursor:default;text-decoration:none;color:var(--wk-text)}
 html[data-theme=wow] .wk-result.is-nolink:hover{text-decoration:none}
+
+/* ========================================================================
+   V49.1 elite-refonte étape 02 — jetons et composants ÉLITE.
+   N'écrase aucun jeton --wk-* historique (valeurs live inchangées).
+   Ne redéfinit pas .wk-panel (menu déroulant / panneaux existants).
+   Nouveaux composants préfixés .wk-ds-* (noms distincts du kit).
+   Aucun reset global. Portée : .wk-ds-shell uniquement (opt-in).
+   ======================================================================== */
+
+:root{
+  /* Correspondances kit → jetons nouveaux (le kit réutilisait --wk-* déjà pris). */
+  --wk-elite-bg:#07131f;
+  --wk-elite-panel:#0b1c2a;
+  --wk-elite-raised:#142b3c;
+  --wk-elite-gold:#e9bd42;
+  --wk-elite-border:#b99742;
+  --wk-elite-line:#6a869c; /* kit #344b5c relevé : contraste UI ≥ 3:1 sur fond/panneau/raised */
+  --wk-elite-text:#eeeae2;
+  --wk-elite-muted:#b8c5d0;
+  --wk-elite-blue:#69b9ef;
+  --wk-elite-green:#65d27c;
+  --wk-elite-purple:#c09af4;
+  --wk-elite-red:#f17c78;
+  --wk-elite-orange:#efa953;
+  --wk-elite-ink:#07131f;
+  --wk-elite-font:var(--wk-sans, system-ui,-apple-system,"Segoe UI",sans-serif);
+  --wk-elite-body:14px;
+  --wk-elite-meta:12px;
+  --wk-elite-heading:18px;
+  --wk-elite-gap:10px;
+  --wk-elite-pad:10px;
+  --wk-elite-radius:10px;
+  --wk-elite-focus:#8bd1ff; /* même indicateur que le site actuel */
+  --wk-elite-min-tap:44px;
+}
+
+.wk-ds-shell{
+  background:var(--wk-elite-bg);
+  color:var(--wk-elite-text);
+  font:var(--wk-elite-body)/1.45 var(--wk-elite-font);
+  --wk-elite-body:14px;
+  --wk-elite-meta:12px;
+  --wk-elite-heading:18px;
+  --wk-elite-gap:10px;
+  --wk-elite-pad:10px;
+  --wk-elite-min-tap:44px;
+}
+.wk-ds-shell[data-wk-density=ultra]{
+  --wk-elite-body:12px;
+  --wk-elite-meta:11px;
+  --wk-elite-heading:16px;
+  --wk-elite-gap:6px;
+  --wk-elite-pad:6px;
+}
+.wk-ds-shell[data-wk-density=compact]{
+  --wk-elite-body:13px;
+  --wk-elite-meta:11px;
+  --wk-elite-heading:17px;
+  --wk-elite-gap:8px;
+  --wk-elite-pad:8px;
+}
+.wk-ds-shell[data-wk-density=confort]{
+  --wk-elite-body:14px;
+  --wk-elite-meta:12px;
+  --wk-elite-heading:18px;
+  --wk-elite-gap:10px;
+  --wk-elite-pad:10px;
+}
+.wk-ds-shell[data-wk-density=tv]{
+  --wk-elite-body:18px;
+  --wk-elite-meta:15px;
+  --wk-elite-heading:24px;
+  --wk-elite-gap:16px;
+  --wk-elite-pad:16px;
+  --wk-elite-min-tap:52px;
+}
+
+.wk-ds-shell a{color:var(--wk-elite-blue)}
+.wk-ds-shell a:hover{color:var(--wk-elite-gold)}
+.wk-ds-shell :focus-visible{
+  outline:3px solid var(--wk-elite-focus);
+  outline-offset:3px;
+}
+.wk-ds-shell [hidden]{display:none!important}
+
+/* Panneau à bordure dorée fine — PAS .wk-panel */
+.wk-ds-box{
+  background:linear-gradient(180deg,var(--wk-elite-panel),var(--wk-elite-bg));
+  border:1px solid var(--wk-elite-border);
+  border-radius:var(--wk-elite-radius);
+  padding:var(--wk-elite-pad);
+  min-width:0;
+  color:var(--wk-elite-text);
+}
+.wk-ds-box-title{
+  font:700 var(--wk-elite-heading)/1.3 var(--wk-display, var(--wk-elite-font));
+  color:var(--wk-elite-gold);
+  margin:0 0 8px;
+}
+.wk-ds-dashboard{
+  display:grid;
+  grid-template-columns:minmax(0,27fr) minmax(0,46fr) minmax(0,27fr);
+  gap:var(--wk-elite-gap);
+  align-items:start;
+}
+.wk-ds-column{
+  display:grid;
+  gap:var(--wk-elite-gap);
+  min-width:0;
+}
+.wk-ds-catgrid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px;
+}
+.wk-ds-tile{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  background:linear-gradient(180deg,var(--wk-elite-raised),var(--wk-elite-panel));
+  border:1px solid var(--wk-elite-line);
+  border-radius:7px;
+  padding:8px;
+  color:var(--wk-elite-text);
+  text-align:center;
+  min-height:var(--wk-elite-min-tap);
+  text-decoration:none;
+  font:600 var(--wk-elite-body)/1.3 var(--wk-elite-font);
+  transition:border-color .12s ease, color .12s ease;
+}
+.wk-ds-tile:hover{
+  border-color:var(--wk-elite-gold);
+  color:var(--wk-elite-text);
+  text-decoration:none;
+}
+.wk-ds-tile:hover .wk-ds-tile-name{color:var(--wk-elite-gold)}
+.wk-ds-tile-name{display:block}
+.wk-ds-tile-counts{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:4px 8px;
+  font:500 var(--wk-elite-meta)/1.3 var(--wk-elite-font);
+  color:var(--wk-elite-muted);
+}
+.wk-ds-tile-counts strong{color:var(--wk-elite-text);font-weight:700}
+.wk-ds-tile[aria-disabled=true],
+.wk-ds-tile:disabled{
+  opacity:.55;
+  pointer-events:none;
+  cursor:not-allowed;
+}
+
+/* Ligne d'actualité : métadonnées à gauche, titre + résumé à droite. Pas d'image. */
+.wk-ds-news{
+  display:grid;
+  grid-template-columns:minmax(72px,auto) minmax(90px,auto) minmax(0,1fr);
+  gap:8px;
+  align-items:start;
+  padding:7px 0;
+  border-bottom:1px solid var(--wk-elite-line);
+  color:inherit;
+  text-decoration:none;
+}
+.wk-ds-news:last-child{border-bottom:none}
+.wk-ds-news:hover{text-decoration:none}
+.wk-ds-news:hover .wk-ds-news-title{color:var(--wk-elite-gold)}
+.wk-ds-cat{
+  display:inline-flex;
+  align-items:center;
+  min-height:24px;
+  padding:1px 8px;
+  border:1px solid currentColor;
+  border-radius:999px;
+  font:600 var(--wk-elite-meta)/1.2 var(--wk-elite-font);
+  color:var(--wk-elite-orange);
+  background:transparent;
+  white-space:nowrap;
+}
+.wk-ds-cat.is-update{color:var(--wk-elite-blue)}
+.wk-ds-cat.is-news{color:var(--wk-elite-orange)}
+.wk-ds-cat.is-guide{color:var(--wk-elite-green)}
+.wk-ds-meta{
+  font-size:var(--wk-elite-meta);
+  color:var(--wk-elite-muted);
+  overflow-wrap:anywhere;
+}
+.wk-ds-meta time{display:block;color:var(--wk-elite-muted)}
+.wk-ds-meta a{color:var(--wk-elite-blue)}
+.wk-ds-news-content{min-width:0}
+.wk-ds-news-title{
+  display:block;
+  color:var(--wk-elite-text);
+  font:700 var(--wk-elite-body)/1.35 var(--wk-elite-font);
+}
+.wk-ds-news-content p{
+  margin:4px 0 0;
+  color:var(--wk-elite-muted);
+  font-size:var(--wk-elite-meta);
+}
+
+.wk-ds-table-wrap{overflow-x:auto;max-width:100%}
+.wk-ds-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:var(--wk-elite-body);
+}
+.wk-ds-table th,
+.wk-ds-table td{
+  padding:6px 8px;
+  text-align:start;
+  border-bottom:1px solid var(--wk-elite-line);
+  vertical-align:top;
+}
+.wk-ds-table th{color:var(--wk-elite-gold);font-weight:700}
+.wk-ds-table caption{
+  text-align:start;
+  font:600 var(--wk-elite-meta)/1.4 var(--wk-elite-font);
+  color:var(--wk-elite-muted);
+  margin:0 0 6px;
+}
+
+.wk-ds-action{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:var(--wk-elite-min-tap);
+  padding:8px 14px;
+  border:1px solid var(--wk-elite-border);
+  border-radius:999px;
+  background:linear-gradient(180deg,var(--wk-elite-raised),var(--wk-elite-panel));
+  color:var(--wk-elite-gold);
+  font:600 var(--wk-elite-body)/1.25 var(--wk-elite-font);
+  text-decoration:none;
+  cursor:pointer;
+  transition:border-color .12s ease, color .12s ease, background .12s ease;
+}
+.wk-ds-action:hover{border-color:var(--wk-elite-gold);color:var(--wk-elite-gold);text-decoration:none}
+.wk-ds-action.is-primary{
+  background:var(--wk-elite-gold);
+  color:var(--wk-elite-ink);
+  border-color:var(--wk-elite-gold);
+}
+.wk-ds-action.is-primary:hover{color:var(--wk-elite-ink);filter:brightness(1.08)}
+.wk-ds-action:disabled,
+.wk-ds-action[aria-disabled=true]{
+  opacity:.55;
+  cursor:not-allowed;
+  pointer-events:none;
+  filter:none;
+}
+
+.wk-ds-quick{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.wk-ds-density{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:0;
+  padding:0;
+  border:0;
+}
+.wk-ds-density legend{
+  font:600 var(--wk-elite-meta)/1.3 var(--wk-elite-font);
+  color:var(--wk-elite-muted);
+  padding:0;
+  margin:0 0 6px;
+}
+.wk-ds-density label{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:var(--wk-elite-min-tap);
+  padding:0 10px;
+  border:1px solid var(--wk-elite-line);
+  border-radius:999px;
+  color:var(--wk-elite-text);
+  cursor:pointer;
+  font:600 var(--wk-elite-meta)/1.2 var(--wk-elite-font);
+}
+.wk-ds-density label:has(:checked),
+.wk-ds-density label.is-current{
+  border-color:var(--wk-elite-gold);
+  color:var(--wk-elite-gold);
+}
+.wk-ds-density input{
+  width:16px;
+  height:16px;
+  margin:0;
+  accent-color:var(--wk-elite-gold);
+}
+
+.wk-ds-note{
+  margin:0;
+  font-size:var(--wk-elite-meta);
+  color:var(--wk-elite-muted);
+}
+
+@media (max-width:1100px){
+  .wk-ds-dashboard{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+  .wk-ds-dashboard>.wk-ds-column:last-child{grid-column:1/-1}
+  .wk-ds-catgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:700px){
+  .wk-ds-dashboard{grid-template-columns:minmax(0,1fr)}
+  .wk-ds-dashboard>.wk-ds-column:last-child{grid-column:auto}
+  .wk-ds-news{grid-template-columns:auto 1fr}
+  .wk-ds-news>.wk-ds-news-content{grid-column:1/-1}
+  .wk-ds-shell{--wk-elite-body:15px;--wk-elite-pad:8px}
+  .wk-ds-shell[data-wk-density=ultra]{--wk-elite-body:13px;--wk-elite-pad:6px}
+  .wk-ds-shell[data-wk-density=tv]{--wk-elite-body:18px;--wk-elite-pad:14px}
+  .wk-ds-catgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+  .wk-ds-shell,
+  .wk-ds-shell *{
+    animation:none!important;
+    transition:none!important;
+  }
+}
+
+/* ========================================================================
+   V49.1 elite-refonte étape 03 — en-tête (opt-in .wk-header.is-elite-art).
+   Appliqué par wk-header.js (hors .community). Sans JS, le bandeau nain/tauren
+   reste. Ne redéfinit pas .wk-panel. Pas de reset global.
+   Ressources : wiki/assets/header/ (fournies par Mathieu). Le wordmark et le
+   sous-titre restent du texte HTML. Écussons inspirés de Warcraft, non officiels.
+   ======================================================================== */
+
+html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art,
+html[data-theme=wow] body.v39 .wk-header.is-elite-art{
+  --wk-art-min:72px;
+  position:sticky;
+  background:#081521;
+  overflow:visible;
+}
+html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-header-panorama,
+html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-header-panorama{
+  position:absolute;
+  left:0;
+  right:0;
+  top:0;
+  height:var(--wk-art-min);
+  z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+  background:#081521;
+}
+html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-header-panorama-img,
+html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-header-panorama-img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-heroes,
+html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-heroes,
+html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-hero,
+html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-hero{
+  display:none!important;
+}
+html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-bar,
+html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-bar{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:4px;
+  min-height:var(--wk-art-min);
+  padding:6px 8px;
+  max-width:none;
+}
+html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-art-side,
+html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-art-side{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  min-width:0;
+  z-index:2;
+}
+html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-art-left,
+html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-art-left{justify-self:start;justify-content:flex-start}
+html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-art-right,
+html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-art-right{justify-self:end;justify-content:flex-end}
+html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-search-open,
+html[data-theme=wow] body.v39 .wk-header.is-elite-art .v39-search{
+  grid-column:auto;
+  grid-row:auto;
+  justify-self:start;
+  flex:none;
+  z-index:2;
+}
+html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-brand,
+html[data-theme=wow] body.v39 .wk-header.is-elite-art .v24-brand{
+  grid-column:auto;
+  grid-row:auto;
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-self:center;
+  justify-content:center;
+  gap:6px;
+  min-width:0;
+  max-width:100%;
+  overflow:hidden;
+  padding:0 2px;
+  z-index:1;
+}
+html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-tools,
+html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-tools{
+  grid-column:auto;
+  grid-row:auto;
+  justify-self:end;
+  z-index:2;
+}
+html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-crest,
+html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-crest{
+  display:block;
+  width:30px;
+  height:auto;
+  flex:none;
+  pointer-events:none;
+  overflow:hidden;
+}
+html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-crest-img,
+html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-crest-img,
+html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-logo-w,
+html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-logo-w{
+  display:block;
+  width:100%;
+  height:auto;
+}
+html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-logo,
+html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-logo{
+  display:block;
+  width:30px;
+  height:auto;
+  flex:none;
+  overflow:hidden;
+}
+html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-wordmark,
+html[data-theme=wow] body.v39 .wk-header.is-elite-art .v24-brand .wk-wordmark{
+  font-size:clamp(1rem,4.2vw,1.35rem);
+  letter-spacing:.06em;
+  text-shadow:0 2px 3px #081521,0 0 12px #081521cc;
+  filter:none;
+}
+html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-subtitle,
+html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-subtitle{
+  color:#f4ead7;
+  -webkit-text-fill-color:#f4ead7;
+  text-shadow:0 1px 2px #081521;
+  font-size:.72rem;
+  letter-spacing:.04em;
+}
+html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-nav,
+html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-nav{
+  z-index:2;
+}
+
+@media (min-width:700px){
+  html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art{
+    --wk-art-min:clamp(96px, calc(100vw * 178 / 2172), 178px);
+  }
+  html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-header-panorama,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-header-panorama,
+  html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-bar,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-bar,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art>.wk-bar{
+    min-height:var(--wk-art-min);
+    height:auto;
+  }
+  html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-bar,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-bar{
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    gap:clamp(6px,1vw,20px);
+    padding:8px 16px;
+  }
+  html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-crest,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-crest{width:clamp(36px,4vw,66px)}
+  html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-logo,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-logo{width:clamp(40px,4vw,70px)}
+  html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-wordmark,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art .v24-brand .wk-wordmark{
+    font-size:clamp(1.8rem,2.4vw,2.8rem);
+    letter-spacing:.1em;
+  }
+  html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-subtitle,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-subtitle{
+    font-size:clamp(.62rem,1vw,.8rem);
+    letter-spacing:.12em;
+    margin-top:6px;
+  }
+}
+@media (min-width:1920px){
+  html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-crest,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-crest{width:66px}
+  html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-logo,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-logo{width:70px}
+  html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-wordmark,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art .v24-brand .wk-wordmark{
+    font-size:clamp(2.4rem,2vw,3rem);
+  }
+}
+@media (max-width:699px){
+  html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-wordmark,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art .v24-brand .wk-wordmark{
+    font-size:clamp(1rem,4.2vw,1.35rem);
+    letter-spacing:.06em;
+  }
+}
+@media (max-width:480px){
+  html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-crest,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-crest{width:22px}
+  html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-logo,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-logo{width:22px}
+  html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-subtitle,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-subtitle{display:none}
+  html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-wordmark,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art .v24-brand .wk-wordmark{
+    font-size:1rem;
+    letter-spacing:.03em;
+  }
+  html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-art-side,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-art-side{gap:2px}
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art *,
+  html[data-theme=wow] body.v39 .wk-header.is-elite-art *{
+    animation:none!important;
+    transition:none!important;
+  }
+}
