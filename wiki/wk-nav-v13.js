@@ -2,7 +2,7 @@
  * Étape 13 : bandeau compact, menus de catégories, rail rétractable.
  * Réutilise le header existant, les URLs et les données publiées. Aucune donnée inventée.
  */
-const VER = '491e34';
+const VER = '491e35';
 const RAIL_KEY = 'wk-rail';
 const ROOT = new URL('.', import.meta.url);
 
@@ -1206,6 +1206,7 @@ async function enhance() {
   enhanceResponsive();
   setTimeout(() => relocateDensity(lang), 0);
   window.addEventListener('resize', () => { enhanceResponsive(); arrangeZoneSommaire(); fitZoneMap(); });
+  window.addEventListener('pageshow', () => { enhanceResponsive(); fitZoneMap(); });
 }
 
 injectCss();

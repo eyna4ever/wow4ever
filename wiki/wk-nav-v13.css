@@ -884,8 +884,9 @@ html.wk-v13 .wk-v13-fiche-hero {
 
 /* Mobile : recherche compacte en dernier recours de spécificité + pas de débordement */
 @media (max-width: 899px) {
+  /* Étape 20 : clip (pas hidden) pour ne pas casser position:sticky de l’en-tête. */
   html.wk-v13,
-  html.wk-v13 body { overflow-x: hidden; }
+  html.wk-v13 body { overflow-x: clip; }
   html.wk-v13 .wk-v13-rail:not(.is-dummy) { visibility: visible; }
   html.wk-v13:not(.wk-v13-rail-open) .wk-v13-rail {
     visibility: hidden;
@@ -1139,7 +1140,7 @@ html.wk-v13 .wk-home-dash > .wk-ds-density { display: none !important; }
     min-height: 44px !important;
   }
   html.wk-v13.wk-v13-mobile,
-  html.wk-v13.wk-v13-mobile body { overflow-x: hidden; max-width: 100%; }
+  html.wk-v13.wk-v13-mobile body { overflow-x: clip; max-width: 100%; }
   html.wk-v13.wk-v13-mobile .wk-v13-fiche-band { grid-template-columns: 1fr !important; }
   html.wk-v13.wk-v13-mobile .wk-v13-fiche-band .wk-map-frame { min-height: 16rem !important; height: auto; }
 }

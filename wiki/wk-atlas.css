@@ -87,3 +87,57 @@
 
 #wk-atlas-root.is-focus .wk-atlas-status[data-s="forever-db"]{color:var(--wk-elite-gold,#e9bd42);font-weight:650}
 .wk-atlas-status[data-s="forever-db"]{background:rgba(185,151,66,.22)}
+
+
+/* Étape 20 (491e35) — cadre Atlas au ratio des tuiles (1002/668 ou 1/1).
+   Sans cela, le min-height v13 (16rem/28rem) allonge le cadre : les tuiles ne
+   remplissent plus la hauteur, le zoom de recherche (y proche de 100) n’affiche
+   qu’une zone noire, et les repères se décalent. */
+html.wk-v13 .wk-atlas .wk-map,
+.wk-atlas .wk-map{
+  height:auto;
+  min-height:0;
+}
+html.wk-v13 .wk-atlas .wk-map-frame,
+html.wk-v13 .wk-atlas .wk-map-frame.wk-a-std,
+.wk-atlas .wk-map-frame{
+  width:100%;
+  height:auto;
+  min-height:0;
+  aspect-ratio:1002/668;
+  overflow:hidden;
+  flex:0 0 auto;
+}
+html.wk-v13 .wk-atlas .wk-map-frame.wk-a-sq,
+.wk-atlas .wk-map-frame.wk-a-sq{aspect-ratio:1/1}
+html.wk-v13 .wk-atlas .wk-map-stage,
+html.wk-v13 .wk-atlas .wk-map-tiles,
+html.wk-v13 .wk-atlas .wk-map-pins,
+html.wk-v13 .wk-atlas .wk-g4-std,
+html.wk-v13 .wk-atlas .wk-g1-one{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-width:none;
+}
+html.wk-v13 .wk-atlas .wk-g4-std{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:1fr;
+  width:100%;
+}
+html.wk-v13 .wk-atlas .wk-map-tiles img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:fill;
+}
+/* Sous l’en-tête sticky (plus haut depuis 491e34), le scrollIntoView ne doit
+   pas masquer le bandeau de focus ni la carte. */
+.wk-atlas #wk-atlas-root,
+.wk-atlas-stage-wrap,
+.wk-atlas .wk-map,
+.wk-atlas-focus{
+  scroll-margin-top:calc(var(--v39-head, 6rem) + var(--wk-v13-cats, 44px) + 12px);
+}

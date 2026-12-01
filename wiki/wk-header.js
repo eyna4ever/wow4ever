@@ -596,6 +596,10 @@ if (header && !header.dataset.wkReady) {
     opener.setAttribute('aria-expanded', 'false');
     (lastFocus && document.contains(lastFocus) ? lastFocus : opener).focus();
   };
+  window.addEventListener('pageshow', ev => {
+    if (!ev.persisted) return;
+    closeSearch();
+  });
   if (overlay) {
     opener.setAttribute('role', 'button');
     opener.setAttribute('aria-haspopup', 'dialog');
@@ -690,7 +694,7 @@ if (document.body?.classList.contains('v39')) {
   const root = document.documentElement;
   const header = document.querySelector('[data-wk-header]');
   const setHead = () => { if (header) root.style.setProperty('--v39-head', `${Math.round(header.getBoundingClientRect().height)}px`); };
-  setHead(); window.addEventListener('resize', setHead, {passive: true});
+  setHead(); window.addEventListener('resize', setHead, {passive: true}); window.addEventListener('pageshow', setHead);
 
   // ---- Tiroir des catégories ----
   const side = document.getElementById('v39-side');
@@ -856,7 +860,7 @@ if (/\/(fr\/guides\/simulateur-de-talents|en\/guides\/talent-builder)\//.test(lo
 }
 
 // v49 mm2 (t455u): world atlas (its own page only) + one extra link in the « Plus » menu, after the talent link.
-if (/\/(fr\/guides\/atlas-mondial|en\/guides\/world-atlas)\//.test(location.pathname) && document.getElementById('wk-atlas-root')) import('./wk-atlas.mjs?v=491e21');
+if (/\/(fr\/guides\/atlas-mondial|en\/guides\/world-atlas)\//.test(location.pathname) && document.getElementById('wk-atlas-root')) import('./wk-atlas.mjs?v=491e35');
 {
   const list = document.querySelector('#wk-panel-plus .v2-panel-list');
   if (list && !list.querySelector('[data-wk-atlas]')) {
@@ -1023,7 +1027,7 @@ enhanceEliteFiches();
   (document.body || document.documentElement).appendChild(s);
 })();
 
-import('./wk-nav-v13.js?v=491e34');
+import('./wk-nav-v13.js?v=491e35');
 (function loadZoneBestiary() {
   const path = (typeof location !== 'undefined' && location.pathname) || '';
   const m = path.match(/\/zones\/([^/]+)/);

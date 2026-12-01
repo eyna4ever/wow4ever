@@ -398,7 +398,7 @@ function setup() {
         const tileV = lang === 'fr' ? '491e07' : info.tile_v;
         const img = el('img', {
           src: new URL(`${tileDir}/r${r}-c${c}.webp?v=${tileV}`, ROOT).pathname,
-          alt: '', width: '256', height: '256', loading: 'lazy', decoding: 'async',
+          alt: '', width: '256', height: '256', loading: 'eager', decoding: 'async',
         });
         tiles.append(img);
       }
@@ -477,7 +477,9 @@ function setup() {
     return rec;
   }
 
+  let lastFocusLocs = null;
   function focusViewOnLocations(locs) {
+    if (locs) lastFocusLocs = locs;
     const pts = (locs || []).filter(L => current && L.map === current.map && L.x != null && L.y != null);
     if (!pts.length) return;
     const r = frame.getBoundingClientRect();
@@ -521,6 +523,7 @@ function setup() {
 
   function clearFocus() {
     focusId = null;
+    lastFocusLocs = null;
     BOX.classList.remove('is-focus');
     filterBanner.hidden = true;
     filterBanner.replaceChildren();
@@ -583,8 +586,10 @@ function setup() {
       url.searchParams.set('m', mid);
       if (query) url.searchParams.set('q', query);
       history.replaceState(null, '', url);
-      wrap.scrollIntoView({ block: 'center', inline: 'nearest' });
-      requestAnimationFrame(() => { focusViewOnLocations(rec.locations); draw(); });
+      wrap.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => { focusViewOnLocations(rec.locations); applyView(); draw(); });
+      });
       return true;
     }
     if (zone) {
@@ -602,8 +607,8 @@ function setup() {
     current = zone;
     sel.value = String(zone.map);
     view = { s: 1, x: 0, y: 0 };
-    applyView();
     buildTiles(zone);
+    applyView();
     updateZoneLink(zone);
     card.hidden = true;
     setPossibleArea(false);
@@ -780,7 +785,22 @@ function setup() {
       await loadZone(mapId);
     }
   });
-  window.addEventListener('resize', () => { applyView(); });
+  function refitMap() {
+    applyView();
+    if (focusId && lastFocusLocs) focusViewOnLocations(lastFocusLocs);
+  }
+  window.addEventListener('resize', refitMap);
+  window.addEventListener('pageshow', refitMap);
+  if (typeof ResizeObserver === 'function') {
+    let lastW = 0, lastH = 0;
+    new ResizeObserver(() => {
+      const r = frame.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      if (r.width === lastW && r.height === lastH) return;
+      lastW = r.width; lastH = r.height;
+      refitMap();
+    }).observe(frame);
+  }
 
   (async () => {
     try {
