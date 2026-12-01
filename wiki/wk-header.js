@@ -20,8 +20,8 @@
   const link = document.createElement("link");
   link.id = "wk-fiche-css";
   link.rel = "stylesheet";
-  try { link.href = new URL("wk-fiche.css?v=491e33", import.meta.url).href; }
-  catch { link.href = "/wk-fiche.css?v=491e33"; }
+  try { link.href = new URL("wk-fiche.css?v=491e34", import.meta.url).href; }
+  catch { link.href = "/wk-fiche.css?v=491e34"; }
   document.head.appendChild(link);
 })();
 
@@ -32,7 +32,7 @@
  * types, search-detail-fr.json / search-detail-en.json, plus a prefix chunk of assets/search/ (v49: full catalog, lazy-loaded).
  */
 import {prepareSearch, searchPrepared, entryTitle, localized, normalizeQuery, detailSnippet, prepareDetails, searchDetails, attachRelations, relatedSuggestions} from './ui-core.mjs?v=491e07';  // v42c: versioned URL (no stale module after an update)
-import {searchCatalog, atlasHref} from './wk-search-catalog.mjs?v=491e33';
+import {searchCatalog, atlasHref} from './wk-search-catalog.mjs?v=491e34';
 
 
 const HEADER_V = '491e08';
@@ -1023,7 +1023,7 @@ enhanceEliteFiches();
   (document.body || document.documentElement).appendChild(s);
 })();
 
-import('./wk-nav-v13.js?v=491e33');
+import('./wk-nav-v13.js?v=491e34');
 (function loadZoneBestiary() {
   const path = (typeof location !== 'undefined' && location.pathname) || '';
   const m = path.match(/\/zones\/([^/]+)/);

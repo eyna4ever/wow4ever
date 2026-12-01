@@ -76,7 +76,7 @@ class RefonteEtape05bColorsLayout(unittest.TestCase):
     def test_homes_use_bumped_dashboard_css(self):
         for rel in ("wiki/fr/index.html", "wiki/en/index.html", "wiki/index.html"):
             html = (ROOT / rel).read_text(encoding="utf-8")
-            self.assertIn("wk-dashboard.css?v=491e11", html)
+            self.assertIn("wk-dashboard.css?v=491e34", html)
             self.assertIn("wk-dashboard.js?v=491e10", html)
 
     def test_fr_toggle_is_in_french(self):

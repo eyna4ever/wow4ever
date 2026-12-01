@@ -2,10 +2,10 @@
 
 Date : 1er décembre 2026, ~22:56 (Europe/Paris)  
 Branche : `feature/elite-19-recherche-noms` (depuis `feature/elite-18-contraste-global` @ `30551fb9ade162ca061ecfdf6cd4578d96402e57`)  
-Jeton de cache : **491e33** (`wk-design.css`, `wk-header.js`, `wk-nav-v13.js`/`css`, `wk-fiche.css`, `wk-search-catalog.mjs`)  
+Jeton de cache : **491e34** (après complément en-tête ; le travail recherche/noms était en **491e33**). Fichiers : `wk-design.css`, `wk-header.js`, `wk-nav-v13.js`/`css`, `wk-fiche.css`, `wk-search-catalog.mjs`, `wk-dashboard.css` (accueil).  
 `main` : non touchée (`3efde03f`). **Pas de paquet de déploiement, pas de tag, pas de release, pas d’envoi serveur.** La mise en ligne attend le « Oui déploiement » de Mathieu.
 
-Autorisation : [pt536u] (tester et corriger recherche / noms verticaux / noms FR ou EN seulement selon la version ; ne rien reconstruire, ne rien publier sans validation).
+Autorisations : [pt536u] (recherche, noms horizontaux, langue choisie) et [pt537u] (en-tête invisible partout — complément sur la même branche).
 
 Prod au moment du travail : **491e32** (`releases/20261201T211151`). Forever uniquement. Design et CSP inchangés. Raveforge / ForgeCraft / `main` non touchés. Aucune fusion.
 
@@ -91,13 +91,69 @@ Hors dépôt, sur la machine de travail :
 
 - `/community/` et `/fr/forum/` / `/en/forum/` en conditions réelles (app Flask, non démarrée ; `.env` non lu).
 - Safari, Firefox, navigateurs iOS / Android réels (seulement Chromium headless).
-- La production (491e32 en ligne) : aucun envoi, le correctif n’y est pas.
+- La production (491e32 en ligne) : aucun envoi ; le correctif 491e34 n’y est pas. En prod, le chrome compact (logo, recherche, FR/EN, menu) est visible, mais le panorama ÉLITE et les écussons restent masqués.
 - Les ~6 308 pages une par une (échantillon représentatif + tests de non-régression seulement).
 - Un basculeur clair/sombre : `theme.js` force toujours `data-theme="wow"`.
 - Design-system et Armory : pas d’overlay de recherche, par conception (non régressés comme tels).
 - Les synonymes FR↔EN du fichier d’alias restent actifs (curatés, pas des locales tierces).
 - Recadrage visuel : sur la vue carte « Butin mondial » à 360 px, l’icône d’objet peut encore recouvrir le début de certains noms (« …hausseres en calicot ») — hors empilement vertical, non corrigé dans cette étape (à revoir si besoin).
 
+## Complément — en-tête « invisible » partout ([pt537u], jeton 491e34)
+
+Date du complément : 1er décembre 2026, ~23:30 (Europe/Paris).
+
+### Ce qui a été mesuré
+
+Chromium headless, sans cache, sur la **production 491e32** (`https://wowkipedia.com`) et la branche locale **491e33 puis 491e34** (`http://127.0.0.1:8780`). 11 pages (accueil FR/EN, objets, fiche Cursed Felblade, Durotar, atlas, actualités, simulateur de talents, glossaire, encyclopédie, donjons-raids) × 4 largeurs (360, 768, 1648, 4K / 3840). Soit 88 combinaisons sur la prod et le même échantillon en local.
+
+### Constat honnête — deux « en-têtes »
+
+1. **En-tête global (bandeau chrome : logo/wordmark, recherche, FR/EN, menu, catégories v13)** : présent et visible en production et en local, à toutes les largeurs testées. Boîte mesurée (prod, identique en 491e33 avant correctif) : 54 px de haut à 360/768, 107 px à 1648 (barre + rangée de catégories), 131 px en 4K. `display:block`, `opacity:1`, `visibility:visible`, `position:sticky`, `y=0`, aucun recouvrement par un autre élément, 0 erreur JS sur le chrome. Le HTML `<header class="wk-header …" data-wk-header>` et `wk-header.js` 200 ne mentent pas : ce chrome-là n’est pas caché, pas à hauteur 0, pas hors écran.
+
+2. **Bandeau panorama ÉLITE (illustration Alliance/Horde + écussons fournis à l’étape 03)** : **invisible partout**, en prod comme sur la branche avant correctif. L’élément `.wk-header-panorama` est bien injecté par `wk-header.js` (`is-elite-art`), mais `getComputedStyle` donne `display:none`, boîte 0×0. Les `.wk-crest` (écussons) également. C’est ce bandeau-là qui « n’est plus visible nulle part alors qu’il devrait être présent partout ».
+
+### Cause exacte, depuis quand
+
+Règles volontaires de l’étape 13 (chrome compact), commit `44894c8644`, 1er décembre 2026 16:08 (Europe/Paris), dans `wiki/wk-nav-v13.css` :
+
+```css
+/* Panorama d’en-tête trop haut pour le bandeau compact : on conserve le logo-w. */
+html.wk-v13 .wk-header-panorama,
+html.wk-v13 .wk-crest,
+html.wk-v13 .wk-heroes,
+html.wk-v13 .wk-art-side { display: none !important; }
+```
+
+Répétées plus loin (l. 785–787 après un correctif qui remettait `.wk-art-side` en `display: contents` pour ne pas perdre FR/EN et l’Armurerie). En complément, v13 forçait `--wk-art-min: var(--wk-v13-top)` (56–72 px), `min-height: var(--wk-v13-top) !important` sur la barre, et dans `wk-nav-v13.js` : extraction de la recherche au centre (`moveSearchToCenter`), `bar.append(tools)` hors du groupe d’art, et `el.style.display = 'contents'` sur `.wk-art-side`. Sur l’accueil seulement, `wk-dashboard.css` (étape 04b, `max-width: 800px`) réduisait encore `--wk-art-min` à 56 px.
+
+Les anciens héros nain/tauren (`.wk-heroes`) étaient déjà remplacés par le panorama depuis l’étape 03 : les garder cachés est voulu.
+
+**Depuis quand en production :** dès le premier paquet qui embarquait `wk-nav-v13.css`, au plus tard `deploy-v491-nav-elite-20261201` (étape 13f, jeton 491e27), puis les paquets 14 (491e28), 16, 17 et la prod actuelle 18 (491e32). Comparé à l’étape 03 / aux jetons 491e16–491e21 d’avant v13 : le panorama y était encore visible (captures `/workspace/elite-refonte/captures-etape03/`).
+
+Pages affectées : **toutes les pages Forever** qui chargent le chrome v13 (c’est-à-dire presque tout le wiki), FR et EN, toutes largeurs. Pas un oubli sur une page profonde. Forum `.community` : hors périmètre (l’art ÉLITE n’y est pas appliqué, volontaire depuis l’étape 03).
+
+### Correctif (point partagé, design restauré pas réinventé)
+
+Jeton **491e34**, même branche `feature/elite-19-recherche-noms`.
+
+- `wiki/wk-nav-v13.css` : ne plus masquer panorama ni écussons ; réappliquer les mesures de `wk-design.css` `.is-elite-art` (étape 03) : hauteur `72px` sous 700 px, `clamp(96px, 100vw * 178/2172, 178px)` au-delà (178 px en 4K) ; grille `1fr auto 1fr` pour recentrer le wordmark ; recherche en icône à gauche (référence étape 03, pas le champ large du bandeau compact). Sous 700 px : `auto minmax(0,1fr) auto` pour éviter que FR/EN ne recouvre le titre ; logo W masqué seulement sous 700 px afin que « WOWKIPEDIA » tienne en entier à 360 px. `.wk-heroes` reste caché.
+- `wiki/wk-nav-v13.js` : la recherche est replacée dans `.wk-art-left` (écusson + loupe) ; plus d’extraction des outils ni de `display:contents` inline.
+- `wiki/wk-dashboard.css` : suppression de `--wk-art-min: 56px` sur l’accueil mobile. Jeton dashboard des pages d’accueil passé à 491e34.
+
+La rangée de catégories v13, le rail, FR/EN, l’Armurerie et l’ouverture de la recherche (correctif 491e33) sont conservés. CSP inchangée.
+
+Mesures après (local 491e34) : panorama `display:block`, inView, hauteurs 72 / 96 / 135 / 178 px (360 / 768 / 1648 / 4K). Wordmark centré (écart 0 px au desktop). Écussons visibles. Recherche (loupe) : overlay + résultats Hogger toujours OK sur accueil et `/fr/objets/`, 360 et 1648.
+
+### Captures
+
+- Prod / état avant (chrome compact, panorama absent) : `/workspace/elite-refonte/captures-etape19/header-prod/` et `…/header-local/` (prises sur 491e32 / 491e33 avant correctif).
+- Après 491e34 : `/workspace/elite-refonte/captures-etape19/header-apres/` — notamment `apres_accueil-fr_360.png`, `apres_accueil-fr_768.png`, `apres_accueil-fr_1648.png`, `apres_accueil-fr_4k.png`, plus objets, fiche, atlas, etc.
+- Référence étape 03 (en-tête voulu) : `/workspace/elite-refonte/captures-etape03/`.
+
+### Tests
+
+`test_refonte_etape19.py` enrichi : garde CSS/JS (panorama non masqué, plus de `display:contents` / `bar.append(tools)`, plus de 56 px accueil) et test Playwright qui **échoue si l’en-tête ou le panorama est invisible** (échantillon × 360/1648, plus 768/4K sur accueil, objets, atlas). Non-régression étape 18 + recherche/loot étape 19 relancées.
+
 ## Décision demandée
 
-Correctifs et tests terminés sur `feature/elite-19-recherche-noms`, jeton **491e33**. **Aucun paquet, tag, release ni `send.py`.** En attente de la validation de Mathieu, et d’un « Oui déploiement » distinct s’il souhaite la mise en ligne.
+Correctifs (recherche, noms, langues, et restauration de l’en-tête ÉLITE) terminés sur `feature/elite-19-recherche-noms`, jeton **491e34**. **Aucun paquet, tag, release ni `send.py`.** En attente de la validation de Mathieu, et d’un « Oui déploiement » distinct s’il souhaite la mise en ligne.

@@ -12,11 +12,9 @@ html.wk-v13 {
 html.wk-v13[data-wk-rail="full"] { --wk-v13-rail: 220px; }
 html.wk-v13.wk-v13-mobile { --wk-v13-rail: 0px; }
 
-/* Panorama d’en-tête trop haut pour le bandeau compact : on conserve le logo-w. */
-html.wk-v13 .wk-header-panorama,
-html.wk-v13 .wk-crest,
-html.wk-v13 .wk-heroes,
-html.wk-v13 .wk-art-side { display: none !important; }
+/* Étape 19 (491e34) : on ne masque plus le panorama ni les écussons ÉLITE.
+   Seuls les anciens héros nain/tauren restent cachés (remplacés par le panorama depuis l’étape 03). */
+html.wk-v13 .wk-heroes { display: none !important; }
 
 html.wk-v13 header.wk-header {
   position: sticky;
@@ -495,7 +493,6 @@ html.wk-v13 .wk-map-frame { min-height: 16rem; }
 /* TV 4K : typo à distance, cartes agrandies, même nav clavier/souris */
 @media (min-width: 2560px) {
   html.wk-v13 {
-    --wk-v13-top: 72px;
     --wk-v13-cats: 56px;
     font-size: 125%;
   }
@@ -523,8 +520,7 @@ html.wk-v13[data-theme=wow] body.v39 .wk-header,
 html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art {
   min-height: 0 !important;
   height: auto !important;
-  --wk-art-min: var(--wk-v13-top);
-  background: linear-gradient(180deg, #0a1624 0%, #07131f 100%);
+  background: #081521;
 }
 html.wk-v13[data-theme=wow] body.v2 .wk-bar,
 html.wk-v13[data-theme=wow] body.v39 .wk-bar,
@@ -780,11 +776,9 @@ html.wk-v13:not([data-wk-rail="full"]) .wk-v13-rail-foot a:not(.wk-v13-account):
 }
 html.wk-v13:not([data-wk-rail="full"]) .wk-v13-rail-foot svg { width: 22px; height: 22px; display: block; }
 
-/* Outils d’en-tête : ne plus masquer le sélecteur FR/EN ni l’Armurerie avec .wk-art-side */
-html.wk-v13 .wk-art-side { display: contents !important; }
-html.wk-v13 .wk-crest,
-html.wk-v13 .wk-heroes,
-html.wk-v13 .wk-header-panorama { display: none !important; }
+/* Outils d’en-tête : .wk-art-side redevient un groupe flex (écusson + recherche / outils).
+   Le panorama et les écussons sont rétablis en fin de feuille (étape 19). */
+html.wk-v13 .wk-heroes { display: none !important; }
 html.wk-v13 .wk-tools,
 html.wk-v13 .wk-lang,
 html.wk-v13 .wk-v13-armory {
@@ -2125,3 +2119,333 @@ html.wk-v13 .wk-v13-sheet .v2-info dd {
 }
 
 /* Pas de support manette / télécommande : la nav reste clavier + souris / tactile. */
+
+/* ========================================================================
+   V49.1 elite-refonte étape 19 (491e34) — restaurer l’en-tête ÉLITE.
+   Depuis l’étape 13, wk-nav-v13.css masquait .wk-header-panorama / .wk-crest
+   (display:none !important) et forçait un bandeau compact 52–72 px, ce qui
+   faisait disparaître le panorama Alliance/Horde et les écussons partout.
+   On réapplique les mesures de wk-design.css (.is-elite-art, étape 03) :
+   ne pas réinventer. La rangée de catégories v13, le rail, FR/EN, l’Armurerie
+   et le bouton de recherche restent.
+   ======================================================================== */
+
+html.wk-v13 {
+  --wk-art-min: 72px;
+  --wk-v13-top: var(--wk-art-min);
+}
+@media (min-width: 700px) {
+  html.wk-v13 {
+    --wk-art-min: clamp(96px, calc(100vw * 178 / 2172), 178px);
+  }
+}
+
+html.wk-v13 .wk-header-panorama,
+html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-header-panorama,
+html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-header-panorama {
+  display: block !important;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  width: auto !important;
+  height: var(--wk-art-min) !important;
+  min-height: var(--wk-art-min) !important;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #081521;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+html.wk-v13 .wk-header-panorama-img,
+html.wk-v13 .wk-header-panorama .wk-hero-img,
+html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-header-panorama-img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  object-position: center;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+html.wk-v13 .wk-crest,
+html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-crest,
+html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-crest {
+  display: block !important;
+  width: 30px;
+  height: auto !important;
+  flex: none;
+  pointer-events: none;
+  overflow: hidden;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+html.wk-v13 .wk-crest-img,
+html.wk-v13 .wk-crest img {
+  display: block !important;
+  width: 100%;
+  height: auto;
+}
+
+html.wk-v13 .wk-art-side,
+html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-art-side,
+html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-art-side {
+  display: flex !important;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  z-index: 2;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art,
+html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art {
+  overflow: visible !important;
+  background: #081521 !important;
+}
+
+html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-bar,
+html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-bar,
+html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art > .wk-bar,
+html.wk-v13 header.wk-header.is-elite-art .wk-bar {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  grid-template-rows: auto !important;
+  align-items: center !important;
+  justify-content: stretch !important;
+  gap: 4px !important;
+  min-height: var(--wk-art-min) !important;
+  height: var(--wk-art-min) !important;
+  max-height: none !important;
+  padding: 6px 8px !important;
+  max-width: none !important;
+  position: relative;
+  z-index: 1;
+}
+html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-art-left,
+html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-art-left {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  justify-self: start !important;
+}
+html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-brand,
+html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .v24-brand,
+html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-brand {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  justify-self: center !important;
+}
+html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-art-right,
+html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-art-right {
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+  justify-self: end !important;
+}
+/* Repli si la recherche ou les outils sont encore enfants directs du bandeau. */
+html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-bar > .wk-v13-search {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  justify-self: start !important;
+  width: auto !important;
+  flex: none !important;
+  min-width: 44px !important;
+  margin-left: 2.5rem;
+}
+html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-bar > .wk-tools {
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+  justify-self: end !important;
+  margin-left: 0 !important;
+  margin-right: 2.5rem;
+}
+
+html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-brand,
+html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .v24-brand,
+html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-brand {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  justify-self: center !important;
+  text-align: center !important;
+  gap: 6px !important;
+  flex: none !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  padding: 0 2px !important;
+  z-index: 1;
+}
+
+html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .v2-brandtext,
+html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .v2-brandtext {
+  align-items: center !important;
+  text-align: center !important;
+}
+
+html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-wordmark,
+html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .v24-brand .wk-wordmark {
+  font-size: clamp(1rem, 4.2vw, 1.35rem) !important;
+  letter-spacing: .06em !important;
+  text-shadow: 0 2px 3px #081521, 0 0 12px #081521cc !important;
+  filter: none !important;
+  line-height: 1 !important;
+}
+
+html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-subtitle,
+html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-subtitle {
+  display: block !important;
+  color: #f4ead7 !important;
+  -webkit-text-fill-color: #f4ead7;
+  text-shadow: 0 1px 2px #081521;
+  font-size: .72rem !important;
+  letter-spacing: .04em !important;
+  margin-top: 4px !important;
+  max-width: 100% !important;
+}
+
+html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-logo,
+html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-logo,
+html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-logo-w,
+html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-logo-w {
+  display: block !important;
+  width: 30px !important;
+  height: auto !important;
+  flex: none !important;
+  overflow: hidden;
+}
+
+/* Recherche en icône à gauche (référence étape 03), pas de champ large qui recouvre le wordmark. */
+html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-search-open,
+html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .v39-search,
+html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-search-open,
+html.wk-v13 .wk-header.is-elite-art .wk-v13-search,
+html.wk-v13 .wk-header.is-elite-art .wk-v13-search .wk-search-open {
+  width: 44px !important;
+  min-width: 44px !important;
+  max-width: 44px !important;
+  flex: none !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  justify-content: center !important;
+  justify-self: start !important;
+  grid-column: auto !important;
+}
+
+html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-tools,
+html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-tools {
+  display: flex !important;
+  margin-left: 0 !important;
+  justify-self: end !important;
+  z-index: 2;
+}
+
+@media (min-width: 700px) {
+  html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-bar,
+  html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-bar,
+  html.wk-v13 header.wk-header.is-elite-art .wk-bar {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+    gap: clamp(6px, 1vw, 20px) !important;
+    padding: 8px 16px !important;
+    height: var(--wk-art-min) !important;
+  }
+  html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-crest,
+  html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-crest {
+    width: clamp(36px, 4vw, 66px) !important;
+  }
+  html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-logo,
+  html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-logo,
+  html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-logo-w,
+  html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-logo-w {
+    width: clamp(40px, 4vw, 70px) !important;
+  }
+  html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-wordmark,
+  html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .v24-brand .wk-wordmark {
+    font-size: clamp(1.8rem, 2.4vw, 2.8rem) !important;
+    letter-spacing: .1em !important;
+  }
+  html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-subtitle,
+  html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-subtitle {
+    font-size: clamp(.62rem, 1vw, .8rem) !important;
+    letter-spacing: .12em !important;
+    margin-top: 6px !important;
+  }
+}
+
+@media (min-width: 1920px) {
+  html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-crest,
+  html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-crest {
+    width: 66px !important;
+  }
+  html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-logo,
+  html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-logo,
+  html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-logo-w,
+  html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-logo-w {
+    width: 70px !important;
+  }
+  html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-wordmark,
+  html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .v24-brand .wk-wordmark {
+    font-size: clamp(2.4rem, 2vw, 3rem) !important;
+  }
+}
+
+@media (max-width: 899px) {
+  html.wk-v13.wk-v13-mobile header.wk-header.is-elite-art .wk-bar,
+  html.wk-v13.wk-v13-mobile[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-bar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+    flex-wrap: nowrap !important;
+    min-height: var(--wk-art-min) !important;
+    height: var(--wk-art-min) !important;
+    padding: 6px 8px !important;
+    overflow-x: hidden !important;
+  }
+}
+
+@media (max-width: 699px) {
+  /* Les outils (FR/EN + menu) sont plus larges que le groupe gauche : 1fr/auto/1fr
+     ferait chevaucher le wordmark. Auto / 1fr / auto laisse le titre au centre restant. */
+  html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-bar,
+  html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-bar,
+  html.wk-v13.wk-v13-mobile header.wk-header.is-elite-art .wk-bar {
+    grid-template-columns: auto minmax(0, 1fr) auto !important;
+  }
+  html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-logo,
+  html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-logo,
+  html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-logo-w,
+  html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-logo-w {
+    display: none !important;
+  }
+  html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-wordmark,
+  html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .v24-brand .wk-wordmark {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 480px) {
+  html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-crest,
+  html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-crest {
+    width: 22px !important;
+  }
+  html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-logo,
+  html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-logo,
+  html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-logo-w,
+  html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-logo-w {
+    width: 22px !important;
+  }
+  html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-subtitle,
+  html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-subtitle {
+    display: none !important;
+  }
+  html.wk-v13[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art .wk-wordmark,
+  html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .v24-brand .wk-wordmark {
+    font-size: 1rem !important;
+    letter-spacing: .03em !important;
+  }
+}

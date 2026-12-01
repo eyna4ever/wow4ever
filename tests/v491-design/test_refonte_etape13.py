@@ -18,8 +18,8 @@ class RefonteEtape13(unittest.TestCase):
         self.assertIn("const VER = '491e30'", NAV)
         self.assertIn("wk-nav-v13.css?v=", NAV)
         home = (WIKI / "fr/index.html").read_text(encoding="utf-8")
-        self.assertIn("wk-header.js?v=491e33", home)
-        self.assertIn("wk-header.js?v=491e33", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
+        self.assertIn("wk-header.js?v=491e34", home)
+        self.assertIn("wk-header.js?v=491e34", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
 
     def test_rail_pref_and_keyboard(self):
         self.assertIn("localStorage", NAV)

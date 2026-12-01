@@ -1,4 +1,4 @@
-"""Étape 19 — recherche (overlay sur toutes les pages), noms horizontaux, langue choisie (491e33)."""
+"""Étape 19 — recherche (overlay sur toutes les pages), noms horizontaux, langue choisie (491e34)."""
 from __future__ import annotations
 
 import socket
@@ -38,17 +38,17 @@ SEARCH_PAGES = [
 
 
 class RefonteEtape19(unittest.TestCase):
-    def test_cache_token_491e33(self):
+    def test_cache_token_491e34(self):
         home = (WIKI / "fr/index.html").read_text(encoding="utf-8")
         deep = (WIKI / "fr/objets/cursed-felblade-14145/index.html").read_text(encoding="utf-8")
-        self.assertIn("wk-design.css?v=491e33", home)
-        self.assertIn("wk-header.js?v=491e33", home)
-        self.assertIn("wk-design.css?v=491e33", deep)
-        self.assertIn("wk-header.js?v=491e33", deep)
-        self.assertIn("wk-nav-v13.js?v=491e33", HEADER)
-        self.assertIn("const VER = '491e33'", (WIKI / "wk-nav-v13.js").read_text(encoding="utf-8"))
-        self.assertIn("wk-search-catalog.mjs?v=491e33", HEADER)
-        self.assertIn("wk-fiche.css?v=491e33", HEADER)
+        self.assertIn("wk-design.css?v=491e34", home)
+        self.assertIn("wk-header.js?v=491e34", home)
+        self.assertIn("wk-design.css?v=491e34", deep)
+        self.assertIn("wk-header.js?v=491e34", deep)
+        self.assertIn("wk-nav-v13.js?v=491e34", HEADER)
+        self.assertIn("const VER = '491e34'", (WIKI / "wk-nav-v13.js").read_text(encoding="utf-8"))
+        self.assertIn("wk-search-catalog.mjs?v=491e34", HEADER)
+        self.assertIn("wk-fiche.css?v=491e34", HEADER)
 
     def test_search_setpanel_is_null_safe(self):
         self.assertIn("if (!button || !button.isConnected) return", HEADER)
@@ -71,6 +71,95 @@ class RefonteEtape19(unittest.TestCase):
         fiche = (WIKI / "wk-fiche.css").read_text(encoding="utf-8")
         self.assertIn("width: max-content", fiche)
         self.assertIn("min-width: 100%", fiche)
+
+
+    def test_elite_header_art_not_suppressed(self):
+        """Le panorama et les écussons ÉLITE ne doivent plus être masqués par v13."""
+        nav_js = (WIKI / "wk-nav-v13.js").read_text(encoding="utf-8")
+        self.assertIn(".wk-header-panorama", NAV_CSS)
+        self.assertIn("display: block !important", NAV_CSS)
+        # plus de masquage global panorama + écussons
+        self.assertNotIn("html.wk-v13 .wk-header-panorama,\nhtml.wk-v13 .wk-crest", NAV_CSS)
+        self.assertNotRegex(NAV_CSS, r"html\.wk-v13 \.wk-header-panorama\s*,\s*\nhtml\.wk-v13 \.wk-crest")
+        self.assertNotIn("el.style.display = 'contents'", nav_js)
+        self.assertNotIn("bar.append(tools)", nav_js)
+        dash = (WIKI / "wk-dashboard.css").read_text(encoding="utf-8")
+        self.assertNotIn("--wk-art-min: 56px", dash)
+
+    def test_playwright_header_and_panorama_visible(self):
+        """Échoue si l'en-tête global ou le panorama ÉLITE est invisible."""
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from contrast_audit import _sync_playwright
+
+        chrome = "/home/box/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome"
+        sock = socket.socket()
+        sock.bind(("127.0.0.1", 0))
+        port = sock.getsockname()[1]
+        sock.close()
+        proc = subprocess.Popen(
+            ["python3", "-m", "http.server", str(port), "--bind", "127.0.0.1"],
+            cwd=str(WIKI),
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        pages = [
+            "/fr/", "/en/", "/fr/objets/", "/fr/objets/cursed-felblade-14145/",
+            "/fr/zones/durotar/", "/fr/guides/atlas-mondial/", "/fr/actualites/",
+            "/fr/guides/simulateur-de-talents/", "/fr/glossaire/",
+            "/fr/encyclopedie/", "/fr/donjons-raids/",
+        ]
+        viewports = [(360, 800, "360"), (768, 1024, "768"), (1648, 928, "1648"), (3840, 2160, "4k")]
+        failures = []
+        try:
+            time.sleep(0.35)
+            base = f"http://127.0.0.1:{port}"
+            pw = _sync_playwright()
+            with pw() as p:
+                browser = p.chromium.launch(executable_path=chrome, args=["--no-sandbox", "--disable-gpu"])
+                for path in pages:
+                    vps = viewports if path in ("/fr/", "/fr/objets/", "/fr/guides/atlas-mondial/") else [(360, 800, "360"), (1648, 928, "1648")]
+                    for w, h, name in vps:
+                        ctx = browser.new_context(viewport={"width": w, "height": h})
+                        page = ctx.new_page()
+                        page.goto(base + path, wait_until="domcontentloaded", timeout=30000)
+                        page.wait_for_timeout(900)
+                        meas = page.evaluate(
+                            """() => {
+                              const box = (el) => {
+                                if (!el) return null;
+                                const r = el.getBoundingClientRect();
+                                const s = getComputedStyle(el);
+                                return {display:s.display, vis:s.visibility, op:s.opacity,
+                                        w:r.width, h:r.height, inView: r.width>2 && r.height>2
+                                        && r.bottom>0 && r.top<innerHeight};
+                              };
+                              const h = document.querySelector('[data-wk-header]');
+                              const pano = h && h.querySelector('.wk-header-panorama');
+                              const brand = h && h.querySelector('.wk-brand, .v24-brand');
+                              const crest = h && h.querySelector('.wk-crest');
+                              return {has:!!h, elite:!!(h&&h.classList.contains('is-elite-art')),
+                                      header:box(h), pano:box(pano), brand:box(brand), crest:box(crest)};
+                            }"""
+                        )
+                        hdr, pano, brand, crest = meas.get("header"), meas.get("pano"), meas.get("brand"), meas.get("crest")
+                        if not meas.get("has") or not hdr or not hdr["inView"] or hdr["h"] < 50:
+                            failures.append(f"{name} {path}: en-tête invisible ou trop bas ({hdr})")
+                        if not pano or pano["display"] == "none" or not pano["inView"] or pano["h"] < 70:
+                            failures.append(f"{name} {path}: panorama invisible ({pano})")
+                        if not brand or not brand["inView"]:
+                            failures.append(f"{name} {path}: wordmark/brand invisible")
+                        if not crest or not crest["inView"]:
+                            failures.append(f"{name} {path}: écusson invisible ({crest})")
+                        ctx.close()
+                browser.close()
+        finally:
+            proc.terminate()
+            try:
+                proc.wait(timeout=3)
+            except Exception:
+                proc.kill()
+        self.assertEqual(failures, [], "\n".join(failures))
 
     def test_playwright_search_and_horizontal_headers(self):
         import sys

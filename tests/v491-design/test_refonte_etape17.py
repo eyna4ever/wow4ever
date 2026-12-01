@@ -49,10 +49,10 @@ class RefonteEtape17(unittest.TestCase):
     def test_cache_token_491e31(self):
         home = (WIKI / "fr/index.html").read_text(encoding="utf-8")
         item = (WIKI / "fr/objets/montures/index.html").read_text(encoding="utf-8")
-        self.assertIn("wk-design.css?v=491e33", home)
-        self.assertIn("wk-header.js?v=491e33", home)
-        self.assertIn("wk-design.css?v=491e33", item)
-        self.assertIn("wk-header.js?v=491e33", item)
+        self.assertIn("wk-design.css?v=491e34", home)
+        self.assertIn("wk-header.js?v=491e34", home)
+        self.assertIn("wk-design.css?v=491e34", item)
+        self.assertIn("wk-header.js?v=491e34", item)
 
     def test_elite_quality_tokens_and_v41_rules(self):
         compact = CSS.replace(" ", "")

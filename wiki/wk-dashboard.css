@@ -286,11 +286,8 @@
     font-size: 16px;
   }
 
-  /* En-tête d’accueil plus compact, WOWKIPEDIA conservé, cibles 44px. */
-  html[data-theme=wow] body.v2:not(.community) .wk-header.is-elite-art,
-  html[data-theme=wow] body.v39 .wk-header.is-elite-art {
-    --wk-art-min: 56px;
-  }
+  /* Étape 19 (491e34) : ne plus réduire le panorama ÉLITE à 56 px sur l’accueil.
+     Les cibles 44 px ci-dessous restent. */
   .wk-header.is-elite-art .wk-bar {
     padding-top: max(4px, env(safe-area-inset-top));
     padding-bottom: 4px;

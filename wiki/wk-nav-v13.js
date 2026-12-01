@@ -2,7 +2,7 @@
  * Étape 13 : bandeau compact, menus de catégories, rail rétractable.
  * Réutilise le header existant, les URLs et les données publiées. Aucune donnée inventée.
  */
-const VER = '491e33';
+const VER = '491e34';
 const RAIL_KEY = 'wk-rail';
 const ROOT = new URL('.', import.meta.url);
 
@@ -392,9 +392,15 @@ function moveSearchToCenter(header, lang) {
   if (existingPh) existingPh.textContent = ph;
   opener.setAttribute('title', ph);
   wrap.append(opener);
-  const brand = header.querySelector('.wk-brand');
-  if (brand && brand.nextSibling) bar.insertBefore(wrap, brand.nextSibling);
-  else bar.append(wrap);
+  /* Étape 19 (491e34) : laisser la recherche dans le groupe gauche ÉLITE
+     (écusson + loupe), pas au centre du bandeau compact. */
+  const left = header.querySelector('.wk-art-left');
+  if (left) left.append(wrap);
+  else {
+    const brand = header.querySelector('.wk-brand');
+    if (brand && brand.nextSibling) bar.insertBefore(wrap, brand.nextSibling);
+    else bar.append(wrap);
+  }
 }
 
 function ensureArmoryButton(header, lang) {
@@ -1183,10 +1189,8 @@ async function enhance() {
   const nav = header.querySelector('#wk-nav');
   if (!nav) return;
   moveSearchToCenter(header, lang);
-  const tools = header.querySelector('.wk-tools');
-  const bar = header.querySelector('.wk-bar');
-  if (tools && bar && tools.closest('.wk-art-side')) bar.append(tools);
-  header.querySelectorAll('.wk-art-side').forEach((el) => { el.style.display = 'contents'; });
+  /* Étape 19 (491e34) : ne plus extraire les outils ni aplatir .wk-art-side
+     (cela cassait le panorama et décentrait le wordmark). */
   ensureArmoryButton(header, lang);
   const layout = document.querySelector('.v39-layout');
   if (layout) layout.classList.add('wk-v13-layout');
