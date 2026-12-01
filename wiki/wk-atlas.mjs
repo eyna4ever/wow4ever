@@ -1,10 +1,10 @@
 // Wowkipedia : Atlas mondial. Module sans dépendance, compatible CSP (script-src 'self', style-src 'self').
 // Réutilise el / T de wk-map.js. Les positions et le zoom passent par le CSSOM, jamais par un attribut style.
-import { el } from './wk-map.js?v=491e18';
+import { el } from './wk-map.js?v=491e21';
 
 const ROOT = new URL('.', import.meta.url);
 const BOX = document.getElementById('wk-atlas-root');
-const VER = '491e07';
+const VER = '491e16';
 const MIN_Z = 1, MAX_Z = 6;
 
 const I18N = {
@@ -21,7 +21,7 @@ const I18N = {
     close: 'Fermer', pos: 'Position', noPos: '',
     level: 'Niveau', services: 'Services', given: 'Quêtes données', ended: 'Quêtes à rendre',
     sheet: 'Voir la fiche', zoneSheet: 'Fiche de la zone',
-    status: { confirmed: 'Confirmé', estimated: '', unavailable: '' },
+    status: { confirmed: 'Confirmé', estimated: '', 'forever-db': 'Source : forever-db (GPL-3.0).', unavailable: '' },
     continents: { kalimdor: 'Kalimdor', 'eastern-kingdoms': 'Royaumes de l’Est', other: 'Autres' },
     locs: n => n > 1 ? `${n} positions connues` : '1 position connue',
     hits: n => n ? `${n} résultat${n > 1 ? 's' : ''}` : 'Aucun résultat',
@@ -30,6 +30,10 @@ const I18N = {
     noPin: 'La position précise sur la carte n’est pas documentée dans les sources publiées. Aucun pion n’est inventé.',
     possibleArea: 'Zone possible (position précise non documentée).',
     openAnchor: 'Voir dans la fiche de zone',
+    focusOnly: (name, n, conf) => `${name} : ${n} position${n > 1 ? 's' : ''}. ${conf} Affichage limité à cette entrée. Aucun repère inventé.`,
+    clearFocus: 'Revenir à la zone (repères publiés)',
+    alsoMaps: n => n > 1 ? `Aussi présent dans ${n} autres zones.` : 'Aussi présent dans une autre zone.',
+    noZone: 'La zone et la position précise ne sont pas documentées dans les sources publiées. Aucun pion n’est inventé.',
     credit: 'Carte : images du jeu World of Warcraft: Forever © Blizzard Entertainment, client 1.60.1.70862.',
   },
   en: {
@@ -45,7 +49,7 @@ const I18N = {
     close: 'Close', pos: 'Position', noPos: '',
     level: 'Level', services: 'Services', given: 'Quests given', ended: 'Quests to turn in',
     sheet: 'Open the sheet', zoneSheet: 'Zone sheet',
-    status: { confirmed: 'Confirmed', estimated: '', unavailable: '' },
+    status: { confirmed: 'Confirmed', estimated: '', 'forever-db': 'Source: forever-db (GPL-3.0).', unavailable: '' },
     continents: { kalimdor: 'Kalimdor', 'eastern-kingdoms': 'Eastern Kingdoms', other: 'Other' },
     locs: n => n > 1 ? `${n} known positions` : '1 known position',
     hits: n => n ? `${n} result${n > 1 ? 's' : ''}` : 'No results',
@@ -54,6 +58,10 @@ const I18N = {
     noPin: 'The precise map position is not documented in the published sources. No pin is invented.',
     possibleArea: 'Possible area (precise position not documented).',
     openAnchor: 'Open in the zone sheet',
+    focusOnly: (name, n, conf) => `${name}: ${n} position${n > 1 ? 's' : ''}. ${conf} Display limited to this entry. No marker is invented.`,
+    clearFocus: 'Back to the zone (published markers)',
+    alsoMaps: n => n > 1 ? `Also present in ${n} other zones.` : 'Also present in another zone.',
+    noZone: 'The zone and the precise position are not documented in the published sources. No pin is invented.',
     credit: 'Map: World of Warcraft: Forever game images © Blizzard Entertainment, client 1.60.1.70862.',
   },
 };
@@ -67,6 +75,7 @@ function setup() {
   const mem = new Map();
   let catalog, searchIndex, current = null, markers = [], view = { s: 1, x: 0, y: 0 };
   let selected = null, redrawQueued = false;
+  let focusId = null, posIndexPromise = null;
 
   const bar = el('div', { class: 'wk-atlas-bar' });
   const zoneLab = el('label', {});
@@ -105,7 +114,8 @@ function setup() {
   const zoneLink = el('p', { class: 'wk-atlas-msg' });
   mapBox.append(filters, wrap, card, msg, zoneLink, credit);
 
-  BOX.replaceChildren(bar, mapBox);
+  const filterBanner = el('div', { class: 'wk-atlas-focus', hidden: '', role: 'status' });
+  BOX.replaceChildren(bar, filterBanner, mapBox);
 
   function nameOf(rec) {
     const n = rec.name || rec.n || {};
@@ -130,6 +140,7 @@ function setup() {
     }
     stage.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.s})`;
     stage.style.transformOrigin = '0 0';
+    BOX.style.setProperty('--wk-atlas-zoom', String(view.s));
   }
   function zoomAt(cx, cy, next) {
     next = Math.max(MIN_Z, Math.min(MAX_Z, next));
@@ -289,7 +300,6 @@ function setup() {
     const st = el('p');
     st.append(el('span', { class: 'wk-atlas-status', 'data-s': rec.status || 'estimated' }, statusLabel(rec.status)));
     d.append(st);
-    s.append(el('span', { class: 'wk-atlas-status', 'data-s': rec.status || 'estimated' }, statusLabel(rec.status)));
     if (loc && loc.x != null) d.append(el('p', {}, `${t.pos} ${Number(loc.x).toFixed(1)}, ${Number(loc.y).toFixed(1)}`));
     else d.append(el('p', {}, t.noPos));
     const nLoc = (rec.locations || []).length;
@@ -318,7 +328,8 @@ function setup() {
     const on = onCats();
     const points = [];
     for (const rec of markers) {
-      if (!on.has(rec.category)) continue;
+      if (focusId && rec.id !== focusId) continue;
+      if (!on.has(rec.category) && !(focusId && rec.id === focusId)) continue;
       for (const loc of rec.locations || []) {
         if (loc.map !== current.map || loc.x == null || loc.y == null) continue;
         points.push({ x: loc.x, y: loc.y, rec, loc });
@@ -425,6 +436,164 @@ function setup() {
     })();
     mem.set(key, job);
     return job;
+  }
+
+
+
+  async function loadPositionIndex() {
+    if (!posIndexPromise) {
+      posIndexPromise = cachedFetch('assets/atlas/positions-forever-491e16/index.json').catch(() => ({ entities: {} }));
+    }
+    return posIndexPromise;
+  }
+
+  const posZoneCache = new Map();
+  function loadZonePositions(mapId) {
+    const key = String(mapId);
+    if (!posZoneCache.has(key)) {
+      posZoneCache.set(key, cachedFetch('assets/atlas/positions-forever-491e16/' + key + '.json').catch(() => ({ entities: {} })));
+    }
+    return posZoneCache.get(key);
+  }
+
+  async function loadPositionRecord(mid) {
+    if (!mid) return null;
+    const index = await loadPositionIndex();
+    const maps = (index && index.entities && index.entities[mid]) || [];
+    if (!maps.length) return null;
+    let rec = null;
+    const locs = [];
+    for (const mapId of maps) {
+      const chunk = await loadZonePositions(mapId);
+      const ent = chunk && chunk.entities && chunk.entities[mid];
+      if (!ent) continue;
+      if (!rec) rec = Object.assign({}, ent, { locations: [] });
+      locs.push.apply(locs, ent.locations || []);
+    }
+    if (!rec || !locs.length) return null;
+    rec.locations = locs;
+    rec.source = rec.source || 'forever-db';
+    rec.confidence = rec.confidence || 'forever-db';
+    return rec;
+  }
+
+  function focusViewOnLocations(locs) {
+    const pts = (locs || []).filter(L => current && L.map === current.map && L.x != null && L.y != null);
+    if (!pts.length) return;
+    const r = frame.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+    const minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs);
+    const minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
+    const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+    const span = Math.max(maxX - minX, maxY - minY, 4);
+    const need = Math.max(span + 12, 8);
+    const next = Math.max(MIN_Z, Math.min(MAX_Z, 100 / need));
+    view.s = next;
+    view.x = r.width / 2 - (cx / 100) * r.width * view.s;
+    view.y = r.height / 2 - (cy / 100) * r.height * view.s;
+    applyView();
+  }
+
+  function positionToRec(ent) {
+    return {
+      id: ent.id,
+      kind: ent.kind,
+      category: ent.category || 'npc',
+      name: ent.name || {},
+      status: ent.confidence || ent.source || 'forever-db',
+      locations: ent.locations || [],
+      source: ent.source,
+      credit: ent.credit,
+    };
+  }
+
+  function injectFocus(ent) {
+    if (!ent || !ent.locations || !ent.locations.length) return null;
+    const rec = positionToRec(ent);
+    if (!markers.some(m => m.id === rec.id)) markers = markers.concat([rec]);
+    else markers = markers.map(m => m.id === rec.id ? Object.assign({}, m, { locations: rec.locations, status: rec.status, name: rec.name, category: rec.category }) : m);
+    focusId = rec.id;
+    BOX.classList.add('is-focus');
+    showFocusBanner(rec);
+    return rec;
+  }
+
+  function clearFocus() {
+    focusId = null;
+    BOX.classList.remove('is-focus');
+    filterBanner.hidden = true;
+    filterBanner.replaceChildren();
+  }
+
+  function showFocusBanner(rec) {
+    const n = (rec.locations || []).filter(L => current && L.map === current.map && L.x != null).length || (rec.locations || []).length;
+    const conf = statusLabel(rec.status || rec.source || 'forever-db');
+    filterBanner.replaceChildren();
+    filterBanner.append(el('p', {}, t.focusOnly(nameOf(rec), n, conf)));
+    const otherMaps = new Set((rec.locations || []).map(L => L.map).filter(m => !current || m !== current.map));
+    if (otherMaps.size) filterBanner.append(el('p', {}, t.alsoMaps(otherMaps.size)));
+    const clear = el('button', { type: 'button', class: 'wk-atlas-clear-focus' }, t.clearFocus);
+    clear.addEventListener('click', async () => {
+      clearFocus();
+      if (current) await loadZone(current.map);
+    });
+    filterBanner.append(clear);
+    filterBanner.hidden = false;
+  }
+
+  function showUndocumented(mid, query) {
+    clearFocus();
+    setPossibleArea(false);
+    if (pins) pins.replaceChildren();
+    card.replaceChildren();
+    const head = el('div', { class: 'wk-card-head' });
+    head.append(el('strong', {}, (query && query.trim()) || mid));
+    const close = el('button', { type: 'button' }, t.close);
+    close.addEventListener('click', () => { card.hidden = true; });
+    head.append(close);
+    card.append(head);
+    card.append(el('p', {}, t.noZone));
+    card.hidden = false;
+    const url = new URL(location.href);
+    url.searchParams.delete('z');
+    url.searchParams.set('m', mid);
+    if (query) url.searchParams.set('q', query);
+    history.replaceState(null, '', url);
+  }
+
+  async function applySearchFocus(mid, query, zone) {
+    const ent = await loadPositionRecord(mid);
+    if (ent && ent.locations && ent.locations.length) {
+      const wantMap = zone && zone.map;
+      const onWant = wantMap && ent.locations.some(L => L.map === wantMap);
+      if (!onWant) {
+        const next = catalog.zones.find(z => z.map === ent.locations[0].map);
+        if (next) zone = next;
+      }
+      if (!zone) { showUndocumented(mid, query); return false; }
+      await loadZone(zone.map, { id: mid });
+      const rec = injectFocus(ent);
+      focusViewOnLocations(rec.locations);
+      draw();
+      const loc = rec.locations.find(L => L.map === zone.map) || rec.locations[0];
+      openCard([{ rec, loc }], null);
+      const url = new URL(location.href);
+      url.searchParams.set('z', zone.id);
+      url.searchParams.set('m', mid);
+      if (query) url.searchParams.set('q', query);
+      history.replaceState(null, '', url);
+      wrap.scrollIntoView({ block: 'center', inline: 'nearest' });
+      requestAnimationFrame(() => { focusViewOnLocations(rec.locations); draw(); });
+      return true;
+    }
+    if (zone) {
+      await loadZone(zone.map, { id: mid });
+      showFocusFallback(mid, query, zone);
+      return false;
+    }
+    showUndocumented(mid, query);
+    return false;
   }
 
   async function loadZone(mapId, focus) {
@@ -573,7 +742,11 @@ function setup() {
       b.addEventListener('click', async () => {
         hits.hidden = true;
         q.value = title;
-        if (zid) await loadZone(zid, { id: m.id });
+        if (m.id) {
+          const z = zid && catalog.zones.find(z => z.map === zid);
+          const ok = await applySearchFocus(m.id, title, z);
+          if (!ok && zid && !focusId) await loadZone(zid, { id: m.id });
+        } else if (zid) await loadZone(zid, { id: m.id });
         else {
           card.replaceChildren();
           card.append(entry({ rec: { id: m.id, name: m.n, category: m.c, status: m.s, sheet: m.u ? { u: m.u } : null, locations: [] }, loc: null }, true));
@@ -595,7 +768,18 @@ function setup() {
   BOX.addEventListener('keydown', e => {
     if (e.key === 'Escape') { card.hidden = true; hits.hidden = true; setPossibleArea(false); }
   });
-  sel.addEventListener('change', () => loadZone(sel.value));
+  sel.addEventListener('change', async () => {
+    const mapId = sel.value;
+    if (focusId) {
+      const ent = await loadPositionRecord(focusId);
+      const here = ent && (ent.locations || []).some(L => String(L.map) === String(mapId));
+      await loadZone(mapId);
+      if (here) { injectFocus(ent); draw(); }
+      else clearFocus();
+    } else {
+      await loadZone(mapId);
+    }
+  });
   window.addEventListener('resize', () => { applyView(); });
 
   (async () => {
@@ -610,18 +794,17 @@ function setup() {
     const params = new URLSearchParams(location.search);
     const want = params.get('z');
     const mid = params.get('m');
-    const zone = catalog.zones.find(z => z.id === want || String(z.map) === want) || catalog.zones.find(z => z.id === 'durotar') || catalog.zones[0];
+    const zoneFromZ = want ? catalog.zones.find(z => z.id === want || String(z.map) === want) : null;
     const q0 = params.get('q');
-    await loadZone(zone.map, mid ? { id: mid } : null);
     if (q0) { q.value = q0; }
-    // elite-05: honour m= at init. If the public chunk has no pin for that id,
-    // show an honest card — never invent coordinates.
+    // Search → Atlas: pin from forever-db when it exists; otherwise the possible-area
+    // veil on a known zone. Never invent a coordinate or a default zone for a missing pin.
     if (mid) {
-      const rec = markers.find(m => m.id === mid);
-      const hasPin = rec && (rec.locations || []).some(L => L.x != null && L.y != null);
-      if (!hasPin) showFocusFallback(mid, q0, zone);
-    } else if (q0) {
-      runSearch();
+      await applySearchFocus(mid, q0, zoneFromZ);
+    } else {
+      const zone = zoneFromZ || catalog.zones.find(z => z.id === 'durotar') || catalog.zones[0];
+      await loadZone(zone.map);
+      if (q0) runSearch();
     }
   })();
 }

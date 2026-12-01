@@ -32,7 +32,7 @@
  * types, search-detail-fr.json / search-detail-en.json, plus a prefix chunk of assets/search/ (v49: full catalog, lazy-loaded).
  */
 import {prepareSearch, searchPrepared, entryTitle, localized, normalizeQuery, detailSnippet, prepareDetails, searchDetails, attachRelations, relatedSuggestions} from './ui-core.mjs?v=491e07';  // v42c: versioned URL (no stale module after an update)
-import {searchCatalog} from './wk-search-catalog.mjs?v=491e07';
+import {searchCatalog, atlasHref} from './wk-search-catalog.mjs?v=491e21';
 
 
 const HEADER_V = '491e08';
@@ -42,7 +42,13 @@ const headerAsset = name => {
   return u.href;
 };
 
+/* Étape 12 : droits des écussons/panorama à vérifier. true = art actuel (défaut).
+   false = n’injecte ni panorama, ni écussons Alliance/Horde, ni logo-w (pages wiki).
+   Le forum (body.community) les ignore déjà. Ne pas changer ici sans un Oui de Mathieu. */
+const ELITE_HEADER_ART = true;
+
 function enhanceEliteHeader(header) {
+  if (!ELITE_HEADER_ART) return;
   if (!header || header.dataset.wkEliteArt === '1') return;
   if (document.body?.classList.contains('community')) return;
   const bar = header.querySelector('.wk-bar');
@@ -292,6 +298,47 @@ if (header && !header.dataset.wkReady) {
   const dbox = document.createElement('div');
   dbox.className = 'wk-dresults'; dbox.hidden = true;
   results?.after(dbox);
+
+  function midFromIndexId(id) {
+    if (!id) return '';
+    const m = String(id).match(/^(?:forever-)?(npc|creature|object|quest|item|spell|poi)-(\d+)$/i);
+    if (m) return `${m[1].toLowerCase()}:${m[2]}`;
+    if (String(id).includes(':')) return String(id);
+    return '';
+  }
+  function injectPositionsCss() {
+    if (document.querySelector('link[href*="wk-search-positions.css"]')) return;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = new URL('wk-search-positions.css?v=491e16', import.meta.url).href;
+    document.head.append(link);
+  }
+  injectPositionsCss();
+  function ficheLink(href, label) {
+    if (!href) return null;
+    const a = document.createElement('a');
+    a.className = 'wk-result-fiche';
+    a.href = href;
+    a.textContent = label;
+    return a;
+  }
+  function retargetToAtlas(link, name) {
+    if (!name || !link || !link.href) return;
+    const want = String(name).trim().toLowerCase();
+    if (!want) return;
+    searchCatalog(name, {lang, limit: 8}).then(found => {
+      const hit = (found.results || []).find(r => {
+        const n = (r.name || r.fr || r.en || '').trim().toLowerCase();
+        return n === want && r.zid && r.id;
+      });
+      if (!hit) return;
+      const atlas = atlasHref(hit, lang);
+      if (!atlas) return;
+      try { link.href = new URL(atlas + (preview && !atlas.includes('?') && atlas.endsWith('/') ? 'index.html' : ''), indexURL).href; }
+      catch (e) { /* leave existing href */ }
+    }).catch(() => {});
+  }
+
   const cbox = document.createElement('div');
   cbox.className = 'wk-dresults wk-cresults'; cbox.hidden = true;
   dbox.after(cbox);
@@ -349,7 +396,10 @@ if (header && !header.dataset.wkReady) {
         if (item.utility) bits.push(item.utility);
         if (!item.href && item.type === 'npc') bits.push(t('position non documentée', 'undocumented position'));
         const text = document.createElement('span'); text.className = 'wk-result-text'; text.textContent = bits.join(' · ');
-        link.append(kind, title, text); li.append(link); list.append(li);
+        link.append(kind, title, text);
+        const sheet = item.sheetHref && item.href && item.sheetHref !== item.href ? ficheLink(new URL(item.sheetHref + (preview && item.sheetHref.endsWith('/') ? 'index.html' : ''), indexURL).href, t('Fiche', 'Sheet')) : null;
+        if (sheet) li.append(link, sheet); else li.append(link);
+        list.append(li);
       }
       cbox.append(head, bar, list);
       if (found.total > found.results.length) {
@@ -394,11 +444,14 @@ if (header && !header.dataset.wkReady) {
       link.href = new URL(page.path + (preview ? 'index.html' : '') + '#' + item.anchor, indexURL).href;
       link.className = 'wk-result';
       link.id = `wk-opt-d-${found.results.indexOf(item)}`;
+      const mid = midFromIndexId(item.anchor);
+      if (mid) link.dataset.wkId = mid;
       decorateResult(link, {type: String(item.type)}, indexURL);
       const kind = document.createElement('span'); kind.className = 'wk-result-cat'; kind.textContent = details.types[item.type].label;
       const title = document.createElement('strong'); highlight(title, item.name, found.terms);
       const text = document.createElement('span'); text.className = 'wk-result-text'; text.textContent = [detailSnippet(item, found.terms), page.title].filter(Boolean).join(' — ');
       link.append(kind, title, text); li.append(link); list.append(li);
+      retargetToAtlas(link, item.name);
     }
     dbox.append(head, bar, list);
     if (found.shown > found.results.length) {
@@ -456,11 +509,14 @@ if (header && !header.dataset.wkReady) {
       link.href = new URL(path + (preview ? 'index.html' : ''), indexURL).href;
       link.className = 'wk-result';
       link.id = `wk-opt-p-${entry.id}`;
+      const pmid = midFromIndexId(entry.id);
+      if (pmid) link.dataset.wkId = pmid;
       decorateResult(link, {thumb: entry.thumb, category: entry.category}, indexURL);
       const kind = document.createElement('span'); kind.className = 'wk-result-cat'; kind.textContent = categoryName(entry.category);
       const title = document.createElement('strong'); highlight(title, entryTitle(entry, lang), terms);
       const text = document.createElement('span'); text.className = 'wk-result-text'; text.textContent = localized(entry.description, lang);
       link.append(kind, title, text);
+      retargetToAtlas(link, entryTitle(entry, lang));
       item.append(link);
       const related = relatedSuggestions(entry, index.entries, {limit: 3, exclude: shownIds});
       if (related.length) {
@@ -790,7 +846,7 @@ if (/\/(fr\/guides\/simulateur-de-talents|en\/guides\/talent-builder)\//.test(lo
 }
 
 // v49 mm2 (t455u): world atlas (its own page only) + one extra link in the « Plus » menu, after the talent link.
-if (/\/(fr\/guides\/atlas-mondial|en\/guides\/world-atlas)\//.test(location.pathname) && document.getElementById('wk-atlas-root')) import('./wk-atlas.mjs?v=491e07');
+if (/\/(fr\/guides\/atlas-mondial|en\/guides\/world-atlas)\//.test(location.pathname) && document.getElementById('wk-atlas-root')) import('./wk-atlas.mjs?v=491e21');
 {
   const list = document.querySelector('#wk-panel-plus .v2-panel-list');
   if (list && !list.querySelector('[data-wk-atlas]')) {

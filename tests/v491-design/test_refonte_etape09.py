@@ -64,7 +64,7 @@ class Elite09Tools(unittest.TestCase):
             t = (WIKI / name).read_text(encoding="utf-8")
             self.assertIn("wk-tools.css?v=491e21", t, name)
         self.assertIn("wk-elite-shell.js", (WIKI / "wk-crafting.mjs").read_text(encoding="utf-8"))
-        self.assertIn("wk-map.js?v=491e18", (WIKI / "wk-atlas.mjs").read_text(encoding="utf-8"))
+        self.assertIn("wk-map.js?v=491e21", (WIKI / "wk-atlas.mjs").read_text(encoding="utf-8"))
 
     def test_no_invented_tool_features(self):
         # No new generator fields, no armory, no fake popular guides

@@ -63,9 +63,9 @@ class ThemeGlobal(unittest.TestCase):
         self.assertIn("document.body?.classList.contains('community'))", HEADER)
         # catalog / atlas data tokens unchanged
         self.assertIn("const SEARCH_V = '491e08'", HEADER)
-        self.assertIn("const VER = '491e07'", ATLAS)
-        self.assertIn("wk-map.js?v=491e18", ATLAS)
-        self.assertNotIn("positions-forever-491e16", ATLAS)
+        self.assertIn("const VER = '491e16'", ATLAS)
+        self.assertIn("wk-map.js?v=491e21", ATLAS)
+        self.assertIn("positions-forever-491e16", ATLAS)
         self.assertLess(len(THEME.encode()), 2048)
 
     def test_wiki_pages_have_versioned_header(self):

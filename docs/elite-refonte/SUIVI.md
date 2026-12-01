@@ -386,3 +386,12 @@ Bytes = `encodedBodySize`. LCP/CLS = PerformanceObserver, machine locale : compa
 
 Captures : `/workspace/elite-refonte/captures-etape11/avant/` et `/workspace/elite-refonte/captures-etape11/apres/` (`perf.json`, pages 1648×928, recherche Hogger).
 
+## Étape 12 — VALIDER (2026-12-01, Europe/Paris)
+
+Autorisation : Mathieu « Oui » (t510u). Branche `feature/elite-12-validation` sur elite-11. **Pas de mise en ligne**, pas de merge `main`.
+
+- Greffe positions forever-db 491e16 (hooks header/catalogue/atlas, sources FR/EN, données déjà identiques à la prod). Drapeau `ELITE_HEADER_ART` (défaut true).
+- Tableau d’écarts : `docs/elite-refonte/tableau-ecarts-etape12.md` (et `/workspace/elite-refonte/ecarts-maquettes/`).
+- Parcours Playwright FR/EN desktop+mobile dans `/workspace/elite-refonte/captures-etape12/` (recherche→Atlas Gamon 3 points / Swiftbite 5 points, forever-db). Forum lecture OK sur instance locale vide.
+- Paquet : `/workspace/v491-elite-refonte-nc/wow4ever-wiki-v491-elite-refonte.tar.gz` SHA-256 `e062f56af7b48c50b748d63d85c15be0bfb9d0a07497200b7dcf1cdd16eb8682`. Dry-run `W491_TEST=1` + rollback dry-run + option `W491_SANS_ECUSSONS=1`. **Non uploadé, non envoyé.**
+- La mise en ligne exige un nouvel « Oui » explicite, y compris le choix d’art.

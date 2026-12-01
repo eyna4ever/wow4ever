@@ -159,18 +159,35 @@ function localizeSheet(sheet, lang, man) {
     .replace(/^fr\//, 'en/');
 }
 
+const ATLAS_FOCUS_TYPES = new Set([
+  'npc', 'creature', 'object', 'quest', 'poi', 'treasure',
+  'pet', 'ore', 'herb', 'service', 'trainer', 'vendor', 'transport'
+]);
+
+function atlasBase(man, lang) {
+  return lang === 'en'
+    ? ((man && man.atlas && man.atlas.en) || 'en/guides/world-atlas/')
+    : ((man && man.atlas && man.atlas.fr) || 'fr/guides/atlas-mondial/');
+}
+
+function buildAtlasHref(id, zid, name, man, lang) {
+  const params = new URLSearchParams();
+  if (zid) params.set('z', zid);
+  if (id) params.set('m', id);
+  if (name) params.set('q', name);
+  return `${atlasBase(man, lang)}?${params}`;
+}
+
+function sheetHrefOf(sheet, man, lang) {
+  if (sheet && !/atlas-mondial|world-atlas/.test(sheet)) return localizeSheet(sheet, lang, man);
+  return '';
+}
+
 function npcHref(row, man, lang) {
   const [id, typ, fr, en, , , zid, sheet] = row;
   if (zid) {
-    const base = lang === 'en'
-      ? ((man.atlas && man.atlas.en) || 'en/guides/world-atlas/')
-      : ((man.atlas && man.atlas.fr) || 'fr/guides/atlas-mondial/');
-    const params = new URLSearchParams();
-    params.set('z', zid);
-    params.set('m', id);
     const qn = (lang === 'en' ? en : fr) || en || fr;
-    if (qn) params.set('q', qn);
-    return `${base}?${params}`;
+    return buildAtlasHref(id, zid, qn, man, lang);
   }
   if (sheet && !/atlas-mondial|world-atlas/.test(sheet)) return localizeSheet(sheet, lang, man);
   return '';
@@ -181,10 +198,16 @@ function shape(row, man, lang) {
   const name = lang === 'en' ? en : fr;
   const zone = lang === 'en' ? ze : zf;
   const typeLabel = (man.types[typ] && man.types[typ][lang]) || typ;
-  const href = typ === 'npc' ? npcHref(row, man, lang) : localizeSheet(sheet, lang, man);
-  return { id, type: typ, typeLabel, name, zone, zid, href, origin, fr, en };
+  const sheetHref = sheetHrefOf(sheet, man, lang);
+  const href = (zid && ATLAS_FOCUS_TYPES.has(typ))
+    ? buildAtlasHref(id, zid, name, man, lang)
+    : (typ === 'npc' ? npcHref(row, man, lang) : localizeSheet(sheet, lang, man));
+  return { id, type: typ, typeLabel, name, zone, zid, href, sheetHref, origin, fr, en };
 }
 
-export function atlasHref(item, lang = 'fr') {
-  return item.href;
+export function atlasHref(item, lang = 'fr', man = null) {
+  if (!item) return '';
+  const name = item.name || (lang === 'en' ? item.en : item.fr) || item.fr || item.en || '';
+  if (item.zid || item.id) return buildAtlasHref(item.id, item.zid, name, man, lang);
+  return item.href || '';
 }

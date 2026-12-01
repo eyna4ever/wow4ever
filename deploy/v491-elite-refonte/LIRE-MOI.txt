@@ -1,0 +1,119 @@
+Paquet V49.1 elite-refonte (étapes 02–12) — COMPLET
+===================================================
+
+État : PRÊT, NON MIS EN LIGNE.
+Ce paquet n’a PAS été uploadé sur la release GitHub (deploy-v5-20261030).
+Il n’a PAS été envoyé au serveur (send.py n’a pas été lancé).
+La mise en ligne exige un nouvel « Oui » explicite de Mathieu, y compris le choix
+d’art d’en-tête (écussons/panorama : droits encore à vérifier).
+
+Base attendue en production
+---------------------------
+elite-06 + positions forever-db déjà en ligne :
+  branche de référence  feature/elite-positions-prod
+  commit                8074762a1b88420222ebd10c324083f73057b11e
+  jetons                wk-header.js?v=491e16 , wk-design.css?v=491e07
+  données               wiki/assets/atlas/positions-forever-491e16/ (token 491e16)
+
+Après application (sans bascule tant que W491_TEST=1)
+----------------------------------------------------
+  header / design       491e21
+  densités              wk-density.js (4 modes)
+  Atlas données         VER 491e16 (conserve Gamon npc:6466, Swiftbite npc:100, etc.)
+  SEARCH_V              491e08 (index de recherche de la refonte)
+  catalogue JSON        TOKEN 491e07 (inchangé)
+  atlas.css             491e22
+  forum                 templates + wk-forum.css + allowlist community/app.py
+  armurerie             présente, drapeau enabled=false, noindex, absente du sitemap
+
+Contenu du répertoire
+---------------------
+  wow4ever-wiki-v491-elite-refonte.tar.gz
+    SHA-256 : e062f56af7b48c50b748d63d85c15be0bfb9d0a07497200b7dcf1cdd16eb8682
+    6343 fichiers réguliers (overlay : wiki modifié/nouveau, tests/wiki-baseline.json,
+    community/app.py, community/static/wk-forum.css, community/templates/base.html
+    et forum.html). Les JSON positions-forever-491e16 déjà identiques en prod ne
+    sont pas redondés dans l’archive ; ils restent dans la release copiée.
+  update-v491-elite-refonte.sh
+  rollback-v491-elite-refonte.sh     (modèle ; le script concret est écrit à l’application)
+  wk-header-sans-ecussons.js         (même header avec ELITE_HEADER_ART = false)
+  SHA256SUMS , meta.json , ce LIRE-MOI
+
+Écussons / panorama (droits à vérifier) — options, non tranchées
+----------------------------------------------------------------
+Inventaire : docs/elite-refonte/ecussons-et-panorama.md
+  wiki/assets/header/panorama-alliance-horde.webp|png
+  wiki/assets/header/ecusson-alliance.webp|png
+  wiki/assets/header/ecusson-horde.webp|png
+  wiki/assets/header/logo-w.webp|png
+Injectés par enhanceEliteHeader() (ignoré sur body.community).
+
+  Option A (défaut) : laisser le paquet tel quel (const ELITE_HEADER_ART = true).
+  Option B : appliquer avec W491_SANS_ECUSSONS=1 — le script passe le drapeau à
+             false après extraction et vérifie l’empreinte wiki
+             a04cc318d74a7a31cac6d9cb26ab2e75ad2ed23be4b644ee6a928e76fd0c11d8
+             (au lieu de b516f1f3fafab8340b33a0e7655e1b246480c530411fdd798ea6fe3961685015).
+
+Ne pas choisir à la place de Mathieu.
+
+Application (uniquement après un nouvel Oui)
+--------------------------------------------
+1. Copier l’archive et le script d’update sur le serveur, par exemple :
+     /root/wow4ever-wiki-v491-elite-refonte.tar.gz
+     /root/update-v491-elite-refonte.sh
+   Ne pas les prendre depuis GitHub : ils n’y sont pas.
+2. Contrôler l’empreinte :
+     echo e062f56af7b48c50b748d63d85c15be0bfb9d0a07497200b7dcf1cdd16eb8682  /root/wow4ever-wiki-v491-elite-refonte.tar.gz | sha256sum -c
+3. Dry-run recommandé (déjà testé en local avec W491_TEST=1) :
+     W491_TEST=1 W491_ROOT=... bash update-v491-elite-refonte.sh
+   La sauvegarde de la release est vérifiée (gzip -t, liste, extraction témoin
+   app.py + wk-header.js + accueil au jeton 491e16) AVANT toute bascule.
+   En dry-run : pas de bascule de current, pas de systemctl.
+4. Mise en ligne réelle (root, après Oui) :
+     bash update-v491-elite-refonte.sh
+     # ou, si Mathieu choisit l’option sans écussons :
+     W491_SANS_ECUSSONS=1 bash update-v491-elite-refonte.sh
+5. Succès : V491_ELITE_REFONTE_READY
+6. Retour arrière :
+     bash /root/wow4ever-rollback-v491-elite-refonte.sh
+   Succès : WOW4EVER_ROLLBACK_V491_ELITE_REFONTE_DONE
+   Le rollback a été testé en dry-run (W491_TEST=1) : current revient à la
+   release elite-06 + positions 491e16.
+
+Le script refuse de s’appliquer si la base n’est pas 491e16+design 491e07, ou si
+la refonte 491e21 est déjà là. Il ne lit jamais le fichier .env (existence seulement).
+Il ne modifie pas Caddyfile, CSP, Raveforge, sitemap.xml, robots.txt.
+
+Contrôles curl (à lancer après une éventuelle mise en ligne autorisée)
+--------------------------------------------------------------------
+# Accueil : jetons refonte
+curl -sS https://wowkipedia.com/fr/ | grep -E 'wk-header.js\?v=491e21|wk-design.css\?v=491e21|wk-density.js'
+
+# Atlas / positions toujours là
+curl -sS -o /dev/null -w '%{http_code}\n' 'https://wowkipedia.com/fr/guides/atlas-mondial/?z=orgrimmar&m=npc%3A6466&q=Gamon'
+curl -sS https://wowkipedia.com/wiki/assets/atlas/positions-forever-491e16/index.json | head -c 200
+# (chemin public réel selon le vhost : /assets/atlas/positions-forever-491e16/index.json)
+curl -sS -o /dev/null -w '%{http_code}\n' https://wowkipedia.com/assets/atlas/positions-forever-491e16/index.json
+
+# Armurerie toujours noindex, drapeau éteint
+curl -sS https://wowkipedia.com/fr/guides/armurerie/ | grep -E 'noindex|data-wk-armory-enabled'
+
+# CSP inchangée (script-src self, pas de CDN)
+curl -sSI https://wowkipedia.com/fr/ | grep -i content-security-policy
+
+# Raveforge / canonique — ne doivent PAS changer
+curl -sSI https://raveforge.eu/ | head
+# attendu : HTTP/2 401  (et www-authenticate Basic)
+curl -sSI https://www.raveforge.eu/ | head
+# attendu : HTTP/2 301  location: https://raveforge.eu/
+curl -sSI https://www.wowkipedia.com/ | head
+# attendu : 301 vers https://wowkipedia.com/
+
+Empreintes wiki après application
+---------------------------------
+  art activé (défaut) : b516f1f3fafab8340b33a0e7655e1b246480c530411fdd798ea6fe3961685015
+  sans écussons       : a04cc318d74a7a31cac6d9cb26ab2e75ad2ed23be4b644ee6a928e76fd0c11d8
+  fichiers wiki       : 11860 (dont 6304 HTML)
+
+Dry-run local déjà effectué le 2026-12-01 (Europe/Paris) avec W491_TEST=1
+et W491_SANS_ECUSSONS=1, plus rollback W491_TEST=1, sans toucher à la prod.

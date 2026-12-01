@@ -1,0 +1,18 @@
+{
+  "name": "v491-elite-refonte",
+  "description": "Paquet complet de la refonte (étapes 02–12) greffé sur la base actuellement en prod (elite-06 + positions forever-db 491e16, feature/elite-positions-prod 8074762a1). Non mis en ligne, non uploadé.",
+  "base": "feature/elite-positions-prod",
+  "base_commit": "8074762a1b88420222ebd10c324083f73057b11e",
+  "source_branch": "feature/elite-12-validation",
+  "expect_old": "wk-header.js?v=491e16 + wk-design.css?v=491e07 (prod actuelle)",
+  "new_tokens": "header/design 491e21, atlas data VER 491e16, SEARCH_V 491e08, catalog TOKEN 491e07, atlas.css 491e22",
+  "archive": "wow4ever-wiki-v491-elite-refonte.tar.gz",
+  "archive_sha256": "e062f56af7b48c50b748d63d85c15be0bfb9d0a07497200b7dcf1cdd16eb8682",
+  "archive_files": 6343,
+  "wiki_files": 11860,
+  "wiki_html": 6304,
+  "wiki_fingerprint": "b516f1f3fafab8340b33a0e7655e1b246480c530411fdd798ea6fe3961685015",
+  "wiki_fingerprint_sans_ecussons": "a04cc318d74a7a31cac6d9cb26ab2e75ad2ed23be4b644ee6a928e76fd0c11d8",
+  "uploaded_to_github": false,
+  "sent_to_server": false
+}
