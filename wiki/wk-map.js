@@ -186,7 +186,7 @@ async function setup(box) {
     const kind = p.k || 'npc';
     const shape = shapeFor(role, kind);
     const glyph = role === 'giver' ? '!' : role === 'ender' ? '?' : '';
-    const b = el('button', { type: 'button', class: 'wk-pin', 'data-role': role, 'data-kind': kind, 'data-shape': shape, 'aria-pressed': 'false',
+    const b = el('button', { type: 'button', class: 'wk-pin', 'data-role': role, 'data-kind': kind, 'data-id': String(p.id), 'data-shape': shape, 'aria-pressed': 'false',
       'aria-label': `${pinName(p, lang) || t.marker} (${t.kinds[kind] || kind}, ${t.roles[role] || role}), ${t.pos} ${p.x}, ${p.y}` }, glyph);
     b.style.left = p.x + '%';
     b.style.top = p.y + '%';

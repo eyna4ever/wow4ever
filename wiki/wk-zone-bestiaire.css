@@ -1,0 +1,120 @@
+/* Étape 15 — Bestiaire & loot (pilote Durotar). Jeton 491e29.
+   Réutilise les jetons ÉLITE et les tableaux-cartes 13f (wk-v13-table-wrap). Aucune manette. */
+.wk-zb-tabs { margin: 0 0 1rem; }
+html.wk-v13 .v39-main > nav.wk-zb-tabs {
+  order: 0;
+  position: sticky;
+  top: var(--wk-v13-head, var(--v39-head, 64px));
+  z-index: 30;
+  background: var(--c-bg, var(--wk-elite-panel, #0b1c2a));
+}
+.wk-zb-panel[hidden] { display: none !important; }
+.wk-zb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem .85rem;
+  align-items: center;
+  margin: 0 0 .75rem;
+}
+.wk-zb-toolbar input[type="search"],
+.wk-zb-toolbar select {
+  min-height: 44px;
+  padding: .35rem .7rem;
+  border: 1px solid rgba(185,151,66,.45);
+  border-radius: 8px;
+  background: var(--wk-elite-panel, #0b1c2a);
+  color: inherit;
+  font: inherit;
+  max-width: 100%;
+}
+.wk-zb-toolbar input[type="search"] { min-width: min(16rem, 100%); flex: 1 1 12rem; }
+.wk-zb-note, .wk-zb-credit, .wk-zb-empty {
+  margin: 0 0 .8rem;
+  color: var(--wk-v13-muted, #bfc6d4);
+  font-size: .92rem;
+}
+.wk-zb-credit a { color: var(--wk-v13-gold, #e9bd42); }
+.wk-zb-undoc { font-style: italic; color: var(--wk-v13-muted, #bfc6d4); font-weight: 500; }
+.wk-zb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  flex-wrap: wrap;
+  min-height: 44px;
+}
+.wk-zb-ico {
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: .22rem;
+  flex: 0 0 auto;
+  object-fit: cover;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.15);
+}
+.wk-zb-q-0 { color: #9d9d9d; }
+.wk-zb-q-1 { color: #f2f2f2; }
+.wk-zb-q-2 { color: #12c400; font-weight: 650; }
+.wk-zb-q-3 { color: #3d8eff; font-weight: 650; }
+.wk-zb-q-4 { color: #c86bff; font-weight: 650; }
+.wk-zb-q-5 { color: #ff9a2f; font-weight: 650; }
+.wk-zb-sheet {
+  margin: 1rem 0 1.4rem;
+  padding: .85rem 1rem 1rem;
+  border: 1px solid rgba(185,151,66,.45);
+  border-radius: 10px;
+  background: var(--wk-elite-panel, #0b1c2a);
+}
+.wk-zb-sheet h3 { margin: 0 0 .45rem; font-size: 1.15rem; }
+.wk-zb-sheet dl {
+  display: grid;
+  grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr);
+  gap: .25rem .8rem;
+  margin: 0 0 .8rem;
+}
+.wk-zb-sheet dt { color: var(--wk-v13-gold, #e9bd42); font-weight: 650; font-size: .82rem; text-transform: uppercase; letter-spacing: .03em; }
+.wk-zb-sheet dd { margin: 0; }
+.wk-zb-kind {
+  display: inline-block;
+  margin-right: .35rem;
+  padding: .05rem .4rem;
+  border: 1px solid rgba(185,151,66,.4);
+  border-radius: 999px;
+  font-size: .75rem;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.wk-map-filters.wk-zb-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin: .35rem 0 .6rem;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.wk-map-filters.wk-zb-cats legend {
+  padding: 0;
+  margin: 0 .6rem 0 0;
+  font-weight: 650;
+  color: var(--wk-v13-gold, #e9bd42);
+  font-size: .82rem;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+.wk-map-filters.wk-zb-cats label {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 44px;
+  margin: 0;
+}
+.wk-pin[data-cat~="monster"] { --wk-pin-mark: #d45b4b; }
+.wk-pin[data-cat~="resource"] { --wk-pin-mark: #3cb371; }
+.wk-pin[data-cat~="place"] { --wk-pin-mark: #c9a14a; }
+.wk-pin.wk-zb-extra { box-shadow: 0 0 0 1px rgba(0,0,0,.45); }
+@media (max-width: 699px) {
+  .wk-zb-sheet dl { grid-template-columns: 1fr; }
+  .wk-zb-sheet dt { margin-top: .35rem; }
+}
+@media (min-width: 2560px) {
+  .wk-zb-toolbar input[type="search"] { min-width: 22rem; font-size: 1.05rem; }
+}

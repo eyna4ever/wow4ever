@@ -417,3 +417,7 @@ Tableaux en cartes / défilement interne (composant partagé), fil d’Ariane li
 ## Étape 14 — Finalisation (2026-12-01, Europe/Paris)
 
 Branche `feature/elite-14-finalisation` depuis elite-13-nav @ bd2907120, jeton 491e28. P1 sommaire fidèle à la maquette + bandeau/rail + fiches harmonisées ; P2 forum `/fr/forum/` → `/community/`, cache 491e28, lazy-load, revue des droits (non tranchés) ; P3 non traité (pas de nouvelle source). Captures : `/workspace/elite-refonte/captures-etape14/`. Prévisualisation locale http://127.0.0.1:8014/ . Voir RAPPORT-etape14.md. **Pas de fusion main, pas de déploiement.**
+
+## Étape 15 — Bestiaire & Loot, pilote Durotar (2026-12-01, Europe/Paris)
+
+Branche `feature/elite-15-bestiaire-loot` depuis elite-14-finalisation @ f898d32a5. Référentiel unique `wiki/data/zones/durotar-bestiaire.json`, onglets sur la fiche existante, jeton module 491e29 (chrome 491e28 inchangé). Playwright ALL_OK. Captures : `/workspace/elite-refonte/captures-etape15/`. Prévisualisation locale http://127.0.0.1:8015/ . Voir RAPPORT-etape15.md. **Pas de fusion main, pas de déploiement, pas de généralisation.**
