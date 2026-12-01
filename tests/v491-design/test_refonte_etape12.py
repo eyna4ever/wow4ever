@@ -81,7 +81,7 @@ class RefonteEtape12(unittest.TestCase):
         self.assertIn("wk-forum.css", base)
         self.assertIn("wk-ds-shell", base)
         self.assertIn("wk-density.js", base)
-        self.assertIn("wk-header.js?v=491e21", base)
+        self.assertIn("wk-header.js?v=491e22", base)
 
     def test_no_invented_endpoints_or_blizzard_password(self):
         armory = (WIKI / "wk-armory-core.mjs").read_text(encoding="utf-8")

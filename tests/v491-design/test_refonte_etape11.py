@@ -34,7 +34,7 @@ class Elite11Optimisation(unittest.TestCase):
 
     def test_cache_tokens_and_positions_compat(self):
         home = (WIKI / "fr/index.html").read_text(encoding="utf-8")
-        self.assertIn("wk-header.js?v=491e21", home)
+        self.assertIn("wk-header.js?v=491e22", home)
         self.assertIn("wk-design.css?v=491e21", home)
         self.assertIn("const VER = '491e16'", ATLAS)
         self.assertIn("positions-forever-491e16", ATLAS)

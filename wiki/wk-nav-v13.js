@@ -1,0 +1,734 @@
+/**
+ * Étape 13 : bandeau compact, menus de catégories, rail rétractable.
+ * Réutilise le header existant, les URLs et les données publiées. Aucune donnée inventée.
+ */
+const VER = '491e22';
+const RAIL_KEY = 'wk-rail';
+const ROOT = new URL('.', import.meta.url);
+
+function injectCss() {
+  if (document.querySelector('link[href*="wk-nav-v13.css"]')) return;
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = new URL('wk-nav-v13.css?v=' + VER, import.meta.url).href;
+  document.head.append(link);
+}
+
+function svg(path, view = '0 0 24 24') {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('viewBox', view);
+  s.setAttribute('aria-hidden', 'true');
+  s.setAttribute('focusable', 'false');
+  s.innerHTML = path;
+  return s;
+}
+
+const ICONS = {
+  monde: '<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  personnages: '<path d="M12 3 5 7v4c0 5 3 8 7 10 4-2 7-5 7-10V7z"/><path d="M9 11h6M10 8h4"/>',
+  objets: '<path d="M5 19 12 4l7 15-7-3z"/>',
+  metiers: '<path d="M8 4h8v3l-2 2v4l4 7H6l4-7V9L8 7z"/>',
+  guides: '<path d="M5 4h6a3 3 0 0 1 3 3v13H8a3 3 0 0 0-3 3V4zM13 7h6v13a3 3 0 0 0-3-3h-3"/>',
+  outils: '<circle cx="9" cy="12" r="3.2"/><path d="M9 4v2M9 18v2M3.5 7.5l1.6 1.6M13 15l1.6 1.6M3.5 16.5 5 15M13 9l1.6-1.6M19 11h-3.2"/>',
+};
+
+function langOf(header) {
+  return header?.dataset.lang === 'en' ? 'en' : 'fr';
+}
+function t(lang, fr, en) { return lang === 'en' ? en : fr; }
+
+function pathLangPrefix(pathname) {
+  const m = pathname.match(/^\/(fr|en)(\/|$)/);
+  return m ? '/' + m[1] : '/fr';
+}
+
+function currentSection(pathname) {
+  const p = pathname.replace(/\/index\.html$/, '/');
+  if (/\/(guides\/atlas-mondial|guides\/world-atlas|guides\/simulateur-de-talents|guides\/talent-builder|guides\/generateur-de-leveling|guides\/leveling-builder)\//.test(p)) return 'outils';
+  if (/\/(guides|actualites|news)\//.test(p)) return 'guides';
+  if (/\/(metiers|professions)\//.test(p)) return 'metiers';
+  if (/\/(objets|items)\//.test(p)) return 'objets';
+  if (/\/(races|classes|creatures|quetes|quests)\//.test(p)) return 'personnages';
+  if (/\/(zones|donjons-raids|dungeons-raids|jcj|pvp|le-jeu|the-game|encyclopedie|encyclopedia)\//.test(p)) return 'monde';
+  if (/\/(fr|en)\/?$/.test(p)) return 'accueil';
+  return '';
+}
+
+function collectExistingLinks(nav, lang) {
+  const prefix = pathLangPrefix(location.pathname);
+  const byHref = new Map();
+  nav.querySelectorAll('a[href]').forEach((a) => {
+    const href = a.getAttribute('href');
+    if (!href) return;
+    const label = (a.querySelector('.wk-label')?.textContent || a.textContent || '').replace(/\s+/g, ' ').trim();
+    const count = a.querySelector('.wk-count')?.cloneNode(true);
+    try {
+      const url = new URL(href, location.href);
+      byHref.set(url.pathname.replace(/\/index\.html$/, '/'), { a, href, label, count });
+    } catch { /* ignore */ }
+  });
+  const pick = (fr, en) => {
+    const want = lang === 'en' ? (en || fr) : fr;
+    const path = want.startsWith('/') ? want : want;
+    // try several bases
+    for (const key of byHref.keys()) {
+      if (key.endsWith(want) || key.includes(want)) return byHref.get(key);
+    }
+    return { href: (prefix + '/' + want.replace(/^\//, '')).replace(/\/{2,}/g, '/'), label: '', count: null, missing: !want };
+  };
+  return { byHref, pick, prefix };
+}
+
+function linkItem(href, label, count) {
+  const li = document.createElement('li');
+  const a = document.createElement('a');
+  a.href = href;
+  const lab = document.createElement('span');
+  lab.className = 'wk-label';
+  lab.textContent = label;
+  a.append(lab);
+  if (count) a.append(count);
+  try {
+    const here = location.pathname.replace(/\/index\.html$/, '/');
+    const dest = new URL(href, location.href).pathname.replace(/\/index\.html$/, '/');
+    if (here === dest) { a.classList.add('is-current'); a.setAttribute('aria-current', 'page'); }
+  } catch { /* ignore */ }
+  li.append(a);
+  return li;
+}
+
+async function loadZones() {
+  try {
+    const data = await fetch(new URL('atlas-data.json', ROOT).href, { credentials: 'same-origin' }).then((r) => r.ok ? r.json() : null);
+    return data && Array.isArray(data.zones) ? data.zones : [];
+  } catch {
+    return [];
+  }
+}
+
+function zoneGroupList(zones, continent, lang) {
+  const ul = document.createElement('ul');
+  ul.className = 'wk-v13-sub';
+  ul.hidden = true;
+  zones.filter((z) => z.continent === continent).sort((a, b) => {
+    const na = (lang === 'en' ? a.name?.en : a.name?.fr) || a.id;
+    const nb = (lang === 'en' ? b.name?.en : b.name?.fr) || b.id;
+    return na.localeCompare(nb, lang === 'en' ? 'en' : 'fr');
+  }).forEach((z) => {
+    const href = (lang === 'en' ? z.u?.en : z.u?.fr) || '';
+    if (!href) return;
+    const name = (lang === 'en' ? z.name?.en : z.name?.fr) || z.id;
+    ul.append(linkItem(new URL(href, location.origin + '/').pathname.replace(/^\//, '../') ? new URL(href, location.href.split('/' + lang + '/')[0] + '/') : href, name));
+  });
+  // Prefer root-relative or page-relative: build from site root
+  ul.querySelectorAll('a').forEach((a) => {
+    const z = zones.find((it) => ((lang === 'en' ? it.name?.en : it.name?.fr) || it.id) === a.querySelector('.wk-label')?.textContent);
+    if (z && z.u) a.href = '/' + (lang === 'en' ? z.u.en : z.u.fr);
+  });
+  return ul;
+}
+
+function fillMondePanel(panel, zones, lang, includeNews) {
+  const ul = document.createElement('ul');
+  ul.className = 'v2-panel-list';
+  const prefix = pathLangPrefix(location.pathname);
+  ul.append(linkItem(prefix + '/zones/', t(lang, 'Zones', 'Zones')));
+  ul.append(linkItem(prefix + (lang === 'en' ? '/dungeons-raids/' : '/donjons-raids/'), t(lang, 'Donjons et raids', 'Dungeons and raids')));
+  ul.append(linkItem(prefix + (lang === 'en' ? '/guides/world-atlas/' : '/guides/atlas-mondial/'), t(lang, 'Atlas mondial', 'World atlas')));
+  if (includeNews) ul.append(linkItem(prefix + (lang === 'en' ? '/news/' : '/actualites/'), t(lang, 'Actualités', 'News')));
+
+  const azeroth = document.createElement('li');
+  const az = document.createElement('span');
+  az.className = 'wk-label';
+  az.style.cssText = 'display:block;padding:.45rem 1rem .15rem;opacity:.8;font-weight:700';
+  az.textContent = 'Azeroth';
+  azeroth.append(az);
+  ul.append(azeroth);
+
+  const addContinent = (id, label) => {
+    const li = document.createElement('li');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'wk-subbtn';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<span class="wk-label"></span><span aria-hidden="true">›</span>';
+    btn.querySelector('.wk-label').textContent = label;
+    const sub = zoneGroupList(zones, id, lang);
+    const sid = 'wk-v13-zones-' + id;
+    sub.id = sid;
+    btn.setAttribute('aria-controls', sid);
+    btn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      sub.hidden = !open;
+    });
+    li.append(btn, sub);
+    ul.append(li);
+  };
+  addContinent('kalimdor', t(lang, 'Kalimdor', 'Kalimdor'));
+  addContinent('eastern-kingdoms', t(lang, 'Royaumes de l’Est', 'Eastern Kingdoms'));
+  const others = zones.filter((z) => !z.continent);
+  if (others.length) {
+    addContinent(null, t(lang, 'Autres zones', 'Other zones'));
+    // zoneGroupList with continent null
+    const lastBtn = ul.querySelectorAll('.wk-subbtn');
+    const last = lastBtn[lastBtn.length - 1];
+    const sub = last.parentElement.querySelector('.wk-v13-sub');
+    sub.replaceWith(zoneGroupList(zones.filter((z) => !z.continent).map((z) => Object.assign({}, z, { continent: null })), null, lang));
+    const sub2 = last.parentElement.querySelector('.wk-v13-sub');
+    sub2.id = 'wk-v13-zones-other';
+    last.setAttribute('aria-controls', sub2.id);
+  }
+  panel.replaceChildren(ul);
+}
+
+function bindMenuKeyboard(container, getButtons) {
+  container.addEventListener('keydown', (event) => {
+    const buttons = getButtons();
+    const i = buttons.indexOf(document.activeElement);
+    const inPanel = event.target.closest('.wk-panel, .wk-v13-flyout, .wk-v13-sub');
+    if (event.key === 'Escape') {
+      const open = buttons.find((b) => b.getAttribute('aria-expanded') === 'true');
+      if (open) { event.preventDefault(); open.setAttribute('aria-expanded', 'false'); const p = document.getElementById(open.getAttribute('aria-controls')); if (p) p.hidden = true; open.parentElement?.classList.remove('is-open'); open.focus(); }
+      return;
+    }
+    if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('button.wk-top, button.wk-subbtn, button.wk-v13-rail-btn')) {
+      if (event.target.matches('button.wk-top, button.wk-v13-rail-btn') && event.key === 'Enter') return; // click follows
+      if (event.key === ' ') { event.preventDefault(); event.target.click(); }
+      return;
+    }
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      if (inPanel && event.target.matches('.wk-subbtn') && event.key === 'ArrowRight') {
+        event.preventDefault();
+        if (event.target.getAttribute('aria-expanded') !== 'true') event.target.click();
+        const sub = document.getElementById(event.target.getAttribute('aria-controls'));
+        const first = sub?.querySelector('a, button');
+        first?.focus();
+        return;
+      }
+      if (i >= 0) {
+        event.preventDefault();
+        const next = event.key === 'ArrowRight' ? (i + 1) % buttons.length : (i - 1 + buttons.length) % buttons.length;
+        buttons[next].focus();
+      }
+      return;
+    }
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      const btn = event.target.closest('button.wk-top, button.wk-v13-rail-btn') || (i >= 0 ? buttons[i] : null);
+      const panel = btn ? document.getElementById(btn.getAttribute('aria-controls')) : inPanel;
+      if (btn && (!panel || panel.hidden) && event.key === 'ArrowDown') {
+        event.preventDefault();
+        if (btn.getAttribute('aria-expanded') !== 'true') btn.click();
+        const p = document.getElementById(btn.getAttribute('aria-controls'));
+        const first = p?.querySelector('a, button');
+        first?.focus();
+        return;
+      }
+      const scope = panel || inPanel;
+      if (!scope) return;
+      const items = [...scope.querySelectorAll('a[href], button')].filter((n) => !n.closest('[hidden]'));
+      const at = items.indexOf(document.activeElement);
+      if (!items.length) return;
+      event.preventDefault();
+      const next = event.key === 'ArrowDown' ? (at + 1) % items.length : (at <= 0 ? items.length - 1 : at - 1);
+      items[next].focus();
+    }
+  });
+}
+
+function buildCategories(header, nav, lang, zones) {
+  const prefix = pathLangPrefix(location.pathname);
+  const section = currentSection(location.pathname);
+  const existing = [...nav.querySelectorAll('.wk-item')];
+  const findPanel = (name) => existing.find((li) => li.querySelector('.wk-top span')?.textContent.includes(name));
+  const toolsLi = findPanel('Outils') || findPanel('Tools');
+  const guidesLi = findPanel('Guides');
+  const encyLi = findPanel('Encyclopédie') || findPanel('Encyclopedia');
+
+  const cats = [
+    { id: 'monde', label: t(lang, 'Monde', 'World'), icon: ICONS.monde },
+    { id: 'personnages', label: t(lang, 'Personnages', 'Characters'), icon: ICONS.personnages },
+    { id: 'objets', label: t(lang, 'Objets', 'Items'), icon: ICONS.objets },
+    { id: 'metiers', label: t(lang, 'Métiers', 'Professions'), icon: ICONS.metiers },
+    { id: 'guides', label: t(lang, 'Guides', 'Guides'), icon: ICONS.guides },
+    { id: 'outils', label: t(lang, 'Outils', 'Tools'), icon: ICONS.outils },
+  ];
+
+  const menu = document.createElement('ul');
+  menu.className = 'wk-menu wk-v13-cats';
+
+  const mk = (cat, panelBuilder) => {
+    const li = document.createElement('li');
+    li.className = 'wk-item wk-has-panel';
+    li.dataset.wkCat = cat.id;
+    if (section === cat.id) li.classList.add('is-current', 'is-active');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'wk-top';
+    btn.setAttribute('aria-expanded', 'false');
+    const pid = 'wk-panel-' + cat.id;
+    btn.setAttribute('aria-controls', pid);
+    const lab = document.createElement('span');
+    lab.textContent = cat.label;
+    const chev = svg('<path d="m3 4.5 3 3 3-3"/>', '0 0 12 12');
+    chev.classList.add('wk-chevron');
+    btn.append(svg(cat.icon), lab, chev);
+    const panel = document.createElement('div');
+    panel.className = 'wk-panel';
+    panel.id = pid;
+    panel.hidden = true;
+    panelBuilder(panel);
+    li.append(btn, panel);
+    menu.append(li);
+  };
+
+  mk(cats[0], (panel) => fillMondePanel(panel, zones, lang, true));
+  mk(cats[1], (panel) => {
+    const ul = document.createElement('ul');
+    ul.className = 'v2-panel-list';
+    const items = lang === 'en'
+      ? [['/en/races/', 'Races'], ['/en/classes/', 'Classes'], ['/en/creatures/', 'Creatures and NPCs'], ['/en/quests/', 'Quests']]
+      : [['/fr/races/', 'Races'], ['/fr/classes/', 'Classes'], ['/fr/creatures/', 'Créatures et PNJ'], ['/fr/quetes/', 'Quêtes']];
+    items.forEach(([h, l]) => ul.append(linkItem(h, l)));
+    panel.append(ul);
+  });
+  mk(cats[2], (panel) => {
+    const ul = document.createElement('ul');
+    ul.className = 'v2-panel-list';
+    ul.append(linkItem(prefix + (lang === 'en' ? '/items/' : '/objets/'), t(lang, 'Objets', 'Items')));
+    panel.append(ul);
+  });
+  mk(cats[3], (panel) => {
+    const ul = document.createElement('ul');
+    ul.className = 'v2-panel-list';
+    ul.append(linkItem(prefix + (lang === 'en' ? '/professions/' : '/metiers/'), t(lang, 'Métiers', 'Professions')));
+    // keep existing profession links from ency panel if any (subpages)
+    encyLi?.querySelectorAll('a[href*="/metiers/"]').forEach((a) => {
+      const href = a.getAttribute('href');
+      if (href && !href.endsWith('/metiers/') && !href.endsWith('/metiers')) {
+        const label = (a.querySelector('.wk-label')?.textContent || a.textContent).trim();
+        ul.append(linkItem(href, label));
+      }
+    });
+    panel.append(ul);
+  });
+  mk(cats[4], (panel) => {
+    const ul = document.createElement('ul');
+    ul.className = 'v2-panel-list';
+    ul.append(linkItem(prefix + '/guides/', t(lang, 'Tous les guides', 'All guides')));
+    if (guidesLi) {
+      guidesLi.querySelectorAll('.wk-panel a[href]').forEach((a) => {
+        const href = a.getAttribute('href');
+        const label = (a.querySelector('.wk-label')?.textContent || a.textContent).trim();
+        if (href && !/\/guides\/?$/.test(new URL(href, location.href).pathname)) ul.append(linkItem(href, label));
+      });
+    }
+    ul.append(linkItem(prefix + (lang === 'en' ? '/news/' : '/actualites/'), t(lang, 'Actualités', 'News')));
+    panel.append(ul);
+  });
+  mk(cats[5], (panel) => {
+    const ul = document.createElement('ul');
+    ul.className = 'v2-panel-list';
+    if (toolsLi) {
+      toolsLi.querySelectorAll('.wk-panel a[href]').forEach((a) => {
+        const href = a.getAttribute('href');
+        const label = (a.querySelector('.wk-label')?.textContent || a.textContent).trim();
+        ul.append(linkItem(href, label));
+      });
+    } else {
+      ul.append(linkItem(prefix + (lang === 'en' ? '/guides/world-atlas/' : '/guides/atlas-mondial/'), t(lang, 'Atlas mondial', 'World atlas')));
+      ul.append(linkItem(prefix + (lang === 'en' ? '/guides/talent-builder/' : '/guides/simulateur-de-talents/'), t(lang, 'Simulateur de talents', 'Talent builder')));
+      ul.append(linkItem(prefix + (lang === 'en' ? '/guides/leveling-builder/' : '/guides/generateur-de-leveling/'), t(lang, 'Générateur de leveling', 'Leveling builder')));
+    }
+    panel.append(ul);
+  });
+
+  const burger = header.querySelector('#wk-menu-toggle');
+  nav.innerHTML = '';
+  nav.append(menu);
+  if (burger) nav.parentElement?.insertBefore(burger, nav);
+
+  const tops = [...menu.querySelectorAll('.wk-has-panel > .wk-top')];
+  const setPanel = (button, open) => {
+    button.setAttribute('aria-expanded', String(open));
+    const p = document.getElementById(button.getAttribute('aria-controls'));
+    if (p) p.hidden = !open;
+    button.parentElement.classList.toggle('is-open', open);
+  };
+  const closeAll = (except) => tops.forEach((b) => { if (b !== except) setPanel(b, false); });
+  tops.forEach((button) => {
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      closeAll(button);
+      setPanel(button, open);
+    });
+  });
+  document.addEventListener('click', (ev) => {
+    if (!nav.contains(ev.target)) closeAll();
+  });
+  bindMenuKeyboard(nav, () => tops);
+  return { cats, menu, closeAll, tops };
+}
+
+function moveSearchToCenter(header, lang) {
+  const bar = header.querySelector('.wk-bar');
+  const opener = header.querySelector('[data-wk-search-open]');
+  if (!bar || !opener) return;
+  const wrap = document.createElement('div');
+  wrap.className = 'wk-v13-search';
+  const ph = t(lang, 'Rechercher dans l’encyclopédie…', 'Search the encyclopedia…');
+  const existingPh = opener.querySelector('.v39-search-ph');
+  if (existingPh) existingPh.textContent = ph;
+  opener.setAttribute('title', ph);
+  wrap.append(opener);
+  const brand = header.querySelector('.wk-brand');
+  if (brand && brand.nextSibling) bar.insertBefore(wrap, brand.nextSibling);
+  else bar.append(wrap);
+}
+
+function ensureArmoryButton(header, lang) {
+  const tools = header.querySelector('.wk-tools') || header.querySelector('.wk-bar');
+  if (!tools || header.querySelector('.wk-v13-armory')) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'wk-v13-armory';
+  btn.disabled = true;
+  btn.setAttribute('aria-disabled', 'true');
+  btn.setAttribute('aria-describedby', 'wk-v13-armory-hint');
+  btn.append(svg(ICONS.personnages));
+  const lab = document.createElement('span');
+  lab.className = 'wk-v13-armory-label';
+  lab.textContent = t(lang, 'Armurerie (préparation)', 'Armory (preparing)');
+  btn.append(lab);
+  const hint = document.createElement('span');
+  hint.id = 'wk-v13-armory-hint';
+  hint.className = 'visually-hidden';
+  hint.textContent = t(lang, 'Pré-intégration : drapeau désactivé, aucun personnage n’est chargé.', 'Pre-integration: flag off, no character is loaded.');
+  tools.append(btn, hint);
+}
+
+function buildRail(header, lang, cats, closeNav) {
+  let rail = document.querySelector('.wk-v13-rail');
+  if (rail) rail.remove();
+  rail = document.createElement('aside');
+  rail.className = 'wk-v13-rail';
+  rail.setAttribute('aria-label', t(lang, 'Navigation latérale', 'Side navigation'));
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'wk-v13-rail-toggle';
+  const setToggleLabel = (full) => {
+    toggle.textContent = full ? '«' : '»';
+    toggle.setAttribute('aria-expanded', String(full));
+    toggle.setAttribute('aria-label', full ? t(lang, 'Réduire le menu latéral', 'Collapse the side menu') : t(lang, 'Déplier le menu latéral', 'Expand the side menu'));
+  };
+  const readPref = () => {
+    try { return localStorage.getItem(RAIL_KEY) || 'icon'; } catch { return 'icon'; }
+  };
+  const applyPref = (v) => {
+    const mobile = window.matchMedia('(max-width: 899px)').matches;
+    const full = v === 'full' && !mobile;
+    document.documentElement.dataset.wkRail = full ? 'full' : 'icon';
+    setToggleLabel(full);
+    if (mobile) document.documentElement.classList.toggle('wk-v13-rail-open', v === 'full' || document.documentElement.classList.contains('wk-v13-rail-open'));
+  };
+  applyPref(readPref());
+  toggle.addEventListener('click', () => {
+    const mobile = window.matchMedia('(max-width: 899px)').matches;
+    if (mobile) {
+      const open = !document.documentElement.classList.contains('wk-v13-rail-open');
+      document.documentElement.classList.toggle('wk-v13-rail-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      const scrim = document.querySelector('.wk-v13-scrim');
+      if (scrim) scrim.hidden = !open;
+      return;
+    }
+    const next = document.documentElement.dataset.wkRail === 'full' ? 'icon' : 'full';
+    try { localStorage.setItem(RAIL_KEY, next); } catch { /* ignore */ }
+    applyPref(next);
+  });
+  window.matchMedia('(max-width: 899px)').addEventListener?.('change', () => applyPref(readPref()));
+
+  const nav = document.createElement('nav');
+  nav.setAttribute('aria-label', t(lang, 'Catégories', 'Categories'));
+  const flyout = document.createElement('div');
+  flyout.className = 'wk-v13-flyout';
+  flyout.id = 'wk-v13-flyout';
+  flyout.hidden = true;
+  flyout.setAttribute('role', 'region');
+  const section = currentSection(location.pathname);
+  const railBtns = [];
+  cats.forEach((cat) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'wk-v13-rail-btn';
+    b.dataset.wkCat = cat.id;
+    b.setAttribute('aria-expanded', 'false');
+    b.setAttribute('aria-controls', 'wk-v13-flyout');
+    if (section === cat.id) { b.classList.add('is-active'); b.setAttribute('aria-current', 'true'); }
+    b.append(svg(cat.icon));
+    const lab = document.createElement('span');
+    lab.className = 'wk-v13-rail-label';
+    lab.textContent = cat.label;
+    b.append(lab);
+    b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      railBtns.forEach((x) => x.setAttribute('aria-expanded', 'false'));
+      if (open) {
+        const src = document.getElementById('wk-panel-' + cat.id);
+        flyout.innerHTML = '';
+        const h = document.createElement('h2');
+        h.textContent = cat.label;
+        flyout.append(h);
+        if (src) {
+          const clone = src.cloneNode(true);
+          clone.querySelectorAll('[id]').forEach((n) => {
+            const oldId = n.id;
+            n.id = 'wk-fly-' + oldId;
+            clone.querySelectorAll('[aria-controls="' + oldId + '"]').forEach((c) => c.setAttribute('aria-controls', n.id));
+          });
+          clone.removeAttribute('id');
+          clone.hidden = false;
+          clone.classList.add('wk-v13-fly-panel');
+          clone.style.position = 'static';
+          clone.style.display = 'block';
+          flyout.append(clone);
+        }
+        flyout.hidden = false;
+        b.setAttribute('aria-expanded', 'true');
+        flyout.querySelectorAll('.wk-subbtn').forEach((sb) => {
+          sb.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const sub = flyout.querySelector('#' + CSS.escape(sb.getAttribute('aria-controls') || ''));
+            const on = sb.getAttribute('aria-expanded') !== 'true';
+            sb.setAttribute('aria-expanded', String(on));
+            if (sub) sub.hidden = !on;
+          });
+        });
+      } else {
+        flyout.hidden = true;
+      }
+    });
+    railBtns.push(b);
+    nav.append(b);
+  });
+  document.addEventListener('click', (ev) => {
+    if (!rail.contains(ev.target) && !flyout.contains(ev.target)) {
+      flyout.hidden = true;
+      railBtns.forEach((x) => x.setAttribute('aria-expanded', 'false'));
+    }
+  });
+  bindMenuKeyboard(rail, () => railBtns);
+  bindMenuKeyboard(flyout, () => railBtns);
+
+  const foot = document.createElement('div');
+  foot.className = 'wk-v13-rail-foot';
+  const account = header.querySelector('a.wk-discord[href]');
+  if (account) {
+    const a = account.cloneNode(true);
+    a.classList.add('wk-v13-account');
+    foot.append(a);
+  }
+  const forum = document.createElement('a');
+  forum.href = '/community/';
+  forum.textContent = t(lang, 'Forum', 'Forum');
+  forum.setAttribute('data-community-link', '');
+  foot.append(forum);
+
+  rail.append(toggle, nav, foot);
+  document.body.prepend(rail);
+  document.body.append(flyout);
+
+  let scrim = document.querySelector('.wk-v13-scrim');
+  if (!scrim) {
+    scrim = document.createElement('div');
+    scrim.className = 'wk-v13-scrim';
+    scrim.hidden = true;
+    scrim.addEventListener('click', () => {
+      document.documentElement.classList.remove('wk-v13-rail-open');
+      flyout.hidden = true;
+      scrim.hidden = true;
+    });
+    document.body.append(scrim);
+  }
+
+  // Mobile burger also opens category nav; a compact rail toggle stays available
+  const burger = header.querySelector('#wk-menu-toggle');
+  if (burger) {
+    burger.addEventListener('click', () => {
+      // existing handler toggles #wk-nav.is-open
+    });
+  }
+  return rail;
+}
+
+function adaptZonePresentation(lang) {
+  const layout = document.querySelector('.v39-layout, main');
+  if (!layout) return;
+  const pano = document.querySelector('.wk-pilot-pano, .v39-figure.wk-pilot-pano');
+  const title = document.querySelector('#page-title, h1.v39-h1, h1');
+  const map = document.querySelector('.wk-panel-map, #carte-interactive');
+  const crumbs = document.querySelector('.v2-crumbs');
+  const panel = document.querySelector('.wk-title-panel');
+  if (pano && title && !document.querySelector('.wk-v13-fiche-hero')) {
+    const hero = document.createElement('div');
+    hero.className = 'wk-v13-fiche-hero';
+    const copy = document.createElement('div');
+    copy.className = 'wk-v13-hero-copy';
+    const head = document.querySelector('.v39-pagehead');
+    const intro = document.querySelector('#presentation .wk-pilot-lead p, #presentation p');
+    const host = panel || pano.parentElement;
+    if (host && pano.parentElement === host) {
+      host.insertBefore(hero, pano);
+    } else {
+      pano.parentElement?.insertBefore(hero, pano);
+    }
+    hero.append(pano);
+    const heroImg = pano.querySelector('img');
+    if (heroImg) {
+      const src = heroImg.currentSrc || heroImg.getAttribute('src');
+      if (src) hero.style.backgroundImage = 'url("' + src + '")';
+      hero.style.backgroundSize = 'cover';
+      hero.style.backgroundPosition = 'center';
+    }
+    if (head) {
+      copy.append(head);
+    } else {
+      copy.append(title);
+    }
+    if (intro && intro.textContent.trim().length < 400) {
+      const pEl = document.createElement('p');
+      pEl.className = 'wk-v13-hero-lead';
+      pEl.textContent = intro.textContent.trim();
+      copy.append(pEl);
+    }
+    hero.append(copy);
+    if (panel) panel.classList.add('is-v13-hero');
+  }
+  // Breadcrumb: insert continent label from existing chip when we have no dedicated page
+  if (crumbs) {
+    const chip = [...document.querySelectorAll('.wk-ds-chip')].map((c) => c.textContent.trim());
+    const continent = chip.find((c) => /Kalimdor|Eastern Kingdoms|Royaumes de l’Est|Royaumes de l'Est/i.test(c));
+    if (continent && !crumbs.textContent.includes(continent)) {
+      const ol = crumbs.querySelector('ol');
+      const current = ol?.querySelector('[aria-current="page"]')?.parentElement;
+      if (ol && current) {
+        const li = document.createElement('li');
+        const sp = document.createElement('span');
+        sp.textContent = continent;
+        li.append(sp);
+        ol.insertBefore(li, current);
+      }
+    }
+  }
+  if (map && !map.closest('.wk-v13-fiche-band')) {
+    const band = document.createElement('div');
+    band.className = 'wk-v13-fiche-band';
+    const panel = document.querySelector('.wk-title-panel') || document.querySelector('.wk-v13-fiche-hero');
+    if (panel && panel.parentElement) panel.parentElement.insertBefore(band, panel.nextSibling);
+    else map.parentElement?.insertBefore(band, map);
+    band.append(map);
+
+    const assoc = document.querySelector('#liens-associes, [id="liens-associes"]');
+    const lieuxLinks = assoc ? [...assoc.querySelectorAll('a[href*="/zones/"]')] : [];
+    if (lieuxLinks.length) {
+      const box = document.createElement('section');
+      box.className = 'wk-v13-lieux';
+      const h = document.createElement('h2');
+      h.textContent = t(lang, 'Lieux principaux', 'Main locations');
+      const ul = document.createElement('ul');
+      const seen = new Set();
+      lieuxLinks.forEach((a) => {
+        const href = a.getAttribute('href');
+        if (!href || seen.has(href)) return;
+        seen.add(href);
+        const li = document.createElement('li');
+        const copy = document.createElement('a');
+        copy.href = href;
+        const strong = document.createElement('strong');
+        strong.textContent = a.textContent.trim();
+        copy.append(strong);
+        li.append(copy);
+        ul.append(li);
+      });
+      box.append(h, ul);
+      band.append(box);
+    }
+
+    const keys = document.querySelector('#donnees-complement, #donnees-cles');
+    if (keys) {
+      const card = document.createElement('aside');
+      card.className = 'wk-v13-card';
+      const h = document.createElement('h2');
+      h.textContent = (document.querySelector('#page-title, h1')?.textContent || '').trim();
+      card.append(h);
+      const list = document.createElement('ul');
+      list.className = 'wk-key-rows';
+      const wanted = /^(Continent|Type|Localisation|Continent|Type|Location)$/i;
+      document.querySelectorAll('#donnees-complement .wk-key-rows li, #donnees-cles .wk-key-rows li').forEach((li) => {
+        const label = li.querySelector('.wk-key-label')?.textContent.trim() || '';
+        if (wanted.test(label) || /Continent|Type|Localisation|Location/i.test(label)) {
+          list.append(li.cloneNode(true));
+        }
+      });
+      if (list.children.length) card.append(list);
+      const heroImg = document.querySelector('.wk-v13-fiche-hero img');
+      if (heroImg) {
+        const vis = document.createElement('div');
+        vis.className = 'wk-v13-card-visual';
+        const img = document.createElement('img');
+        img.src = heroImg.currentSrc || heroImg.src;
+        img.alt = heroImg.alt || '';
+        img.width = 320;
+        img.height = 110;
+        vis.append(img);
+        card.append(vis);
+      }
+      if (list.children.length) { band.append(card); document.body.classList.add('wk-v13-has-card'); }
+    }
+  }
+}
+
+function markMobile() {
+  document.documentElement.classList.toggle('wk-v13-mobile', window.matchMedia('(max-width: 899px)').matches);
+}
+
+function syncChromeHeight() {
+  const header = document.querySelector('header.wk-header, [data-wk-header]');
+  const h = header ? Math.round(header.getBoundingClientRect().height) : 104;
+  document.documentElement.style.setProperty('--wk-v13-chrome', h + 'px');
+}
+
+async function enhance() {
+  injectCss();
+  const header = document.querySelector('[data-wk-header]');
+  if (!header) return;
+  if (header.dataset.wkV13 === '1') return;
+  header.dataset.wkV13 = '1';
+  document.documentElement.classList.add('wk-v13');
+  document.body.classList.add('wk-v13');
+  markMobile();
+  syncChromeHeight();
+  window.matchMedia('(max-width: 899px)').addEventListener?.('change', () => { markMobile(); syncChromeHeight(); });
+  window.addEventListener('resize', syncChromeHeight);
+
+  const lang = langOf(header);
+  const nav = header.querySelector('#wk-nav');
+  if (!nav) return;
+  moveSearchToCenter(header, lang);
+  const tools = header.querySelector('.wk-tools');
+  const bar = header.querySelector('.wk-bar');
+  if (tools && bar && tools.closest('.wk-art-side')) bar.append(tools);
+  header.querySelectorAll('.wk-art-side').forEach((el) => { el.style.display = 'contents'; });
+  ensureArmoryButton(header, lang);
+  const layout = document.querySelector('.v39-layout');
+  if (layout) layout.classList.add('wk-v13-layout');
+  const zones = await loadZones();
+  const built = buildCategories(header, nav, lang, zones);
+  buildRail(header, lang, built.cats, built.closeAll);
+  adaptZonePresentation(lang);
+}
+
+injectCss();
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enhance);
+else enhance();

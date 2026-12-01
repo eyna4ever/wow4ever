@@ -395,3 +395,6 @@ Autorisation : Mathieu « Oui » (t510u). Branche `feature/elite-12-validation` 
 - Parcours Playwright FR/EN desktop+mobile dans `/workspace/elite-refonte/captures-etape12/` (recherche→Atlas Gamon 3 points / Swiftbite 5 points, forever-db). Forum lecture OK sur instance locale vide.
 - Paquet : `/workspace/v491-elite-refonte-nc/wow4ever-wiki-v491-elite-refonte.tar.gz` SHA-256 `e062f56af7b48c50b748d63d85c15be0bfb9d0a07497200b7dcf1cdd16eb8682`. Dry-run `W491_TEST=1` + rollback dry-run + option `W491_SANS_ECUSSONS=1`. **Non uploadé, non envoyé.**
 - La mise en ligne exige un nouvel « Oui » explicite, y compris le choix d’art.
+
+## Étape 13 — KOA-23 (2026-12-01, Europe/Paris)
+Branche `feature/elite-13-nav` depuis elite-12 @ bdc619be8. Chrome compact partagé (`wk-nav-v13.js/css`, jeton header 491e22). Pas de déploiement, main inchangée (`3efde03f`). Captures : `/workspace/elite-refonte/captures-etape13/`. Voir `RAPPORT-etape13.md` et `tableau-ecarts-etape13.md`.

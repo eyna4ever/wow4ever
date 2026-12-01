@@ -1012,3 +1012,5 @@ enhanceEliteFiches();
   s.src = new URL("wk-elite-shell.js?v=491e21", import.meta.url).href;
   (document.body || document.documentElement).appendChild(s);
 })();
+
+import('./wk-nav-v13.js?v=491e22');
