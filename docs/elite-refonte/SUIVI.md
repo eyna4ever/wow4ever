@@ -30,8 +30,8 @@ Interdits toujours en vigueur : pas de déploiement, pas de merge, pas de `send.
 | 01 | Sauvegarde + inventaire ciblé | **FAIT et validé** par Mathieu (1B, 2C, 3A, 4 Oui). |
 | 02 | Design system (tokens, préfixe, sans reset global, sans collision) | **FAIT** — 1er déc. 2026, Europe/Paris. |
 | 03 | En-tête + navigation | **FAIT et validé** par Mathieu (Oui, 1er déc. 2026). |
-| 04 | Dashboard / accueil | **FAIT** — 1er déc. 2026, Europe/Paris. En attente de validation Mathieu. |
-| 05 | Actualités (sans images, métadonnées à gauche) | à faire |
+| 04 | Dashboard / accueil | **FAIT et validé** par Mathieu (Oui, 1er déc. 2026), y compris la retouche d’ergonomie téléphone. |
+| 05 | Actualités (sans images, métadonnées à gauche) | **FAIT** — 1er déc. 2026, Europe/Paris. En attente de validation Mathieu. |
 | 06 | Encyclopédie / recherche | à faire |
 | 07 | Fiches | à faire |
 | 08 | Forum | à faire |
@@ -50,7 +50,7 @@ Voir la section « Écarts » du rapport et `INVENTAIRE.md` § Ressources manqua
 2. Écussons lion Alliance / loup Horde en grands boucliers — fournir ou dessiner en SVG sous validation, ou s’en passer.
 3. Logo central médaillon « W » — fournir, adapter le `favicon.svg` existant (livre + étoile, pas un W), ou rester sur le wordmark typographique actuel.
 4. Compteurs dashboard : fiches publiées (accueil actuel) **ou** totaux du catalogue de recherche `catalog-v49.json` (plus larges) — jamais les nombres des maquettes.
-5. Actualités : la spec impose une liste **sans images** alors que l’index actuel a des illustrations d’ambiance (`art-*`). Confirmer le retrait des images à l’étape 05.
+5. Actualités : **tranché (Oui, décision 4)** — images d’ambiance retirées à l’étape 05 (listes et figures décoratives des pages article).
 6. Préfixe CSS : le kit et le site partagent déjà `--wk-*` et la classe `.wk-panel` (menu déroulant). Valider un préfixe kit distinct (ex. `.wke-`) **ou** une intégration prudente dans `wk-design.css` existant.
 
 ## Journal
@@ -115,3 +115,31 @@ Pas d’annonce de gain LCP avant/après : le LCP n’avait pas été hooké sur
 ## Captures mobile
 
 `/workspace/elite-refonte/captures-mobile/` : `avant-360x800.png`, `avant-390x844.png` (état étape 04), `apres-360x800.png`, `apres-390x844.png`, `apres-412x915.png`, `apres-768x1024.png`, `apres-390x844-zoom200.png`, `apres-360-header.png`, `apres-390-header.png`, `apres-390-actus.png`, `apres-390-haut-de-page.png`, `apres-390-recherche-gamon.png`, `controle-desktop-1648x928.png`, `controle-desktop-1440x900.png` (identiques aux captures étape 04), `rapport-mobile.json`.
+
+- 2026-12-01, Europe/Paris — Étape 05 : index FR `/fr/actualites/` et EN `/en/news/` (et uniquement ces listes d’actus — l’accueil était déjà en lignes compactes à l’étape 04, non retouché). Cartes illustrées remplacées par des bandeaux `.wk-ds-news` : catégorie colorée, date de publication, sources cliquables (lien source et lien article distincts, `rel="noopener noreferrer"`, accessibles au clavier), dates originales des sources quand elles figurent dans la page (« publié le » / « published »), métadonnées inconnues masquées. Aucune illustration ni miniature dans la liste. 40 figures décoratives `v39-figure` (alt « illustration d’ambiance — ne constitue pas une source ») retirées des pages article ; en-tête, logo, icônes, rail encyclopédie conservés ; aucun schéma ou carte informatif n’était présent dans ces mains. Jeton `wk-news.css?v=491e11` uniquement sur les deux index (pas de bump des 6 300 HTML). Onglets existants Aperçu / Articles / Fiches conservés. SEO title/description/canonical/hreflang inchangés ; pas de JSON-LD inventé (il n’y en avait pas sur l’index). CSP inchangée. Pas de déploiement, `main` intact.
+
+Écart déjà signalé 21 dossiers / 18 slugs dans l’HTML / tuile 16 : 21 dossiers par langue, dont 1 page fusionnée (redirection) volontairement omise (`podcast-wow-forever-la-technique` / `wow-forever-podcast-all-about-tech`). Liste désormais de **20 articles réels**, ordre chrono décroissant. Les 2 guides (démarrage / retour) manquaient de la liste visible ; Discord et podcast officiels n’apparaissaient que dans le pied de page — tous les quatre sont maintenant dans la liste, avec leurs dates de publication d’article. Les dates déjà affichées sur les anciennes cartes `v2-card` (15 par langue) sont figées dans `wiki/assets/dashboard/news-index-card-dates.json` pour ne pas retomber sur une date de « Mis à jour » lors d’un rebuild. L’onglet Fiches (3 pages, groupement déjà présent sur l’index, pas un Type inventé) est conservé.
+
+## Captures étape 05
+
+`/workspace/elite-refonte/captures-etape05/` : `avant-actualites-{1648x928,1440x900,768x1024,390x844,360x800,3840x2160}.png`, `avant-news-en-1648x928.png`, `avant-article-sanctions-1648x928.png`, `apres-actualites-{1648x928,1440x900,768x1024,390x844,360x800,3840x2160}.png`, `apres-news-en-1648x928.png`, `apres-article-sanctions-1648x928.png`, `apres-actualites-recherche-gamon-1648x928.png`, `comparaison-1648-maquette04.png`, `perf-avant.json`, `perf-apres.json`, `rapport-etape05.json`.
+
+## Performance index actualités FR (mesurée localement, 1648×928)
+
+| | Avant (cartes illustrées) | Après (bandeaux compactes, 20 articles) |
+|---|---|---|
+| HTML | 38 619 octets (transfert 38 919) | 45 590 octets (transfert 45 890) — liste plus complète |
+| Poids total des réponses | 624 178 octets (25 requêtes) | 559 690 octets (18 requêtes) |
+| dont images | 305 624 | 229 644 (plus de vignettes de liste ; reste l’art d’en-tête) |
+| FCP approx. | 160 ms | 96 ms |
+| LCP approx. | 184 ms | 96 ms |
+
+Mesures locales ; le HTML grossit parce que 20 articles sont désormais listés avec résumé et sources. Le poids total baisse grâce au retrait des miniatures.
+
+## Écarts graphiques (étape 05, hors données)
+
+- La maquette `04-actualites.png` a une barre latérale de catégories, un menu « Toutes les catégories » et une pagination fictive : non reproduits (données et IA de navigation inventées). Le rail encyclopédie existant (`.v39-side.wk-ency`) est conservé.
+- Libellés des sources = noms d’hôte ; le titre officiel de la source est dans l’attribut `title`. La date originale de la source, quand elle est connue, est affichée sous le nom d’hôte (libellé long « Date originale de la source » uniquement en `title`, pour éviter un retour à la ligne cassé dans la colonne de 12 rem).
+- Catégories : on réutilise le kicker déjà présent sur l’article (souvent « Actualités »), coloré via `.wk-ds-cat` ; pas de taxonomie inventée (Correctif/Guide seulement quand le kicker ou le type l’indique déjà).
+- Mobile (≤ 800 px, contrôle à 390 et 360) : catégorie + date sur une ligne, titre et résumé dessous, sources en dessous, cibles ≥ 44 px, texte ≥ 15 px. Le rail Encyclopédie reste au-dessus du contenu (structure historique, hors étape 06).
+- Pages article : le retrait des figures décoratives laisse le bandeau de titre sans illustration d’ambiance ; le reste de la fiche (sommaire, sources, texte) est intact.

@@ -1,0 +1,127 @@
+{
+  "note": "Dates already shown on the pre-etape-05 public index cards. Used when the compact index no longer has v2-card markup. Not invented.",
+  "fr": {
+    "correctifs-forever-5-et-6-novembre": {
+      "date": "2026-11-25",
+      "date_label": "25 novembre 2026"
+    },
+    "nouvelle-unbowed": {
+      "date": "2026-11-14",
+      "date_label": "14 novembre 2026"
+    },
+    "equilibrage-classes-10-novembre": {
+      "date": "2026-11-14",
+      "date_label": "14 novembre 2026"
+    },
+    "equilibre-des-factions-jcj": {
+      "date": "2026-11-12",
+      "date_label": "12 novembre 2026"
+    },
+    "forging-forever-taldramir-premiere-legendaire": {
+      "date": "2026-11-07",
+      "date_label": "7 novembre 2026"
+    },
+    "lancement-mondial-le-4-novembre-ce-qu-il-faut-savoir": {
+      "date": "2026-11-06",
+      "date_label": "6 novembre 2026"
+    },
+    "drops-twitch-bourse-de-poussiere-pourpre": {
+      "date": "2026-11-06",
+      "date_label": "6 novembre 2026"
+    },
+    "notes-de-lancement-degats-des-classes": {
+      "date": "2026-11-04",
+      "date_label": "4 novembre 2026"
+    },
+    "dedicaces-irvine-improv": {
+      "date": "2026-11-04",
+      "date_label": "4 novembre 2026"
+    },
+    "calendrier-forever": {
+      "date": "2026-11-04",
+      "date_label": "4 novembre 2026"
+    },
+    "beta-forever-bilan": {
+      "date": "2026-11-04",
+      "date_label": "4 novembre 2026"
+    },
+    "entre-tradition-et-modernite": {
+      "date": "2026-11-04",
+      "date_label": "4 novembre 2026"
+    },
+    "abonnement-et-acces-au-jeu": {
+      "date": "2026-11-04",
+      "date_label": "4 novembre 2026"
+    },
+    "lancement-mondial-annonce": {
+      "date": "2026-11-01",
+      "date_label": "1 novembre 2026"
+    },
+    "traits-raciaux-derniere-passe-avant-le-lancement-26-27-octobre": {
+      "date": "2026-10-30",
+      "date_label": "30 octobre 2026"
+    }
+  },
+  "en": {
+    "forever-hotfixes-november-5-6": {
+      "date": "2026-11-25",
+      "date_label": "25 November 2026"
+    },
+    "short-story-unbowed": {
+      "date": "2026-11-14",
+      "date_label": "14 November 2026"
+    },
+    "class-tuning-november-10": {
+      "date": "2026-11-14",
+      "date_label": "14 November 2026"
+    },
+    "pvp-faction-balance": {
+      "date": "2026-11-12",
+      "date_label": "12 November 2026"
+    },
+    "forging-forever-taldramir-first-legendary": {
+      "date": "2026-11-07",
+      "date_label": "7 November 2026"
+    },
+    "global-launch-on-november-4-what-to-know": {
+      "date": "2026-11-06",
+      "date_label": "6 November 2026"
+    },
+    "twitch-drops-pouch-of-violet-dust": {
+      "date": "2026-11-06",
+      "date_label": "6 November 2026"
+    },
+    "launch-notes-class-damage": {
+      "date": "2026-11-04",
+      "date_label": "4 November 2026"
+    },
+    "irvine-improv-poster-signing": {
+      "date": "2026-11-04",
+      "date_label": "4 November 2026"
+    },
+    "forever-schedule": {
+      "date": "2026-11-04",
+      "date_label": "4 November 2026"
+    },
+    "forever-beta-recap": {
+      "date": "2026-11-04",
+      "date_label": "4 November 2026"
+    },
+    "whats-new-and-what-feels-familiar": {
+      "date": "2026-11-04",
+      "date_label": "4 November 2026"
+    },
+    "subscription-and-game-access": {
+      "date": "2026-11-04",
+      "date_label": "4 November 2026"
+    },
+    "announced-worldwide-launch": {
+      "date": "2026-11-01",
+      "date_label": "1 November 2026"
+    },
+    "racial-traits-final-pass-before-launch-october-26-27": {
+      "date": "2026-10-30",
+      "date_label": "30 October 2026"
+    }
+  }
+}

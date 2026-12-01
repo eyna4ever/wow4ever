@@ -1,0 +1,385 @@
+{
+  "token": "491e11",
+  "langs": {
+    "fr": {
+      "index": {
+        "path": "wiki/fr/actualites/index.html",
+        "bytes": 45591,
+        "seo": {
+          "title": "Actualités — Wowkipedia",
+          "description": "Calendrier, bêta et annonces officielles.",
+          "canonical": "https://wowkipedia.com/fr/actualites/"
+        },
+        "count": 20
+      },
+      "articles": [
+        {
+          "slug": "correctifs-forever-5-et-6-novembre",
+          "date": "2026-11-25",
+          "date_origin": "index",
+          "title": "Correctifs Forever du 5 au 25 novembre: XP en donjon, classes, objets et quêtes",
+          "sources": 2
+        },
+        {
+          "slug": "sanctions-abus-blackmaw-hold",
+          "date": "2026-11-17",
+          "date_origin": "article",
+          "title": "Forever: Blizzard retire l’or et suspend des comptes après l’abus de butin au Repaire des Noiregueules",
+          "sources": 2
+        },
+        {
+          "slug": "nouvelle-unbowed",
+          "date": "2026-11-14",
+          "date_origin": "index",
+          "title": "Les nouvelles officielles de WoW: Forever",
+          "sources": 2
+        },
+        {
+          "slug": "equilibrage-classes-10-novembre",
+          "date": "2026-11-14",
+          "date_origin": "index",
+          "title": "Équilibrage des classes du 10 novembre: chaman Amélioration, démoniste Affliction et familiers",
+          "sources": 2
+        },
+        {
+          "slug": "equilibre-des-factions-jcj",
+          "date": "2026-11-12",
+          "date_origin": "index",
+          "title": "Forever: Blizzard durcit la création de personnages pour équilibrer les factions en JcJ",
+          "sources": 2
+        },
+        {
+          "slug": "forging-forever-taldramir-premiere-legendaire",
+          "date": "2026-11-07",
+          "date_origin": "index",
+          "title": "Forging Forever: Blizzard présente Taldramir, le bois des murmures, première légendaire de Forever",
+          "sources": 1
+        },
+        {
+          "slug": "lancement-mondial-le-4-novembre-ce-qu-il-faut-savoir",
+          "date": "2026-11-06",
+          "date_origin": "index",
+          "title": "World of Warcraft: Forever ouvre ses portes dans la nuit du 4 au 5 novembre",
+          "sources": 2
+        },
+        {
+          "slug": "drops-twitch-bourse-de-poussiere-pourpre",
+          "date": "2026-11-06",
+          "date_origin": "index",
+          "title": "Drops Twitch: la Bourse de poussière pourpre prolonge les bonus du campement (jusqu'au 13 novembre)",
+          "sources": 1
+        },
+        {
+          "slug": "notes-de-lancement-degats-des-classes",
+          "date": "2026-11-04",
+          "date_origin": "index",
+          "title": "Notes de lancement: Blizzard relève les dégâts de toutes les classes",
+          "sources": 2
+        },
+        {
+          "slug": "entre-tradition-et-modernite",
+          "date": "2026-11-04",
+          "date_origin": "index",
+          "title": "« Entre tradition et modernité »: ce que Blizzard dit aux joueurs du jeu moderne",
+          "sources": 1
+        },
+        {
+          "slug": "dedicaces-irvine-improv",
+          "date": "2026-11-04",
+          "date_origin": "index",
+          "title": "Séance de dédicaces Forever à l’Irvine Improv (2 novembre 2026)",
+          "sources": 2
+        },
+        {
+          "slug": "calendrier-forever",
+          "date": "2026-11-04",
+          "date_origin": "index",
+          "title": "Calendrier de World of Warcraft: Forever, de la bêta aux premiers raids",
+          "sources": 2
+        },
+        {
+          "slug": "beta-forever-bilan",
+          "date": "2026-11-04",
+          "date_origin": "index",
+          "title": "La bêta de World of Warcraft: Forever (17 septembre – 23 octobre 2026)",
+          "sources": 2
+        },
+        {
+          "slug": "abonnement-et-acces-au-jeu",
+          "date": "2026-11-04",
+          "date_origin": "index",
+          "title": "Abonnement et accès au jeu",
+          "sources": 1
+        },
+        {
+          "slug": "lancement-mondial-annonce",
+          "date": "2026-11-01",
+          "date_origin": "index",
+          "title": "Lancement mondial annoncé",
+          "sources": 2
+        },
+        {
+          "slug": "traits-raciaux-derniere-passe-avant-le-lancement-26-27-octobre",
+          "date": "2026-10-30",
+          "date_origin": "index",
+          "title": "Traits raciaux: dernière passe avant le lancement (26–27 octobre)",
+          "sources": 1
+        },
+        {
+          "slug": "guide-du-retour-sur-azeroth",
+          "date": "2026-10-29",
+          "date_origin": "article",
+          "title": "Guide du retour sur Azeroth",
+          "sources": 2
+        },
+        {
+          "slug": "guide-de-demarrage-pour-les-nouveaux-joueurs",
+          "date": "2026-10-28",
+          "date_origin": "article",
+          "title": "Guide de démarrage pour les nouveaux joueurs",
+          "sources": 2
+        },
+        {
+          "slug": "le-discord-officiel-wow-portal-room-accueille-les-joueurs-forever",
+          "date": "2026-10-27",
+          "date_origin": "article",
+          "title": "Le Discord officiel WoW Portal Room accueille les joueurs Forever",
+          "sources": 1
+        },
+        {
+          "slug": "le-podcast-officiel-wow-forever",
+          "date": "2026-09-24",
+          "date_origin": "article",
+          "title": "Le podcast officiel WoW: Forever",
+          "sources": 2
+        }
+      ],
+      "skipped_merges": [
+        {
+          "slug": "podcast-wow-forever-la-technique",
+          "reason": "merge-stub",
+          "canonical": "../../../fr/actualites/le-podcast-officiel-wow-forever/"
+        }
+      ],
+      "previously_on_index_dates": {
+        "correctifs-forever-5-et-6-novembre": "2026-11-25",
+        "nouvelle-unbowed": "2026-11-14",
+        "equilibrage-classes-10-novembre": "2026-11-14",
+        "equilibre-des-factions-jcj": "2026-11-12",
+        "forging-forever-taldramir-premiere-legendaire": "2026-11-07",
+        "lancement-mondial-le-4-novembre-ce-qu-il-faut-savoir": "2026-11-06",
+        "drops-twitch-bourse-de-poussiere-pourpre": "2026-11-06",
+        "notes-de-lancement-degats-des-classes": "2026-11-04",
+        "dedicaces-irvine-improv": "2026-11-04",
+        "calendrier-forever": "2026-11-04",
+        "beta-forever-bilan": "2026-11-04",
+        "entre-tradition-et-modernite": "2026-11-04",
+        "abonnement-et-acces-au-jeu": "2026-11-04",
+        "lancement-mondial-annonce": "2026-11-01",
+        "traits-raciaux-derniere-passe-avant-le-lancement-26-27-octobre": "2026-10-30"
+      },
+      "added_to_list": [
+        "sanctions-abus-blackmaw-hold",
+        "guide-du-retour-sur-azeroth",
+        "guide-de-demarrage-pour-les-nouveaux-joueurs",
+        "le-discord-officiel-wow-portal-room-accueille-les-joueurs-forever",
+        "le-podcast-officiel-wow-forever"
+      ]
+    },
+    "en": {
+      "index": {
+        "path": "wiki/en/news/index.html",
+        "bytes": 43892,
+        "seo": {
+          "title": "News — Wowkipedia",
+          "description": "Schedule, beta and official announcements.",
+          "canonical": "https://wowkipedia.com/en/news/"
+        },
+        "count": 20
+      },
+      "articles": [
+        {
+          "slug": "forever-hotfixes-november-5-6",
+          "date": "2026-11-25",
+          "date_origin": "index",
+          "title": "Forever hotfixes, November 5–25: dungeon XP, classes, items and quests",
+          "sources": 2
+        },
+        {
+          "slug": "blackmaw-hold-abuse-actions",
+          "date": "2026-11-17",
+          "date_origin": "article",
+          "title": "Forever: Blizzard removes gold and suspends accounts after the Blackmaw Hold loot abuse",
+          "sources": 2
+        },
+        {
+          "slug": "short-story-unbowed",
+          "date": "2026-11-14",
+          "date_origin": "index",
+          "title": "Official WoW: Forever short stories",
+          "sources": 2
+        },
+        {
+          "slug": "class-tuning-november-10",
+          "date": "2026-11-14",
+          "date_origin": "index",
+          "title": "November 10 class tuning: Enhancement Shaman, Affliction Warlock and pets",
+          "sources": 2
+        },
+        {
+          "slug": "pvp-faction-balance",
+          "date": "2026-11-12",
+          "date_origin": "index",
+          "title": "Forever: Blizzard tightens character creation to balance PvP factions",
+          "sources": 2
+        },
+        {
+          "slug": "forging-forever-taldramir-first-legendary",
+          "date": "2026-11-07",
+          "date_origin": "index",
+          "title": "Forging Forever: Blizzard presents Taldramir, the Whispering Wood, Forever's first legendary",
+          "sources": 1
+        },
+        {
+          "slug": "twitch-drops-pouch-of-violet-dust",
+          "date": "2026-11-06",
+          "date_origin": "index",
+          "title": "Twitch Drops: the Pouch of Violet Dust extends campfire benefits (until November 12)",
+          "sources": 1
+        },
+        {
+          "slug": "global-launch-on-november-4-what-to-know",
+          "date": "2026-11-06",
+          "date_origin": "index",
+          "title": "World of Warcraft: Forever opens on November 4 at 3 p.m. PST",
+          "sources": 2
+        },
+        {
+          "slug": "whats-new-and-what-feels-familiar",
+          "date": "2026-11-04",
+          "date_origin": "index",
+          "title": "\"What's New and What Feels Familiar\": what Blizzard tells modern WoW players",
+          "sources": 1
+        },
+        {
+          "slug": "subscription-and-game-access",
+          "date": "2026-11-04",
+          "date_origin": "index",
+          "title": "Subscription and game access",
+          "sources": 1
+        },
+        {
+          "slug": "launch-notes-class-damage",
+          "date": "2026-11-04",
+          "date_origin": "index",
+          "title": "Launch notes: Blizzard raises damage for every class",
+          "sources": 2
+        },
+        {
+          "slug": "irvine-improv-poster-signing",
+          "date": "2026-11-04",
+          "date_origin": "index",
+          "title": "Forever poster signing at the Irvine Improv (November 2, 2026)",
+          "sources": 2
+        },
+        {
+          "slug": "forever-schedule",
+          "date": "2026-11-04",
+          "date_origin": "index",
+          "title": "World of Warcraft: Forever schedule, from beta to the first raids",
+          "sources": 2
+        },
+        {
+          "slug": "forever-beta-recap",
+          "date": "2026-11-04",
+          "date_origin": "index",
+          "title": "The World of Warcraft: Forever beta (September 17 – October 23, 2026)",
+          "sources": 2
+        },
+        {
+          "slug": "announced-worldwide-launch",
+          "date": "2026-11-01",
+          "date_origin": "index",
+          "title": "Announced worldwide launch",
+          "sources": 2
+        },
+        {
+          "slug": "racial-traits-final-pass-before-launch-october-26-27",
+          "date": "2026-10-30",
+          "date_origin": "index",
+          "title": "Racial traits: final pass before launch (October 26–27)",
+          "sources": 1
+        },
+        {
+          "slug": "returning-players-guide",
+          "date": "2026-10-29",
+          "date_origin": "article",
+          "title": "Returning players guide",
+          "sources": 2
+        },
+        {
+          "slug": "new-player-s-starter-guide",
+          "date": "2026-10-28",
+          "date_origin": "article",
+          "title": "New player's starter guide",
+          "sources": 2
+        },
+        {
+          "slug": "official-wow-portal-room-discord-welcomes-forever-players",
+          "date": "2026-10-27",
+          "date_origin": "article",
+          "title": "Official WoW Portal Room Discord welcomes Forever players",
+          "sources": 1
+        },
+        {
+          "slug": "the-official-wow-forever-podcast",
+          "date": "2026-09-24",
+          "date_origin": "article",
+          "title": "The official WoW: Forever podcast",
+          "sources": 2
+        }
+      ],
+      "skipped_merges": [
+        {
+          "slug": "wow-forever-podcast-all-about-tech",
+          "reason": "merge-stub",
+          "canonical": "../../../en/news/the-official-wow-forever-podcast/"
+        }
+      ],
+      "previously_on_index_dates": {
+        "forever-hotfixes-november-5-6": "2026-11-25",
+        "short-story-unbowed": "2026-11-14",
+        "class-tuning-november-10": "2026-11-14",
+        "pvp-faction-balance": "2026-11-12",
+        "forging-forever-taldramir-first-legendary": "2026-11-07",
+        "global-launch-on-november-4-what-to-know": "2026-11-06",
+        "twitch-drops-pouch-of-violet-dust": "2026-11-06",
+        "launch-notes-class-damage": "2026-11-04",
+        "irvine-improv-poster-signing": "2026-11-04",
+        "forever-schedule": "2026-11-04",
+        "forever-beta-recap": "2026-11-04",
+        "whats-new-and-what-feels-familiar": "2026-11-04",
+        "subscription-and-game-access": "2026-11-04",
+        "announced-worldwide-launch": "2026-11-01",
+        "racial-traits-final-pass-before-launch-october-26-27": "2026-10-30"
+      },
+      "added_to_list": [
+        "blackmaw-hold-abuse-actions",
+        "returning-players-guide",
+        "new-player-s-starter-guide",
+        "official-wow-portal-room-discord-welcomes-forever-players",
+        "the-official-wow-forever-podcast"
+      ]
+    }
+  },
+  "figures_removed": [],
+  "discrepancy": {
+    "folders_fr": 21,
+    "folders_en": 21,
+    "old_index_unique_slugs": 18,
+    "old_visible_list_and_tile": 16,
+    "now_listed": 20,
+    "omitted": "1 merge/redirect stub per language (FR: podcast-wow-forever-la-technique, EN: wow-forever-podcast-all-about-tech). Not a distinct article.",
+    "added": "2 real articles that were published but missing from the list (starter guide, returning-players guide). Discord and official podcast already appeared in the footer only; they are now in the chronological list as well if they have a real article page."
+  }
+}
