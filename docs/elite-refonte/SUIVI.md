@@ -31,7 +31,7 @@ Interdits toujours en vigueur : pas de déploiement, pas de merge, pas de `send.
 | 02 | Design system (tokens, préfixe, sans reset global, sans collision) | **FAIT** — 1er déc. 2026, Europe/Paris. |
 | 03 | En-tête + navigation | **FAIT et validé** par Mathieu (Oui, 1er déc. 2026). |
 | 04 | Dashboard / accueil | **FAIT et validé** par Mathieu (Oui, 1er déc. 2026), y compris la retouche d’ergonomie téléphone. |
-| 05 | Actualités (sans images, métadonnées à gauche) | **FAIT** — 1er déc. 2026, Europe/Paris. En attente de validation Mathieu. |
+| 05 | Actualités (sans images, métadonnées à gauche) | **FAIT**, retouche couleurs/affichage 05b — 1er déc. 2026, Europe/Paris. En attente de validation Mathieu. |
 | 06 | Encyclopédie / recherche | à faire |
 | 07 | Fiches | à faire |
 | 08 | Forum | à faire |
@@ -143,3 +143,17 @@ Mesures locales ; le HTML grossit parce que 20 articles sont désormais listés 
 - Catégories : on réutilise le kicker déjà présent sur l’article (souvent « Actualités »), coloré via `.wk-ds-cat` ; pas de taxonomie inventée (Correctif/Guide seulement quand le kicker ou le type l’indique déjà).
 - Mobile (≤ 800 px, contrôle à 390 et 360) : catégorie + date sur une ligne, titre et résumé dessous, sources en dessous, cibles ≥ 44 px, texte ≥ 15 px. Le rail Encyclopédie reste au-dessus du contenu (structure historique, hors étape 06).
 - Pages article : le retrait des figures décoratives laisse le bandeau de titre sans illustration d’ambiance ; le reste de la fiche (sommaire, sources, texte) est intact.
+
+- 2026-12-01, Europe/Paris — Retouche étape 05 (pas l’étape 06), demandée par Mathieu après les captures 05 : « adapter les couleurs comme sur la maquette et corriger l’affichage ». Pages actualités (et accueil, mêmes jetons `--wk-elite-*` seulement) : fond `#07131f`, panneaux `#0b1c2a`, bordure dorée fine `#b99742`, texte ivoire `#eeeae2`, liens `#69b9ef`. Pastilles de catégorie remplies, couleurs distinctes attribuées uniquement aux libellés réels (Actualités = or, Bien débuter = vert, Communauté = violet ; palette déterministe pour tout autre libellé réel, aucune catégorie inventée). Les jetons historiques `--wk-bg` `#0D1117` / `--wk-gold` `#D4AF67` / `--wk-blue` du reste du site ne sont pas modifiés. Affichage : rail Encyclopédie remis en colonne gauche (il était tombé dans `.v39-main` après le rewrite 05, ce qui laissait un trou de 250 px et le rail en bas de page) ; bouton mobile ramené à 44 px (il mesurait 140 px à cause d’un `flex-basis` horizontal appliqué en colonne) ; libellé FR du bouton corrigé « Encyclopédie » ; lignes desktop en 3 colonnes Catégorie | Date et source | Titre et résumé, plus compactes (≈ 114 px au lieu de ≈ 171). SEO, CSP, données et listes sans image inchangés. Jeton `wk-news.css?v=491e12` (index actu), `wk-dashboard.css?v=491e11` (trois accueil, JS inchangé `491e10`).
+
+## Captures étape 05b
+
+`/workspace/elite-refonte/captures-etape05b/` : `avant-` / `apres-` pour accueil 1648 et 390, actualités FR 1648 / 390 / 360 / 768 / 1440 / 4K, news EN 1648 et 390, recherche Gamon, `comparaison-1648-maquette04.png`, `comparaison-1648-maquette01-accueil.png`, `comparaison-avant-apres-actualites-1648.png`, `comparaison-avant-apres-actualites-390.png`, `comparaison-avant-apres-accueil-1648.png`, `rapport-etape05b.json`.
+
+## Écarts restants (hors données fictives des maquettes)
+
+- La maquette 04 a une barre de catégories (Mises à jour, Correctifs, Événements…), un menu « Toutes les catégories » et une pagination : non reproduits, ces taxonomies et pages n’existent pas sur le site. Le rail encyclopédie existant est conservé, désormais correctement placé à gauche.
+- La plupart des articles ont le kicker réel « Actualités », donc la pastille est or ; seules « Bien débuter » (vert) et « Communauté » (violet) se distinguent — c’est honnête, pas un défaut de palette.
+- L’en-tête réel (panorama, écussons et logo fournis par Mathieu) n’est pas le bandeau minimal de la maquette 04.
+- L’accueil n’affiche pas les modules fictifs de la maquette 01 (événements en cours, état des services, faux profil, compteurs maquette). Les lignes d’actus de l’accueil restent des séparateurs dans le panneau, pas des cartes individuelles dorées comme l’index.
+- Les écussons d’en-tête restent inspirés de Warcraft, non officiels (droits à vérifier avant production).

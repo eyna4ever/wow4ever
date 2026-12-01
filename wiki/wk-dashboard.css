@@ -606,3 +606,73 @@
   .wk-dash-top { display: none !important; }
   .wk-dash-fold-btn { display: none !important; }
 }
+
+/* Étape 05b — harmoniser l’accueil avec les jetons --wk-elite-* du kit
+   (fond bleu nuit, panneaux ardoise, bordure dorée, texte ivoire, pastilles
+   de catégorie distinctes, liens bleu clair). Ne change pas les --wk-*. */
+body.is-home {
+  background: var(--wk-elite-bg, #07131f);
+  color: var(--wk-elite-text, #eeeae2);
+}
+.wk-home-dash .wk-ds-box {
+  background: linear-gradient(180deg, var(--wk-elite-panel, #0b1c2a), var(--wk-elite-bg, #07131f));
+  border: 1px solid var(--wk-elite-border, #b99742);
+  color: var(--wk-elite-text, #eeeae2);
+}
+.wk-home-dash .wk-ds-news-title {
+  color: var(--wk-elite-text, #eeeae2);
+}
+.wk-home-dash .wk-ds-news-title:hover,
+.wk-home-dash .wk-ds-news-title:focus-visible {
+  color: var(--wk-elite-gold, #e9bd42);
+}
+.wk-home-dash .wk-ds-meta a,
+.wk-home-dash .wk-ds-note a,
+.wk-home-dash .wk-ds-action {
+  color: var(--wk-elite-blue, #69b9ef);
+}
+.wk-home-dash .wk-ds-cat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.4rem;
+  padding: 0.12rem 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--wk-elite-ink, #07131f);
+  background: var(--wk-elite-gold, #e9bd42);
+}
+.wk-home-dash .wk-ds-cat.is-news { background: var(--wk-elite-gold, #e9bd42); color: var(--wk-elite-ink, #07131f); }
+.wk-home-dash .wk-ds-cat.is-update { background: var(--wk-elite-blue, #69b9ef); color: var(--wk-elite-ink, #07131f); }
+.wk-home-dash .wk-ds-cat.is-guide { background: var(--wk-elite-green, #65d27c); color: var(--wk-elite-ink, #07131f); }
+.wk-home-dash .wk-ds-cat.is-community { background: var(--wk-elite-purple, #c09af4); color: var(--wk-elite-ink, #07131f); }
+.wk-home-dash .wk-ds-cat.is-red { background: var(--wk-elite-red, #f17c78); color: var(--wk-elite-ink, #07131f); }
+.wk-home-dash .wk-ds-cat.is-orange { background: var(--wk-elite-orange, #efa953); color: var(--wk-elite-ink, #07131f); }
+
+html[data-theme=wow] body.is-home,
+html[data-theme=wow] body.v39.is-home,
+html[data-theme=wow] body.v2.is-home {
+  background: var(--wk-elite-bg, #07131f);
+  color: var(--wk-elite-text, #eeeae2);
+}
+html[data-theme=wow] body.is-home .wk-home-dash a.wk-ds-news-title {
+  color: var(--wk-elite-text, #eeeae2);
+}
+html[data-theme=wow] body.is-home .wk-home-dash a.wk-ds-news-title:hover,
+html[data-theme=wow] body.is-home .wk-home-dash a.wk-ds-news-title:focus-visible {
+  color: var(--wk-elite-gold, #e9bd42);
+}
+html[data-theme=wow] body.is-home .wk-home-dash .wk-ds-meta a,
+html[data-theme=wow] body.is-home .wk-home-dash .wk-ds-note a {
+  color: var(--wk-elite-blue, #69b9ef);
+}
+html[data-theme=wow] body.is-home .wk-home-dash .wk-ds-box {
+  background: linear-gradient(180deg, var(--wk-elite-panel, #0b1c2a), var(--wk-elite-bg, #07131f));
+  border: 1px solid var(--wk-elite-border, #b99742);
+  color: var(--wk-elite-text, #eeeae2);
+}

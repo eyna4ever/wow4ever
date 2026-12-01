@@ -17,7 +17,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[2]
 WIKI = ROOT / "wiki"
-TOKEN = "491e11"
+TOKEN = "491e12"
 OUT_JSON = WIKI / "assets/dashboard/news-491e11.json"
 
 # Pages that are merge/redirect stubs, not distinct articles.
@@ -141,13 +141,28 @@ def index_dates(index_html, lang):
     return out
 
 
+# Colors are assigned only from real labels already on the article
+# (kicker / type). No category names are invented.
+_CAT_KNOWN = {
+    "actualités": "is-news",
+    "actualité": "is-news",
+    "news": "is-news",
+    "bien débuter": "is-guide",
+    "getting started": "is-guide",
+    "guide": "is-guide",
+    "communauté": "is-community",
+    "community": "is-community",
+}
+_CAT_PALETTE = ("is-news", "is-update", "is-guide", "is-community", "is-red", "is-orange")
+
+
 def cat_class(label):
-    low = (label or "").lower()
-    if any(w in low for w in ("correctif", "hotfix", "patch", "\u00e9quilibrage", "tuning")):
-        return "is-update"
-    if any(w in low for w in ("guide", "d\u00e9buter", "bien d\u00e9buter", "getting started", "starter", "returning")):
-        return "is-guide"
-    return "is-news"
+    key = " ".join((label or "").casefold().split())
+    if key in _CAT_KNOWN:
+        return _CAT_KNOWN[key]
+    if not key:
+        return "is-news"
+    return _CAT_PALETTE[sum(map(ord, key)) % len(_CAT_PALETTE)]
 
 
 def collect_articles(lang):
@@ -305,7 +320,16 @@ def patch_index(lang, items):
     end = raw.find('<nav class="v39-side', start)
     if end < start:
         raise SystemExit(f"side nav not found in {path}")
-    new = raw[:start] + body + raw[end:]
+    # Close .v39-main before the encyclopedia rail so the rail is a grid
+    # sibling (left column on desktop), not a block after the list.
+    new = raw[:start] + body + "</div>" + raw[end:]
+    if lang == "fr":
+        new = new.replace(
+            "</svg><span>Encyclopedia</span></button>",
+            "</svg><span>Encyclopédie</span></button>",
+            1,
+        )
+
 
     css_href = f"../../wk-news.css?v={TOKEN}"
     new = re.sub(r'<link rel="stylesheet" href="[^"]*wk-news\.css[^"]*">\n?', "", new)

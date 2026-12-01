@@ -35,7 +35,7 @@ class RefonteEtape04Dashboard(unittest.TestCase):
             self.assertIn('id="wk-home-search"', html, p)
             self.assertIn("data-wk-search-mount", html, p)
             self.assertIn('id="hero-title"', html, p)
-            self.assertIn("wk-dashboard.css?v=491e10", html, p)
+            self.assertRegex(html, r"wk-dashboard\.css\?v=491e1\d", p)
             self.assertIn("wk-dashboard.js?v=491e10", html, p)
             self.assertIn("wk-density.js?v=491e10", html, p)
             self.assertIn("wk-header.js?v=491e08", html, p)

@@ -1,10 +1,10 @@
 {
-  "token": "491e11",
+  "token": "491e12",
   "langs": {
     "fr": {
       "index": {
         "path": "wiki/fr/actualites/index.html",
-        "bytes": 45591,
+        "bytes": 45607,
         "seo": {
           "title": "Actualités — Wowkipedia",
           "description": "Calendrier, bêta et annonces officielles.",
@@ -189,7 +189,7 @@
     "en": {
       "index": {
         "path": "wiki/en/news/index.html",
-        "bytes": 43892,
+        "bytes": 43908,
         "seo": {
           "title": "News — Wowkipedia",
           "description": "Schedule, beta and official announcements.",
