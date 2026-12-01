@@ -401,3 +401,6 @@ Branche `feature/elite-13-nav` depuis elite-12 @ bdc619be8. Chrome compact parta
 
 ## Étape 13b — Corrige (2026-12-01, Europe/Paris)
 Corrections mobile / fiche / densité sur `feature/elite-13-nav`, jeton header 491e23. Captures : `/workspace/elite-refonte/captures-etape13b/`. Voir RAPPORT-etape13b.md. Pas de déploiement.
+
+## Étape 13c — Corrige vestiges / poster / nav (2026-12-01, Europe/Paris)
+Corrections ciblées sur `feature/elite-13-nav`, jeton header 491e24. Vestige flyout masqué, carte poster + filtres en repli, menu PC centré. Captures : `/workspace/elite-refonte/captures-etape13c/`. Voir RAPPORT-etape13c.md. Pas de déploiement.

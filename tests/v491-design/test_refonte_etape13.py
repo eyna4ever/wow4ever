@@ -14,12 +14,12 @@ APP = (ROOT / "community/app.py").read_text(encoding="utf-8")
 
 class RefonteEtape13(unittest.TestCase):
     def test_shared_module_is_versioned_and_loaded(self):
-        self.assertIn("import('./wk-nav-v13.js?v=491e23')", HEADER)
-        self.assertIn("const VER = '491e23'", NAV)
+        self.assertIn("import('./wk-nav-v13.js?v=491e24')", HEADER)
+        self.assertIn("const VER = '491e24'", NAV)
         self.assertIn("wk-nav-v13.css?v=", NAV)
         home = (WIKI / "fr/index.html").read_text(encoding="utf-8")
-        self.assertIn("wk-header.js?v=491e23", home)
-        self.assertIn("wk-header.js?v=491e23", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
+        self.assertIn("wk-header.js?v=491e24", home)
+        self.assertIn("wk-header.js?v=491e24", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
 
     def test_rail_pref_and_keyboard(self):
         self.assertIn("localStorage", NAV)
@@ -75,6 +75,15 @@ class RefonteEtape13(unittest.TestCase):
         self.assertNotIn("gamepad", CSS.lower())
         self.assertNotIn("Outreterre", NAV)
 
+    def test_etape13c_vestiges_poster_and_centered_nav(self):
+        self.assertIn("function compactMapFilters", NAV)
+        self.assertIn("wk-v13-map-legend", NAV)
+        self.assertIn("wk-v13-map-legend", CSS)
+        self.assertIn(".wk-v13-flyout[hidden]", CSS)
+        self.assertIn("justify-content: center !important", CSS)
+        self.assertIn("border-radius: 14px", CSS)
+        self.assertNotIn("Outreterre", NAV)
+        self.assertNotIn("gamepad", NAV.lower())
 
 if __name__ == "__main__":
     unittest.main()

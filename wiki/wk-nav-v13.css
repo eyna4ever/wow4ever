@@ -1224,3 +1224,131 @@ html.wk-v13 .wk-home-dash > .wk-ds-density { display: none !important; }
     font-size: .82rem !important;
   }
 }
+
+
+/* Étape 13c : vestige flyout, carte « poster », menu centré */
+html.wk-v13 .wk-v13-flyout[hidden],
+html.wk-v13[data-theme=wow] .wk-v13-flyout[hidden],
+html.wk-v13 .wk-v13-flyout[hidden] .wk-panel,
+html.wk-v13 .wk-v13-flyout[hidden] .wk-v13-fly-panel {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+}
+
+@media (min-width: 900px) {
+  html.wk-v13 nav#wk-nav,
+  html.wk-v13 .wk-nav,
+  html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-nav {
+    width: 100% !important;
+    max-width: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin: 0 !important;
+  }
+  html.wk-v13 #wk-nav > .wk-menu,
+  html.wk-v13 .wk-v13-cats,
+  html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art #wk-nav > .wk-menu,
+  html.wk-v13[data-theme=wow] body.v39 .wk-header.is-elite-art .wk-v13-cats {
+    justify-content: center !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    flex: 1 1 100% !important;
+    gap: .15rem 1.35rem !important;
+  }
+}
+
+html.wk-v13 .wk-v13-fiche-band .wk-panel-map,
+html.wk-v13 .wk-v13-fiche-band .wk-pilot-card.wk-panel-map,
+html.wk-v13[data-theme=wow] body.wk-pilot-zone .wk-v13-fiche-band .wk-panel-map {
+  border: 1px solid var(--wk-v13-border) !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  background: #0a1624 !important;
+  padding: .55rem .65rem .7rem !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,.35);
+}
+html.wk-v13 .wk-v13-fiche-band .wk-panel-map > h2,
+html.wk-v13 .wk-v13-fiche-band .wk-panel-map .wk-card-title {
+  margin: 0 0 .45rem !important;
+  padding: 0 !important;
+  font-size: .95rem;
+  letter-spacing: .04em;
+}
+html.wk-v13 .wk-v13-map-legend {
+  margin: 0 0 .5rem;
+  border: 0;
+  background: transparent;
+}
+html.wk-v13 .wk-v13-map-legend > summary {
+  list-style: none;
+  cursor: pointer;
+  color: var(--wk-v13-gold);
+  font-weight: 650;
+  font-size: .86rem;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: 0 .15rem;
+}
+html.wk-v13 .wk-v13-map-legend > summary::-webkit-details-marker { display: none; }
+html.wk-v13 .wk-v13-map-legend > summary::before {
+  content: "▸";
+  font-size: .8rem;
+  color: var(--wk-v13-gold);
+}
+html.wk-v13 .wk-v13-map-legend[open] > summary::before { content: "▾"; }
+html.wk-v13 .wk-v13-map-legend:not([open]) .wk-map-filters,
+html.wk-v13 .wk-v13-map-legend:not([open]) fieldset.wk-map-filters {
+  display: none !important;
+}
+html.wk-v13 .wk-v13-map-legend[open] .wk-map-filters,
+html.wk-v13 .wk-v13-map-legend[open] fieldset.wk-map-filters {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: .2rem .8rem;
+  padding: .25rem 0 .15rem;
+  margin: 0;
+  border: 0 !important;
+  background: transparent !important;
+}
+html.wk-v13 .wk-v13-fiche-band .wk-map-frame,
+html.wk-v13 .wk-v13-fiche-band .wk-map,
+html.wk-v13 .wk-v13-fiche-band .leaflet-container {
+  border-radius: 10px !important;
+  overflow: hidden;
+  border: 1px solid rgba(185,151,66,.55);
+}
+@media (min-width: 900px) {
+  html.wk-v13 .wk-v13-fiche-band .wk-map-frame,
+  html.wk-v13 .wk-v13-fiche-band .wk-map,
+  html.wk-v13 .wk-v13-fiche-band .leaflet-container {
+    min-height: 26rem !important;
+    height: 26rem !important;
+  }
+}
+@media (min-width: 2560px) {
+  html.wk-v13 .wk-v13-fiche-band .wk-map-frame,
+  html.wk-v13 .wk-v13-fiche-band .wk-map,
+  html.wk-v13 .wk-v13-fiche-band .leaflet-container {
+    min-height: 36rem !important;
+    height: 36rem !important;
+  }
+}
+@media (max-width: 899px) {
+  html.wk-v13.wk-v13-mobile .wk-v13-fiche-band .wk-map-frame,
+  html.wk-v13.wk-v13-mobile .wk-v13-fiche-band .wk-map {
+    min-height: 18rem !important;
+  }
+}

@@ -2,7 +2,7 @@
  * Étape 13 : bandeau compact, menus de catégories, rail rétractable.
  * Réutilise le header existant, les URLs et les données publiées. Aucune donnée inventée.
  */
-const VER = '491e23';
+const VER = '491e24';
 const RAIL_KEY = 'wk-rail';
 const ROOT = new URL('.', import.meta.url);
 
@@ -564,6 +564,22 @@ function buildRail(header, lang, cats, closeNav) {
   return rail;
 }
 
+
+function compactMapFilters(map, lang) {
+  if (!map) return;
+  const filters = map.querySelector('fieldset.wk-map-filters, .wk-map-filters');
+  if (!filters || filters.closest('details.wk-v13-map-legend')) return;
+  const det = document.createElement('details');
+  det.className = 'wk-v13-map-legend';
+  const sum = document.createElement('summary');
+  const legend = filters.querySelector('legend');
+  const label = (legend && legend.textContent.trim()) || t(lang, 'Légende et filtres', 'Legend and filters');
+  sum.textContent = label;
+  if (legend) legend.hidden = true;
+  filters.parentElement.insertBefore(det, filters);
+  det.append(sum, filters);
+}
+
 function adaptZonePresentation(lang) {
   const layout = document.querySelector('.v39-layout, main');
   if (!layout) return;
@@ -630,6 +646,7 @@ function adaptZonePresentation(lang) {
     if (panel && panel.parentElement) panel.parentElement.insertBefore(band, panel.nextSibling);
     else map.parentElement?.insertBefore(band, map);
     band.append(map);
+    compactMapFilters(map, lang);
 
     const assoc = document.querySelector('#liens-associes, [id="liens-associes"]');
     const lieuxLinks = [
