@@ -19,14 +19,12 @@ class RefonteEtape15(unittest.TestCase):
         self.data = json.loads(DATA.read_text(encoding="utf-8"))
 
     def test_token_and_existing_chrome_untouched(self):
-        self.assertEqual(self.data["token"], "491e29")
-        self.assertIn("const TOKEN = '491e29'", JS)
-        self.assertIn("wk-zone-bestiaire.js?v=491e29", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
-        self.assertIn("wk-zone-bestiaire.js?v=491e29", (WIKI / "en/zones/durotar/index.html").read_text(encoding="utf-8"))
-        # site chrome stays 491e28
-        self.assertIn("import('./wk-nav-v13.js?v=491e28')", HEADER)
-        self.assertIn("const VER = '491e28'", NAV)
-        self.assertIn("wk-header.js?v=491e28", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
+        self.assertEqual(self.data["token"], "491e30")
+        self.assertIn("const TOKEN = '491e30'", JS)
+        self.assertIn("wk-zone-bestiaire.js?v=491e30", HEADER)
+        self.assertIn("import('./wk-nav-v13.js?v=491e30')", HEADER)
+        self.assertIn("const VER = '491e30'", NAV)
+        self.assertIn("wk-header.js?v=491e30", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
         self.assertIn("SEARCH_V = '491e08'", HEADER)
         self.assertIn("wk-design.css?v=491e21", (WIKI / "fr/index.html").read_text(encoding="utf-8"))
 
@@ -93,7 +91,7 @@ class RefonteEtape15(unittest.TestCase):
         self.assertIn("v39-tabs", JS)
         self.assertIn("wk-v13-table-wrap", JS)
         self.assertIn("wk-v13-is-cards", JS)
-        self.assertIn("data-pilot=\"forever-zone-durotar\"", JS)
+        self.assertIn("bestiaire-manifest.json", JS)
         self.assertIn("Non documenté", JS)
         self.assertIn("Undocumented", JS)
         self.assertNotIn("gamepad", JS.lower())

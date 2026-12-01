@@ -421,3 +421,7 @@ Branche `feature/elite-14-finalisation` depuis elite-13-nav @ bd2907120, jeton 4
 ## Étape 15 — Bestiaire & Loot, pilote Durotar (2026-12-01, Europe/Paris)
 
 Branche `feature/elite-15-bestiaire-loot` depuis elite-14-finalisation @ f898d32a5. Référentiel unique `wiki/data/zones/durotar-bestiaire.json`, onglets sur la fiche existante, jeton module 491e29 (chrome 491e28 inchangé). Playwright ALL_OK. Captures : `/workspace/elite-refonte/captures-etape15/`. Prévisualisation locale http://127.0.0.1:8015/ . Voir RAPPORT-etape15.md. **Pas de fusion main, pas de déploiement, pas de généralisation.**
+
+## Étape 16 — Généralisation Bestiaire & Loot, 50 zones Atlas (2026-12-01, Europe/Paris)
+
+Branche `feature/elite-16-zones` depuis elite-15-bestiaire-loot @ 10e141ade, jeton 491e30. 50/50 zones avec données sourcées, JSON à la demande (17,88 Mo au total, médiane 342 Ko). Playwright ALL_OK (échantillon 6 zones + crawl 100 fiches, 404 = 0). Captures : `/workspace/elite-refonte/captures-etape16/`. Prévisualisation http://127.0.0.1:8016/ . Voir RAPPORT-etape16.md. **Pas de fusion main, pas de déploiement.**

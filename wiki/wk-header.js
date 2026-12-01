@@ -1013,4 +1013,11 @@ enhanceEliteFiches();
   (document.body || document.documentElement).appendChild(s);
 })();
 
-import('./wk-nav-v13.js?v=491e28');
+import('./wk-nav-v13.js?v=491e30');
+(function loadZoneBestiary() {
+  const path = (typeof location !== 'undefined' && location.pathname) || '';
+  const m = path.match(/\/zones\/([^/]+)/);
+  if (!m || /^(liste-des-zones|zones-forever|lieux-nommes-acces|named-places-access|zone-list|forever-zones)?$/.test(m[1])) return;
+  import('./wk-zone-bestiaire.js?v=491e30');
+})();
+

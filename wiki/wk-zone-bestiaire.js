@@ -1,8 +1,9 @@
-import { setup as setupMap } from "./wk-map.js?v=491e29";
 // Wowkipedia étape 15 : Bestiaire, loot et World Loot sur la fiche de zone existante (pilote Durotar).
-// Jeton 491e29. Aucune donnée inventée. Pas de manette. Positions via CSSOM uniquement (CSP).
-const TOKEN = '491e29';
-const DATA_FILE = `data/zones/durotar-bestiaire.json?v=${TOKEN}`;
+// Jeton 491e30. Aucune donnée inventée. Pas de manette. Positions via CSSOM uniquement (CSP).
+const TOKEN = '491e30';
+const MANIFEST = `data/zones/bestiaire-manifest.json?v=${TOKEN}`;
+const SKIP_SLUGS = /^(liste-des-zones|zones-forever|lieux-nommes-acces|named-places-access|zone-list|forever-zones)?$/;
+
 
 const T = {
   fr: {
@@ -292,7 +293,8 @@ function buildBestiary(container, data, lang, t, openNpc) {
     tr.dataset.level = n.levelMin != null ? String(n.levelMin) : '';
     const klass = [n.type && nameOf(n.type, lang), n.family && nameOf(n.family, lang), n.rankLabel && nameOf(n.rankLabel, lang)].filter(Boolean).join(' · ');
     tr.dataset.klass = klass;
-    tr.dataset.loc = n.locations && n.locations.length ? String(n.locations.length) : '';
+    const nLoc = n.locationCount || (n.locations && n.locations.length) || 0;
+    tr.dataset.loc = nLoc ? String(nLoc) : '';
     tr.dataset.search = [nm, n.name && n.name.en, n.name && n.name.fr, n.id, klass].filter(Boolean).join(' ').toLowerCase();
     const nameTd = el('th', { scope: 'row' });
     const open = el('a', { href: `#npc-${n.id}` }, nm);
@@ -307,9 +309,9 @@ function buildBestiary(container, data, lang, t, openNpc) {
     else cl.append(undoc(t));
     tr.append(cl);
     const locTd = el('td');
-    if (n.locations && n.locations.length) {
-      const first = n.locations[0];
-      locTd.textContent = `${first.x}, ${first.y} (${t.pts(n.locations.length)})`;
+    if (nLoc) {
+      const first = (n.locations && n.locations[0]) || null;
+      locTd.textContent = first ? `${first.x}, ${first.y} (${t.pts(nLoc)})` : t.pts(nLoc);
     } else locTd.append(undoc(t));
     tr.append(locTd);
     const ficheTd = el('td');
@@ -583,10 +585,12 @@ function buildSheet(n, data, lang, t, openNpc, closeSheet) {
   if (bits.length) clDd.textContent = bits.join(' · '); else clDd.append(undoc(t));
   row(t.colClass, clDd);
   const locDd = el('dd');
-  if (n.locations && n.locations.length) {
+  const nLocSheet = n.locationCount || (n.locations && n.locations.length) || 0;
+  if (nLocSheet && n.locations && n.locations.length) {
     locDd.textContent = n.locations.slice(0, 8).map(p => `${p.x}, ${p.y}`).join(' · ');
-    if (n.locations.length > 8) locDd.append(document.createTextNode(' · ' + t.pts(n.locations.length)));
-  } else locDd.append(undoc(t));
+    if (nLocSheet > 8) locDd.append(document.createTextNode(' · ' + t.pts(nLocSheet)));
+  } else if (nLocSheet) locDd.textContent = t.pts(nLocSheet);
+  else locDd.append(undoc(t));
   row(t.colLoc, locDd);
   const ficheDd = el('dd');
   const href = npcHref(n, lang);
@@ -695,7 +699,12 @@ function enhanceMap(data, lang, t, openNpc) {
   if (!box) return;
   const go = async () => {
     if (!box.querySelector('.wk-pin') && !box.dataset.wkZbMap) {
-      try { await setupMap(box); } catch (err) { /* map module already running */ }
+      try {
+        const src = document.querySelector('script[src*="wk-map.js"]');
+        const href = src ? src.src : new URL(`wk-map.js?v=${TOKEN}`, import.meta.url).href;
+        const mod = await import(href);
+        if (mod && typeof mod.setup === 'function') await mod.setup(box);
+      } catch (err) { /* map module already running */ }
     }
     if (!box.dataset.wkMapReady) return;
     if (box.dataset.wkZbMap === '1') {
@@ -769,19 +778,34 @@ const HASH_TAB = {
 };
 
 async function start() {
-  const host = document.querySelector('[data-pilot="forever-zone-durotar"]');
-  if (!host) return;
+  if (window.__wkZbStarted) return;
+  const pathSlug = (location.pathname.match(/\/zones\/([^/]+)/) || [])[1];
+  if (!pathSlug || SKIP_SLUGS.test(pathSlug)) return;
+  let manifest;
+  try {
+    const res = await fetch(new URL(MANIFEST, import.meta.url), { credentials: 'same-origin' });
+    if (!res.ok) return;
+    manifest = await res.json();
+  } catch (err) { return; }
+  const zoneId = (manifest.bySlug && manifest.bySlug[pathSlug]) || null;
+  const info = zoneId && manifest.zones ? manifest.zones[zoneId] : null;
+  if (!info || !info.hasData || !info.file) return; // no empty tabs
+  window.__wkZbStarted = true;
+  const host = document.querySelector('[data-pilot^="forever-zone-"], .wk-pilot-panels, #main-content');
+  if (!host) { window.__wkZbStarted = false; return; }
   loadCss();
   const lang = langOf();
   const t = T[lang];
   let data;
   try {
-    const res = await fetch(new URL(DATA_FILE, import.meta.url), { credentials: 'same-origin' });
-    if (!res.ok) throw new Error(res.status);
+    const res = await fetch(new URL(`data/zones/${info.file}?v=${TOKEN}`, import.meta.url), { credentials: 'same-origin' });
+    if (!res.ok) { window.__wkZbStarted = false; return; }
     data = await res.json();
   } catch (err) {
+    window.__wkZbStarted = false;
     return;
   }
+  if (!data || data.hasData === false) { window.__wkZbStarted = false; return; }
   const main = document.querySelector('.v39-main') || document.querySelector('#main-content') || document.body;
   assignExisting();
 
@@ -905,9 +929,7 @@ async function start() {
   mo.observe(document.body, { childList: true, subtree: true });
 }
 
-if (document.querySelector('[data-pilot="forever-zone-durotar"]')) {
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
-  else start();
-}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+else start();
 
 export { start, TOKEN };
