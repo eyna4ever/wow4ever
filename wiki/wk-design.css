@@ -1496,6 +1496,15 @@ html[data-theme=wow] .wk-result.is-nolink:hover{text-decoration:none}
   --wk-elite-radius:10px;
   --wk-elite-focus:#8bd1ff; /* même indicateur que le site actuel */
   --wk-elite-min-tap:44px;
+  /* Raretés lisibles sur panneau sombre (AA). Ne change pas le sens des couleurs. */
+  --wk-elite-q-0:#9d9d9d;
+  --wk-elite-q-1:#f5f5f5;
+  --wk-elite-q-2:var(--wk-elite-green, #65d27c);
+  --wk-elite-q-3:var(--wk-elite-blue, #69b9ef);
+  --wk-elite-q-4:var(--wk-elite-purple, #c09af4);
+  --wk-elite-q-5:#ff9a2f;
+  --wk-elite-q-6:#e6cc80;
+  --wk-elite-q-7:#00ccff;
 }
 
 .wk-ds-shell{
@@ -2115,4 +2124,181 @@ html[data-theme=wow] body.community main#main:not(.wk-has-density):not(:has(> [d
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ========================================================================
+   V49.1 elite-refonte étape 17 — contraste des fiches / cartes objets.
+   Les cartes .v41-card / .v42-* gardaient un fond parchemin dur, alors
+   que --q-ink / --q-title ont été remappés vers l'encre claire ÉLITE :
+   texte #E2E8F0 sur #F6ECD2 (clair sur clair). On les aligne sur les
+   jetons --wk-elite-* (panneau sombre, raretés AA, direction ÉLITE).
+   Spécificité volontairement supérieure aux restes de v2.css.
+   ======================================================================== */
+html[data-theme=wow] body.v39 .v41-card,
+html[data-theme=wow] body.v39 .v2-article .v41-card,
+html[data-theme=wow] body.v39 .v41-hub-card,
+html[data-theme=wow] body.v39 .v2-article a.v41-hub-card,
+html[data-theme=wow] body.v39 .v42-chip,
+html[data-theme=wow] body.v39 .v42-vendor,
+html[data-theme=wow] body.v39 .v42-item,
+html[data-theme=wow] body.wk-elite-ency .v41-card,
+html[data-theme=wow] body.wk-elite-fiche .v41-card{
+  --v41-q:var(--wk-elite-text, #eeeae2);
+  background:var(--wk-elite-panel, #0b1c2a);
+  border:1px solid var(--wk-elite-border, #b99742);
+  box-shadow:inset 0 0 0 1px rgba(11,28,42,.8),0 2px 6px #0006;
+  color:var(--wk-elite-text, #eeeae2);
+}
+html[data-theme=wow] body.v39 .v41-card:target,
+html[data-theme=wow] body.v39 .v41-hub-card:hover,
+html[data-theme=wow] body.v39 .v41-hub-card:focus-visible,
+html[data-theme=wow] body.v39 .v42-chip:hover,
+html[data-theme=wow] body.v39 .v42-chip:focus-visible{
+  box-shadow:inset 0 0 0 1px var(--wk-elite-raised, #142b3c),0 0 0 2px var(--wk-elite-gold, #e9bd42);
+}
+
+html[data-theme=wow] body.v39 .v41-card.is-q0,
+html[data-theme=wow] body.v39 .v2-article .v41-card.is-q0{--v41-q:var(--wk-elite-q-0, #9d9d9d)}
+html[data-theme=wow] body.v39 .v41-card.is-q1,
+html[data-theme=wow] body.v39 .v2-article .v41-card.is-q1{--v41-q:var(--wk-elite-q-1, #f5f5f5)}
+html[data-theme=wow] body.v39 .v41-card.is-q2,
+html[data-theme=wow] body.v39 .v2-article .v41-card.is-q2{--v41-q:var(--wk-elite-q-2, #65d27c)}
+html[data-theme=wow] body.v39 .v41-card.is-q3,
+html[data-theme=wow] body.v39 .v2-article .v41-card.is-q3{--v41-q:var(--wk-elite-q-3, #69b9ef)}
+html[data-theme=wow] body.v39 .v41-card.is-q4,
+html[data-theme=wow] body.v39 .v2-article .v41-card.is-q4{--v41-q:var(--wk-elite-q-4, #c09af4)}
+html[data-theme=wow] body.v39 .v41-card.is-q5,
+html[data-theme=wow] body.v39 .v2-article .v41-card.is-q5{--v41-q:var(--wk-elite-q-5, #ff9a2f)}
+html[data-theme=wow] body.v39 .v41-card.is-q6,
+html[data-theme=wow] body.v39 .v2-article .v41-card.is-q6{--v41-q:var(--wk-elite-q-6, #e6cc80)}
+html[data-theme=wow] body.v39 .v41-card.is-q7,
+html[data-theme=wow] body.v39 .v2-article .v41-card.is-q7{--v41-q:var(--wk-elite-q-7, #00ccff)}
+
+html[data-theme=wow] body.v39 .v2-article h3.v41-name,
+html[data-theme=wow] body.v39 h3.v41-name,
+html[data-theme=wow] body.v39 .v41-name{
+  color:var(--v41-q, var(--wk-elite-text, #eeeae2));
+}
+html[data-theme=wow] body.v39 .v2-article p.v41-alt,
+html[data-theme=wow] body.v39 p.v41-alt,
+html[data-theme=wow] body.v39 .v41-alt,
+html[data-theme=wow] body.v39 .v41-na,
+html[data-theme=wow] body.v39 .v41-loc,
+html[data-theme=wow] body.v39 .v41-facts dt,
+html[data-theme=wow] body.v39 .v2-article .v41-facts dt{
+  color:var(--wk-elite-muted, #b8c5d0);
+}
+html[data-theme=wow] body.v39 .v41-facts dd,
+html[data-theme=wow] body.v39 .v2-article .v41-facts dd,
+html[data-theme=wow] body.v39 .v41-hub-txt span,
+html[data-theme=wow] body.v39 .v41-body,
+html[data-theme=wow] body.v39 .v42-chip,
+html[data-theme=wow] body.v39 .v42-vendor{
+  color:var(--wk-elite-text, #eeeae2);
+}
+html[data-theme=wow] body.v39 .v41-hub-txt strong{
+  color:var(--wk-elite-text, #eeeae2);
+}
+html[data-theme=wow] body.v39 .v41-facts{
+  border-top-color:rgba(185,151,66,.35);
+}
+
+html[data-theme=wow] body.v39 .v2-article li.v41-tag,
+html[data-theme=wow] body.v39 .v41-tag{
+  background:var(--wk-elite-raised, #142b3c);
+  border-color:var(--wk-elite-border, #b99742);
+  color:var(--wk-elite-text, #eeeae2);
+}
+html[data-theme=wow] body.v39 .v2-article li.v41-tag.is-q0,
+html[data-theme=wow] body.v39 .v41-tag.is-q0{color:var(--wk-elite-q-0);border-color:var(--wk-elite-q-0)}
+html[data-theme=wow] body.v39 .v2-article li.v41-tag.is-q1,
+html[data-theme=wow] body.v39 .v41-tag.is-q1{color:var(--wk-elite-q-1);border-color:var(--wk-elite-line, #6a869c)}
+html[data-theme=wow] body.v39 .v2-article li.v41-tag.is-q2,
+html[data-theme=wow] body.v39 .v41-tag.is-q2{color:var(--wk-elite-q-2);border-color:var(--wk-elite-q-2)}
+html[data-theme=wow] body.v39 .v2-article li.v41-tag.is-q3,
+html[data-theme=wow] body.v39 .v41-tag.is-q3{color:var(--wk-elite-q-3);border-color:var(--wk-elite-q-3)}
+html[data-theme=wow] body.v39 .v2-article li.v41-tag.is-q4,
+html[data-theme=wow] body.v39 .v41-tag.is-q4{color:var(--wk-elite-q-4);border-color:var(--wk-elite-q-4)}
+html[data-theme=wow] body.v39 .v2-article li.v41-tag.is-q5,
+html[data-theme=wow] body.v39 .v41-tag.is-q5{color:var(--wk-elite-q-5);border-color:var(--wk-elite-q-5)}
+/* Faction : sens conservé, fonds assez sombres pour l'encre claire AA. */
+html[data-theme=wow] body.v39 .v2-article li.v41-tag.is-alliance,
+html[data-theme=wow] body.v39 .v41-tag.is-alliance{
+  background:#163c7a;
+  color:#dbe7fb;
+  border-color:#6d8cc0;
+}
+html[data-theme=wow] body.v39 .v2-article li.v41-tag.is-horde,
+html[data-theme=wow] body.v39 .v41-tag.is-horde{
+  background:#7a1a12;
+  color:#fde4df;
+  border-color:#c0705f;
+}
+html[data-theme=wow] body.v39 .v2-article li.v41-tag.is-both,
+html[data-theme=wow] body.v39 .v41-tag.is-both{
+  background:var(--wk-elite-raised, #142b3c);
+  color:var(--wk-elite-text, #eeeae2);
+  border-color:var(--wk-elite-border, #b99742);
+}
+
+html[data-theme=wow] body.v39 .v41-st.is-official{
+  background:var(--wk-elite-raised, #142b3c);
+  color:var(--wk-elite-gold, #e9bd42);
+  border-color:var(--wk-elite-border, #b99742);
+}
+html[data-theme=wow] body.v39 .v41-st.is-game{
+  background:var(--wk-elite-raised, #142b3c);
+  color:var(--wk-elite-green, #65d27c);
+  border-color:var(--wk-elite-green, #65d27c);
+}
+html[data-theme=wow] body.v39 .v41-st.is-pending{
+  background:var(--wk-elite-raised, #142b3c);
+  color:var(--wk-elite-orange, #efa953);
+  border-color:var(--wk-elite-orange, #efa953);
+}
+
+html[data-theme=wow] body.v39 .v41-ic,
+html[data-theme=wow] body.v39 .v41-hub-card .v41-ic{
+  border-color:var(--v41-q, var(--wk-elite-border, #b99742));
+  background:#07131f;
+}
+
+/* Bouton or : l'encre bleue des liens gagnait sur le dégradé or (1,0:1). */
+html[data-theme=wow] body.v2 a.v2-btn.is-gold-outline,
+html[data-theme=wow] body.v39 a.v2-btn.is-gold-outline,
+html[data-theme=wow] body.v39 .v2-lead a.v2-btn.is-gold-outline,
+html[data-theme=wow] body.v39 a.v2-btn.is-gold-outline.is-big,
+html[data-theme=wow] body.wk-elite-ency a.v2-btn.is-gold-outline,
+html[data-theme=wow] body.wk-elite-fiche a.v2-btn.is-gold-outline,
+html[data-theme=wow] body.wk-elite-fiche .v39-main a.v2-btn.is-gold-outline,
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) .v39-main a.v2-btn.is-gold-outline,
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) a.v2-btn.is-gold-outline{
+  color:var(--wk-ink-on-gold, #07131f);
+  background:linear-gradient(#E8C984,#D4AF67);
+  border-color:var(--wk-gold, #D4AF67);
+}
+html[data-theme=wow] body.v2 a.v2-btn.is-gold-outline:hover,
+html[data-theme=wow] body.v2 a.v2-btn.is-gold-outline:focus-visible,
+html[data-theme=wow] body.v39 a.v2-btn.is-gold-outline:hover,
+html[data-theme=wow] body.v39 a.v2-btn.is-gold-outline:focus-visible,
+html[data-theme=wow] body.v39 .v2-lead a.v2-btn.is-gold-outline:hover,
+html[data-theme=wow] body.wk-elite-ency a.v2-btn.is-gold-outline:hover,
+html[data-theme=wow] body.wk-elite-ency a.v2-btn.is-gold-outline:focus-visible,
+html[data-theme=wow] body.wk-elite-fiche .v39-main a.v2-btn.is-gold-outline:hover,
+html[data-theme=wow] body.wk-elite-fiche .v39-main a.v2-btn.is-gold-outline:focus-visible,
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) .v39-main a.v2-btn.is-gold-outline:hover,
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) .v39-main a.v2-btn.is-gold-outline:focus-visible,
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) a.v2-btn.is-gold-outline:hover,
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) a.v2-btn.is-gold-outline:focus-visible{
+  color:var(--wk-ink-on-gold, #07131f);
+  background:linear-gradient(#F5E1A8,#E8C984);
+  border-color:var(--wk-gold2, #E8C984);
+}
+
+/* Placeholders des champs de recherche (bestiaire, listes) : AA sur panneau sombre. */
+html[data-theme=wow] body.v39 input::placeholder,
+html[data-theme=wow] body.v2 input::placeholder,
+html[data-theme=wow] body.v39 textarea::placeholder{
+  color:var(--wk-elite-muted, #b8c5d0);
+  opacity:1;
 }

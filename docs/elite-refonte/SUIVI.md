@@ -425,3 +425,7 @@ Branche `feature/elite-15-bestiaire-loot` depuis elite-14-finalisation @ f898d32
 ## Étape 16 — Généralisation Bestiaire & Loot, 50 zones Atlas (2026-12-01, Europe/Paris)
 
 Branche `feature/elite-16-zones` depuis elite-15-bestiaire-loot @ 10e141ade, jeton 491e30. 50/50 zones avec données sourcées, JSON à la demande (17,88 Mo au total, médiane 342 Ko). Playwright ALL_OK (échantillon 6 zones + crawl 100 fiches, 404 = 0). Captures : `/workspace/elite-refonte/captures-etape16/`. Prévisualisation http://127.0.0.1:8016/ . Voir RAPPORT-etape16.md. **Pas de fusion main, pas de déploiement.**
+
+## Étape 17 — Contraste des fiches / cartes objets (2026-12-01, Europe/Paris)
+
+Branche `feature/elite-17-contraste` depuis elite-16-zones @ 0d832f781, jeton 491e31. Cause : cartes `.v41-card` encore en parchemin alors que `--q-ink` était déjà l’encre claire ÉLITE (texte `#E2E8F0` sur `#F6ECD2`, 1,05:1). Correction par jetons `--wk-elite-q-*` et composants partagés dans `wk-design.css`. Playwright contraste AA OK sur l’échantillon. Captures : `/workspace/elite-refonte/captures-etape17/`. Prévisualisation http://127.0.0.1:8780/ . Voir RAPPORT-etape17.md. **Pas de fusion main, pas de déploiement.**

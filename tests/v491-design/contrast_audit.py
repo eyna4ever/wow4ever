@@ -105,24 +105,72 @@ AUDIT_JS = r"""
     let bg = [13, 17, 23, 1]; // --wk-bg fallback
     const stack = [];
     let n = el;
+    const nodes = [];
     while (n && n.nodeType === 1) {
       const st = getComputedStyle(n);
       stack.push(st);
+      nodes.push(n);
       n = n.parentElement;
     }
     // composite from root down
     let acc = [13,17,23,1];
     for (let i = stack.length-1; i >= 0; i--) {
       const st = stack[i];
+      const node = nodes[i];
       const c = parse(st.backgroundColor);
       const img = st.backgroundImage || 'none';
-      const cols = gradientColors(img);
-      // Decorative gold rules (title underlines, diamonds) live on the
-      // element's own transparent background: text sits on the parent surface.
-      const decor = !c && /rgba?\([^)]*,\s*0(?:\.0+)?\s*\)/.test(img);
-      if (cols.length && !decor) {
-        acc = blend([cols[0][0], cols[0][1], cols[0][2], cols[0][3] ?? 1], acc);
-        if (cols.length > 1) acc = blend([cols[cols.length-1][0], cols[cols.length-1][1], cols[cols.length-1][2], cols[cols.length-1][3] ?? 1], acc);
+      // Split background layers. Skip decorative underlines / diamonds
+      // (a layer whose computed size is <= 8px in one dimension). Keep
+      // real card fills even if a stop is transparent (v41-card case).
+      const splitLayers = (s) => {
+        const out = []; let depth = 0, buf = '';
+        for (const ch of String(s || '')) {
+          if (ch === '(') depth++;
+          if (ch === ')') depth--;
+          if (ch === ',' && depth === 0) { out.push(buf.trim()); buf = ''; }
+          else buf += ch;
+        }
+        if (buf.trim()) out.push(buf.trim());
+        return out;
+      };
+      const rbox = node && node.getBoundingClientRect ? node.getBoundingClientRect() : {width:0,height:0};
+      const toPx = (v, axis) => {
+        if (!v || v === 'auto') return axis === 'w' ? rbox.width : rbox.height;
+        const ref = axis === 'w' ? rbox.width : rbox.height;
+        if (v.endsWith('%')) return (parseFloat(v) / 100) * ref;
+        const simple = parseFloat(v);
+        if (/^[\d.]+(px|em|rem)?$/.test(v.trim()) && Number.isFinite(simple)) return simple;
+        // min()/max()/calc(): prefer an explicit px length (e.g. 1px, 220px)
+        const px = [...v.matchAll(/([\d.]+)px/g)].map(m => Number(m[1]));
+        if (px.length) return Math.min(...px);
+        const pct = [...v.matchAll(/([\d.]+)%/g)].map(m => Number(m[1]) / 100 * ref);
+        if (pct.length) return Math.min(...pct);
+        return Number.isFinite(simple) ? simple : ref;
+      };
+      const imgs = splitLayers(img);
+      const sizes = splitLayers(st.backgroundSize || 'auto');
+      const fillCols = [];
+      imgs.forEach((layer, i) => {
+        if (!layer || layer === 'none') return;
+        const raw = (sizes[i] || sizes[sizes.length - 1] || 'auto').trim();
+        const parts = [];
+        let d2 = 0, b2 = '';
+        for (const ch of raw) {
+          if (ch === '(') d2++;
+          if (ch === ')') d2--;
+          if (/\s/.test(ch) && d2 === 0) { if (b2.trim()) parts.push(b2.trim()); b2 = ''; }
+          else b2 += ch;
+        }
+        if (b2.trim()) parts.push(b2.trim());
+        let lw, lh;
+        if (parts[0] === 'cover' || parts[0] === 'contain') { lw = rbox.width; lh = rbox.height; }
+        else { lw = toPx(parts[0], 'w'); lh = toPx(parts[1] || parts[0], 'h'); }
+        if (Math.min(lw || 0, lh || 0) <= 16) return; // underline / 9px diamond
+        fillCols.push(...gradientColors(layer).filter(col => (col[3] ?? 1) > 0.05));
+      });
+      if (fillCols.length) {
+        acc = blend([fillCols[0][0], fillCols[0][1], fillCols[0][2], fillCols[0][3] ?? 1], acc);
+        if (fillCols.length > 1) acc = blend([fillCols[fillCols.length-1][0], fillCols[fillCols.length-1][1], fillCols[fillCols.length-1][2], fillCols[fillCols.length-1][3] ?? 1], acc);
       }
       if (c) acc = blend(c, acc);
     }

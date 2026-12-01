@@ -30,8 +30,8 @@ class Elite09Tools(unittest.TestCase):
                 self.assertIn("data-wk-density-value=\"tv\"", t)
                 self.assertIn("wk-tools.css?v=491e21", t)
                 self.assertIn("wk-density.js?v=491e10", t)
-                self.assertIn("wk-design.css?v=491e21", t)
-                self.assertIn("wk-header.js?v=491e30", t)
+                self.assertIn("wk-design.css?v=491e31", t)
+                self.assertIn("wk-header.js?v=491e31", t)
                 # SEO hooks preserved
                 self.assertIn('rel="canonical"', t)
                 self.assertIn('hreflang', t)

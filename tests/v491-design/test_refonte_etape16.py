@@ -21,10 +21,10 @@ class RefonteEtape16(unittest.TestCase):
         self.assertIn("import('./wk-nav-v13.js?v=491e30')", HEADER)
         self.assertIn("wk-zone-bestiaire.js?v=491e30", HEADER)
         self.assertIn("const VER = '491e30'", NAV)
-        self.assertIn("wk-header.js?v=491e30", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
+        self.assertIn("wk-header.js?v=491e31", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
         self.assertIn("SEARCH_V = '491e08'", HEADER)
         self.assertIn("HEADER_V = '491e08'", HEADER)
-        self.assertIn("wk-design.css?v=491e21", (WIKI / "fr/index.html").read_text(encoding="utf-8"))
+        self.assertIn("wk-design.css?v=491e31", (WIKI / "fr/index.html").read_text(encoding="utf-8"))
 
     def test_all_atlas_zones_have_a_payload(self):
         atlas_ids = [z["id"] for z in ATLAS["zones"]]
