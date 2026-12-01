@@ -36,7 +36,7 @@ Interdits toujours en vigueur : pas de déploiement, pas de merge, pas de `send.
 | 07 | Fiches | à faire |
 | 08 | Forum | à faire |
 | 09 | Guides / outils | à faire |
-| 10 | Armurerie — pré-intégration, drapeau **désactivé** | à faire |
+| 10 | Armurerie — pré-intégration, drapeau **désactivé** | faite (2026-12-01, Europe/Paris) |
 | 11 | Optimisation | à faire |
 | 12 | Validation / rollback — publication seulement après accord | à faire |
 
@@ -329,4 +329,20 @@ Couverture via composants partagés : `wk-header.js?v=491e19` charge `wk-elite-s
 - Droits des écussons toujours à vérifier ; pas de déploiement de la refonte.
 
 Captures avant/après : `/workspace/elite-refonte/captures-theme-global/{avant,apres}/`.
+
+
+
+## Étape 10 — Armurerie, pré-intégration (2026-12-01, Europe/Paris)
+
+Branche `feature/elite-10-armurerie` depuis `feature/elite-theme-global` @ b52a1e01c. **Pas de déploiement**, `main` intact. Positions forever-db déjà en production (paquet séparé) : rien à redéployer.
+
+Drapeau `wiki/wk-armory-flag.json` (`enabled: false` par défaut). Cœur `wk-armory-core.mjs` : adaptateur indépendant du fournisseur, modèles personnage/équipement vides, cache mémoire, consentement / dissociation / suppression locale. Aucune adresse d’API, aucun mot de passe Blizzard, aucune donnée de personnage d’exemple, aucune migration SQL. Un `provider` devra être injecté plus tard ; même si `enabled` passe à `true` sans provider, l’adaptateur répond `no-provider` et n’effectue aucun appel réseau.
+
+Pages FR `/fr/guides/armurerie/` et EN `/en/guides/armory/` : thème élite, 4 densités, états vides et boutons désactivés, `noindex,nofollow`. Absentes du sitemap, de `robots.txt` (inchangé), de l’index des guides et de la navigation. L’accueil conserve le bouton désactivé « Armurerie (non disponible) » / « Armory (not available) », sans lien. Le tableau de bord fonctionne sans API Armurerie. CSP/SEO des pages existantes inchangés.
+
+### Tests et captures
+
+- `tests/v491-design/test_refonte_etape10.py` (7 cas) OK.
+- Suites étapes 04, 09 et thème global : OK (30 tests au total avec l’étape 10).
+- Playwright OK (accueil + armurerie FR/EN ; 1648, 1440, 768, 390 ; densités ; contrôle 360 et 4K, sans débordement ; fond `rgb(7, 19, 31)` ; aucun requête vers un hôte Blizzard). Dossier : `/workspace/elite-refonte/captures-etape10/`.
 
