@@ -1,0 +1,301 @@
+/* Elite-07 — fiches encyclopédiques détaillées.
+   Ne redéfinit pas .wk-panel. Ne change pas les jetons historiques --wk-*.
+   Chrome limité aux fiches (.v39-layout.is-entry / body.wk-elite-fiche).
+   Les index (étape 06, body.wk-elite-ency) ne sont pas retouchés ici. */
+
+/* —— Masquer les illustrations purement décoratives (données conservées dans le HTML) —— */
+html[data-theme=wow] body.wk-elite-fiche main .v39-figure:has(img[alt*="ne constitue pas une source"]),
+html[data-theme=wow] body.wk-elite-fiche main .v39-figure:has(img[alt*="not a source"]),
+html[data-theme=wow] body.wk-elite-fiche main .v39-figure:has(img[alt*="ambiance" i]),
+html[data-theme=wow] body.wk-elite-fiche main .v39-figure:has(img[src*="art-ar"]),
+html[data-theme=wow] body.wk-elite-fiche main img[src*="art-ar"],
+html[data-theme=wow] body.wk-elite-fiche main .wk-pilot-fallback,
+html[data-theme=wow] body.wk-elite-fiche main .wk-pilot-fallback-art,
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) main .v39-figure:has(img[alt*="ne constitue pas une source"]),
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) main .v39-figure:has(img[alt*="not a source"]),
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) main .v39-figure:has(img[src*="art-ar"]),
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) main img[src*="art-ar"],
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) main .wk-pilot-fallback,
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) main .wk-pilot-fallback-art {
+  display: none !important;
+}
+
+/* —— Chrome élite —— */
+html[data-theme=wow] body.wk-elite-fiche,
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) {
+  background: var(--wk-elite-bg, #07131f);
+  color: var(--wk-elite-text, #eeeae2);
+}
+html[data-theme=wow] body.wk-elite-fiche .v39-h1,
+html[data-theme=wow] body.wk-elite-fiche h1,
+html[data-theme=wow] body.wk-elite-fiche .v39-pagehead,
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) .v39-h1,
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) h1 {
+  color: var(--wk-elite-text, #eeeae2);
+}
+html[data-theme=wow] body.wk-elite-fiche .v39-lede,
+html[data-theme=wow] body.wk-elite-fiche .wk-also-name,
+html[data-theme=wow] body.wk-elite-fiche .v2-kicker,
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) .v39-lede,
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) .wk-also-name,
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) .v2-kicker {
+  color: var(--wk-elite-muted, #b8c5d0);
+}
+html[data-theme=wow] body.wk-elite-fiche a,
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) .v39-main a {
+  color: var(--wk-elite-blue, #69b9ef);
+}
+html[data-theme=wow] body.wk-elite-fiche a:hover,
+html[data-theme=wow] body.wk-elite-fiche a:focus-visible,
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) .v39-main a:hover,
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) .v39-main a:focus-visible {
+  color: var(--wk-elite-gold, #e9bd42);
+}
+
+html[data-theme=wow] body.wk-elite-fiche .wk-title-panel,
+html[data-theme=wow] body.wk-elite-fiche .v39-pagehead,
+html[data-theme=wow] body.wk-elite-fiche .wk-pilot-card,
+html[data-theme=wow] body.wk-elite-fiche .v2-rail,
+html[data-theme=wow] body.wk-elite-fiche .v2-infocard,
+html[data-theme=wow] body.wk-elite-fiche .v39-side,
+html[data-theme=wow] body.wk-elite-fiche .v39-tabs,
+html[data-theme=wow] body.wk-elite-fiche .v2-article,
+html[data-theme=wow] body.wk-elite-fiche .article-section,
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) .wk-title-panel,
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) .wk-pilot-card,
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) .v2-rail,
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) .v2-infocard,
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) .v39-side {
+  background: var(--wk-elite-panel, #0b1c2a);
+  border: 1px solid var(--wk-elite-border, #b99742);
+  color: var(--wk-elite-text, #eeeae2);
+}
+html[data-theme=wow] body.wk-elite-fiche .wk-title-panel .v39-pagehead,
+html[data-theme=wow] body.wk-elite-fiche .wk-title-panel .v39-figure {
+  background: transparent;
+  border: 0;
+}
+html[data-theme=wow] body.wk-elite-fiche .wk-pilot-card > h2,
+html[data-theme=wow] body.wk-elite-fiche .v39-box-title,
+html[data-theme=wow] body.wk-elite-fiche .v39-side-title,
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) .wk-pilot-card > h2,
+html[data-theme=wow] body.v39:has(.v39-layout.is-entry) .v39-box-title {
+  color: var(--wk-elite-gold, #e9bd42);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  font-weight: 650;
+  margin: 0 0 0.6rem;
+}
+html[data-theme=wow] body.wk-elite-fiche .wk-key-label,
+html[data-theme=wow] body.wk-elite-fiche .wk-pilot-meta,
+html[data-theme=wow] body.wk-elite-fiche .v2-info dt {
+  color: var(--wk-elite-muted, #b8c5d0);
+  font-size: 0.8rem;
+}
+html[data-theme=wow] body.wk-elite-fiche .wk-key-value,
+html[data-theme=wow] body.wk-elite-fiche .wk-pilot-name,
+html[data-theme=wow] body.wk-elite-fiche .v2-info dd {
+  color: var(--wk-elite-text, #eeeae2);
+}
+
+/* Masquer le doublon « En résumé » du rail quand les données clés sont déjà dans la colonne */
+html[data-theme=wow] body.wk-elite-fiche .v39-layout.is-entry:has(.wk-panel-glance) .v2-infocard.v39-infobox {
+  display: none;
+}
+
+/* Métadonnées à gauche (desktop) */
+@media (min-width: 900px) {
+  html[data-theme=wow] body.wk-elite-fiche .wk-pilot-panels,
+  html[data-theme=wow] body.v39:has(.v39-layout.is-entry) .wk-pilot-panels {
+    display: grid;
+    grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+  html[data-theme=wow] body.wk-elite-fiche .wk-panel-glance,
+  html[data-theme=wow] body.v39:has(.v39-layout.is-entry) .wk-panel-glance {
+    grid-column: 1;
+    grid-row: 1 / span 30;
+  }
+  html[data-theme=wow] body.wk-elite-fiche .wk-pilot-card:not(.wk-panel-glance),
+  html[data-theme=wow] body.v39:has(.v39-layout.is-entry) .wk-pilot-card:not(.wk-panel-glance) {
+    grid-column: 2;
+  }
+  html[data-theme=wow] body.wk-elite-fiche .wk-panel-glance .wk-key-rows > li:last-child,
+  html[data-theme=wow] body.v39:has(.v39-layout.is-entry) .wk-panel-glance .wk-key-rows > li:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Mobile : données clés repliables (le JS pose [data-wk-glance-collapsible]) */
+html[data-theme=wow] body.wk-elite-fiche .wk-panel-glance[data-wk-glance-collapsible] > h2 {
+  margin: 0;
+}
+html[data-theme=wow] body.wk-elite-fiche .wk-glance-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.35rem 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  font-weight: 650;
+  color: var(--wk-elite-gold, #e9bd42);
+  cursor: pointer;
+  text-align: left;
+}
+html[data-theme=wow] body.wk-elite-fiche .wk-glance-toggle::after {
+  content: "▾";
+  font-size: 0.85em;
+}
+html[data-theme=wow] body.wk-elite-fiche .wk-panel-glance.is-collapsed .wk-glance-toggle::after {
+  content: "▸";
+}
+html[data-theme=wow] body.wk-elite-fiche .wk-panel-glance.is-collapsed .wk-key-rows,
+html[data-theme=wow] body.wk-elite-fiche .wk-panel-glance.is-collapsed .wk-glance-body {
+  display: none;
+}
+@media (min-width: 900px) {
+  html[data-theme=wow] body.wk-elite-fiche .wk-glance-toggle::after { content: none; }
+  html[data-theme=wow] body.wk-elite-fiche .wk-glance-toggle { pointer-events: none; min-height: 0; padding: 0; cursor: default; }
+  html[data-theme=wow] body.wk-elite-fiche .wk-panel-glance.is-collapsed .wk-key-rows,
+  html[data-theme=wow] body.wk-elite-fiche .wk-panel-glance.is-collapsed .wk-glance-body { display: grid; }
+}
+
+/* Tableaux adaptatifs */
+html[data-theme=wow] body.wk-elite-fiche .wk-table-wrap,
+html[data-theme=wow] body.wk-elite-fiche .wk-loot {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+html[data-theme=wow] body.wk-elite-fiche .wk-table-wrap > table,
+html[data-theme=wow] body.wk-elite-fiche .wk-loot table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--wk-elite-text, #eeeae2);
+}
+html[data-theme=wow] body.wk-elite-fiche .wk-table-wrap th,
+html[data-theme=wow] body.wk-elite-fiche .wk-table-wrap td,
+html[data-theme=wow] body.wk-elite-fiche .wk-loot th,
+html[data-theme=wow] body.wk-elite-fiche .wk-loot td {
+  border-bottom: 1px solid var(--wk-elite-line, #6a869c);
+  color: var(--wk-elite-text, #eeeae2);
+  padding: 0.4rem 0.55rem;
+}
+
+/* Rareté Warcraft (couleurs officielles relevées pour l’AA sur #0b1c2a) */
+html[data-theme=wow] body.wk-elite-fiche .wk-key-body[data-q="0"] .wk-key-value,
+html[data-theme=wow] body.wk-elite-fiche [data-q="0"],
+html[data-theme=wow] body.wk-elite-fiche .wk-ds-chip[data-q="0"],
+html[data-theme=wow] body.wk-elite-fiche .wk-rarity-poor { color: #9d9d9d; }
+html[data-theme=wow] body.wk-elite-fiche .wk-key-body[data-q="1"] .wk-key-value,
+html[data-theme=wow] body.wk-elite-fiche .wk-ds-chip[data-q="1"],
+html[data-theme=wow] body.wk-elite-fiche .wk-rarity-common { color: #f5f5f5; }
+html[data-theme=wow] body.wk-elite-fiche .wk-key-body[data-q="2"] .wk-key-value,
+html[data-theme=wow] body.wk-elite-fiche .wk-loot-name[data-q="2"],
+html[data-theme=wow] body.wk-elite-fiche .wk-ds-chip[data-q="2"],
+html[data-theme=wow] body.wk-elite-fiche .wk-rarity-uncommon { color: #65d27c; } /* #1eff00 relevé pour AA sur texte courant */
+html[data-theme=wow] body.wk-elite-fiche .wk-key-body[data-q="3"] .wk-key-value,
+html[data-theme=wow] body.wk-elite-fiche .wk-loot-name[data-q="3"],
+html[data-theme=wow] body.wk-elite-fiche .wk-ds-chip[data-q="3"],
+html[data-theme=wow] body.wk-elite-fiche .wk-rarity-rare { color: #69b9ef; }
+html[data-theme=wow] body.wk-elite-fiche .wk-key-body[data-q="4"] .wk-key-value,
+html[data-theme=wow] body.wk-elite-fiche .wk-loot-name[data-q="4"],
+html[data-theme=wow] body.wk-elite-fiche .wk-ds-chip[data-q="4"],
+html[data-theme=wow] body.wk-elite-fiche .wk-rarity-epic { color: #c09af4; }
+html[data-theme=wow] body.wk-elite-fiche .wk-key-body[data-q="5"] .wk-key-value,
+html[data-theme=wow] body.wk-elite-fiche .wk-loot-name[data-q="5"],
+html[data-theme=wow] body.wk-elite-fiche .wk-ds-chip[data-q="5"],
+html[data-theme=wow] body.wk-elite-fiche .wk-rarity-legendary { color: #ff9a2f; } /* #ff8000 relevé pour AA */
+html[data-theme=wow] body.wk-elite-fiche .wk-ds-chip[data-q="6"],
+html[data-theme=wow] body.wk-elite-fiche .wk-rarity-artifact { color: #e6cc80; }
+html[data-theme=wow] body.wk-elite-fiche .wk-ds-chip[data-q="7"],
+html[data-theme=wow] body.wk-elite-fiche .wk-rarity-heirloom { color: #00ccff; }
+
+html[data-theme=wow] body.wk-elite-fiche .wk-title-chips .wk-ds-chip {
+  background: var(--wk-elite-raised, #142b3c);
+  border: 1px solid var(--wk-elite-border, #b99742);
+  color: var(--wk-elite-text, #eeeae2);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  font-weight: 650;
+}
+html[data-theme=wow] body.wk-elite-fiche .wk-title-chips .wk-ds-chip[data-q] {
+  background: var(--wk-elite-raised, #142b3c);
+}
+html[data-theme=wow] body.wk-elite-fiche .wk-title-chips .wk-ds-chip[data-q="0"] { color: #9d9d9d; }
+html[data-theme=wow] body.wk-elite-fiche .wk-title-chips .wk-ds-chip[data-q="1"] { color: #f5f5f5; }
+html[data-theme=wow] body.wk-elite-fiche .wk-title-chips .wk-ds-chip[data-q="2"] { color: #65d27c; }
+html[data-theme=wow] body.wk-elite-fiche .wk-title-chips .wk-ds-chip[data-q="3"] { color: #69b9ef; }
+html[data-theme=wow] body.wk-elite-fiche .wk-title-chips .wk-ds-chip[data-q="4"] { color: #c09af4; }
+html[data-theme=wow] body.wk-elite-fiche .wk-title-chips .wk-ds-chip[data-q="5"] { color: #ff9a2f; }
+html[data-theme=wow] body.wk-elite-fiche .wk-title-chips .wk-ds-chip[data-q="6"] { color: #e6cc80; }
+html[data-theme=wow] body.wk-elite-fiche .wk-title-chips .wk-ds-chip[data-q="7"] { color: #00ccff; }
+
+/* Icônes fonctionnelles (objets, recettes) — on les garde visibles */
+html[data-theme=wow] body.wk-elite-fiche .wk-sheet-ico,
+html[data-theme=wow] body.wk-elite-fiche .wk-loot-ico,
+html[data-theme=wow] body.wk-elite-fiche .v41-ic,
+html[data-theme=wow] body.wk-elite-fiche .v42-chip-ic {
+  display: inline-block;
+}
+
+/* Infobulle accessible (clavier / tactile, pas le survol seul) */
+#wk-elite-tip {
+  position: fixed;
+  z-index: 80;
+  max-width: min(20rem, calc(100vw - 24px));
+  padding: 0.45rem 0.65rem;
+  background: var(--wk-elite-raised, #142b3c);
+  color: var(--wk-elite-text, #eeeae2);
+  border: 1px solid var(--wk-elite-border, #b99742);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  box-shadow: 0 8px 24px rgba(0,0,0,.4);
+}
+#wk-elite-tip[hidden] { display: none !important; }
+html[data-theme=wow] body.wk-elite-fiche [data-wk-tip] {
+  cursor: help;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 2px;
+}
+html[data-theme=wow] body.wk-elite-fiche [data-wk-tip]:focus-visible {
+  outline: 2px solid var(--wk-elite-gold, #e9bd42);
+  outline-offset: 2px;
+}
+
+/* Cartes : on ne les touche que pour le cadre */
+html[data-theme=wow] body.wk-elite-fiche .wk-pilot-map-slot,
+html[data-theme=wow] body.wk-elite-fiche .wk-map {
+  max-width: 100%;
+}
+html[data-theme=wow] body.wk-elite-fiche .v39-side-toggle {
+  background: var(--wk-elite-panel, #0b1c2a);
+  border: 1px solid var(--wk-elite-border, #b99742);
+  color: var(--wk-elite-gold, #e9bd42);
+  border-radius: 8px;
+}
+
+@media (min-width: 1648px) {
+  html[data-theme=wow] body.wk-elite-fiche .v39-h1 { font-size: 2.6rem; }
+  html[data-theme=wow] body.wk-elite-fiche .wk-key-value { font-size: 1.02rem; }
+}
+@media (min-width: 3000px) {
+  html[data-theme=wow] body.wk-elite-fiche { font-size: 1.05rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme=wow] body.wk-elite-fiche *,
+  html[data-theme=wow] body.wk-elite-fiche *::before,
+  html[data-theme=wow] body.wk-elite-fiche *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

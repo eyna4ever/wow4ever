@@ -190,3 +190,32 @@ Mesures locales. Le poids baisse sur Zones et Objets grâce au retrait des image
 - Couleurs de rareté prêtes en CSS mais sans markup de qualité sur les index.
 - Utilité dans les suggestions de recherche : non affichée, le catalogue actuel ne fournit pas ce champ.
 - Les écussons d’en-tête restent inspirés de Warcraft, non officiels (droits à vérifier avant production).
+
+- 2026-12-01, Europe/Paris — Étape 07 : fiches encyclopédiques détaillées. Chrome élite (`#07131f` / `#0b1c2a` / bordure dorée / texte ivoire) appliqué à tous les gabarits de fiches existants (objets, créatures, quêtes, zones, donjons/raids, métiers, classes, races, guides, glossaire, JcJ, articles) via une feuille partagée `wk-fiche.css?v=491e14` injectée par `wk-header.js` et le sélecteur déjà présent `.v39-layout.is-entry`. Aucune des ~6 264 fiches HTML n’a été réécrite (pas de bump de jeton sur `wk-design.css`, SEO/CSP/routes/données inchangés). Métadonnées (`.wk-panel-glance`) à gauche en desktop, en tête repliable au clavier/tactile sur mobile (ouvertes par défaut). Tableaux enveloppés à l’exécution (`.wk-table-wrap`). Relations, cartes, tables de butin et icônes fonctionnelles (`icone-jeu`, `.wk-sheet-ico`, tuiles `assets/carte`) conservées. Images d’ambiance et `art-ar*` masquées en CSS (le HTML et donc les données restent). Doublon « En résumé » du rail masqué quand les données clés sont déjà dans la colonne (mêmes champs, pas une suppression de donnée). Couleurs de rareté Warcraft historiques, Rare/Épique/Légendaire/Inhabituel légèrement relevés pour l’AA sur `#0b1c2a`. Infobulles de taux (ex. « Classic · observé ») accessibles au clic, au focus et au tactile (`data-wk-tip`), plus seulement au survol. Le moteur de butin existant (`wk-loot.mjs`) n’invente aucun taux ni zéro. Pas d’arbre de talents sur les fiches de classe (hors périmètre / étape 09). Pas de déploiement, `main` intact.
+
+## Captures étape 07
+
+`/workspace/elite-refonte/captures-etape07/` : `avant-` / `apres-` pour objet (médaille) 360/390/412/768/1440/1648/4K, zone Durotar 390/768/1440/1648, quête démoniste, métier forge, créature Anacondra, classe paladin, item EN, tooltip, zoom 200 %, données clés repliées, obtention mobile, carte Durotar, `comparaison-objet-1648.png`, `comparaison-objet-390.png`, `comparaison-zone-1648.png`, `comparaison-quete-1648.png`, `comparaison-maquette02-objet-1648.png`, `comparaison-maquette02-zone-1648.png`, `perf-avant.json`, `perf-apres.json`, `rapport-etape07.json`.
+
+## Performance (mesurée localement, 1648×928)
+
+| Page | | Avant | Après |
+|---|---|---|---|
+| Objet (Médaillon) | HTML | 20 783 o | 20 783 o (inchangé) |
+|  | Poids total | 589 521 o (21 req.) | 607 942 o (23 req.) — + `wk-fiche.css` |
+|  | LCP approx. | 108 ms | 160 ms |
+| Zone (Durotar) | HTML | 121 714 o | 121 714 o |
+|  | Poids total | 928 313 o (33 req.) | 1 036 538 o (35 req.) |
+|  | LCP approx. | 172 ms | 160 ms |
+| Quête (Démoniste) | HTML | 40 854 o | 40 854 o |
+|  | Poids total | 602 887 o (19 req.) | 620 873 o (20 req.) |
+|  | LCP approx. | 120 ms | 184 ms |
+
+Mesures locales. Le HTML des fiches est identique. Le poids total monte légèrement à cause de la feuille partagée. Les LCP restent du même ordre ; pas d’annonce de gain. Les clés visibles, relations, coordonnées et le fichier de butin (1 ligne, taux observé « ≈ 16,7 % », libellé Classic) sont identiques avant/après.
+
+## Écarts graphiques (étape 07, hors données)
+
+- La maquette `02-site-global.png` montre des fiches objet/zone/quête/talents/recettes très denses (châsses, set, arbre de talents interactif, UI de recette). On n’invente rien de tout cela : l’iLvl et les stats sont affichés quand ils existent déjà (ex. Médaillon : niveau d’objet 68, +13 Endurance · +9 Force) ; pas d’arbre de talents sur la fiche Paladin (cette fonction, si elle existe, relève des outils / étape 09) ; les recettes restent la liste sourcée avec icônes de jeu, pas l’écran de craft de la maquette.
+- L’icône d’objet de la maquette est une illustration d’item ; sur cette fiche le gabarit expose un carré de rareté (`.wk-sheet-ico`) et, quand elle est présente, l’icône de jeu. Pas d’image générée.
+- L’en-tête réel (panorama et écussons fournis par Mathieu) n’est pas le bandeau minimal de la maquette. Écussons toujours non officiels.
+- Images d’ambiance masquées par CSS, toujours présentes dans le HTML (aucun contenu vérifié effacé).

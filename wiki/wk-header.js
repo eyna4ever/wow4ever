@@ -9,6 +9,16 @@
   document.head.appendChild(link);
 })();
 
+(function injectEliteFicheCss() {
+  if (document.getElementById("wk-fiche-css") || document.querySelector('link[href*="wk-fiche.css"]')) return;
+  const link = document.createElement("link");
+  link.id = "wk-fiche-css";
+  link.rel = "stylesheet";
+  try { link.href = new URL("wk-fiche.css?v=491e14", import.meta.url).href; }
+  catch { link.href = "/wk-fiche.css?v=491e14"; }
+  document.head.appendChild(link);
+})();
+
 /**
  * Wowkipedia shared header behaviour (lots L1/L1b): mega-menu disclosures, mobile accordion drawer and search overlay.
  * Progressive enhancement: without JavaScript the menu stays a plain list and the magnifier links to the
@@ -826,3 +836,116 @@ if (encyForm && !encyForm.dataset.wkReady) {
   input.addEventListener('input', apply);
   encyForm.addEventListener('submit', event => { event.preventDefault(); apply(); });
 }
+
+
+function enhanceEliteFiches() {
+  const isFiche = Boolean(document.querySelector(".v39-layout.is-entry") || document.body.classList.contains("wk-pilot-zone"));
+  if (!isFiche || document.body.classList.contains("wk-elite-ency")) return;
+  document.body.classList.add("wk-elite-fiche");
+
+  const qualityOf = (text) => {
+    const n = String(text || "").trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+    if (!n) return null;
+    if (n === "mediocre" || n === "poor") return "0";
+    if (n === "commun" || n === "common") return "1";
+    if (n === "inhabituel" || n === "uncommon") return "2";
+    if (n === "rare") return "3";
+    if (n === "epique" || n === "epic") return "4";
+    if (n === "legendaire" || n === "legendary") return "5";
+    if (n === "artefact" || n === "artifact") return "6";
+    if (n === "heritage" || n === "heirloom") return "7";
+    return null;
+  };
+  document.querySelectorAll(".wk-title-chips .wk-ds-chip").forEach((chip) => {
+    if (chip.hasAttribute("data-q")) return;
+    const q = qualityOf(chip.textContent);
+    if (q !== null) chip.setAttribute("data-q", q);
+  });
+
+  document.querySelectorAll("main table").forEach((table) => {
+    if (table.closest(".wk-table-wrap, .wk-loot, .wk-map")) return;
+    const wrap = document.createElement("div");
+    wrap.className = "wk-table-wrap";
+    table.parentNode.insertBefore(wrap, table);
+    wrap.appendChild(table);
+  });
+
+  const glance = document.querySelector(".wk-panel-glance");
+  if (glance && !glance.dataset.wkGlanceCollapsible) {
+    const heading = glance.querySelector("h2");
+    if (heading && !heading.querySelector(".wk-glance-toggle")) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "wk-glance-toggle";
+      btn.setAttribute("aria-expanded", "true");
+      const bodyId = (glance.id || "donnees-cles") + "-body";
+      const rows = glance.querySelector(".wk-key-rows, .wk-glance-body");
+      if (rows && !rows.id) rows.id = bodyId;
+      btn.setAttribute("aria-controls", rows && rows.id ? rows.id : bodyId);
+      btn.textContent = heading.textContent.trim() || "Données clés";
+      heading.textContent = "";
+      heading.appendChild(btn);
+      glance.dataset.wkGlanceCollapsible = "1";
+      btn.addEventListener("click", () => {
+        if (window.matchMedia("(min-width: 900px)").matches) return;
+        const collapsed = glance.classList.toggle("is-collapsed");
+        btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      });
+    }
+  }
+
+  const tip = document.getElementById("wk-elite-tip") || document.createElement("div");
+  if (!tip.id) {
+    tip.id = "wk-elite-tip";
+    tip.setAttribute("role", "tooltip");
+    tip.hidden = true;
+    document.body.appendChild(tip);
+  }
+  const hideTip = () => { tip.hidden = true; tip.textContent = ""; };
+  const showTip = (el) => {
+    const text = el.getAttribute("data-wk-tip");
+    if (!text) return;
+    tip.textContent = text;
+    tip.hidden = false;
+    const r = el.getBoundingClientRect();
+    const tw = tip.offsetWidth || 180;
+    const th = tip.offsetHeight || 40;
+    let left = Math.min(window.innerWidth - tw - 8, Math.max(8, r.left));
+    let top = r.bottom + 8;
+    if (top + th > window.innerHeight - 8) top = Math.max(8, r.top - th - 8);
+    tip.style.left = left + "px";
+    tip.style.top = top + "px";
+  };
+  const bindTips = (root) => {
+    root.querySelectorAll(".wk-loot-rate[title], .wk-loot [title], .wk-map [title], .wk-map-pins [title]").forEach((el) => {
+      if (el.dataset.wkTip) return;
+      const text = el.getAttribute("title");
+      if (!text) return;
+      el.setAttribute("data-wk-tip", text);
+      el.removeAttribute("title");
+      if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+      el.setAttribute("aria-describedby", "wk-elite-tip");
+    });
+  };
+  bindTips(document);
+  document.addEventListener("focusin", (ev) => {
+    const el = ev.target.closest && ev.target.closest("[data-wk-tip]");
+    if (el) showTip(el);
+  });
+  document.addEventListener("pointerdown", (ev) => {
+    const el = ev.target.closest && ev.target.closest("[data-wk-tip]");
+    if (el) showTip(el);
+    else hideTip();
+  });
+  document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") hideTip(); });
+  document.addEventListener("focusout", (ev) => {
+    if (!ev.relatedTarget || !ev.relatedTarget.closest || !ev.relatedTarget.closest("[data-wk-tip], #wk-elite-tip")) hideTip();
+  });
+  const loot = document.querySelector(".wk-loot");
+  if (loot) {
+    const obs = new MutationObserver(() => bindTips(loot));
+    obs.observe(loot, { childList: true, subtree: true });
+  }
+}
+
+enhanceEliteFiches();
