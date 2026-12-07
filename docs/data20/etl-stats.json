@@ -1,0 +1,25 @@
+{
+  "addedByZone": {},
+  "ambiguousEstimatePairs": 0,
+  "db": "WOWKIPEDIA_DATA20_CORE.sqlite",
+  "dbSha256": "5cb71b69c2738f0f2de42d3cc27f865d19ee32d91fde932ba346ffe5033fe161",
+  "estimatePairs": 18600,
+  "filesChanged": [
+    "wiki/data/zones/berceau-de-l-hiver-bestiaire.json",
+    "wiki/data/zones/gangrebois-bestiaire.json"
+  ],
+  "missingNoEstimate": 11759,
+  "officialMissing": 11759,
+  "officialRows": 36296,
+  "quest7741": {
+    "dbName": null,
+    "files": [
+      "berceau-de-l-hiver",
+      "gangrebois"
+    ],
+    "from": " ",
+    "to": "Non documenté"
+  },
+  "ratesAdded": 0,
+  "skippedUnnamed": 0
+}
