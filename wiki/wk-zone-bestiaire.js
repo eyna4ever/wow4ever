@@ -17,6 +17,7 @@ const T = {
     colRate: 'Probabilité / taux', colObs: 'Observations', colKind: 'Provenance du taux',
     colScope: 'Type de butin', colMonsters: 'Monstres', colBand: 'Tranche de niveaux',
     official: 'Probabilité officielle',
+    estimate: 'Estimation',
     observed: 'Taux observé (Forever)',
     undoc: 'Non documenté',
     pts: n => n > 1 ? `${n} points` : `${n} point`,
@@ -55,6 +56,7 @@ const T = {
     colRate: 'Probability / rate', colObs: 'Observations', colKind: 'Rate origin',
     colScope: 'Loot type', colMonsters: 'Monsters', colBand: 'Level band',
     official: 'Official probability',
+    estimate: 'Estimate',
     observed: 'Observed rate (Forever)',
     undoc: 'Undocumented',
     pts: n => n > 1 ? `${n} points` : `${n} point`,
@@ -240,7 +242,9 @@ function rateCell(row, t) {
   if (row.kind === 'official' && row.chance != null) {
     const s = el('span');
     s.append(document.createTextNode(`${row.chance} %`));
-    s.append(el('span', { class: 'wk-zb-kind' }, t.official));
+    // DATA-20 : une estimation DATA20 est toujours signalée « Estimation » / « Estimate ».
+    const isEstimate = row.estimate === true;
+    s.append(el('span', { class: isEstimate ? 'wk-zb-kind wk-zb-estimate' : 'wk-zb-kind' }, isEstimate ? t.estimate : t.official));
     return s;
   }
   if (row.kind === 'observed' && row.rate != null) {
