@@ -2390,3 +2390,27 @@ html[data-theme=wow] .wk-loot table{
   width:max-content;
   min-width:100%;
 }
+
+/* ========================================================================
+   V49.1 elite-refonte étape 21 — réserve hauteur et fond opaques de
+   l’en-tête ÉLITE AVANT wk-header.js (.is-elite-art). Sans cela, le premier
+   rendu / rafraîchissement montre le chrome compact et le contenu « dessous »
+   (puis un micro-scroll glisse la recherche sous l’en-tête sticky).
+   Hors .community. Ne change pas le rendu une fois is-elite-art appliqué.
+   --wk-art-min identique à l’étape 03. Pas de préchargement du panorama.
+   ======================================================================== */
+html[data-theme=wow] body.v2:not(.community) .wk-header,
+html[data-theme=wow] body.v39 .wk-header{
+  --wk-art-min:72px;
+  background:#081521;
+}
+html[data-theme=wow] body.v2:not(.community) .wk-header > .wk-bar,
+html[data-theme=wow] body.v39 .wk-header > .wk-bar{
+  min-height:var(--wk-art-min);
+}
+@media (min-width:700px){
+  html[data-theme=wow] body.v2:not(.community) .wk-header,
+  html[data-theme=wow] body.v39 .wk-header{
+    --wk-art-min:clamp(96px, calc(100vw * 178 / 2172), 178px);
+  }
+}

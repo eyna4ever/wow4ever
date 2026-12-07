@@ -47,6 +47,33 @@ const headerAsset = name => {
    Le forum (body.community) les ignore déjà. Ne pas changer ici sans un Oui de Mathieu. */
 const ELITE_HEADER_ART = true;
 
+/* Étape 21 : au rafraîchissement / retour, un scroll résiduel (souvent
+   quelques pixels, parfois proche de la hauteur de l’en-tête, puis il
+   se résorbe vers 0 en ~150 ms) glisse le contenu sous l’en-tête sticky.
+   On ne corrige que ce micro-écart ; un vrai rétablissement de scroll
+   (page lue plus bas) est conservé. */
+function settleResidualScroll() {
+  if (location.hash) return;
+  const el = document.querySelector('[data-wk-header]');
+  const limit = Math.max(32, Math.round((el && el.getBoundingClientRect().height) || 72));
+  if (window.scrollY > 0 && window.scrollY < limit) {
+    // v2.css met scroll-behavior:smooth sur html : un scrollTo(0) s’animait
+    // encore 150 ms, d’où le flash « on voit dessous ».
+    const root = document.documentElement;
+    const prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    root.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = prev;
+  }
+}
+function scheduleResidualScrollSettle() {
+  settleResidualScroll();
+  requestAnimationFrame(() => { settleResidualScroll(); requestAnimationFrame(settleResidualScroll); });
+  for (const ms of [0, 16, 50, 100]) setTimeout(settleResidualScroll, ms);
+}
+
 function enhanceEliteHeader(header) {
   if (!ELITE_HEADER_ART) return;
   if (!header || header.dataset.wkEliteArt === '1') return;
@@ -157,6 +184,7 @@ if (header && !header.dataset.wkReady) {
   const tops = [...header.querySelectorAll('.wk-has-panel > .wk-top')];
   const mobile = window.matchMedia('(max-width: 1220px)')  /* same breakpoint as site.css (drawer) */;
   header.classList.add('is-enhanced');
+  scheduleResidualScrollSettle();
   /* Étape 19 : la nav v13 remplace le menu après coup ; ne pas écrire sur des nœuds
      détachés ou des panneaux absents (sinon closePanels lance et l’overlay recherche ne s’ouvre pas). */
   if (burger) burger.hidden = false;
@@ -693,8 +721,8 @@ if (header && !header.dataset.wkReady) {
 if (document.body?.classList.contains('v39')) {
   const root = document.documentElement;
   const header = document.querySelector('[data-wk-header]');
-  const setHead = () => { if (header) root.style.setProperty('--v39-head', `${Math.round(header.getBoundingClientRect().height)}px`); };
-  setHead(); window.addEventListener('resize', setHead, {passive: true}); window.addEventListener('pageshow', setHead);
+  const setHead = () => { if (header) root.style.setProperty('--v39-head', `${Math.round(header.getBoundingClientRect().height)}px`); settleResidualScroll(); };
+  setHead(); window.addEventListener('resize', setHead, {passive: true}); window.addEventListener('pageshow', setHead); window.addEventListener('pageshow', scheduleResidualScrollSettle);
 
   // ---- Tiroir des catégories ----
   const side = document.getElementById('v39-side');
