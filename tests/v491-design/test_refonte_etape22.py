@@ -1,4 +1,4 @@
-"""Étape 22 — une seule feuille de site (wk-site.css?v=491e37) par page, DA des maquettes."""
+"""Étape 22 — une seule feuille de site (wk-site.css) par page, DA des maquettes."""
 from __future__ import annotations
 
 import re
@@ -12,6 +12,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 WIKI = ROOT / "wiki"
 LINK = re.compile(r'<link rel="stylesheet" href="([^"]+)"')
+REGISTRY = {"fr/wiki/index.html", "en/wiki/index.html"}
+
+
+def stylesheet_for(rel):
+    version = "fiche01-resultats-v1" if rel in REGISTRY else "491e37"
+    return f"wk-site.css?v={version}"
+
+
 CHROME = "/home/box/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome"
 
 
@@ -22,8 +30,9 @@ class SingleSheetStatic(unittest.TestCase):
             links = LINK.findall(p.read_text(encoding="utf-8"))
             if p.parts[-2] == "forum" and not links:
                 continue  # redirections vers /community/
-            if len(links) != 1 or not links[0].endswith("wk-site.css?v=491e37"):
-                bad.append((str(p.relative_to(WIKI)), links))
+            route = p.relative_to(WIKI).as_posix()
+            if len(links) != 1 or not links[0].endswith(stylesheet_for(route)):
+                bad.append((route, links))
         self.assertEqual(bad[:5], [])
 
     def test_forum_template(self):
@@ -78,7 +87,7 @@ class SingleSheetBrowser(unittest.TestCase):
         srv = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "-d", str(WIKI)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
             time.sleep(0.8)
-            pages = ["/fr/", "/en/", "/fr/objets/", "/fr/objets/arcanite-reaper-12784/", "/fr/creatures/edwin-vancleef-639/",
+            pages = ["/fr/", "/en/", "/fr/wiki/", "/en/wiki/", "/fr/objets/", "/fr/objets/arcanite-reaper-12784/", "/fr/creatures/edwin-vancleef-639/",
                      "/fr/zones/durotar/", "/fr/guides/atlas-mondial/", "/fr/guides/simulateur-de-talents/", "/fr/actualites/calendrier-forever/"]
             with sync_playwright() as p:
                 b = p.chromium.launch(executable_path=CHROME)
@@ -89,7 +98,7 @@ class SingleSheetBrowser(unittest.TestCase):
                         pg.wait_for_timeout(300)
                         sheets = pg.evaluate("[...document.styleSheets].map(s => s.href || 'inline')")
                         self.assertEqual(len(sheets), 1, (vw, path, sheets))
-                        self.assertIn("wk-site.css?v=491e37", sheets[0])
+                        self.assertIn(stylesheet_for(path.lstrip("/") + "index.html"), sheets[0])
                         sw = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
                         self.assertLessEqual(sw, 0, (vw, path))
                     pg.close()

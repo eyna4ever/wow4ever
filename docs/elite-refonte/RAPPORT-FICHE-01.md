@@ -169,3 +169,7 @@ La commande `python -m unittest discover -s tests/v491-design -t .` a exécuté 
 L’Atlas réutilise les noms approuvés du lot via `wiki/assets/atlas/fiche01-noms-fr.json`, par identifiant de PNJ, sans modifier les coordonnées ni leurs sources. Les futurs lots complètent cet index par le même outil. En anglais, « Hogger » reste le nom affiché ; la recherche de l’Atlas reconnaît les deux noms.
 
 Lorsqu’on ouvre un résultat dans le même onglet, la recherche est conservée dans l’entrée d’historique de la page source. La flèche Retour réaffiche les résultats et le terme saisi ; aucun stockage partagé entre onglets n’est utilisé.
+
+## Suivi : résultats tactiles sur « Tout le wiki »
+
+La limite de hauteur de la recherche modale s’appliquait aussi aux résultats intégrés à la page. Une liste longue débordait de son panneau et pouvait passer derrière les filtres. Sur le registre FR/EN, le panneau grandit maintenant avec les résultats ; la recherche modale et les filtres conservent leur comportement.
