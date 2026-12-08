@@ -3708,3 +3708,27 @@ html[data-theme="wow"] body.community .wk-da-logininfo p { margin: 0 0 4px; }
   html[data-theme="wow"] body.community .wk-da-login-t { font-size: 1.8rem; }
 }
 
+/* Finalisation étape 22 : navigation accessible à toutes les largeurs.
+   900–1220 px : l'ancien tiroir (≤ 1220 px) masquait les onglets alors que le burger DA était masqué dès 900 px.
+   → burger visible de 900 à 1099 px ; onglets en ligne visibles de 1100 à 1220 px. */
+@media (min-width: 900px) and (max-width: 1099.98px) {
+  html[data-theme="wow"] body .wk-header.is-da:not(#wk-da-x) .wk-burger { display: inline-flex !important; }
+}
+@media (min-width: 1100px) and (max-width: 1220px) {
+  html[data-theme="wow"] body .wk-header.is-da.is-enhanced:not(#wk-da-x) .wk-nav,
+  html[data-theme="wow"] body .wk-header.is-da:not(.is-enhanced):not(#wk-da-x) .wk-nav {
+    visibility: visible !important; opacity: 1 !important; transform: none !important; position: static !important;
+    inset: auto !important; display: block !important; overflow: visible !important; flex-direction: row !important; padding: 0 !important; background: none !important;
+  }
+  html[data-theme="wow"] body .wk-header.is-da:not(#wk-da-x) .wk-da-tabs { flex-direction: row !important; }
+}
+/* Finalisation étape 22 : 1100–1359 px, les onglets se resserrent (sans les icônes de rubrique) pour ne pas
+   passer sous la loupe, la cloche et le compte ; à partir de 1360 px, rendu de la maquette inchangé. */
+@media (min-width: 1100px) and (max-width: 1359.98px) {
+  html[data-theme="wow"] body .wk-header.is-da:not(#wk-da-x) { gap: 10px; padding: 0 14px; }
+  html[data-theme="wow"] body .wk-header.is-da:not(#wk-da-x) .wk-brand { padding-right: 10px !important; }
+  html[data-theme="wow"] body .wk-header.is-da:not(#wk-da-x) .wk-da-tabs { gap: 2px; }
+  html[data-theme="wow"] body .wk-header.is-da:not(#wk-da-x) .wk-da-tabs > .wk-item > .wk-top { padding: 0 8px !important; gap: 4px; }
+  html[data-theme="wow"] body .wk-header.is-da:not(#wk-da-x) .wk-da-tabs > .wk-item > .wk-top > svg:not(.wk-chevron) { display: none !important; }
+}
+
