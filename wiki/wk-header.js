@@ -33,7 +33,7 @@
  * types, search-detail-fr.json / search-detail-en.json, plus a prefix chunk of assets/search/ (v49: full catalog, lazy-loaded).
  */
 import {prepareSearch, searchPrepared, entryTitle, localized, normalizeQuery, detailSnippet, prepareDetails, searchDetails, attachRelations, relatedSuggestions} from './ui-core.mjs?v=491e07';  // v42c: versioned URL (no stale module after an update)
-import {searchCatalog, atlasHref} from './wk-search-catalog.mjs?v=491e34';
+import {searchCatalog, atlasHref} from './wk-search-catalog.mjs?v=fiche01-cache-v1';
 
 
 const HEADER_V = '491e08';
@@ -306,7 +306,7 @@ if (header && !header.dataset.wkReady) {
   const allLink = document.getElementById('wk-search-all');
   const registry = overlay?.dataset.registry ?? '';
   const preview = overlay?.querySelector('form')?.hasAttribute('data-preview');
-  const SEARCH_V = '491e08';
+  const SEARCH_V = 'fiche01-cache-v1';
   const searchAsset = path => { const u = new URL(path, import.meta.url); u.searchParams.set('v', SEARCH_V); return u; };
   const indexURL = searchAsset('search-index.json');
   const detailURL = searchAsset(`search-detail-${lang}.json`);  // v42b: detailed entries, loaded when the reader types
