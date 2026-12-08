@@ -11,13 +11,7 @@ Branche `feature/elite-22-css-unique` (2da38f6796), jeton 491e37, hors ligne.
 - `!important` : 648 → 675. 401 `@media` en `max-width` sont hérités. Seules les sections 24–25 sont écrites mobile d'abord.
 
 ## Bugs corrigés
-1. Forum PC : les menus de l'en-tête se chevauchaient. Ils passent sur une seconde ligne.
-2. Bouton loupe PC : le texte « R… » débordait du cercle.
-3. Bouton « Ouvrir une discussion » : le texte bleu sur fond or avait un contraste de 1,6:1. Il passe en encre.
-4. Fiches de zone PC : la colonne gauche restait vide et une bande de 14rem était vide.
-5. Tableaux (butin, forum) plus étroits que leur cadre.
-6. Icône de rareté affichée comme un carré plein (ressemblait à une image cassée).
-7. Rail latéral décalé de 61 px au chargement.
+Menus du forum PC qui se chevauchaient, loupe débordante, contraste 1,6:1 du bouton forum, colonne vide des fiches de zone, tableaux trop étroits, icône de rareté pleine, rail décalé de 61 px.
 
 Contrôle (36 chargements, CSP de prod) : 1 feuille, aucun débordement à 360 px, aucun texte vertical, aucune erreur.
 
