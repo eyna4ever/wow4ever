@@ -47,6 +47,7 @@ const headerAsset = name => {
    false = n’injecte ni panorama, ni écussons Alliance/Horde, ni logo-w (pages wiki).
    Le forum (body.community) les ignore déjà. Ne pas changer ici sans un Oui de Mathieu. */
 const ELITE_HEADER_ART = true;
+const DA_HEADER = true;  /* étape 22 : maquettes autorisées par Mathieu (t562u/t563u) */
 
 /* Étape 21 : au rafraîchissement / retour, un scroll résiduel (souvent
    quelques pixels, parfois proche de la hauteur de l’en-tête, puis il
@@ -83,6 +84,26 @@ function enhanceEliteHeader(header) {
   const brand = header.querySelector('.wk-brand');
   if (!bar || !brand) return;
   header.dataset.wkEliteArt = '1';
+  /* Étape 22 (t564u) : en-tête de la maquette 00. Logo à gauche dans la barre ;
+     panorama et blasons passent dans le bandeau titre (.wk-da-band, CSS). */
+  if (DA_HEADER) {
+    header.classList.add('is-da');
+    if (brand.querySelector('.wk-da-logo')) { const h0 = header.querySelector('.wk-heroes'); if (h0) h0.hidden = true; return; }
+    const heroesDa = header.querySelector('.wk-heroes');
+    if (heroesDa) heroesDa.hidden = true;
+    const logoDa = document.createElement('picture');
+    logoDa.className = 'wk-logo wk-da-logo';
+    logoDa.setAttribute('aria-hidden', 'true');
+    const srcDa = document.createElement('source');
+    srcDa.type = 'image/webp';
+    srcDa.srcset = new URL('./assets/da-maquettes/logo-w.webp', import.meta.url).href;
+    const imgDa = document.createElement('img');
+    imgDa.src = new URL('./assets/da-maquettes/logo-w.png', import.meta.url).href;
+    imgDa.width = 64; imgDa.height = 64; imgDa.alt = ''; imgDa.decoding = 'async';
+    logoDa.append(srcDa, imgDa);
+    brand.insertBefore(logoDa, brand.firstChild);
+    return;
+  }
   header.classList.add('is-elite-art');
 
   const heroes = header.querySelector('.wk-heroes');
@@ -1064,3 +1085,5 @@ import('./wk-nav-v13.js?v=491e37');
   import('./wk-zone-bestiaire.js?v=491e37');
 })();
 
+
+import('./wk-da.js?v=491e37');  /* étape 22 : cloche, compte, favoris (maquette 00) */

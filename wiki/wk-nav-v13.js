@@ -2,7 +2,7 @@
  * Étape 13 : bandeau compact, menus de catégories, rail rétractable.
  * Réutilise le header existant, les URLs et les données publiées. Aucune donnée inventée.
  */
-const VER = '491e35';
+const VER = '491e37';
 const RAIL_KEY = 'wk-rail';
 const ROOT = new URL('.', import.meta.url);
 
@@ -379,6 +379,130 @@ function buildCategories(header, nav, lang, zones) {
   });
   bindMenuKeyboard(nav, () => tops);
   return { cats, menu, closeAll, tops };
+}
+
+/* Étape 22 (t564u) : onglets de la maquette 00 — Accueil, Encyclopédie, Atlas, Outils, Guides, Forum.
+   Liens et panneaux réels uniquement (repris du menu publié). */
+const DA_ICONS = {
+  accueil: '<path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9"/>',
+  ency: '<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/>',
+  atlas: '<path d="M4 6.5 9 4.5l6 2 5-2v13l-5 2-6-2-5 2z"/><path d="M9 4.5v13M15 6.5v13"/>',
+  outils: '<path d="m14.5 6.5 3-3 3 3-3 3M17.5 3.5 6 15M4 20l3.5-1 1-3.5-2.5-.5"/><path d="M5 5l14 14M5 5h3v3"/>',
+  guides: '<path d="M5 4.5h10.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10.5M9 8h6M9 11h4"/>',
+  forum: ICONS.forum,
+};
+function daSection(pathname) {
+  const p = pathname.replace(/\/index\.html$/, '/');
+  if (/^\/community(\/|$)/.test(p) || /^\/account(\/|$)/.test(p)) return 'forum';
+  if (/\/guides\/(atlas-mondial|world-atlas)\//.test(p)) return 'atlas';
+  if (/\/guides\/(simulateur-de-talents|talent-builder|generateur-de-leveling|leveling-builder|artisanat|crafting)/.test(p)) return 'outils';
+  if (/\/(guides|actualites|news)\//.test(p)) return 'guides';
+  if (/\/(fr|en)\/?$/.test(p) || p === '/') return 'accueil';
+  if (/\/(zones|donjons-raids|dungeons-raids|jcj|pvp|le-jeu|the-game|encyclopedie|encyclopedia|races|classes|creatures|quetes|quests|objets|items|metiers|professions|glossaire|glossary|wiki)\//.test(p)) return 'ency';
+  return '';
+}
+function buildDaTabs(header, nav, lang) {
+  const prefix = pathLangPrefix(location.pathname);
+  const section = daSection(location.pathname);
+  const existing = [...nav.querySelectorAll('.wk-item')];
+  const findPanel = (name) => existing.find((li) => li.querySelector('.wk-top span')?.textContent.includes(name));
+  const toolsLi = findPanel('Outils') || findPanel('Tools');
+  const encyLi = findPanel('Encyclopédie') || findPanel('Encyclopedia');
+  const menu = document.createElement('ul');
+  menu.className = 'wk-menu wk-v13-cats wk-da-tabs';
+  const top = (id, label, icon) => {
+    const li = document.createElement('li');
+    li.className = 'wk-item';
+    li.dataset.wkCat = id;
+    if (section === id) li.classList.add('is-current', 'is-active');
+    return li;
+  };
+  const link = (id, label, href) => {
+    const li = top(id, label);
+    const a = document.createElement('a');
+    a.className = 'wk-top';
+    a.href = href;
+    if (section === id) a.setAttribute('aria-current', 'page');
+    if (id === 'forum') a.setAttribute('data-community-link', '');
+    const lab = document.createElement('span');
+    lab.textContent = label;
+    a.append(svg(DA_ICONS[id]), lab);
+    li.append(a);
+    menu.append(li);
+  };
+  const panelTab = (id, label, fill) => {
+    const li = top(id, label);
+    li.classList.add('wk-has-panel');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'wk-top';
+    btn.setAttribute('aria-expanded', 'false');
+    const pid = 'wk-panel-da-' + id;
+    btn.setAttribute('aria-controls', pid);
+    const lab = document.createElement('span');
+    lab.textContent = label;
+    const chev = svg('<path d="m3 4.5 3 3 3-3"/>', '0 0 12 12');
+    chev.classList.add('wk-chevron');
+    btn.append(svg(DA_ICONS[id]), lab, chev);
+    const panel = document.createElement('div');
+    panel.className = 'wk-panel';
+    panel.id = pid;
+    panel.hidden = true;
+    const ul = document.createElement('ul');
+    ul.className = 'v2-panel-list';
+    fill(ul);
+    panel.append(ul);
+    li.append(btn, panel);
+    menu.append(li);
+  };
+  const copyLinks = (li, ul) => li?.querySelectorAll('.wk-panel a[href]').forEach((a) => {
+    const label = (a.querySelector('.wk-label')?.textContent || a.textContent).trim();
+    const count = a.querySelector('.wk-count')?.cloneNode(true);
+    ul.append(linkItem(a.getAttribute('href'), label, count));
+  });
+  link('accueil', t(lang, 'Accueil', 'Home'), prefix + '/');
+  panelTab('ency', t(lang, 'Encyclopédie', 'Encyclopedia'), (ul) => {
+    if (encyLi) copyLinks(encyLi, ul);
+    else ul.append(linkItem(prefix + (lang === 'en' ? '/encyclopedia/' : '/encyclopedie/'), t(lang, 'Toutes les catégories', 'All categories')));
+    ul.append(linkItem(prefix + (lang === 'en' ? '/news/' : '/actualites/'), t(lang, 'Actualités', 'News')));
+  });
+  link('atlas', 'Atlas', prefix + (lang === 'en' ? '/guides/world-atlas/' : '/guides/atlas-mondial/'));
+  panelTab('outils', t(lang, 'Outils', 'Tools'), (ul) => {
+    if (toolsLi) copyLinks(toolsLi, ul);
+    else {
+      ul.append(linkItem(prefix + (lang === 'en' ? '/guides/world-atlas/' : '/guides/atlas-mondial/'), t(lang, 'Atlas mondial', 'World atlas')));
+      ul.append(linkItem(prefix + (lang === 'en' ? '/guides/talent-builder/' : '/guides/simulateur-de-talents/'), t(lang, 'Simulateur de talents', 'Talent builder')));
+      ul.append(linkItem(prefix + (lang === 'en' ? '/guides/leveling-builder/' : '/guides/generateur-de-leveling/'), t(lang, 'Générateur de leveling', 'Leveling builder')));
+    }
+  });
+  link('guides', 'Guides', prefix + '/guides/');
+  link('forum', 'Forum', '/community/');
+
+  const burger = header.querySelector('#wk-menu-toggle');
+  const extra = nav.querySelector('.wk-drawer-extra');
+  nav.innerHTML = '';
+  nav.append(menu);
+  if (extra) nav.append(extra);
+  const toolsBox = header.querySelector('.wk-tools');
+  if (burger && toolsBox) toolsBox.append(burger);
+  const tops = [...menu.querySelectorAll('.wk-has-panel > .wk-top')];
+  const setPanel = (button, open) => {
+    button.setAttribute('aria-expanded', String(open));
+    const p = document.getElementById(button.getAttribute('aria-controls'));
+    if (p) p.hidden = !open;
+    button.parentElement.classList.toggle('is-open', open);
+  };
+  const closeAll = (except) => tops.forEach((b) => { if (b !== except) setPanel(b, false); });
+  tops.forEach((button) => button.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    closeAll(button);
+    setPanel(button, open);
+  }));
+  document.addEventListener('click', (ev) => { if (!nav.contains(ev.target)) closeAll(); });
+  bindMenuKeyboard(nav, () => tops);
+  header.classList.add('is-da');
+  document.documentElement.classList.add('wk-da');
+  return { menu, closeAll, tops };
 }
 
 function moveSearchToCenter(header, lang) {
@@ -1191,12 +1315,10 @@ async function enhance() {
   moveSearchToCenter(header, lang);
   /* Étape 19 (491e34) : ne plus extraire les outils ni aplatir .wk-art-side
      (cela cassait le panorama et décentrait le wordmark). */
-  ensureArmoryButton(header, lang);
+  /* Étape 22 : pas de bouton « Armurerie (préparation) » désactivé ni de rail : la maquette n’en a pas. */
   const layout = document.querySelector('.v39-layout');
   if (layout) layout.classList.add('wk-v13-layout');
-  const zones = await loadZones();
-  const built = buildCategories(header, nav, lang, zones);
-  buildRail(header, lang, built.cats, built.closeAll);
+  buildDaTabs(header, nav, lang);
   relocateDensity(lang);
   adaptZonePresentation(lang);
   await applyZoneMeta(lang);

@@ -14,3 +14,19 @@
 | bandeau-bas | 11-fiche | bandeau de pied |
 | ico-* (8) | 00-accueil-reference | icônes des outils rapides |
 | carte-* (6) | 01-encyclopedie | illustrations des rubriques (découpées, pas encore utilisées) |
+
+## Ajouts lots « identique » (t564u/t565u, 08/12/2026)
+
+Mêmes source, autorisation et réserve (droits non vérifiés). Découpes Pillow uniquement (`outils/etape22/decoupe_maquettes.py`).
+
+| Fichier | Maquette | Usage |
+|---|---|---|
+| logo-w2 | 01 | logo W de la barre du haut |
+| ornement-w | 01 | ornement sous le sous-titre du bandeau |
+| bandeau-gauche, bandeau-droite | 01 | panorama du bandeau titre (barre de recherche cuite rendue transparente, fondu vers le centre) |
+| ico-outils, ico-atlas-titre, ico-info, ico-actus, ico-guides-titre | 00 | icônes de titres des blocs de l'accueil |
+| stat-pnj, stat-objets, stat-quetes, stat-zones | 00 | icônes du bandeau statistiques |
+| actu-1 à actu-3 | 00 | vignettes décoratives des 3 dernières actualités (illustrations d'ambiance, sans lien avec le contenu) |
+| guide-1 à guide-3 | 00 | icônes des guides recommandés |
+
+Police : `wiki/assets/marcellus-latin.woff2` (Marcellus, SIL Open Font License 1.1, texte de licence dans `outils/etape22/polices/OFL-Marcellus.txt`), servie localement (CSP font-src 'self').

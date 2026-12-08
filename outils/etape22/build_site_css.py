@@ -178,6 +178,9 @@ def build():
     da = (Path(__file__).parent / 'da-maquettes.css').read_text('utf-8')
     out.append(f'\n/* ===== {len(SOURCES) + 2}. Direction artistique cible (maquettes 08/12/2026, mobile d’abord) — source : outils/etape22/da-maquettes.css ===== */')
     out.append(da)
+    ide = (Path(__file__).parent / 'da-identique.css').read_text('utf-8')
+    out.append(f'\n/* ===== {len(SOURCES) + 3}. Maquettes « identique » : en-tête, bandeau, accueil, pages (t564u/t565u) — source : outils/etape22/da-identique.css ===== */')
+    out.append(ide)
     css = '\n'.join(out) + '\n'
     (WIKI / 'wk-site.css').write_text(css, 'utf-8')
     stats['bytes_after'] = len(css.encode())
