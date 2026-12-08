@@ -28,10 +28,10 @@ class Elite09Tools(unittest.TestCase):
                 self.assertIn("data-wk-density-value=\"compact\"", t)
                 self.assertIn("data-wk-density-value=\"confort\"", t)
                 self.assertIn("data-wk-density-value=\"tv\"", t)
-                self.assertIn("wk-tools.css?v=491e21", t)
+                self.assertIn("wk-site.css?v=491e37", t)  # étape 22 : feuille unique (section 14 = outils)
                 self.assertIn("wk-density.js?v=491e10", t)
-                self.assertIn("wk-design.css?v=491e34", t)
-                self.assertIn("wk-header.js?v=491e34", t)
+                self.assertIn("wk-site.css?v=491e37", t)
+                self.assertIn("wk-header.js?v=491e37", t)
                 # SEO hooks preserved
                 self.assertIn('rel="canonical"', t)
                 self.assertIn('hreflang', t)
@@ -39,12 +39,12 @@ class Elite09Tools(unittest.TestCase):
     def test_existing_roots_and_modules_unchanged_in_purpose(self):
         fr_lvl = (WIKI / "fr/guides/generateur-de-leveling/index.html").read_text(encoding="utf-8")
         self.assertIn('id="wk-lvl-root"', fr_lvl)
-        self.assertIn("wk-leveling.mjs?v=48mm2", Path(WIKI / "wk-header.js").read_text(encoding="utf-8"))
+        self.assertIn("wk-leveling.mjs?v=491e37", Path(WIKI / "wk-header.js").read_text(encoding="utf-8"))
         fr_tal = (WIKI / "fr/guides/simulateur-de-talents/index.html").read_text(encoding="utf-8")
         self.assertIn('id="wk-tal-root"', fr_tal)
         header = (WIKI / "wk-header.js").read_text(encoding="utf-8")
-        self.assertIn("wk-talents.mjs?v=48mm3", header)
-        self.assertIn("wk-crafting.mjs?v=46mm3", header)
+        self.assertIn("wk-talents.mjs?v=491e37", header)
+        self.assertIn("wk-crafting.mjs?v=491e37", header)
         self.assertIn("recettes-(?!et-plans-avances)", header)
 
     def test_shared_css_uses_elite_tokens_and_is_mobile_friendly(self):
@@ -62,9 +62,9 @@ class Elite09Tools(unittest.TestCase):
     def test_modules_load_shared_theme(self):
         for name in ("wk-leveling.mjs", "wk-talents.mjs", "wk-crafting.mjs", "wk-map.js"):
             t = (WIKI / name).read_text(encoding="utf-8")
-            self.assertIn("wk-tools.css?v=491e21", t, name)
+            self.assertIn("wk-site.css?v=491e37", t, name)
         self.assertIn("wk-elite-shell.js", (WIKI / "wk-crafting.mjs").read_text(encoding="utf-8"))
-        self.assertIn("wk-map.js?v=491e21", (WIKI / "wk-atlas.mjs").read_text(encoding="utf-8"))
+        self.assertIn("wk-map.js?v=491e37", (WIKI / "wk-atlas.mjs").read_text(encoding="utf-8"))
 
     def test_no_invented_tool_features(self):
         # No new generator fields, no armory, no fake popular guides

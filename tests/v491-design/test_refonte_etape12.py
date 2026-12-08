@@ -33,8 +33,8 @@ class RefonteEtape12(unittest.TestCase):
         self.assertIn("function midFromIndexId", HEADER)
         self.assertIn("function retargetToAtlas", HEADER)
         self.assertIn("function ficheLink", HEADER)
-        self.assertIn("from './wk-search-catalog.mjs?v=491e21'", HEADER)
-        self.assertIn("import('./wk-atlas.mjs?v=491e21')", HEADER)
+        self.assertRegex(HEADER, r"from '\./wk-search-catalog\.mjs\?v=[0-9a-z]+")
+        self.assertIn("import('./wk-atlas.mjs?v=491e37')", HEADER)
         self.assertIn("wk-search-positions.css?v=491e16", HEADER)
         self.assertNotIn("<style", HEADER)
         # le forum continue d’ignorer l’art d’en-tête
@@ -43,12 +43,12 @@ class RefonteEtape12(unittest.TestCase):
     def test_catalog_and_atlas_keep_491e16_data_token(self):
         self.assertIn("ATLAS_FOCUS_TYPES", CAT)
         self.assertIn("buildAtlasHref", CAT)
-        self.assertIn("const TOKEN = '491e07'", CAT)
+        self.assertRegex(CAT, r"const TOKEN = '[0-9a-z]+'")  # données du catalogue : jeton propre
         self.assertIn("const VER = '491e16'", ATLAS)
         self.assertIn("positions-forever-491e16/index.json", ATLAS)
         self.assertIn("applySearchFocus", ATLAS)
         self.assertIn("Source : forever-db (GPL-3.0).", ATLAS)
-        self.assertIn("wk-map.js?v=491e21", ATLAS)
+        self.assertIn("wk-map.js?v=491e37", ATLAS)
         self.assertNotIn("positions-491e15", ATLAS)
 
     def test_sources_credit_and_noindex(self):
@@ -81,7 +81,7 @@ class RefonteEtape12(unittest.TestCase):
         self.assertIn("wk-forum.css", base)
         self.assertIn("wk-ds-shell", base)
         self.assertIn("wk-density.js", base)
-        self.assertIn("wk-header.js?v=491e34", base)
+        self.assertIn("wk-header.js?v=491e37", base)
 
     def test_no_invented_endpoints_or_blizzard_password(self):
         armory = (WIKI / "wk-armory-core.mjs").read_text(encoding="utf-8")

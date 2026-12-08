@@ -19,7 +19,8 @@ class Elite11Optimisation(unittest.TestCase):
     def test_css_injected_only_when_needed(self):
         self.assertIn('classList.contains("wk-elite-ency")', HEADER)
         self.assertIn(".v39-layout.is-entry", HEADER)
-        self.assertIn("wk-ency.css?v=491e21", HEADER)
+        self.assertRegex(HEADER, r"wk-ency\.css\?v=[0-9a-z]+")  # repli sans wk-site.css
+        self.assertIn('link[href*="wk-site.css"]', HEADER)
         # décoratif : plus de preload / fetchpriority high du panorama
         self.assertNotIn("preload.as = 'image'", HEADER)
         self.assertIn("'wk-header-panorama-img', 'low'", HEADER)
@@ -34,8 +35,8 @@ class Elite11Optimisation(unittest.TestCase):
 
     def test_cache_tokens_and_positions_compat(self):
         home = (WIKI / "fr/index.html").read_text(encoding="utf-8")
-        self.assertIn("wk-header.js?v=491e34", home)
-        self.assertIn("wk-design.css?v=491e34", home)
+        self.assertIn("wk-header.js?v=491e37", home)
+        self.assertIn("wk-site.css?v=491e37", home)
         self.assertIn("const VER = '491e16'", ATLAS)
         self.assertIn("positions-forever-491e16", ATLAS)
         self.assertIn("const SEARCH_V = '491e08'", HEADER)
@@ -61,10 +62,10 @@ class Elite11Optimisation(unittest.TestCase):
         header = HEADER
         self.assertIn("wk-search", header)
         self.assertIn("searchCatalog", header)
-        self.assertIn("wk-leveling.mjs?v=48mm2", header)
-        self.assertIn("wk-talents.mjs?v=48mm3", header)
-        self.assertIn("wk-crafting.mjs?v=46mm3", header)
-        self.assertIn("wk-atlas.mjs?v=491e21", header)
+        self.assertIn("wk-leveling.mjs?v=491e37", header)
+        self.assertIn("wk-talents.mjs?v=491e37", header)
+        self.assertIn("wk-crafting.mjs?v=491e37", header)
+        self.assertIn("wk-atlas.mjs?v=491e37", header)
         self.assertIn('id="wk-lvl-root"', (WIKI / "fr/guides/generateur-de-leveling/index.html").read_text(encoding="utf-8"))
         self.assertIn('id="wk-tal-root"', (WIKI / "fr/guides/simulateur-de-talents/index.html").read_text(encoding="utf-8"))
         self.assertIn('id="wk-atlas-root"', (WIKI / "fr/guides/atlas-mondial/index.html").read_text(encoding="utf-8"))
