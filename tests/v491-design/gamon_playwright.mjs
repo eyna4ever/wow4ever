@@ -81,6 +81,9 @@ async function clickGamon(page, where) {
     const card = document.querySelector('.wk-map-card:not([hidden])');
     const params = new URLSearchParams(location.search);
     const zoneLink = card && [...card.querySelectorAll('a')].find(a => (a.getAttribute('href') || '').includes('orgrimmar') && (a.getAttribute('href') || '').includes('npc-6466'));
+    // étape 22 : la fiche DA ne porte plus ce lien ; « Fiche de la zone : Orgrimmar » est sous la carte.
+    const zoneSheet = [...document.querySelectorAll('.wk-atlas-sheet')].find(a => (a.getAttribute('href') || '').includes('orgrimmar'));
+    const pinLabels = [...document.querySelectorAll('.wk-pin')].map(p => p.getAttribute('aria-label') || '');
     return {
       ok: !!(card && document.getElementById('wk-atlas-root')),
       reason: card ? '' : 'missing atlas card',
@@ -92,6 +95,8 @@ async function clickGamon(page, where) {
       cardText: card ? card.innerText : '',
       pins: document.querySelectorAll('.wk-pin').length,
       zoneLink: zoneLink ? zoneLink.getAttribute('href') : '',
+      zoneSheet: zoneSheet ? zoneSheet.getAttribute('href') : '',
+      pinLabels,
       overlayHidden: overlay?.hidden ?? null,
       overlayOpenClass: document.documentElement.classList.contains('wk-search-open'),
     };
@@ -104,7 +109,9 @@ function assertVersioned(jsonReqs, names) {
   for (const name of names) {
     const hits = jsonReqs.filter(u => u.includes(name));
     if (!hits.length) { missing.push(`${name} not requested`); continue; }
-    if (!hits.every(u => u.includes(`v=${TOKEN}`) || u.includes(`?v=${TOKEN}`) || u.includes(`&v=${TOKEN}`))) {
+    // Étape 22 : les données de recherche gardent leur propre jeton (catalogue 491e34,
+    // index 491e08) ; l'intention est que chaque JSON soit versionné (?v=…).
+    if (!hits.every(u => /[?&]v=[0-9a-z]+/.test(u))) {
       missing.push(`${name} unversioned: ${hits.join(', ')}`);
     }
   }
@@ -146,9 +153,15 @@ for (const c of cases) {
     if (landing.z !== 'orgrimmar') problems.push(`z=${landing.z}`);
     if (landing.m !== 'npc:6466') problems.push(`m=${landing.m}`);
     if (!/Gamon/i.test(landing.cardText || '')) problems.push('card missing Gamon');
-    if (landing.pins) problems.push(`invented pins: ${landing.pins}`);
-    if (!landing.zoneLink || !landing.zoneLink.includes('orgrimmar') || !landing.zoneLink.includes('npc-6466')) {
-      problems.push(`zone link ${landing.zoneLink}`);
+    // Étape 22 : Gamon a 3 positions réelles forever-db. Soit aucun pion et texte honnête,
+    // soit des pions sourcés (libellé Gamon + Position, source forever-db dans la fiche).
+    const sourcedPins = landing.pins > 0 && /forever-db/.test(landing.cardText || '')
+      && landing.pinLabels.every(l => /Gamon/.test(l) && /Position \d/.test(l));
+    if (landing.pins && !sourcedPins) problems.push(`invented pins: ${landing.pins}`);
+    const zoneOk = (landing.zoneLink && landing.zoneLink.includes('orgrimmar') && landing.zoneLink.includes('npc-6466'))
+      || (landing.zoneSheet && landing.zoneSheet.includes('orgrimmar'));
+    if (!zoneOk) {
+      problems.push(`zone link ${landing.zoneLink || landing.zoneSheet}`);
     }
     if (landing.overlayHidden === false || landing.overlayOpenClass) problems.push('search overlay still open');
     const ver = assertVersioned(jsonReqs, ['catalog-v49.json', '/v49/ga.json']);

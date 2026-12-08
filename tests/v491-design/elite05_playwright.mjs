@@ -81,6 +81,9 @@ async function atlasState(page) {
       pins: document.querySelectorAll('.wk-pin').length,
       tiles: document.querySelectorAll('.wk-map-tiles img').length,
       zoneLink: card ? [...card.querySelectorAll('a')].map(a => a.getAttribute('href')) : [],
+      // étape 22 : la fiche DA de l'Atlas ne porte plus le lien ; la « Fiche de la zone » est sous la carte.
+      zoneSheetLinks: [...document.querySelectorAll('#wk-atlas-root .wk-atlas-sheet, .wk-atlas .wk-atlas-sheet')].map(a => a.getAttribute('href')),
+      pinLabels: [...document.querySelectorAll('.wk-pin')].map(p => p.getAttribute('aria-label') || ''),
       overlayHidden: overlay?.hidden ?? null,
       overlayOpenClass: document.documentElement.classList.contains('wk-search-open'),
       zoneLabel: zoneOpt || '',
@@ -134,9 +137,15 @@ for (const c of gamonCases) {
     if (landing.z !== 'orgrimmar') problems.push(`z=${landing.z}`);
     if (landing.m !== 'npc:6466') problems.push(`m=${landing.m}`);
     if (!/Gamon/i.test(landing.cardText || '')) problems.push('card missing Gamon');
-    if (!/position précise|precise map position/i.test(landing.cardText || '')) problems.push('honest no-pin text missing');
-    if (landing.pins) problems.push(`invented pins: ${landing.pins}`);
-    const zoneOk = landing.zoneLink.some(h => h && h.includes('orgrimmar') && h.includes('npc-6466'));
+    // Étape 22 : Gamon a désormais 3 positions réelles forever-db (GPL-3.0).
+    // Intention conservée : aucun pion inventé — soit la carte dit honnêtement que la
+    // position n'est pas documentée (0 pion), soit chaque pion et la fiche citent la source.
+    const honestNoPin = /position précise|precise map position/i.test(landing.cardText || '') && !landing.pins;
+    const sourcedPins = landing.pins > 0 && /forever-db/.test(landing.cardText || '')
+      && /Position \d/.test(landing.cardText || '')
+      && landing.pinLabels.every(l => /Gamon/.test(l) && /Position \d/.test(l));
+    if (!honestNoPin && !sourcedPins) problems.push(`pins not sourced: pins=${landing.pins} card=${(landing.cardText || '').slice(0, 120)}`);
+    const zoneOk = [...landing.zoneLink, ...landing.zoneSheetLinks].some(h => h && h.includes('orgrimmar'));
     if (!zoneOk) problems.push(`zone link ${JSON.stringify(landing.zoneLink)}`);
     if (landing.overlayHidden === false || landing.overlayOpenClass) problems.push('search overlay still open');
     if (!landing.tiles) problems.push('no map tiles');
@@ -177,7 +186,10 @@ for (const c of gamonCases) {
     if (landing.overlayHidden === false || landing.overlayOpenClass) problems.push('overlay opened from ?q=');
     if (landing.z !== 'orgrimmar' || landing.m !== 'npc:6466') problems.push(`params z=${landing.z} m=${landing.m}`);
     if (!/Gamon/i.test(landing.cardText || '')) problems.push('card missing Gamon');
-    if (landing.pins) problems.push(`invented pins: ${landing.pins}`);
+    const honestNoPin = /position précise|precise map position/i.test(landing.cardText || '') && !landing.pins;
+    const sourcedPins = landing.pins > 0 && /forever-db/.test(landing.cardText || '')
+      && landing.pinLabels.every(l => /Position \d/.test(l));
+    if (!honestNoPin && !sourcedPins) problems.push(`pins not sourced: pins=${landing.pins}`);
     if (problems.length) fail(name, problems.join(' | '));
     else pass(name, landing.href);
   } catch (err) {
@@ -257,6 +269,28 @@ for (const c of gamonCases) {
         contentType: 'application/json',
         body: JSON.stringify(data),
       });
+    });
+    // Étape 22 : les positions publiées viennent de assets/atlas/positions-forever-491e16/
+    // (forever-db) ; la fixture est injectée aussi dans cette source (rien n'est écrit dans le wiki).
+    await page.route('**/assets/atlas/positions-forever-491e16/index.json**', async route => {
+      const res = await route.fetch();
+      const data = await res.json();
+      data.entities = data.entities || {};
+      data.entities['npc:elite05-fixture'] = [1454];
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(data) });
+    });
+    await page.route('**/assets/atlas/positions-forever-491e16/1454.json**', async route => {
+      const res = await route.fetch();
+      const data = await res.json();
+      data.entities = data.entities || {};
+      data.entities['npc:elite05-fixture'] = {
+        id: 'npc:elite05-fixture', kind: 'npc', category: 'npc',
+        name: { fr: 'Fixture Elite-05', en: 'Elite-05 Fixture' },
+        source: 'forever-db',
+        locations: [{ map: 1454, zone: 'orgrimmar', x: 52.5, y: 47.5, source: 'forever-db' }],
+        maps: [1454],
+      };
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(data) });
     });
     await page.goto(origin + '/fr/guides/atlas-mondial/?z=orgrimmar&m=npc:elite05-fixture&q=Fixture%20Elite-05', { waitUntil: 'networkidle', timeout: 45000 });
     const landing = await atlasState(page);

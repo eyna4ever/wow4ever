@@ -195,18 +195,25 @@ const EN_LABELS = [
     }
     const tileSrc = await page.getAttribute('#wk-atlas-root .wk-map-tiles img', 'src');
     if (!tileSrc || !tileSrc.includes('/assets/carte/1454/fr/r')) problems.push(`FR tile src=${tileSrc}`);
+    // Étape 22 : Gamon a des positions réelles forever-db → des pions, pas de « zone possible ».
+    // L'overlay vert ne s'affiche que pour une zone documentée sans pion (inchangé dans wk-atlas.mjs).
     await page.waitForFunction(() => {
       const el = document.querySelector('#wk-atlas-root .wk-map-possible');
-      return el && !el.hidden;
+      return (el && !el.hidden) || document.querySelectorAll('#wk-atlas-root .wk-pin').length > 0;
     }, { timeout: 20000 });
     const paint = await page.evaluate(() => {
       const el = document.querySelector('#wk-atlas-root .wk-map-possible');
       const st = getComputedStyle(el);
       const card = document.querySelector('.wk-map-card');
-      return { bg: st.backgroundColor, hidden: el.hidden, card: card ? card.innerText : '' };
+      return { bg: st.backgroundColor, hidden: el.hidden, card: card ? card.innerText : '',
+               pins: document.querySelectorAll('#wk-atlas-root .wk-pin').length };
     });
-    if (paint.hidden) problems.push('possible overlay hidden');
-    if (paint.bg !== 'rgba(40, 200, 90, 0.35)') problems.push(`bg=${paint.bg}`);
+    if (paint.pins > 0) {
+      if (!paint.hidden) problems.push('possible overlay shown although Gamon has pins');
+    } else {
+      if (paint.hidden) problems.push('possible overlay hidden');
+      if (paint.bg !== 'rgba(40, 200, 90, 0.35)') problems.push(`bg=${paint.bg}`);
+    }
     if (!/Gamon/i.test(paint.card || '') && !/se trouve dans cette zone/i.test(paint.card || '')) {
       problems.push(`card=${paint.card}`);
     }
@@ -272,8 +279,13 @@ const EN_LABELS = [
       const st = el && !el.hidden ? getComputedStyle(el).backgroundColor : null;
       return { hidden: !el || el.hidden, bg: st };
     });
-    if (paint.hidden) problems.push('EN possible overlay hidden for Gamon zone fallback');
-    if (paint.bg && paint.bg !== 'rgba(40, 200, 90, 0.35)') problems.push(`EN bg=${paint.bg}`);
+    const enPins = await page.locator('#wk-atlas-root .wk-pin').count();
+    if (enPins > 0) {
+      if (!paint.hidden) problems.push('EN possible overlay shown although Gamon has pins');
+    } else {
+      if (paint.hidden) problems.push('EN possible overlay hidden for Gamon zone fallback');
+      if (paint.bg && paint.bg !== 'rgba(40, 200, 90, 0.35)') problems.push(`EN bg=${paint.bg}`);
+    }
     if (problems.length) fail(name, problems.join(' | '));
     else pass(name, `src=${tileSrc} bg=${paint.bg}`);
   } catch (err) {
@@ -288,8 +300,15 @@ const EN_LABELS = [
   const context = await browser.newContext({ viewport: desktop, locale: 'fr-FR' });
   const page = await context.newPage();
   try {
-    await page.goto(origin + '/fr/zones/orgrimmar/', { waitUntil: 'domcontentloaded', timeout: 45000 });
-    const text = await page.locator('.wk-map-filters').innerText();
+    // Étape 22 : la fiche de zone est en onglets (Aperçu / Carte / …) et les filtres sont
+    // dans une légende repliable. On ouvre l'onglet Carte et la légende, puis on lit le texte.
+    await page.goto(origin + '/fr/zones/orgrimmar/#carte-interactive', { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await page.waitForTimeout(1200);
+    await page.evaluate(() => {
+      document.querySelectorAll('details.wk-v13-map-legend').forEach(d => { d.open = true; });
+    });
+    await page.waitForTimeout(200);
+    const text = await page.locator('.wk-map-filters:not(.wk-zb-cats)').first().innerText();
     const problems = [];
     for (const lab of ['Afficher', 'Donneurs de quêtes', 'Fins de quêtes', 'Cibles', 'Objets de quête']) {
       if (!text.includes(lab)) problems.push(`missing ${lab}`);
@@ -311,8 +330,15 @@ const EN_LABELS = [
   const context = await browser.newContext({ viewport: desktop, locale: 'en-US' });
   const page = await context.newPage();
   try {
-    await page.goto(origin + '/en/zones/orgrimmar/', { waitUntil: 'domcontentloaded', timeout: 45000 });
-    const text = await page.locator('.wk-map-filters').innerText();
+    // Étape 22 : la fiche de zone est en onglets (Aperçu / Carte / …) et les filtres sont
+    // dans une légende repliable. On ouvre l'onglet Carte et la légende, puis on lit le texte.
+    await page.goto(origin + '/en/zones/orgrimmar/#carte-interactive', { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await page.waitForTimeout(1200);
+    await page.evaluate(() => {
+      document.querySelectorAll('details.wk-v13-map-legend').forEach(d => { d.open = true; });
+    });
+    await page.waitForTimeout(200);
+    const text = await page.locator('.wk-map-filters:not(.wk-zb-cats)').first().innerText();
     const problems = [];
     for (const lab of ['Show', 'Quest givers', 'Quest turn-ins', 'Targets', 'Quest items']) {
       if (!text.includes(lab)) problems.push(`missing ${lab}`);
