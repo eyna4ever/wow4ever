@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 WIKI = ROOT / "wiki"
 TOKEN = "491e37"  # étape 22 : feuille unique wk-site.css et en-tête
+PAGE_TOKEN = "491e38"  # étape 23 : wk-site.css, wk-header.js, wk-atlas.mjs (lots A, B, Atlas)
 
 FILLER = re.compile(
     r"""
@@ -46,8 +47,8 @@ EXTS = {".html", ".json", ".js", ".mjs", ".css", ".md", ".txt"}
 class Elite01PublicData(unittest.TestCase):
     def test_token_on_home(self):
         html = (WIKI / "fr/index.html").read_text(encoding="utf-8")
-        self.assertIn(f"wk-site.css?v={TOKEN}", html)
-        self.assertIn(f"wk-header.js?v={TOKEN}", html)
+        self.assertIn(f"wk-site.css?v={PAGE_TOKEN}", html)
+        self.assertIn(f"wk-header.js?v={PAGE_TOKEN}", html)
 
     # elite-05 honest copy: the search/Atlas may say that a precise map
     # position is not documented. That is a real absence, not filler.

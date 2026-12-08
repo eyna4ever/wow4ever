@@ -16,8 +16,7 @@ REGISTRY = {"fr/wiki/index.html", "en/wiki/index.html"}
 
 
 def stylesheet_for(rel):
-    atlas = {"fr/guides/atlas-mondial/index.html", "en/guides/world-atlas/index.html"}
-    version = "atlas-zone-v1" if rel in atlas else "fiche01-resultats-v1" if rel in REGISTRY else "491e37"
+    version = "491e38"  # étape 23 : jeton unique (lots A, B et Atlas)
     return f"wk-site.css?v={version}"
 
 

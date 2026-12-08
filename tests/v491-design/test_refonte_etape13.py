@@ -18,8 +18,8 @@ class RefonteEtape13(unittest.TestCase):
         self.assertIn("const VER = '491e37'", NAV)
         self.assertIn("wk-nav-v13.css?v=", NAV)
         home = (WIKI / "fr/index.html").read_text(encoding="utf-8")
-        self.assertIn("wk-header.js?v=491e37", home)
-        self.assertIn("wk-header.js?v=491e37", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
+        self.assertIn("wk-header.js?v=491e38", home)
+        self.assertIn("wk-header.js?v=491e38", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
 
     def test_rail_pref_and_keyboard(self):
         self.assertIn("localStorage", NAV)
@@ -54,7 +54,7 @@ class RefonteEtape13(unittest.TestCase):
         self.assertIn("'wk-nav-v13.css'", APP)
         self.assertIn("midFromIndexId", HEADER)
         self.assertIn("retargetToAtlas", HEADER)
-        self.assertIn("SEARCH_V = '491e08'", HEADER)
+        self.assertIn("SEARCH_V = '491e38'", HEADER)
         self.assertNotIn("<style", HEADER)
 
     def test_footer_independence_untouched(self):

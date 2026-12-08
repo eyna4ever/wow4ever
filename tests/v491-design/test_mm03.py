@@ -34,7 +34,7 @@ class MM03Layout(unittest.TestCase):
         self.assertIn("rail-history-title", html)
         self.assertIn("fr/guides/atlas-mondial/?z=durotar", html)
         self.assertIn('id="carte-interactive"', html)
-        self.assertIn("wk-site.css?v=491e37", html)  # étape 22 : feuille unique (section 9 = cartes de zone)
+        self.assertIn("wk-site.css?v=491e38", html)  # étape 22 : feuille unique (section 9 = cartes de zone)
         self.assertEqual(chips(html), ["Zone", "Kalimdor"])
         self.assertIn("Zones", nav_labels(html))
         self.assertIn("Guides", nav_labels(html))
@@ -57,7 +57,7 @@ class MM03Layout(unittest.TestCase):
     def test_tokens_and_shared_template(self):
         pages = list(WIKI.rglob("index.html"))
         self.assertGreaterEqual(len(pages), 6301)  # étape 22 : 6316 pages (lot 5 compris)
-        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-site\.css\?v=491e37$")
+        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-site\.css\?v=491e38$")
         for file in pages:
             text = file.read_text(encoding="utf-8")
             links = re.findall(r'<link rel="stylesheet" href="([^"]+)">', text)
@@ -65,7 +65,7 @@ class MM03Layout(unittest.TestCase):
                 continue  # redirections forum vers /community/ : pas de feuille
             self.assertTrue(any(hook.match(href) for href in links), file)
             if file.relative_to(WIKI).as_posix() != "design-system/index.html":  # vitrine du design system : pas d'en-tête
-                self.assertRegex(text, r'wk-header\.js\?v=491e37')
+                self.assertRegex(text, r'wk-header\.js\?v=491e38')
 
     def test_css_tokens_and_cutoff_fix(self):
         css = (WIKI / "wk-design.css").read_text(encoding="utf-8")

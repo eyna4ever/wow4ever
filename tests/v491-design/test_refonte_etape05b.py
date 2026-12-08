@@ -36,7 +36,7 @@ class RefonteEtape05bColorsLayout(unittest.TestCase):
     def test_rail_is_sibling_of_main_column(self):
         for path in (FR, EN):
             html = path.read_text(encoding="utf-8")
-            self.assertIn('wk-site.css?v=491e37', html)  # étape 22 : feuille unique (section 16 = actualités)
+            self.assertIn('wk-site.css?v=491e38', html)  # étape 22 : feuille unique (section 16 = actualités)
             self.assertRegex(html, r'</div>\s*<nav class="v39-side')
             start = html.find('<div class="v39-main">')
             side = html.find('<nav class="v39-side')
@@ -76,7 +76,7 @@ class RefonteEtape05bColorsLayout(unittest.TestCase):
     def test_homes_use_bumped_dashboard_css(self):
         for rel in ("wiki/fr/index.html", "wiki/en/index.html", "wiki/index.html"):
             html = (ROOT / rel).read_text(encoding="utf-8")
-            self.assertIn("wk-site.css?v=491e37", html)
+            self.assertIn("wk-site.css?v=491e38", html)
             self.assertIn("wk-dashboard.js?v=491e37", html)
 
     def test_fr_toggle_is_in_french(self):

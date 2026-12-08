@@ -76,7 +76,7 @@ class Elite01Loot(unittest.TestCase):
             t = p.read_text(encoding="utf-8")
             self.assertIn('class="wk-loot"', t)
             self.assertIn("wk-loot.mjs?v=491e02", t)
-            self.assertIn("wk-site.css?v=491e37", t)  # étape 22 : feuille unique (section 8 = tables de butin)
+            self.assertIn("wk-site.css?v=491e38", t)  # étape 22 : feuille unique (section 8 = tables de butin)
             self.assertIn('id="page-title"', t)
         for pth, text in ((hogger, hogger.read_text(encoding="utf-8")), (tara, tara.read_text(encoding="utf-8")), (item, item.read_text(encoding="utf-8"))):
             self.assertIn("wk-nav v39-nav", text, pth)

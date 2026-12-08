@@ -92,7 +92,7 @@ function pass(name, extra) { console.log('PASS', name, extra || ''); }
 
 const FR_LABELS = [
   'Légende et filtres',
-  'PNJ (amical, neutre, hostile)',
+  'PNJ et créatures',
   'Ville, village, camp',
   'Donneur ou objectif de quête',
   'Créature, rare, élite, boss',
@@ -100,7 +100,7 @@ const FR_LABELS = [
 ];
 const EN_LABELS = [
   'Legend and filters',
-  'NPC (friendly, neutral, hostile)',
+  'NPCs and creatures',
   'City, village, camp',
   'Quest giver or objective',
   'Creature, rare, elite, boss',
@@ -187,10 +187,10 @@ const EN_LABELS = [
     const ui = await atlasUi(page);
     const problems = [];
     if (ui.legend !== 'Légende et filtres') problems.push(`legend=${ui.legend}`);
-    if (!ui.labels.some(l => l.includes('PNJ (amical, neutre, hostile)'))) problems.push('missing FR NPC category');
+    if (!ui.labels.some(l => l.includes('PNJ et créatures'))) problems.push('missing FR NPC category');
     if (!ui.options.includes('Les Tarides')) problems.push('Les Tarides missing');
     const blob = [ui.legend, ...ui.labels].join('\n');
-    if (blob.includes('Legend and filters') || blob.includes('NPC (friendly, neutral, hostile)')) {
+    if (blob.includes('Legend and filters') || blob.includes('NPCs and creatures')) {
       problems.push('EN labels on 390px FR');
     }
     const tileSrc = await page.getAttribute('#wk-atlas-root .wk-map-tiles img', 'src');

@@ -60,7 +60,7 @@ class DesignSystemMM01Test(unittest.TestCase):
         self.assertIn("'wk-design.css'", app)
         pages = list(WIKI.rglob("index.html"))
         self.assertGreaterEqual(len(pages), 6301)  # étape 22 : 6316 pages (lot 5 compris)
-        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-site\.css\?v=491e37$")
+        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-site\.css\?v=491e38$")
         for file in pages:
             text = file.read_text(encoding="utf-8")
             links = re.findall(r'<link rel="stylesheet" href="([^"]+)">', text)

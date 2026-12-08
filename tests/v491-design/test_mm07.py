@@ -100,7 +100,7 @@ class MM07Generalisation(unittest.TestCase):
         self.assertNotRegex(html, r"compétence de métier[^.<]{0,40}1\s*[–-]\s*75")
 
     def test_token(self):
-        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-site\.css\?v=491e37$")
+        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-site\.css\?v=491e38$")
         pages = list(WIKI.rglob("index.html"))
         self.assertGreaterEqual(len(pages), 6301)  # étape 22 : 6316 pages (lot 5 compris)
         for file in pages:
@@ -110,7 +110,7 @@ class MM07Generalisation(unittest.TestCase):
                 continue  # redirections forum vers /community/ : pas de feuille
             self.assertTrue(any(hook.match(href) for href in links), file)
             if file.relative_to(WIKI).as_posix() != "design-system/index.html":  # vitrine du design system : pas d'en-tête
-                self.assertRegex(text, r'wk-header\.js\?v=491e37')
+                self.assertRegex(text, r'wk-header\.js\?v=491e38')
 
 
 if __name__ == "__main__":

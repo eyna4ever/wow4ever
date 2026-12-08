@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 WIKI = ROOT / "wiki"
 TOKEN = "491e37"  # étape 22 : feuille unique wk-site.css et en-tête
+PAGE_TOKEN = "491e38"  # étape 23 : wk-site.css, wk-header.js, wk-atlas.mjs (lots A, B, Atlas)
 DATA_TOKEN = "491e07"  # données de recherche/carte (catalogue, donnees.json) : jeton propre, inchangé
 HEADER = WIKI / "wk-header.js"
 CATALOG = WIKI / "wk-search-catalog.mjs"
@@ -21,14 +22,16 @@ NODE_PLAYWRIGHT = Path("/tmp/pw-elite04/node_modules/playwright-core")
 class Elite04SearchCacheAndAnchor(unittest.TestCase):
     def test_token_current(self):
         html = (WIKI / "fr/index.html").read_text(encoding="utf-8")
-        self.assertIn(f"wk-header.js?v={TOKEN}", html)
-        self.assertIn(f"wk-site.css?v={TOKEN}", html)
+        self.assertIn(f"wk-header.js?v={PAGE_TOKEN}", html)
+        self.assertIn(f"wk-site.css?v={PAGE_TOKEN}", html)
         self.assertNotIn("491e04", html)
 
     def test_catalog_fetch_urls_are_versioned(self):
         src = CATALOG.read_text(encoding="utf-8")
         self.assertRegex(src, r"const TOKEN = '[0-9a-z]+'")  # catalogue versionné par son propre jeton
-        self.assertIn("url.searchParams.set('v', TOKEN)", src)
+        # Lot A (FICHE-01) : jeton TOKEN par défaut, empreinte propre à chaque fragment sinon.
+        self.assertIn("function catalogURL(path, revision = TOKEN)", src)
+        self.assertIn("url.searchParams.set('v', revision)", src)
         self.assertIn("catalog-v49.json", src)
         self.assertNotIn("491e04", src)
 

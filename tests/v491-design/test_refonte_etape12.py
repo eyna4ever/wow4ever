@@ -34,7 +34,7 @@ class RefonteEtape12(unittest.TestCase):
         self.assertIn("function retargetToAtlas", HEADER)
         self.assertIn("function ficheLink", HEADER)
         self.assertRegex(HEADER, r"from '\./wk-search-catalog\.mjs\?v=[0-9a-z]+")
-        self.assertIn("import('./wk-atlas.mjs?v=491e37')", HEADER)
+        self.assertIn("import('./wk-atlas.mjs?v=491e38')", HEADER)
         self.assertIn("wk-search-positions.css?v=491e16", HEADER)
         self.assertNotIn("<style", HEADER)
         # le forum continue d’ignorer l’art d’en-tête

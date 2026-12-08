@@ -53,10 +53,10 @@ class RefonteEtape18(unittest.TestCase):
     def test_cache_token_491e32(self):
         home = (WIKI / "fr/index.html").read_text(encoding="utf-8")
         ion = (WIKI / "fr/actualites/ion-hazzikostas-producteur-executif-de-wow/index.html").read_text(encoding="utf-8")
-        self.assertIn("wk-site.css?v=491e37", home)
-        self.assertIn("wk-header.js?v=491e37", home)
-        self.assertIn("wk-site.css?v=491e37", ion)
-        self.assertIn("wk-header.js?v=491e37", ion)
+        self.assertIn("wk-site.css?v=491e38", home)
+        self.assertIn("wk-header.js?v=491e38", home)
+        self.assertIn("wk-site.css?v=491e38", ion)
+        self.assertIn("wk-header.js?v=491e38", ion)
         header = (WIKI / "wk-header.js").read_text(encoding="utf-8")
         self.assertIn("wk-nav-v13.js?v=491e37", header)
         self.assertIn("const VER = '491e37'", (WIKI / "wk-nav-v13.js").read_text(encoding="utf-8"))
@@ -64,7 +64,7 @@ class RefonteEtape18(unittest.TestCase):
         self.assertIn("wk-talents.css?v=491e32", (WIKI / "wk-talents.mjs").read_text(encoding="utf-8"))
         self.assertIn("wk-leveling.css?v=491e32", (WIKI / "wk-leveling.mjs").read_text(encoding="utf-8"))
         atlas = (WIKI / "fr/guides/atlas-mondial/index.html").read_text(encoding="utf-8")
-        self.assertIn("wk-site.css?v=491e37", atlas)
+        self.assertIn("wk-site.css?v=491e38", atlas)
 
     def test_shared_css_etape18_rules(self):
         self.assertIn("elite-refonte étape 18", CSS)

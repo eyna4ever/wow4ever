@@ -17,14 +17,14 @@ class RefonteEtape14(unittest.TestCase):
         self.assertIn("import('./wk-nav-v13.js?v=491e37')", HEADER)
         self.assertIn("const VER = '491e37'", NAV)
         self.assertIn("wk-nav-v13.css?v=", NAV)
-        self.assertIn("wk-header.js?v=491e37", (WIKI / "fr/index.html").read_text(encoding="utf-8"))
-        self.assertIn("wk-header.js?v=491e37", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
-        self.assertIn("wk-header.js?v=491e37", (WIKI / "en/zones/durotar/index.html").read_text(encoding="utf-8"))
+        self.assertIn("wk-header.js?v=491e38", (WIKI / "fr/index.html").read_text(encoding="utf-8"))
+        self.assertIn("wk-header.js?v=491e38", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
+        self.assertIn("wk-header.js?v=491e38", (WIKI / "en/zones/durotar/index.html").read_text(encoding="utf-8"))
         self.assertNotIn("wk-header.js?v=491e27", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
         # historical tokens that must stay
-        self.assertIn("SEARCH_V = '491e08'", HEADER)
+        self.assertIn("SEARCH_V = '491e38'", HEADER)
         self.assertIn("HEADER_V = '491e08'", HEADER)
-        self.assertIn('wk-site.css?v=491e37', (WIKI / "fr/index.html").read_text(encoding="utf-8"))
+        self.assertIn('wk-site.css?v=491e38', (WIKI / "fr/index.html").read_text(encoding="utf-8"))
 
     def test_sommaire_layout_shared_only(self):
         self.assertIn("function arrangeZoneSommaire", NAV)

@@ -28,10 +28,10 @@ class Elite09Tools(unittest.TestCase):
                 self.assertIn("data-wk-density-value=\"compact\"", t)
                 self.assertIn("data-wk-density-value=\"confort\"", t)
                 self.assertIn("data-wk-density-value=\"tv\"", t)
-                self.assertIn("wk-site.css?v=491e37", t)  # étape 22 : feuille unique (section 14 = outils)
+                self.assertIn("wk-site.css?v=491e38", t)  # étape 22 : feuille unique (section 14 = outils)
                 self.assertIn("wk-density.js?v=491e10", t)
-                self.assertIn("wk-site.css?v=491e37", t)
-                self.assertIn("wk-header.js?v=491e37", t)
+                self.assertIn("wk-site.css?v=491e38", t)
+                self.assertIn("wk-header.js?v=491e38", t)
                 # SEO hooks preserved
                 self.assertIn('rel="canonical"', t)
                 self.assertIn('hreflang', t)

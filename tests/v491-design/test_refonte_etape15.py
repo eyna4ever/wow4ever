@@ -24,9 +24,9 @@ class RefonteEtape15(unittest.TestCase):
         self.assertIn("wk-zone-bestiaire.js?v=491e37", HEADER)
         self.assertIn("import('./wk-nav-v13.js?v=491e37')", HEADER)
         self.assertIn("const VER = '491e37'", NAV)
-        self.assertIn("wk-header.js?v=491e37", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
-        self.assertIn("SEARCH_V = '491e08'", HEADER)
-        self.assertIn("wk-site.css?v=491e37", (WIKI / "fr/index.html").read_text(encoding="utf-8"))
+        self.assertIn("wk-header.js?v=491e38", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
+        self.assertIn("SEARCH_V = '491e38'", HEADER)
+        self.assertIn("wk-site.css?v=491e38", (WIKI / "fr/index.html").read_text(encoding="utf-8"))
 
     def test_payload_is_durotar_only_and_sourced(self):
         d = self.data

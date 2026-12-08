@@ -12,6 +12,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 ROOT = Path(__file__).resolve().parents[2]
 WIKI = ROOT / "wiki"
 TOKEN = "491e37"  # étape 22 : feuille unique wk-site.css et en-tête
+PAGE_TOKEN = "491e38"  # étape 23 : wk-site.css, wk-header.js, wk-atlas.mjs (lots A, B, Atlas)
 DATA_TOKEN = "491e07"  # données de recherche/carte (catalogue, donnees.json) : jeton propre, inchangé
 HEADER = WIKI / "wk-header.js"
 CATALOG = WIKI / "wk-search-catalog.mjs"
@@ -32,15 +33,15 @@ def catalog_rows():
 class Elite05AtlasSearch(unittest.TestCase):
     def test_token_current(self):
         html = (WIKI / "fr/index.html").read_text(encoding="utf-8")
-        self.assertIn(f"wk-header.js?v={TOKEN}", html)
-        self.assertIn(f"wk-site.css?v={TOKEN}", html)
+        self.assertIn(f"wk-header.js?v={PAGE_TOKEN}", html)
+        self.assertIn(f"wk-site.css?v={PAGE_TOKEN}", html)
         self.assertNotIn("491e05", html)
         src = CATALOG.read_text(encoding="utf-8")
         self.assertRegex(src, r"const TOKEN = '[0-9a-z]+'")  # catalogue versionné par son propre jeton
         header = HEADER.read_text(encoding="utf-8")
         self.assertRegex(header, r"const SEARCH_V = '[0-9a-z]+'")  # index de recherche versionné par son propre jeton
         self.assertRegex(header, r"wk-search-catalog\.mjs\?v=[0-9a-z]+")
-        self.assertIn(f"wk-atlas.mjs?v={TOKEN}", header)
+        self.assertIn(f"wk-atlas.mjs?v={PAGE_TOKEN}", header)
         self.assertNotIn("wk-atlas.mjs?v=49mm2", header)
         atlas = ATLAS.read_text(encoding="utf-8")
         self.assertRegex(atlas, r"const VER = '[0-9a-z]+'")  # données de positions : jeton propre

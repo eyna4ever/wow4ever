@@ -13,7 +13,7 @@ CSS = WIKI / "wk-design.css"
 
 class MM06Validation(unittest.TestCase):
     def test_viewport_fit_and_token(self):
-        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-site\.css\?v=491e37$")
+        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-site\.css\?v=491e38$")
         pages = list(WIKI.rglob("index.html"))
         self.assertGreaterEqual(len(pages), 6301)  # étape 22 : 6316 pages (lot 5 compris)
         for file in pages:
@@ -24,7 +24,7 @@ class MM06Validation(unittest.TestCase):
             self.assertIn('content="width=device-width,initial-scale=1,viewport-fit=cover"', text)
             self.assertTrue(any(hook.match(href) for href in links), file)
             if file.relative_to(WIKI).as_posix() != "design-system/index.html":  # vitrine du design system : pas d'en-tête
-                self.assertRegex(text, r'wk-header\.js\?v=491e37')
+                self.assertRegex(text, r'wk-header\.js\?v=491e38')
 
     def test_css_ios_and_a11y_hooks(self):
         css = CSS.read_text(encoding="utf-8")

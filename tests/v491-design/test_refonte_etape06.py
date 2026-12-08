@@ -35,7 +35,7 @@ class RefonteEtape06Ency(unittest.TestCase):
     def test_list_pages_have_elite_css_and_class(self):
         for rel in LISTS:
             html = (ROOT / rel).read_text(encoding="utf-8")
-            self.assertIn("wk-site.css?v=491e37", html, rel)  # étape 22 : feuille unique (section 17 = index encyclopédie)
+            self.assertIn("wk-site.css?v=491e38", html, rel)  # étape 22 : feuille unique (section 17 = index encyclopédie)
             self.assertIn("wk-elite-ency", html, rel)
             self.assertIn('rel="canonical"', html)
 

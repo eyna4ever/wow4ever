@@ -35,11 +35,11 @@ class Elite11Optimisation(unittest.TestCase):
 
     def test_cache_tokens_and_positions_compat(self):
         home = (WIKI / "fr/index.html").read_text(encoding="utf-8")
-        self.assertIn("wk-header.js?v=491e37", home)
-        self.assertIn("wk-site.css?v=491e37", home)
+        self.assertIn("wk-header.js?v=491e38", home)
+        self.assertIn("wk-site.css?v=491e38", home)
         self.assertIn("const VER = '491e16'", ATLAS)
         self.assertIn("positions-forever-491e16", ATLAS)
-        self.assertIn("const SEARCH_V = '491e08'", HEADER)
+        self.assertIn("const SEARCH_V = '491e38'", HEADER)
         self.assertIn("Sitemap: https://wowkipedia.com/sitemap.xml", ROBOTS)
         self.assertTrue(SITEMAP.strip().startswith("<?xml") or "<urlset" in SITEMAP)
 
@@ -65,7 +65,7 @@ class Elite11Optimisation(unittest.TestCase):
         self.assertIn("wk-leveling.mjs?v=491e37", header)
         self.assertIn("wk-talents.mjs?v=491e37", header)
         self.assertIn("wk-crafting.mjs?v=491e37", header)
-        self.assertIn("wk-atlas.mjs?v=491e37", header)
+        self.assertIn("wk-atlas.mjs?v=491e38", header)
         self.assertIn('id="wk-lvl-root"', (WIKI / "fr/guides/generateur-de-leveling/index.html").read_text(encoding="utf-8"))
         self.assertIn('id="wk-tal-root"', (WIKI / "fr/guides/simulateur-de-talents/index.html").read_text(encoding="utf-8"))
         self.assertIn('id="wk-atlas-root"', (WIKI / "fr/guides/atlas-mondial/index.html").read_text(encoding="utf-8"))
