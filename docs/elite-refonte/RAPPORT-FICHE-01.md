@@ -163,3 +163,9 @@ La commande `python -m unittest discover -s tests/v491-design -t .` a exécuté 
 | 2283 | Ravenclaw Regent | Régent Ravenclaw | `data/zones/foret-des-pins-argentes-bestiaire.json` |
 | 2287 | Crushridge Warmonger | Combattant Cassecrête | `data/zones/contreforts-de-hautebrande-bestiaire.json` · `data/zones/montagnes-d-alterac-bestiaire.json` |
 | 2304 | Captain Ironhill | Capitaine Ironhill | `data/zones/contreforts-de-hautebrande-bestiaire.json` · `data/zones/hautes-terres-arathies-bestiaire.json` |
+
+## Suivi : libellés de l’Atlas et retour à la recherche
+
+L’Atlas réutilise les noms approuvés du lot via `wiki/assets/atlas/fiche01-noms-fr.json`, par identifiant de PNJ, sans modifier les coordonnées ni leurs sources. Les futurs lots complètent cet index par le même outil. En anglais, « Hogger » reste le nom affiché ; la recherche de l’Atlas reconnaît les deux noms.
+
+Lorsqu’on ouvre un résultat dans le même onglet, la recherche est conservée dans l’entrée d’historique de la page source. La flèche Retour réaffiche les résultats et le terme saisi ; aucun stockage partagé entre onglets n’est utilisé.

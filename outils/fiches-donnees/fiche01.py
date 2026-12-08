@@ -16,6 +16,7 @@ from urllib.parse import urljoin, urlsplit
 WIKI = Path(__file__).resolve().parents[2] / 'wiki'
 SHEETS = 'fr/creatures'
 ATLAS = 'assets/atlas/positions-forever-491e16'
+ATLAS_NAMES = 'assets/atlas/fiche01-noms-fr.json'
 SEARCH = 'assets/search'
 PRIORITY = (5837, 1179)
 H1 = re.compile(r'<h1\b[^>]*>(.*?)</h1>', re.DOTALL)
@@ -299,6 +300,14 @@ def update_indexes(creatures, proposed):
     proposed[path] = encode(data)
 
 
+def update_atlas_names(creatures, proposed):
+    # Keep positioning and provenance untouched. Future lots extend this label index.
+    path = WIKI / ATLAS_NAMES
+    names = load(path) if path.exists() else {}
+    names.update({f'npc:{npc_id}': creature.french for npc_id, creature in creatures.items()})
+    proposed[path] = encode(dict(sorted(names.items(), key=lambda pair: int(pair[0].split(':')[1]))))
+
+
 def plan(creatures):
     proposed = {}
     for creature in creatures.values():
@@ -313,6 +322,7 @@ def plan(creatures):
             if updated != source:
                 proposed[page] = updated
     update_catalog(creatures, proposed)
+    update_atlas_names(creatures, proposed)
     update_indexes(creatures, proposed)
     return {path: value for path, value in proposed.items()
             if not path.exists() or path.read_bytes() != value.encode('utf-8')}

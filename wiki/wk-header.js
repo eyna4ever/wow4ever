@@ -633,9 +633,13 @@ if (header && !header.dataset.wkReady) {
     overlay.hidden = true;
   }
   const focusables = () => [...overlay.querySelectorAll('input, button, a[href]')].filter(node => node.offsetParent !== null || node === input);
-  const openSearch = () => {
+  const openSearch = (restoring = false) => {
     if (!overlay) return;
-    if (inline) { input.focus({preventScroll: true}); box.scrollIntoView({behavior: 'instant', block: 'start'}); load().then(render); return; }
+    if (inline) {
+      if (!restoring) { input.focus({preventScroll: true}); box.scrollIntoView({behavior: 'instant', block: 'start'}); }
+      load().then(render);
+      return;
+    }
     setDrawer(false); closePanels();
     lastFocus = document.activeElement;
     overlay.hidden = false;
@@ -651,9 +655,15 @@ if (header && !header.dataset.wkReady) {
     opener.setAttribute('aria-expanded', 'false');
     (lastFocus && document.contains(lastFocus) ? lastFocus : opener).focus();
   };
+  const restoreSearch = () => {
+    const saved = history.state?.wkSearchReturn;
+    if (!input || typeof saved !== 'string' || !saved.trim()) return false;
+    input.value = saved.slice(0, 120);
+    openSearch(true);
+    return true;
+  };
   window.addEventListener('pageshow', ev => {
-    if (!ev.persisted) return;
-    closeSearch();
+    if (ev.persisted && !restoreSearch()) closeSearch();
   });
   if (overlay) {
     opener.setAttribute('role', 'button');
@@ -713,11 +723,19 @@ if (header && !header.dataset.wkReady) {
     const asked = new URLSearchParams(location.search).get('q');
     const onAtlas = document.getElementById('wk-atlas-root') || new URLSearchParams(location.search).has('z') || new URLSearchParams(location.search).has('m');
     // elite-05: ?q= on the Atlas is the map search, not a request to reopen the site overlay.
-    if (asked && asked.trim() && !onAtlas) { input.value = asked.slice(0, 120); openSearch(); }
+    if (!restoreSearch() && asked && asked.trim() && !onAtlas) { input.value = asked.slice(0, 120); openSearch(); }
     // v42b: a result inside the current page only changes the hash — close the search so the target shows.
     // Catalog results live in cbox (not dbox): without this, a same-page hash click leaves the overlay open.
     const onSearchResultClick = event => {
-      if (!(event.target instanceof Element) || !event.target.closest('a')) return;
+      const link = event.target instanceof Element && event.target.closest('a[href]');
+      if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+        event.altKey || event.shiftKey || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
+      const to = new URL(link.href, location.href);
+      if (to.origin === location.origin && (to.pathname !== location.pathname || to.search !== location.search)) {
+        // Keep the query only on this history entry, not in the URL or cross-tab storage.
+        try { history.replaceState({ ...history.state, wkSearchReturn: input.value.slice(0, 120) }, ''); }
+        catch { /* Navigation still works where history state is unavailable. */ }
+      }
       closeSearch();
       // hashchange does not fire when the hash is already the same; still open <details> and scroll.
       requestAnimationFrame(() => reveal());
@@ -725,6 +743,7 @@ if (header && !header.dataset.wkReady) {
     results?.addEventListener('click', onSearchResultClick);
     dbox.addEventListener('click', onSearchResultClick);
     cbox.addEventListener('click', onSearchResultClick);
+    allLink?.addEventListener('click', onSearchResultClick);
     input.placeholder = t('Un PNJ, un objet, une quête, une zone…', 'An NPC, an item, a quest, a zone…');
     const hint = document.getElementById('wk-search-hint');
     if (hint) hint.textContent = inline ? t('Tapez un mot : pages publiées et ce qu’elles contiennent (PNJ, objets, quêtes…).', 'Type a word: published pages and what they contain (NPCs, items, quests…).')
@@ -915,7 +934,7 @@ if (/\/(fr\/guides\/simulateur-de-talents|en\/guides\/talent-builder)\//.test(lo
 }
 
 // v49 mm2 (t455u): world atlas (its own page only) + one extra link in the « Plus » menu, after the talent link.
-if (/\/(fr\/guides\/atlas-mondial|en\/guides\/world-atlas)\//.test(location.pathname) && document.getElementById('wk-atlas-root')) import('./wk-atlas.mjs?v=491e37');
+if (/\/(fr\/guides\/atlas-mondial|en\/guides\/world-atlas)\//.test(location.pathname) && document.getElementById('wk-atlas-root')) import('./wk-atlas.mjs?v=fiche01-atlas-v1');
 {
   const list = document.querySelector('#wk-panel-plus .v2-panel-list');
   if (list && !list.querySelector('[data-wk-atlas]')) {
