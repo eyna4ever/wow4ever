@@ -130,15 +130,15 @@ class PositionsAtlas(unittest.TestCase):
         atlas = (WIKI / "fr/guides/atlas-mondial/index.html").read_text(encoding="utf-8")
         header = (WIKI / "wk-header.js").read_text(encoding="utf-8")
         cat = (WIKI / "wk-search-catalog.mjs").read_text(encoding="utf-8")
-        self.assertIn("wk-header.js?v=491e34", home)
-        self.assertIn("wk-design.css?v=491e34", home)
+        self.assertIn("wk-header.js?v=491e37", home)
+        self.assertIn("wk-site.css?v=491e37", home)
         self.assertIn("wk-density.js", home)
-        self.assertIn("wk-atlas.css?v=491e22", atlas)
-        self.assertIn("from './wk-search-catalog.mjs?v=491e21'", header)
+        self.assertIn("wk-site.css?v=491e37", atlas)
+        self.assertRegex(header, r"from '\./wk-search-catalog\.mjs\?v=[0-9a-z]+")  # catalogue versionné, jeton propre
         self.assertIn("from './ui-core.mjs?v=491e07'", header)
-        self.assertIn("import('./wk-atlas.mjs?v=491e21')", header)
+        self.assertIn("import('./wk-atlas.mjs?v=491e37')", header)
         self.assertIn("SEARCH_V = '491e08'", header)
-        self.assertIn("const TOKEN = '491e07'", cat)
+        self.assertRegex(cat, r"const TOKEN = '[0-9a-z]+'")  # données du catalogue : jeton propre
         self.assertIn("const ELITE_HEADER_ART = true", header)
         self.assertIn("if (!ELITE_HEADER_ART) return", header)
         self.assertTrue((WIKI / "wk-density.js").is_file())
@@ -147,7 +147,7 @@ class PositionsAtlas(unittest.TestCase):
         self.assertNotIn("<style", header)
         atlas_js = (WIKI / "wk-atlas.mjs").read_text(encoding="utf-8")
         self.assertIn("const VER = '491e16'", atlas_js)
-        self.assertIn("wk-map.js?v=491e21", atlas_js)
+        self.assertIn("wk-map.js?v=491e37", atlas_js)
 
 
 if __name__ == "__main__":

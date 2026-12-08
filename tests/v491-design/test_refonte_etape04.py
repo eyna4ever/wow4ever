@@ -35,11 +35,11 @@ class RefonteEtape04Dashboard(unittest.TestCase):
             self.assertIn('id="wk-home-search"', html, p)
             self.assertIn("data-wk-search-mount", html, p)
             self.assertIn('id="hero-title"', html, p)
-            self.assertRegex(html, r"wk-dashboard\.css\?v=491e1\d", p)
-            self.assertIn("wk-dashboard.js?v=491e10", html, p)
+            self.assertIn("wk-site.css?v=491e37", html, p)  # étape 22 : feuille unique (section 15 = accueil)
+            self.assertIn("wk-dashboard.js?v=491e37", html, p)
             self.assertIn("wk-density.js?v=491e10", html, p)
-            self.assertIn("wk-header.js?v=491e34", html, p)
-            self.assertIn("wk-design.css?v=491e34", html, p)
+            self.assertIn("wk-header.js?v=491e37", html, p)
+            self.assertIn("wk-site.css?v=491e37", html, p)
 
     def test_uses_ds_box_not_wk_panel_in_main(self):
         for p, html in self.pages.items():
