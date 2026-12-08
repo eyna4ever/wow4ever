@@ -1,6 +1,6 @@
 # Étape 22 — feuille unique + DA des maquettes (branche, non déployée)
 
-Branche `feature/elite-22-css-unique` (2da38f6796), jeton 491e37, non déployée.
+Branche `feature/elite-22-css-unique` (2da38f6796), jeton 491e37, hors ligne.
 
 ## Feuille unique
 - `wiki/wk-site.css` remplace 23 feuilles (générateur `outils/etape22/build_site_css.py`) ; anciennes conservées.
