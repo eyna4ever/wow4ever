@@ -56,8 +56,8 @@ class ForumEliteStyle(unittest.TestCase):
 
     def test_index_has_table_sidebar_filters_and_density(self):
         html = self.get('/community/').get_data(as_text=True)
-        self.assertIn('wk-site.css?v=491e38', html)  # étape 22 : feuille unique (section 7 = habillage forum)
-        self.assertIn('wk-site.css?v=491e38', html)
+        self.assertIn('wk-site.css?v=491e37', html)  # étape 22 : feuille unique (section 7 = habillage forum)  # étape 23 : gabarits forum non republiés (491e37)
+        self.assertIn('wk-site.css?v=491e37', html)
         self.assertIn('wk-density.js?v=491e10', html)
         self.assertIn('class="v2-wrap community-main wk-ds-shell"', html)
         self.assertIn('data-wk-density="confort"', html)

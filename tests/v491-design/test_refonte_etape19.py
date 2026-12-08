@@ -47,7 +47,7 @@ class RefonteEtape19(unittest.TestCase):
         self.assertIn("wk-header.js?v=491e38", deep)
         self.assertIn("wk-nav-v13.js?v=491e37", HEADER)
         self.assertIn("const VER = '491e37'", (WIKI / "wk-nav-v13.js").read_text(encoding="utf-8"))
-        self.assertIn("wk-search-catalog.mjs?v=491e34", HEADER)
+        self.assertIn("wk-search-catalog.mjs?v=491e38", HEADER)
         self.assertIn("wk-fiche.css?v=491e34", HEADER)
 
     def test_search_setpanel_is_null_safe(self):
