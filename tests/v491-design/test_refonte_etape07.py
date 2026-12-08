@@ -98,7 +98,8 @@ class RefonteEtape07Fiches(unittest.TestCase):
         self.assertIn("#wk-elite-tip", css)
         js = (WIKI / "wk-header.js").read_text(encoding="utf-8")
         self.assertIn("injectEliteFicheCss", js)
-        self.assertIn("wk-fiche.css?v=491e14", js)
+        self.assertRegex(js, r"wk-fiche\.css\?v=[0-9a-z]+")  # repli sans wk-site.css
+        self.assertIn('link[href*="wk-site.css"]', js)  # étape 22 : feuille unique, portée fiche
         self.assertIn("enhanceEliteFiches", js)
         self.assertIn("data-wk-tip", js)
         # Historical tokens untouched.

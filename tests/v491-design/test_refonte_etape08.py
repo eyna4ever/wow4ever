@@ -56,8 +56,8 @@ class ForumEliteStyle(unittest.TestCase):
 
     def test_index_has_table_sidebar_filters_and_density(self):
         html = self.get('/community/').get_data(as_text=True)
-        self.assertIn('wk-forum.css?v=491e21', html)
-        self.assertIn('wk-design.css?v=491e34', html)
+        self.assertIn('wk-site.css?v=491e37', html)  # étape 22 : feuille unique (section 7 = habillage forum)
+        self.assertIn('wk-site.css?v=491e37', html)
         self.assertIn('wk-density.js?v=491e10', html)
         self.assertIn('class="v2-wrap community-main wk-ds-shell"', html)
         self.assertIn('data-wk-density="confort"', html)
@@ -116,13 +116,13 @@ class ForumEliteStyle(unittest.TestCase):
         self.assertIn('--wk-elite-min-tap', css)
         self.assertIn('attr(data-label)', css)
         base = (ROOT / 'community/templates/base.html').read_text(encoding='utf-8')
-        self.assertIn('wk-forum.css?v=491e21', base)
+        self.assertIn('wk-site.css?v=491e37', base)
         self.assertIn('wk-density.js?v=491e10', base)
 
     def test_static_asset_served(self):
         self.assertEqual(self.get('/community/static/wk-forum.css').status_code, 200)
         self.assertEqual(self.get('/wk-density.js?v=491e10').status_code, 200)
-        self.assertEqual(self.get('/wk-design.css?v=491e34').status_code, 200)
+        self.assertEqual(self.get('/wk-site.css?v=491e37').status_code, 200)
 
 
 if __name__ == '__main__':
