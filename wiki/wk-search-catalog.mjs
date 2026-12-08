@@ -5,39 +5,59 @@
  */
 import { foldSearch } from './ui-core.mjs?v=45mm3';
 
-const TOKEN = '491e34';
+const TOKEN = 'fiche01-cache-v1';
 const CACHE = 'wk-search-catalog-v' + TOKEN;
 const memory = new Map();
 let manifest = null;
 let manifestPromise = null;
 
-function catalogURL(path) {
+function catalogURL(path, revision = TOKEN) {
   const url = new URL(path, import.meta.url);
-  url.searchParams.set('v', TOKEN);
+  url.searchParams.set('v', revision);
   return url;
 }
 
-async function getJSON(url) {
-  const href = typeof url === 'string' ? url : url.href;
+async function getJSON(url, { revalidate = false } = {}) {
+  const href = url.href;
   if (memory.has(href)) return memory.get(href);
+  let cache;
+  try { cache = await caches.open(CACHE); } catch { /* Cache API optional */ }
+
+  async function fromCache() {
+    try {
+      const hit = await cache?.match(href);
+      if (hit) {
+        const data = await hit.json();
+        memory.set(href, data);
+        return data;
+      }
+    } catch { /* Ignore unusable cache entries. */ }
+    return undefined;
+  }
+
+  if (!revalidate) {
+    const data = await fromCache();
+    if (data !== undefined) return data;
+  }
   try {
-    const cache = await caches.open(CACHE);
-    const hit = await cache.match(href);
-    if (hit) {
-      const data = await hit.json();
-      memory.set(href, data);
-      return data;
+    const response = await fetch(href, {
+      credentials: 'same-origin',
+      // Caddy caches assets for a week. Revalidate the manifest on page load
+      // before using any locally cached fragments.
+      ...(revalidate ? { cache: 'no-cache' } : {}),
+    });
+    if (!response.ok) throw new Error(String(response.status));
+    const data = await response.clone().json();
+    memory.set(href, data);
+    try { await cache?.put(href, response); } catch { /* Cache API optional */ }
+    return data;
+  } catch (error) {
+    if (revalidate) {
+      const data = await fromCache();
+      if (data !== undefined) return data;
     }
-  } catch (e) { /* Cache API optional */ }
-  const response = await fetch(href, { credentials: 'same-origin' });
-  if (!response.ok) throw new Error(String(response.status));
-  try {
-    const cache = await caches.open(CACHE);
-    cache.put(href, response.clone());
-  } catch (e) { /* ignore */ }
-  const data = await response.json();
-  memory.set(href, data);
-  return data;
+    throw error;
+  }
 }
 
 export function chunkKey(folded) {
@@ -51,7 +71,7 @@ export function chunkKey(folded) {
 export async function loadCatalogManifest() {
   if (manifest) return manifest;
   if (!manifestPromise) {
-    manifestPromise = getJSON(catalogURL('assets/search/catalog-v49.json')).catch(err => {
+    manifestPromise = getJSON(catalogURL('assets/search/catalog-v49.json'), { revalidate: true }).catch(err => {
       manifestPromise = null;
       throw err;
     });
@@ -62,8 +82,11 @@ export async function loadCatalogManifest() {
 
 async function loadChunk(key) {
   const man = await loadCatalogManifest();
-  if (!man.chunks[key]) return { e: [] };
-  return getJSON(catalogURL(`${man.prefix}${key}.json`));
+  const chunk = man.chunks[key];
+  if (!chunk) return { e: [] };
+  // Only a changed fragment gets a new URL and Cache Storage key.
+  const hash = typeof chunk.h === 'string' && /^[a-f0-9]{16,64}$/i.test(chunk.h) ? chunk.h : TOKEN;
+  return getJSON(catalogURL(`${man.prefix}${key}.json`, hash));
 }
 
 function edit1(a, b) {

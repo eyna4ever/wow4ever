@@ -80,8 +80,10 @@ class Elite05AtlasSearch(unittest.TestCase):
     def test_npc_href_counts(self):
         rows, man = catalog_rows()
         self.assertEqual(man["version"], DATA_TOKEN)
-        npc = [r for r in rows if r[1] == "npc"]
+        # Un même PNJ figure dans deux fragments si les préfixes FR et EN diffèrent.
+        npc = {tuple(r) for r in rows if r[1] == "npc"}
         self.assertEqual(len(npc), 12603)
+        self.assertEqual(len({r[0] for r in npc}), 12603)
         with_zone = [r for r in npc if r[6]]
         without = [r for r in npc if not r[6]]
         self.assertEqual(len(with_zone), 4698)

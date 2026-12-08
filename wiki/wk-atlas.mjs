@@ -117,7 +117,23 @@ function setup() {
   const filterBanner = el('div', { class: 'wk-atlas-focus', hidden: '', role: 'status' });
   BOX.replaceChildren(bar, filterBanner, mapBox);
 
+  let frenchNames = {};
+  let frenchNamesJob;
+  function loadFrenchNames() {
+    return frenchNamesJob ??= fetch(new URL('assets/atlas/fiche01-noms-fr.json', ROOT), {
+      credentials: 'same-origin', cache: 'no-cache',
+    }).then(res => res.ok ? res.json() : {}).then(data => {
+      if (data && typeof data === 'object') frenchNames = data;
+    }).catch(() => { /* Keep source labels if the optional index is unavailable. */ });
+  }
+
+  function frenchName(id) {
+    const key = String(id ?? '').replace(/^creature:/, 'npc:');
+    return Object.hasOwn(frenchNames, key) && typeof frenchNames[key] === 'string' ? frenchNames[key] : '';
+  }
+
   function nameOf(rec) {
+    if (lang === 'fr' && frenchName(rec.id)) return frenchName(rec.id);
     const n = rec.name || rec.n || {};
     return n[lang] || n.fr || n.en || rec.id;
   }
@@ -551,7 +567,7 @@ function setup() {
     if (pins) pins.replaceChildren();
     card.replaceChildren();
     const head = el('div', { class: 'wk-card-head' });
-    head.append(el('strong', {}, (query && query.trim()) || mid));
+    head.append(el('strong', {}, (lang === 'fr' && frenchName(mid)) || (query && query.trim()) || mid));
     const close = el('button', { type: 'button' }, t.close);
     close.addEventListener('click', () => { card.hidden = true; });
     head.append(close);
@@ -651,7 +667,7 @@ function setup() {
   }
 
   function showFocusFallback(mid, query, zone) {
-    const title = (query && query.trim()) || mid;
+    const title = (lang === 'fr' && frenchName(mid)) || (query && query.trim()) || mid;
     card.replaceChildren();
     const head = el('div', { class: 'wk-card-head' });
     head.append(el('strong', {}, title));
@@ -722,11 +738,12 @@ function setup() {
     const needle = fold(q.value.trim());
     hits.replaceChildren();
     if (needle.length < 2) { hits.hidden = true; return; }
-    const all = await ensureSearch();
+    const [all] = await Promise.all([ensureSearch(), loadFrenchNames()]);
+    if (needle !== fold(q.value.trim())) return;
     const found = [];
     for (const m of all) {
       const n = m.n || {};
-      if (fold(n.fr).includes(needle) || fold(n.en).includes(needle)) found.push(m);
+      if (fold(n.fr).includes(needle) || fold(n.en).includes(needle) || fold(frenchName(m.id)).includes(needle)) found.push(m);
       if (found.length >= 20) break;
     }
     if (!found.length) {
@@ -737,7 +754,7 @@ function setup() {
     for (const m of found) {
       const li = el('li', { role: 'option' });
       const b = el('button', { type: 'button' });
-      const title = (m.n && (m.n[lang] || m.n.fr || m.n.en)) || m.id;
+      const title = nameOf(m);
       b.append(el('span', {}, title));
       const zid = (m.m && m.m[0]) || null;
       const z = zid && catalog.zones.find(z => z.map === zid);
@@ -804,7 +821,7 @@ function setup() {
 
   (async () => {
     try {
-      catalog = await cachedFetch('atlas-data.json');
+      [catalog] = await Promise.all([cachedFetch('atlas-data.json'), lang === 'fr' && loadFrenchNames()]);
     } catch (e) {
       msg.textContent = t.loadFail;
       return;
