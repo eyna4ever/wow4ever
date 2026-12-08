@@ -5,7 +5,7 @@
  */
 import { foldSearch } from './ui-core.mjs?v=45mm3';
 
-const TOKEN = 'fiche01-cache-v1';
+const TOKEN = '491e38';
 const CACHE = 'wk-search-catalog-v' + TOKEN;
 const memory = new Map();
 let manifest = null;
