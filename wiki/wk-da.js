@@ -158,13 +158,33 @@ function starQuickSheet() {
 function renderFavPage() {
   const root = document.querySelector('[data-wk-da-favoris]');
   if (!root) return;
+  const emptyBox = root.querySelector('.wk-da-empty');
+  const cats = document.querySelector('[data-wk-da-favcats]');
+  const countEl = document.querySelector('[data-wk-da-favcount]');
+  let only = '';
   const draw = () => {
-    const list = favs();
-    root.replaceChildren();
-    if (!list.length) {
-      root.append(el('p', 'wk-da-empty', T('Aucun favori pour le moment. Ajoutez une fiche avec l’étoile ☆ à côté de son titre.', 'No favourites yet. Add a page with the ☆ star next to its title.')));
-      return;
+    const all = favs();
+    const list = only ? all.filter((f) => (f.c || '\u0000') === only) : all;
+    root.querySelector('.wk-da-favlist')?.remove();
+    if (countEl) countEl.textContent = `(${all.length})`;
+    if (cats) {
+      const by = {};
+      all.forEach((f) => { const c = f.c || ''; by[c] = (by[c] || 0) + 1; });
+      cats.replaceChildren();
+      const mk = (val, label, n) => {
+        const li = el('li');
+        const b = el('button', 'wk-da-sidelink' + (only === val ? ' is-current' : ''));
+        b.type = 'button';
+        b.setAttribute('aria-pressed', String(only === val));
+        b.append(el('span', null, `${label} (${n})`), el('span', 'wk-da-chev'));
+        b.addEventListener('click', () => { only = val; draw(); });
+        li.append(b); cats.append(li);
+      };
+      if (all.length) mk('', T('Tous les favoris', 'All favourites'), all.length);
+      Object.entries(by).sort((a, b) => b[1] - a[1]).forEach(([c, n]) => mk(c || '\u0000', c || T('Sans catégorie', 'Uncategorised'), n));
     }
+    if (emptyBox) emptyBox.hidden = list.length > 0;
+    if (!list.length) return;
     const ul = el('ul', 'wk-da-favlist');
     for (const f of list) {
       const li = el('li', 'wk-da-favitem');
@@ -175,7 +195,7 @@ function renderFavPage() {
     }
     root.append(ul);
   };
-  document.addEventListener('wk-da-favs', draw);
+  document.addEventListener('wk-da-favs', () => { if (only && !favs().some((f) => (f.c || '\u0000') === only)) only = ''; draw(); });
   draw();
 }
 
@@ -190,6 +210,7 @@ function init() {
   addPageStar();
   starQuickSheet();
   renderFavPage();
+  if (document.querySelector('[data-wk-da-wloot],[data-wk-da-profs],[data-wk-da-farm]')) import('./wk-da-lot5.js?v=' + V);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 

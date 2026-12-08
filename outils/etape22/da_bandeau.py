@@ -17,6 +17,11 @@ SUB = {
            'bestiaire': 'Consultez les créatures et PNJ documentés de World of Warcraft Forever, zone par zone.',
            'article': 'Toute l’encyclopédie Wowkipedia, un article de référence.',
            'recherche': 'Retrouvez une zone, une créature, un PNJ, un objet ou une quête.',
+           'hub-outils': 'Une suite d’outils pratiques pour explorer, planifier et optimiser votre aventure.',
+           'worldloot': 'Recherchez des objets et filtrez leurs sources dans tout le monde.',
+           'professions': 'Toutes les professions, leurs recettes et leurs composants.',
+           'farm': 'Explorez des routes de farm selon la ressource.',
+           'favoris': 'Les fiches marquées d’une étoile, gardées dans ce navigateur.',
            '': 'Wowkipedia, l’encyclopédie de World of Warcraft Forever.'},
     'en': {'accueil': 'Your complete encyclopedia and essential tools for World of Warcraft Forever: data, maps, loot, guides and much more.',
            'ency': 'All the knowledge of World of Warcraft Forever.',
@@ -27,16 +32,33 @@ SUB = {
            'bestiaire': 'Browse the documented creatures and NPCs of World of Warcraft Forever, zone by zone.',
            'article': 'The whole Wowkipedia encyclopedia, a reference article.',
            'recherche': 'Find a zone, a creature, an NPC, an item or a quest.',
+           'hub-outils': 'A suite of handy tools to explore, plan and optimise your adventure.',
+           'worldloot': 'Search items and filter their sources across the world.',
+           'professions': 'Every profession, its recipes and its reagents.',
+           'farm': 'Explore farm routes by resource.',
+           'favoris': 'Pages marked with a star, kept in this browser.',
            '': 'Wowkipedia, the World of Warcraft Forever encyclopedia.'},
 }
 PH = {'fr': 'Rechercher une zone, une créature, un PNJ, un objet, une quête…',
       'en': 'Search for a zone, a creature, an NPC, an item, a quest…'}
 BTN = {'fr': 'Rechercher', 'en': 'Search'}
+LOCAL = {  # lot 5 : la barre du bandeau filtre l'outil de la page (sans JS : ?q= sur la même page)
+    'worldloot': {'fr': 'Rechercher un objet…', 'en': 'Search an item…'},
+    'professions': {'fr': 'Rechercher une recette ou un composant…', 'en': 'Search a recipe or a reagent…'},
+    'farm': {'fr': 'Rechercher une ressource ou une zone…', 'en': 'Search a resource or a zone…'},
+}
+EM = {'Butin mondial': 'Butin <span class="wk-da-band-em">mondial</span>', 'Routes de farm': 'Routes de <span class="wk-da-band-em">farm</span>',
+      'World loot': 'World <span class="wk-da-band-em">loot</span>', 'Farm routes': 'Farm <span class="wk-da-band-em">routes</span>'}
 LAB = {'fr': 'Rechercher dans le wiki', 'en': 'Search the wiki'}
 SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>'
 
 def section(rel):
     p = '/' + rel.replace('index.html', '')
+    if re.search(r'^/(fr/outils|en/tools)/$', p): return 'hub-outils'
+    if re.search(r'^/(fr/butin-mondial|en/world-loot)/$', p): return 'worldloot'
+    if re.search(r'^/(fr/metiers|en/professions)/$', p): return 'professions'
+    if re.search(r'^/(fr/routes-de-farm|en/farm-routes)/$', p): return 'farm'
+    if re.search(r'^/(fr/favoris|en/favourites)/$', p): return 'favoris'
     if re.search(r'/guides/(atlas-mondial|world-atlas)/', p): return 'atlas'
     if re.search(r'/guides/(simulateur-de-talents|talent-builder|generateur-de-leveling|leveling-builder)/', p): return 'outils'
     if re.search(r'/(actualites|news)/', p): return 'news'
@@ -66,13 +88,21 @@ def band(s, rel):
         h1 = re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S)
         title = html.escape(text_of(h1.group(1)) if h1 else 'Wowkipedia', quote=False)
         if rel in ('fr/guides/index.html', 'en/guides/index.html'): title = 'Guides'  # maquette 12
+        if sec == 'professions': title = 'Professions'  # maquette 08
         if sec in ('news', 'guides') and re.search(r'/(actualites|news|guides)/[^/]+/index\.html$', '/' + rel):
             title, sec = 'Article', 'article'  # maquette 16
         tag, endtag, aria = 'p', 'p', ' aria-hidden="true"'
+    plain = text_of(title)
+    if not home and plain in EM: title = EM[plain]
     long_cls = ' is-long' if len(text_of(title)) > 34 else ''
     sub = SUB[lang][sec]
     if home:
         search = '<div class="wk-da-band-search" data-wk-da-home-search></div>'
+    elif sec in LOCAL:
+        search = (f'<form class="wk-da-band-search" role="search" action="./" method="get" data-wk-da-local>'
+                  f'<label for="wk-da-q" class="visually-hidden">{LOCAL[sec][lang]}</label>{SVG}'
+                  f'<input id="wk-da-q" name="q" type="search" maxlength="120" autocomplete="off" placeholder="{LOCAL[sec][lang]}">'
+                  f'<button type="submit" class="wk-da-band-btn">{BTN[lang]}</button></form>')
     else:
         search = (f'<form class="wk-da-band-search" role="search" action="{base}wiki/" method="get">'
                   f'<label for="wk-da-q" class="visually-hidden">{LAB[lang]}</label>{SVG}'

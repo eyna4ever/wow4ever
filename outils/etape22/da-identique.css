@@ -617,3 +617,181 @@ html[data-theme="wow"] body.community .wk-forum-table:has(.wk-forum-empty) .wk-f
   .wk-da-layout.is-bestiary > .wk-da-side { order: 0; }
   .wk-da-bgrid > .wk-da-bph:nth-child(n+7) { display: none; }
 }
+
+/* ======================= Lot 5 : 10 Outils, 07 Butin mondial, 08 Professions, 09 Routes de farm, Mes favoris ======================= */
+html[data-theme="wow"] body.wk-da-hub main#main-content > .wk-da-hubfoot { max-width: 1440px; margin: 0 auto; }
+html[data-theme="wow"] body.wk-da-hub .wk-da-hubfoot .wk-da-star-page { display: none !important; }
+html[data-theme="wow"] body.wk-da-hub .wk-da-crumbs { margin: 0; padding: 0 4px; font-size: .8rem; }
+html[data-theme="wow"] body .wk-da-layout .wk-da-banner { display: block; margin: 0 0 12px; }
+html[data-theme="wow"] body .wk-da-layout .wk-da-banner img { border: 1px solid rgba(227, 180, 80, .55); }
+/* 10 : cartes d'outils */
+.wk-da-toolcards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html[data-theme="wow"] body .wk-da-layout .wk-da-tcard { display: grid; overflow: hidden; height: 100%; border: 2px solid var(--da-gold); border-radius: 8px; background: #0a0f1b;
+  color: #fbf3df !important; text-decoration: none !important; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .8); }
+html[data-theme="wow"] body .wk-da-layout .wk-da-tcard:hover, html[data-theme="wow"] body .wk-da-layout .wk-da-tcard:focus-visible { border-color: var(--da-gold-hi); box-shadow: 0 0 16px rgba(255, 196, 64, .35); }
+.wk-da-tcard-img img { display: block; width: 100%; height: auto; aspect-ratio: 274 / 126; object-fit: cover; }
+html[data-theme="wow"] body .wk-da-layout .wk-da-tcard-lab { display: flex; align-items: center; gap: 8px; min-height: 40px; margin: 0 5px 5px; padding: 3px 8px; border: 1px solid rgba(227, 180, 80, .7); border-radius: 5px;
+  background: linear-gradient(180deg, #161d2e, #090d18); font: 400 1.02rem/1.1 var(--da-serif); -webkit-text-stroke: .3px currentColor; color: #fbf3df; }
+.wk-da-tcard-ico img { display: block; width: 24px; height: 24px; }
+.wk-da-wbox .wk-da-empty-img img, .wk-da-discordbtn-ico img { mix-blend-mode: lighten; }
+@media (min-width: 700px) { .wk-da-toolcards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { html[data-theme="wow"] body .wk-da-layout .wk-da-tcard-lab { font-size: 1.12rem; } }
+/* 07 : butin mondial */
+.wk-da-wbox { display: grid; border: 1px solid rgba(227, 180, 80, .7); border-radius: 8px; background: rgba(6, 9, 16, .55); padding: 0 0 10px; }
+html[data-theme="wow"] body .wk-da-layout .wk-da-lt-head.is-3 { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0; padding: 0; margin: 0 0 4px;
+  border: 1px solid rgba(227, 180, 80, .5); border-radius: 6px 6px 0 0; }
+.wk-da-lt-head.is-3 > span { display: flex; align-items: center; gap: 8px; padding: 6px 12px; font-size: 1.08rem; }
+.wk-da-lt-head.is-3 > span + span { border-left: 1px solid rgba(227, 180, 80, .45); }
+.wk-da-lt-ico img { display: block; width: auto; height: 22px; }
+html[data-theme="wow"] body .wk-da-layout.is-wloot .wk-da-bstatus { margin: 4px 12px; }
+.wk-da-wrows { display: grid; gap: 0; padding: 0 8px; }
+.wk-da-wrows[hidden] { display: none; }
+.wk-da-wrow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 8px 6px; border-bottom: 1px solid rgba(227, 180, 80, .18); }
+.wk-da-wcell { min-width: 0; font-size: .84rem; color: #e8e2d0; }
+.wk-da-wcell.is-obj { display: flex; align-items: center; gap: 8px; }
+.wk-da-wicon { flex: 0 0 auto; width: 32px; height: 32px; border: 1px solid rgba(227, 180, 80, .6); border-radius: 4px; }
+.wk-da-wtxt { display: grid; min-width: 0; }
+html[data-theme="wow"] body .wk-da-layout .wk-da-wtxt .wk-da-loot-n { font-weight: 600; text-decoration: none; }
+html[data-theme="wow"] body .wk-da-layout a.wk-da-loot-n:hover { text-decoration: underline; }
+.wk-da-wcell small { display: block; color: #b9b09a; font-size: .74rem; line-height: 1.35; }
+.wk-da-wsrc { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.wk-da-wsrc li { display: flex; flex-wrap: wrap; gap: 0 6px; align-items: baseline; }
+.wk-da-wsrc li small { display: inline; }
+html[data-theme="wow"] body .wk-da-layout .wk-da-wzone { color: #ffd36a !important; }
+.wk-da-wcount { display: block; margin-top: 4px; color: #ffd36a; }
+html[data-theme="wow"] body .wk-da-layout .wk-da-wbox > .wk-da-empty { min-height: 300px; }
+.wk-da-wbox > .wk-da-empty[hidden] { display: none; }
+html[data-theme="wow"] body .wk-da-layout .wk-da-wbox > .wk-da-bmore { justify-self: center; margin-top: 10px; }
+@media (min-width: 700px) { .wk-da-wrow { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; } }
+@media (max-width: 699.98px) { .wk-da-lt-head.is-3 > span { font-size: .86rem; padding: 5px 6px; gap: 4px; } .wk-da-lt-ico img { height: 16px; } }
+/* 08 : professions */
+.wk-da-proflist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+html[data-theme="wow"] body .wk-da-layout .wk-da-prof { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 2px 12px 2px 6px; border: 1px solid rgba(227, 180, 80, .75); border-radius: 7px;
+  background: linear-gradient(180deg, #121a2c, #0a0f1b); color: #fbf3df !important; text-decoration: none !important; font: 400 1.12rem/1.1 var(--da-serif); -webkit-text-stroke: .3px currentColor; }
+html[data-theme="wow"] body .wk-da-layout .wk-da-prof:hover, html[data-theme="wow"] body .wk-da-layout .wk-da-prof:focus-visible { border-color: var(--da-gold-hi); color: #ffe39a !important; }
+html[data-theme="wow"] body .wk-da-layout .wk-da-prof.is-current { border-color: #ffe39a; box-shadow: 0 0 14px rgba(255, 196, 64, .35); background: linear-gradient(180deg, #3a2a0c, #171005); }
+.wk-da-prof-ico img { display: block; width: 50px; height: auto; }
+.wk-da-prof-n { flex: 1 1 auto; min-width: 0; }
+.wk-da-prof-c { flex: 0 0 auto; font: 600 .74rem/1 system-ui, sans-serif; -webkit-text-stroke: 0; color: #ffd36a; }
+html[data-theme="wow"] body .wk-da-layout .wk-da-prof.is-small { min-height: 34px; padding: 2px 10px; font-size: .95rem; }
+.wk-da-proflist.is-more { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+html[data-theme="wow"] body .wk-da-layout .wk-da-subhead.is-more { margin: 12px 0 6px; font-size: .95rem; color: #d9d1bd; }
+.wk-da-profview { min-width: 0; }
+.wk-da-hero { position: relative; display: grid; overflow: hidden; border: 1px solid rgba(227, 180, 80, .45); border-radius: 8px; background: #070b14; }
+.wk-da-hero-img img { display: block; width: 100%; height: auto; }
+.wk-da-hero-txt { display: grid; justify-items: center; gap: 6px; padding: 14px 16px 18px; text-align: center; }
+html[data-theme="wow"] body .wk-da-layout .wk-da-hero-txt .wk-da-empty-t { font-size: 1.6rem; }
+@media (min-width: 1100px) {
+  .wk-da-layout.is-prof { grid-template-columns: minmax(0, 330fr) minmax(0, 320fr) minmax(0, 735fr); }
+  .wk-da-hero-txt { position: absolute; inset: auto 0 0; padding: 60px 24px 22px; background: linear-gradient(180deg, transparent, rgba(5, 8, 15, .92) 46%); }
+  html[data-theme="wow"] body .wk-da-layout .wk-da-hero-txt .wk-da-empty-t { font-size: 2.1rem; }
+  .wk-da-hero-txt .wk-da-empty-p { max-width: 36em; font-size: 1rem; }
+}
+.wk-da-profdetail { display: grid; gap: 10px; }
+.wk-da-profhead { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid rgba(227, 180, 80, .55); border-radius: 8px; background: linear-gradient(180deg, #161d2e, #0a0f1b); }
+html[data-theme="wow"] body .wk-da-layout .wk-da-proftitle { margin: 0 !important; font: 400 1.6rem/1.1 var(--da-serif) !important; color: #fbf3df !important; -webkit-text-stroke: .4px currentColor; border: 0 !important; padding: 0 !important; }
+.wk-da-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.wk-da-chips li { padding: 2px 8px; border: 1px solid rgba(227, 180, 80, .55); border-radius: 999px; font-size: .74rem; color: #e8e2d0; background: #0a0f1b; }
+html[data-theme="wow"] body .wk-da-layout .wk-da-profhead .wk-da-outline { justify-self: start; }
+.wk-da-proftools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.wk-da-proftools .wk-da-nselect { width: auto; min-width: 200px; }
+.wk-da-rtable { display: grid; border: 1px solid rgba(227, 180, 80, .5); border-radius: 8px; overflow: hidden; }
+.wk-da-rrow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px 12px; padding: 7px 10px; border-top: 1px solid rgba(227, 180, 80, .18); font-size: .82rem; color: #e8e2d0; }
+.wk-da-rrow.is-head { display: none; border-top: 0; background: linear-gradient(180deg, #1a2236, #0e1424); font: 400 .98rem/1.2 var(--da-serif); color: #fbf3df; }
+html[data-theme="wow"] body .wk-da-layout .wk-da-rname { color: #ffd36a !important; font-weight: 600; }
+.wk-da-rskill { color: #d9d1bd; }
+.wk-da-rreag a { color: #e8e2d0 !important; }
+.wk-da-racq { color: #b9b09a; font-size: .76rem; }
+@media (min-width: 700px) {
+  .wk-da-rrow { grid-template-columns: minmax(0, 1.2fr) 70px minmax(0, 1.6fr) minmax(0, 1fr); }
+  .wk-da-rrow.is-head { display: grid; }
+}
+/* 09 : routes de farm */
+.wk-da-types.is-res { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+html[data-theme="wow"] body .wk-da-layout .wk-da-type.is-res { padding: 4px; }
+html[data-theme="wow"] body .wk-da-layout .wk-da-type.is-res .wk-da-type-ico img { height: 48px; }
+html[data-theme="wow"] body .wk-da-layout .wk-da-type.is-res > span:not(.wk-da-type-ico) { font-size: .68rem; }
+html[data-theme="wow"] body .wk-da-layout .wk-da-type.is-nd { opacity: .55; filter: grayscale(.6); cursor: not-allowed; }
+.wk-da-type.is-nd small { font-size: .58rem; color: #b9b09a; line-height: 1; }
+.wk-da-layout.is-farm .is-itin { display: grid; grid-template-rows: auto 1fr auto; gap: 10px; }
+.wk-da-itin { min-width: 0; min-height: 0; }
+.wk-da-itin .wk-da-empty { padding-top: 4px; }
+html[data-theme="wow"] body .wk-da-layout .wk-da-genbtn { width: 100%; min-height: 46px; border: 1px solid var(--da-gold); border-radius: 23px; background: linear-gradient(180deg, #ffd56b, #c88a1c);
+  color: #1b1305; font: 400 1.08rem/1 var(--da-serif); -webkit-text-stroke: .3px currentColor; cursor: pointer; }
+html[data-theme="wow"] body .wk-da-layout .wk-da-genbtn:disabled { background: linear-gradient(180deg, #3b3f4a, #23262e); color: #a8a69f; border-color: rgba(227, 180, 80, .45); cursor: not-allowed; }
+.wk-da-itinbox { display: grid; gap: 8px; text-align: left; }
+.wk-da-zsugg { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+html[data-theme="wow"] body .wk-da-layout .wk-da-zbtn { display: flex; width: 100%; justify-content: space-between; gap: 8px; padding: 6px 10px; border: 1px solid rgba(227, 180, 80, .6); border-radius: 6px;
+  background: #0a0f1b; color: #fbf3df; font: inherit; font-size: .86rem; cursor: pointer; }
+.wk-da-zbtn:hover { border-color: var(--da-gold-hi); }
+.wk-da-zbtn small { color: #ffd36a; }
+.wk-da-steps { margin: 0; padding: 0 0 0 26px; max-height: 260px; overflow: auto; font-size: .8rem; color: #e8e2d0; font-variant-numeric: tabular-nums; }
+.wk-da-topo { min-width: 0; }
+.wk-da-topo-img img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid rgba(227, 180, 80, .5); }
+.wk-da-routemap { position: relative; border: 1px solid rgba(227, 180, 80, .6); border-radius: 8px; overflow: hidden; background: #070b14; }
+.wk-da-routemap.is-c4 { aspect-ratio: 1002 / 668; }
+.wk-da-routemap.is-c1 { aspect-ratio: 1 / 1; }
+.wk-da-routetiles { display: grid; width: 102.196%; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.wk-da-routemap.is-c1 .wk-da-routetiles { width: 100%; grid-template-columns: minmax(0, 1fr); }
+.wk-da-routetiles img { display: block; width: 100%; height: auto; }
+.wk-da-routesvg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wk-da-routeline { fill: none; stroke: #ffd56b; stroke-width: 2; stroke-linejoin: round; stroke-dasharray: 7 4; filter: drop-shadow(0 0 2px #000); }
+.wk-da-routept { fill: #0b2a4a; stroke: #ffe39a; stroke-width: 1.6; }
+.wk-da-routept.is-start { fill: #ffd56b; stroke: #1b1305; }
+html[data-theme="wow"] body .wk-da-layout .wk-da-routecap { margin-top: 6px !important; }
+@media (min-width: 1100px) {
+  .wk-da-layout.is-farm { grid-template-columns: minmax(0, 330fr) minmax(0, 320fr) minmax(0, 735fr); }
+}
+/* Mes favoris */
+.wk-da-favbox { min-width: 0; }
+.wk-da-favbox > .wk-da-empty[hidden] { display: none; }
+.wk-da-favlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+html[data-theme="wow"] body .wk-da-layout .wk-da-favitem { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid rgba(227, 180, 80, .6); border-radius: 7px; background: #0a0f1b; }
+html[data-theme="wow"] body .wk-da-layout .wk-da-favitem > a { flex: 1 1 auto; display: grid; min-width: 0; color: #fbf3df !important; text-decoration: none !important; }
+.wk-da-favitem > a strong { font: 400 1.1rem/1.2 var(--da-serif); color: #ffd36a; }
+.wk-da-favitem > a span { font-size: .78rem; color: #b9b09a; }
+html[data-theme="wow"] body .wk-da-layout button.wk-da-sidelink { width: 100%; cursor: pointer; text-align: left; }
+@media (min-width: 1100px) { body.wk-da-hub .wk-da-layout > .wk-da-frame, body.wk-da-p-prof .wk-da-layout > .wk-da-frame { min-height: 560px; } }
+@media (max-width: 1099.98px) {
+  .wk-da-layout.is-prof > .is-profidx, .wk-da-layout.is-farm > .is-itin { order: 1; }
+  .wk-da-layout.is-prof > .is-profmain, .wk-da-layout.is-farm > .is-topo { order: 2; }
+  .wk-da-layout.is-prof > .wk-da-side.is-filters, .wk-da-layout.is-outils > .wk-da-side, .wk-da-layout.is-wloot > .wk-da-side { order: 3; }
+  .wk-da-layout.is-farm > .wk-da-side.is-filters { order: 0; }
+}
+/* 15 : connexion (/account/) — habillage seul */
+html[data-theme="wow"] body.community .wk-da-login { display: grid; gap: 12px; }
+.wk-da-loginstage { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; overflow: hidden; border: 1px solid rgba(227, 180, 80, .45); border-radius: 8px;
+  background: radial-gradient(ellipse at 50% 40%, #2a2016 0, #120e0a 55%, #07090f 100%); }
+html[data-theme="wow"] body .wk-da-layout .wk-da-loginstage > picture.wk-da-login-side { display: none; }
+.wk-da-login-side img { display: block; width: 100%; height: 100%; object-fit: cover; }
+html[data-theme="wow"] body.community .wk-da-logincard { display: grid; justify-items: center; gap: 10px; width: min(560px, 100%); margin: 18px 10px; padding: 20px 22px 18px; text-align: center;
+  border: 2px solid var(--da-gold); border-radius: 12px; background: #040b16; box-shadow: 0 0 0 1px #000, 0 0 28px rgba(255, 180, 60, .25), inset 0 0 0 1px rgba(255, 217, 121, .15); }
+.wk-da-login-logo img { display: block; width: min(300px, 70vw); height: auto; mix-blend-mode: lighten; }
+html[data-theme="wow"] body.community .wk-da-login-t { margin: 0; font: 400 2.2rem/1.05 var(--da-serif); -webkit-text-stroke: .5px currentColor; color: #fbf3df; }
+html[data-theme="wow"] body.community .wk-da-login-p { margin: 0; max-width: 26em; color: #e8e2d0; font-size: 1rem; line-height: 1.4; }
+.wk-da-login-form { display: grid; width: 100%; justify-items: center; }
+html[data-theme="wow"] body.community .wk-da-logincard button.wk-da-discordbtn { display: inline-flex; align-items: center; justify-content: center; gap: 14px; width: min(420px, 100%); min-height: 54px; padding: 4px 22px;
+  border: 2px solid var(--da-gold) !important; border-radius: 30px !important; background: linear-gradient(180deg, #5b63f0, #3a3fc0) !important; color: #fff !important; font: 400 1.15rem/1 var(--da-serif) !important; -webkit-text-stroke: .3px currentColor;
+  box-shadow: 0 0 0 1px #000, 0 6px 18px -6px #000; cursor: pointer; }
+html[data-theme="wow"] body.community .wk-da-logincard button.wk-da-discordbtn:hover, html[data-theme="wow"] body.community .wk-da-logincard button.wk-da-discordbtn:focus-visible { border-color: var(--da-gold-hi) !important; filter: brightness(1.08); }
+.wk-da-discordbtn-ico img { display: block; width: 38px; height: auto; border-radius: 6px; }
+html[data-theme="wow"] body.community .wk-da-logincard .muted, html[data-theme="wow"] body.community .wk-da-logincard .notice { margin: 0; font-size: .82rem; }
+html[data-theme="wow"] body.community .wk-da-backlink { color: #ffd36a !important; font: 400 1.05rem/1.2 var(--da-serif); }
+html[data-theme="wow"] body.community .wk-da-logininfo { padding: 0 6px; color: #b9b09a; font-size: .8rem; line-height: 1.45; }
+html[data-theme="wow"] body.community .wk-da-logininfo p { margin: 0 0 4px; }
+.wk-da-account { display: grid; gap: 10px; }
+@media (min-width: 900px) { .wk-da-account { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) {
+  .wk-da-loginstage { grid-template-columns: minmax(0, 274fr) minmax(0, 566fr) minmax(0, 356fr); align-items: stretch; min-height: 534px; }
+  html[data-theme="wow"] body .wk-da-layout .wk-da-loginstage > picture.wk-da-login-side { display: block; min-height: 0; }
+  html[data-theme="wow"] body.community .wk-da-logincard { align-self: center; width: auto; margin: 26px -10px; }
+  .wk-da-layout.is-account > .wk-da-frame { min-height: 560px; }
+}
+@media (max-width: 1099.98px) { .wk-da-layout.is-account > .wk-da-side { order: 3; } }
+@media (max-width: 699.98px) {
+  html[data-theme="wow"] body .wk-da-layout .wk-da-tcard-lab { gap: 6px; min-height: 44px; padding: 3px 6px; font-size: .9rem; overflow-wrap: normal; word-break: normal; hyphens: manual; }
+  .wk-da-tcard-ico img { width: 20px; height: 20px; }
+  .wk-da-lt-head.is-3 > span { overflow-wrap: normal; word-break: keep-all; white-space: nowrap; font-size: .8rem; }
+  html[data-theme="wow"] body.community .wk-da-logincard button.wk-da-discordbtn { gap: 8px; padding: 4px 14px; font-size: 1rem !important; }
+  html[data-theme="wow"] body.community .wk-da-login-t { font-size: 1.8rem; }
+}

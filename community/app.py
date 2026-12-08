@@ -885,8 +885,8 @@ def create_app(test_config=None):
             pass
         elif re.fullmatch(r'assets/da-maquettes/[a-z0-9-]+\.(?:webp|png)',path):
             pass  # étape 22 : visuels DA (voir assets/da-maquettes/PROVENANCE.md)
-        elif re.fullmatch(r'data/da-[a-z0-9-]+\.json',path) or path=='wk-da.js':
-            pass  # étape 22 (t565u) : listes réelles (actualités, guides, butin) et fonctions de la maquette
+        elif re.fullmatch(r'data/da-[a-z0-9-]+\.json',path) or path in ('wk-da.js','wk-da-lot5.js'):
+            pass  # étape 22 (t565u, lot 5) : listes réelles (actualités, guides, butin, métiers, récolte) et fonctions des maquettes
         elif re.fullmatch(r'assets/carte/[0-9]{1,5}/(?:r[0-9]{1,2}-c[0-9]{1,2}\.webp|donnees\.json)',path):
             pass  # v43: carte interactive (images officielles du jeu + repères à confirmer)
         elif re.fullmatch(r'assets/atlas/(?:search-v49\.json|zones/[0-9]{1,5}\.json)',path):

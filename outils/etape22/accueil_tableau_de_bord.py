@@ -26,26 +26,26 @@ T = {
             atlas_btn='Ouvrir l’atlas complet', fiche='Fiche rapide', fiche_sub='Une fiche publiée du wiki.', fiche_btn='Voir la fiche complète', stats='Statistiques',
             stats_note='Fiches publiées, comptées dans le wiki.', creatures='Créatures et PNJ', items='Objets', quests='Quêtes', zones='Zones',
             dirs=dict(creatures='creatures', items='objets', quests='quetes', zones='zones'), hogger='creatures/hogger-448', name='Hogger', kind='Créature',
-            cards=[('ico-atlas', 'Atlas mondial', 'Cartes, zones, PNJ et ressources', 'guides/atlas-mondial/'),
-                   ('ico-recherche', 'Recherche', 'Tout le wiki de A à Z', 'wiki/'),
-                   ('ico-leveling', 'Générateur de leveling', 'Parcours par zones', 'guides/generateur-de-leveling/'),
-                   ('ico-bestiaire', 'Bestiaire', 'Créatures, boss et butins', 'creatures/bestiaire/'),
-                   ('ico-butin', 'Objets', 'Fiches et tables de butin', 'objets/'),
-                   ('ico-gemme', 'Simulateur de talents', 'Arbres de talents', 'guides/simulateur-de-talents/'),
-                   ('ico-metiers', 'Métiers', 'Recettes et composants', 'metiers/'),
-                   ('ico-guides', 'Guides', 'Bien débuter et progresser', 'guides/')]),
+            cards=[('ico-atlas', 'Atlas interactif', 'Cartes, zones, PNJ, ressources', 'guides/atlas-mondial/'),
+                   ('ico-recherche', 'Recherche avancée', 'Filtres et données détaillées', 'wiki/'),
+                   ('ico-leveling', 'Constructeur de leveling', 'Parcours par zones', 'guides/generateur-de-leveling/'),
+                   ('ico-bestiaire', 'Bestiaire', 'PNJ, créatures et leurs butins', 'creatures/bestiaire/'),
+                   ('ico-butin', 'Tables de loot', 'Fiches d’objets et tables de butin', 'objets/'),
+                   ('ico-gemme', 'World Loot', 'Butin mondial : {wl} entrées', 'butin-mondial/'),
+                   ('ico-metiers', 'Professions', 'Recettes, composants et niveaux', 'metiers/'),
+                   ('ico-guides', 'Routes de farm', 'Itinéraires de récolte (herbes, minerais)', 'routes-de-farm/')]),
  'en': dict(tools='Quick tools', tools_sub='Tools already available on Wowkipedia.', atlas='Interactive atlas', atlas_sub='Client maps, zones and markers.',
             atlas_btn='Open the full atlas', fiche='Quick sheet', fiche_sub='A published wiki sheet.', fiche_btn='See the full sheet', stats='Statistics',
             stats_note='Published sheets, counted in the wiki.', creatures='Creatures and NPCs', items='Items', quests='Quests', zones='Zones',
             dirs=dict(creatures='creatures', items='items', quests='quests', zones='zones'), hogger='creatures/hogger-448', name='Hogger', kind='Creature',
-            cards=[('ico-atlas', 'World atlas', 'Maps, zones, NPCs and resources', 'guides/world-atlas/'),
-                   ('ico-recherche', 'Search', 'The whole wiki A to Z', 'wiki/'),
+            cards=[('ico-atlas', 'Interactive atlas', 'Maps, zones, NPCs, resources', 'guides/world-atlas/'),
+                   ('ico-recherche', 'Advanced search', 'Filters and detailed data', 'wiki/'),
                    ('ico-leveling', 'Leveling builder', 'Zone-by-zone route', 'guides/leveling-builder/'),
-                   ('ico-bestiaire', 'Bestiary', 'Creatures, bosses and loot', 'creatures/bestiary/'),
-                   ('ico-butin', 'Items', 'Sheets and loot tables', 'items/'),
-                   ('ico-gemme', 'Talent builder', 'Talent trees', 'guides/talent-builder/'),
-                   ('ico-metiers', 'Professions', 'Recipes and reagents', 'professions/'),
-                   ('ico-guides', 'Guides', 'Get started and progress', 'guides/')]),
+                   ('ico-bestiaire', 'Bestiary', 'NPCs, creatures and their loot', 'creatures/bestiary/'),
+                   ('ico-butin', 'Loot tables', 'Item pages and loot tables', 'items/'),
+                   ('ico-gemme', 'World Loot', 'World loot: {wl} entries', 'world-loot/'),
+                   ('ico-metiers', 'Professions', 'Recipes, reagents and skill levels', 'professions/'),
+                   ('ico-guides', 'Farm routes', 'Gathering routes (herbs, ores)', 'farm-routes/')]),
 }
 STAT_ICONS = {  # SVG simples, trait or
  'creatures': '<path d="M7 14c-2 0-3-1.5-3-3s1-3 2.5-3S9 9.5 9 11s-.8 3-2 3zm10 0c-1.2 0-2-1.5-2-3s1-3 2.5-3S20 9.5 20 11s-1 3-3 3zM12 21c-3 0-5-1.6-5-3.5S9.2 14 12 14s5 1.6 5 3.5S15 21 12 21zM9.5 8C8.4 8 8 6.8 8 5.5S8.6 3 9.6 3 11 4.2 11 5.5 10.6 8 9.5 8zm5 0C13.4 8 13 6.8 13 5.5S13.6 3 14.6 3 16 4.2 16 5.5 15.6 8 14.5 8z"/>',
@@ -127,7 +127,7 @@ def block(lang, pre):
              'ico-gemme': (54, 51), 'ico-metiers': (60, 46), 'ico-guides': (54, 51)}
     cards = ''.join(f'<a class="wk-da-tool" href="{pre}{lang}/{href}">{pic(ic, *sizes[ic], "wk-da-tool-ico")}'
                     f'<span class="wk-da-tool-txt"><strong>{esc(n)}</strong><span>{esc(d)}</span></span></a>'
-                    for ic, n, d, href in t['cards'])
+                    for ic, n, d, href in [(a, b, c.replace('{wl}', fmt(json.loads((W / 'data/da-world-loot.json').read_text('utf-8'))['count'], lang)), e) for a, b, c, e in t['cards']])
     atlas_href = f'{pre}{lang}/' + t['cards'][0][3]
     tiles = ''.join(f'<img src="{pre}assets/carte/1429/{"fr/" if lang == "fr" else ""}r{r}-c{c}.webp" width="256" height="256" alt="" loading="lazy" decoding="async">'
                     for r in range(3) for c in range(4))

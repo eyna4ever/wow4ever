@@ -39,5 +39,10 @@ Mêmes source, autorisation et réserve (droits non vérifiés). Découpes Pillo
 | a-une, a-articles, a-guides, a-maj, a-retour, a-cote | 13 | vignettes décoratives du fil éditorial (sans lien avec le contenu) |
 | art-hero, art-vue, art-sources | 16 | héros d'article, vignettes des sections |
 | f-banniere, f-bulles | 14 | bannière du cadre « Forums », état vide |
+| o-banniere, o-atlas … o-farm (8), oi-* (8) | 10 | bannière et cartes du hub Outils, icônes des libellés |
+| w-banniere, w-prov, w-gemme | 07 | bannière, icône Provenance, état vide du Butin mondial |
+| p-atelier, p-forge … p-menuiserie (8) | 08 | héros « Choisissez une profession », icônes de la liste des professions |
+| r-itineraire, r-carte, r-minerai … r-potion (8) | 09 | état vide Itinéraire, carte d'attente, tuiles Ressource |
+| c-gauche, c-droite, c-discord, c-discord-mini | 15 | décor latéral, logo et icône du bouton de connexion Discord |
 
 Police : `wiki/assets/marcellus-latin.woff2` (Marcellus, SIL Open Font License 1.1, texte de licence dans `outils/etape22/polices/OFL-Marcellus.txt`), servie localement (CSP font-src 'self').

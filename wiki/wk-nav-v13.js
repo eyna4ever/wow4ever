@@ -396,6 +396,7 @@ function daSection(pathname) {
   if (/^\/community(\/|$)/.test(p) || /^\/account(\/|$)/.test(p)) return 'forum';
   if (/\/guides\/(atlas-mondial|world-atlas)\//.test(p)) return 'atlas';
   if (/\/guides\/(simulateur-de-talents|talent-builder|generateur-de-leveling|leveling-builder|artisanat|crafting)/.test(p)) return 'outils';
+  if (/\/(fr\/(outils|butin-mondial|routes-de-farm|favoris|metiers)|en\/(tools|world-loot|farm-routes|favourites|professions))\/$/.test(p)) return 'outils';  /* lot 5 */
   if (/\/(guides|actualites|news)\//.test(p)) return 'guides';
   if (/\/(fr|en)\/?$/.test(p) || p === '/') return 'accueil';
   if (/\/(zones|donjons-raids|dungeons-raids|jcj|pvp|le-jeu|the-game|encyclopedie|encyclopedia|races|classes|creatures|quetes|quests|objets|items|metiers|professions|glossaire|glossary|wiki)\//.test(p)) return 'ency';
@@ -468,8 +469,19 @@ function buildDaTabs(header, nav, lang) {
   });
   link('atlas', 'Atlas', prefix + (lang === 'en' ? '/guides/world-atlas/' : '/guides/atlas-mondial/'));
   panelTab('outils', t(lang, 'Outils', 'Tools'), (ul) => {
+    /* Étape 22 lot 5 : hub Outils et pages de la maquette 10 en tête, puis les outils publiés (sans doublon) */
+    const en = lang === 'en';
+    [[en ? '/tools/' : '/outils/', t(lang, 'Tous les outils', 'All tools')],
+     [en ? '/world-loot/' : '/butin-mondial/', t(lang, 'Butin mondial (World Loot)', 'World loot')],
+     [en ? '/professions/' : '/metiers/', 'Professions'],
+     [en ? '/farm-routes/' : '/routes-de-farm/', t(lang, 'Routes de farm', 'Farm routes')],
+     [en ? '/creatures/bestiary/' : '/creatures/bestiaire/', t(lang, 'Bestiaire', 'Bestiary')],
+     [en ? '/favourites/' : '/favoris/', t(lang, 'Mes favoris', 'My favourites')]].forEach(([h, l]) => ul.append(linkItem(prefix + h, l)));
+    const seen = new Set([...ul.querySelectorAll('a[href]')].map((a) => new URL(a.getAttribute('href'), location.href).pathname));
+    const before = ul.children.length;
     if (toolsLi) copyLinks(toolsLi, ul);
-    else {
+    [...ul.children].slice(before).forEach((li) => { const a = li.querySelector('a[href]'); if (a && seen.has(new URL(a.getAttribute('href'), location.href).pathname)) li.remove(); });
+    if (!toolsLi) {
       ul.append(linkItem(prefix + (lang === 'en' ? '/guides/world-atlas/' : '/guides/atlas-mondial/'), t(lang, 'Atlas mondial', 'World atlas')));
       ul.append(linkItem(prefix + (lang === 'en' ? '/guides/talent-builder/' : '/guides/simulateur-de-talents/'), t(lang, 'Simulateur de talents', 'Talent builder')));
       ul.append(linkItem(prefix + (lang === 'en' ? '/guides/leveling-builder/' : '/guides/generateur-de-leveling/'), t(lang, 'Générateur de leveling', 'Leveling builder')));

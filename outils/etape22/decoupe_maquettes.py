@@ -129,3 +129,26 @@ LOT4 = {
 for src, boxes in LOT4.items():
     for name, box in boxes.items():
         crop_save(src, name, box)
+
+# --- Lot 5 (outils, butin mondial, professions, routes de farm, connexion) ---------------------
+LOT5 = {
+ '10-outils.png': {'o-banniere': (470, 305, 1650, 418)},
+ '07-world-loot.png': {'w-banniere': (480, 307, 1640, 440), 'w-prov': (1239, 459, 1273, 496), 'w-gemme': (985, 536, 1077, 629)},
+ '08-professions.png': {'p-atelier': (822, 301, 1648, 648)},
+ '09-farm.png': {'r-itineraire': (455, 322, 752, 497), 'r-carte': (792, 306, 1648, 838)},
+ '15-connexion.png': {'c-gauche': (454, 300, 728, 834), 'c-droite': (1290, 300, 1646, 834), 'c-discord': (849, 350, 1150, 458), 'c-discord-mini': (807, 609, 867, 651)},
+}
+for i, (n, x) in enumerate([('atlas', 470), ('recherche', 765), ('leveling', 1055), ('bestiaire', 1350)]):
+    LOT5['10-outils.png'][f'o-{n}'] = (x + 4, 441, x + 278, 567)
+    LOT5['10-outils.png'][f'oi-{n}'] = (x + 18, 576, x + 50, 608)
+for i, (n, x) in enumerate([('loot', 470), ('worldloot', 765), ('professions', 1055), ('farm', 1350)]):
+    LOT5['10-outils.png'][f'o-{n}'] = (x + 4, 636, x + 278, 762)
+    LOT5['10-outils.png'][f'oi-{n}'] = (x + 18, 769, x + 50, 801)
+for n, c in zip(['forge', 'alchimie', 'couture', 'cuir', 'joaillerie', 'herbes', 'minage', 'menuiserie'], [348, 410, 472, 534, 596, 656, 718, 780]):
+    LOT5['08-professions.png'][f'p-{n}'] = (493, c - 26, 559, c + 26)
+for n, (x0, x1), (y0, y1) in [('minerai', (57, 135), (412, 488)), ('herbe', (152, 228), (412, 488)), ('bois', (238, 316), (412, 488)), ('cristal', (325, 402), (412, 488)),
+                              ('gemme', (57, 135), (504, 580)), ('cuir', (152, 228), (504, 580)), ('lingot', (238, 316), (504, 580)), ('potion', (325, 402), (504, 580))]:
+    LOT5['09-farm.png'][f'r-{n}'] = (x0 + 5, y0 + 5, x1 - 5, y1 - 5)
+for src, boxes in LOT5.items():
+    for name, box in boxes.items():
+        crop_save(src, name, box)
