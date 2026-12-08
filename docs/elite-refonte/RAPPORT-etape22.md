@@ -21,21 +21,15 @@ Branche `feature/elite-22-css-unique` (2da38f6796), jeton 491e37, hors ligne.
 
 Contrôle (36 chargements, CSP de prod) : 1 feuille, aucun débordement à 360 px, aucun texte vertical, aucune erreur.
 
-## DA des maquettes
-- Visuels découpés dans `wiki/assets/da-maquettes/`, `PROVENANCE.md` : droits non vérifiés, autorisés par Mathieu.
-- Appliqué : fond bleu nuit, cadres or à coins ornés, titres et boutons or, onglet actif encadré, panorama dans l'en-tête.
-- Accueil : outils rapides (8 fonctions réelles), aperçu de l'Atlas, fiche rapide Hogger (vraies données), statistiques comptées dans le dépôt (1 032 / 1 899 / 23 / 54). Les modules existants sont conservés.
-- **Écart avec « identique » (NO-GO) :** la composition des maquettes n'est pas reproduite page par page. Restent à faire :
-  - l'en-tête « barre + bandeau titre + recherche » ;
-  - les grilles illustrées de l'encyclopédie ;
-  - les pages 03 à 16.
-- **Fonctions absentes des maquettes :**
-  - cloche de notifications, favoris et étoile : non affichées ;
-  - « Mon compte » : relié à la vraie page `/account/` (connexion Discord) ;
-  - World Loot (07), Routes de farm (09) et le hub Outils (10) n'existent pas : planches faites avec la page réelle la plus proche.
+## DA des maquettes — « identique » (t564u/t565u)
+- Visuels : découpes des maquettes uniquement (`wiki/assets/da-maquettes/`, `PROVENANCE.md`, droits non vérifiés). Anciens héros, panorama et écussons retirés de l'en-tête. Police Marcellus (OFL) servie localement.
+- **Lot 1 (fait)** : barre du haut de la maquette 00 (logo, onglets Accueil/Encyclopédie/Atlas/Outils/Guides/Forum, recherche, cloche, compte) ; bandeau titre (panorama, blasons, titre, ornement, grande recherche) sur 6 305 pages. Cloche = vraies actualités et guides datés, « Nouveau » en localStorage. Compte = vrai `/account/` + « Mes favoris ». Étoile favoris (localStorage) sur les fiches.
+- **Lot 2 (fait)** : accueil identique à 00. Vraie carte d'Elwynn du client, vrais repères filtrables et zoom ; fiche Hogger (niveau, butin réel, coordonnées) ; statistiques 1 032 / 1 899 / 23 / 54 ; 3 dernières actualités ; 3 guides. Anciens modules masqués.
+- **Écarts restants** : « Navigation » et numéros d'annotation non repris ; sélecteur FR/EN conservé ; Faction et Ressources de Hogger « Non documenté » ; page « Mes favoris » à créer (lot 3) ; personnalisation des modules de l'accueil masquée.
+- **À faire (lots 3+)** : pages 01–16 (encyclopédie, atlas, recherche, fiche, bestiaire, loot, guides, actualités, article, forum), hubs Outils/World Loot/Professions, routes de farm, habillage `/account/`, bandeau du forum.
 
 ## Tests
-- Nouveau `test_refonte_etape22` : OK (1 feuille par page, 360/1440, 491e36 conservé, comptes réels, provenance).
+- `test_refonte_etape22` : OK. `test_da_identique` : OK (bandeau partout, accueil 00, données réelles, visuels des maquettes seulement).
 - `test_loot_rates` : OK.
 - Étapes 15–21 : seuls échouent les jetons figés. Contraste de l'étape 18 OK.
 - `test_community` : les 3 695 échecs existaient déjà. +1 : `PROVENANCE.md`, volontairement non servi.
@@ -44,4 +38,4 @@ Contrôle (36 chargements, CSP de prod) : 1 feuille, aucun débordement à 360 p
 Safari/iOS, Firefox, nginx réel, forum connecté.
 
 ## Retour arrière
-Ne pas fusionner la branche, ou `git revert` du commit. Les anciennes feuilles sont intactes.
+Ne pas fusionner la branche, ou `git revert` des commits. Les anciennes feuilles sont intactes.
