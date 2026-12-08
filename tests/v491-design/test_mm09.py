@@ -126,13 +126,15 @@ class MM09Restructure(unittest.TestCase):
     def test_home_independent_of_encyclopedia(self):
         for path in (HOME_FR, HOME_EN, WIKI / "index.html"):
             html = path.read_text(encoding="utf-8")
-            self.assertIn("no-side", html)
+            # Étape 22 : l'accueil DA (body.wk-da-home) n'a pas de colonne Encyclopédie ;
+            # le bandeau DA remplace l'ancienne ligne d'accueil, le tableau de bord le portail.
+            self.assertIn("wk-da-home", html)
             self.assertNotIn('id="v39-side"', html)
             self.assertNotIn("v2-hero-title", html)
             self.assertNotIn("v2-hero-kicker", html)
-            self.assertIn("wk-home-line", html)
+            self.assertIn('class="wk-da-band"', html)
             self.assertIn('id="wk-home-search"', html)
-            self.assertIn("wk-portal-card", html)
+            self.assertIn('class="wk-da-dash"', html)
             self.assertIn("data-community-link", html)
             self.assertIn("491e07", html)
 

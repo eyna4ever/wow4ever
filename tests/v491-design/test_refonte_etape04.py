@@ -60,7 +60,9 @@ class RefonteEtape04Dashboard(unittest.TestCase):
         self.assertEqual(data["catalog_total"], 62911)
         self.assertEqual(data["published"]["fr"]["zones"], 54)
         self.assertEqual(data["published"]["fr"]["creatures"], 1032)
-        self.assertEqual(data["published"]["fr"]["actualites"], 21)
+        # Étape 22 : le compteur suit les dossiers d'actualités publiés (22 aujourd'hui).
+        folders = [p for p in (WIKI / "fr/actualites").iterdir() if p.is_dir()]
+        self.assertEqual(data["published"]["fr"]["actualites"], len(folders))
         self.assertEqual(data["published"]["fr"]["guides"], 19)
         self.assertEqual(data["published"]["fr"]["metiers"], 28)
         self.assertEqual(data["catalog_counts"]["item"], 26274)
@@ -97,11 +99,24 @@ class RefonteEtape04Dashboard(unittest.TestCase):
 
     def test_news_rows_have_no_images_and_have_sources(self):
         fr = self.pages[WIKI / "fr/index.html"]
-        news = fr[fr.find("portal-news-title") : fr.find("tools-title")]
-        self.assertNotIn("<img", news)
-        self.assertIn("wk-ds-news", news)
-        self.assertIn("https://us.forums.blizzard.com", news)
-        self.assertIn("rel=\"noopener noreferrer\"", news)
+        # Étape 22 : la section actualités de l'accueil est le panneau DA .wk-da-newsbox.
+        start = fr.find('class="wk-da-panel wk-da-newsbox"')
+        self.assertGreater(start, 0)
+        news = fr[start : fr.find("</section>", start)]
+        # Les vignettes DA des maquettes sont admises ; pas d'ancienne figure décorative.
+        for tag in re.findall(r"<img\b[^>]*>", news):
+            self.assertIn("assets/da-maquettes/", tag)
+        self.assertNotIn("v39-figure", news)
+        self.assertNotIn("v2-card-img", news)
+        self.assertIn("wk-da-news", news)
+        # Étape 22 : les lignes de l'accueil renvoient aux articles du wiki ; les sources
+        # externes (noopener) sont portées par chaque article.
+        links = [h for h in re.findall(r'href="([^"]+)"', news) if "/actualites/" in h and not h.rstrip("/").endswith("actualites")]
+        self.assertGreaterEqual(len(links), 3)
+        for h in links:
+            art = (WIKI / "fr" / h.split("fr/", 1)[1].strip("/") / "index.html")
+            self.assertTrue(art.is_file(), h)
+            self.assertIn('rel="noopener noreferrer"', art.read_text(encoding="utf-8"), h)
 
     def test_main_wiki_links_resolve_in_tree(self):
         fr = self.pages[WIKI / "fr/index.html"]
@@ -111,6 +126,10 @@ class RefonteEtape04Dashboard(unittest.TestCase):
         skip_prefix = ("http://", "https://", "/community/", "/account/", "/privacy/", "mailto:")
         for href in hrefs:
             if href.startswith(skip_prefix) or href.startswith("#"):
+                continue
+            # étape 22 : retirer ?query et #fragment (ex. atlas-mondial/?z=1429) avant de résoudre
+            href = href.split("#", 1)[0].split("?", 1)[0]
+            if not href:
                 continue
             # resolve relative to wiki/fr/index.html
             target = (WIKI / "fr" / href).resolve()

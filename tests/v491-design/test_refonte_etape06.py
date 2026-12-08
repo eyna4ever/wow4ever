@@ -60,7 +60,9 @@ class RefonteEtape06Ency(unittest.TestCase):
     def test_no_decorative_images_in_list_mains(self):
         for rel in LISTS:
             main = main_of(ROOT / rel)
-            self.assertNotIn("<img", main, rel)
+            # Étape 22 (DA) : seules les icônes/vignettes des maquettes sont admises.
+            for tag in re.findall(r"<(?:img|source)\b[^>]*>", main):
+                self.assertIn("assets/da-maquettes/", tag, rel)
             self.assertNotIn("v2-card-img", main, rel)
             self.assertNotIn("v2-lead-img", main, rel)
             self.assertNotRegex(main, r"ne constitue pas une source", rel)

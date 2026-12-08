@@ -30,8 +30,9 @@ class RefonteEtape05News(unittest.TestCase):
     def test_lists_have_no_images(self):
         for path in (FR, EN):
             main = _main(path)
-            self.assertNotIn("<img", main, path)
-            self.assertNotIn("<picture", main, path)
+            # Étape 22 (DA) : seules les vignettes/icônes des maquettes sont admises.
+            for tag in re.findall(r"<(?:img|source)\b[^>]*>", main):
+                self.assertIn("assets/da-maquettes/", tag, path)
             self.assertNotIn("v2-card-img", main, path)
             self.assertIn("wk-ds-news", main)
 
@@ -43,7 +44,9 @@ class RefonteEtape05News(unittest.TestCase):
             times = re.findall(r'<time datetime="([^"]+)">', art.group(1))
             self.assertTrue(times, "row without a publication date")
             dates.append(times[0])
-        self.assertEqual(len(dates), 20)
+        # Étape 22 : 21 articles listés (22 dossiers dont le bouchon de fusion podcast).
+        listed = [p for p in (ROOT / "wiki/fr/actualites").iterdir() if p.is_dir() and p.name != "podcast-wow-forever-la-technique"]
+        self.assertEqual(len(dates), len(listed))
         self.assertEqual(dates, sorted(dates, reverse=True))
 
     def test_existing_tabs_preserved(self):
@@ -81,7 +84,10 @@ class RefonteEtape05News(unittest.TestCase):
         art = (ROOT / "wiki/fr/actualites/sanctions-abus-blackmaw-hold/index.html").read_text(encoding="utf-8")
         main = art[art.find("<main") : art.find("</main>")]
         self.assertNotIn('class="v39-figure"', main)
-        self.assertNotIn("<img", main)
+        # Étape 22 (DA) : la colonne latérale DA a ses icônes ; le corps de l'article reste sans image.
+        body = re.sub(r"<!-- e22-side:debut -->.*?<!-- e22-side:fin -->", "", main, flags=re.S)
+        for tag in re.findall(r"<img\b[^>]*>", body):
+            self.assertIn("assets/da-maquettes/", tag)
         self.assertIn('id="page-title"', art)
         self.assertIn("<title>Forever: Blizzard retire l’or et suspend des comptes après l’abus de butin au Repaire des Noiregueules", art)
         merge = (ROOT / "wiki/fr/actualites/podcast-wow-forever-la-technique/index.html").read_text(encoding="utf-8")

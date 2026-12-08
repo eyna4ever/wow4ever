@@ -23,15 +23,14 @@ CATALOG = WIKI / "assets/search/catalog-v49.json"
 class MM08PortalSearchMap(unittest.TestCase):
     def test_home_has_portal_sections_and_cards(self):
         html = HOME_FR.read_text(encoding="utf-8")
-        for sid in ("portal-articles", "portal-news", "portal-patches", "portal-encyclo", "portal-updated", "portal-guides"):
-            self.assertIn(f'data-portal="{sid}"', html, sid)
-        self.assertIn("wk-portal-card", html)
-        self.assertIn("wk-portal-thumb", html)
-        self.assertIn("wk-portal-title", html)
-        self.assertIn("wk-portal-summary", html)
-        self.assertIn("wk-portal-date", html)
-        self.assertIn("wk-portal-cat", html)
-        self.assertIn("Publié le", html)
+        # Étape 22 (DA des maquettes) : le portail mm08 (data-portal / wk-portal-*) est
+        # remplacé par le tableau de bord DA. Même intention : l'accueil propose les
+        # rubriques outils, Atlas, fiche rapide, statistiques, actualités et guides.
+        for cls in ("wk-da-tools", "wk-da-atlas", "wk-da-fiche", "wk-da-statsbar", "wk-da-newsbox", "wk-da-guidesbox"):
+            self.assertIn(f'class="wk-da-panel {cls}"' if cls != "wk-da-statsbar" else f'class="{cls}"', html, cls)
+        for title in ("Outils rapides", "Atlas", "Fiche rapide", "Statistiques", "Actualités & derniers articles", "Guides recommandés"):
+            self.assertTrue(title in html or title.replace("&amp;", "&") in html, title)
+        self.assertIn("<time datetime=", html)
         self.assertIn("Mis à jour le", html)
         self.assertIn('id="wk-home-search"', html)
         self.assertIn("491e07", html)
@@ -41,10 +40,10 @@ class MM08PortalSearchMap(unittest.TestCase):
         root = HOME_ROOT.read_text(encoding="utf-8")
         en = HOME_EN.read_text(encoding="utf-8")
         self.assertIn('id="wk-home-search"', root)
-        self.assertIn("wk-portal-card", root)
-        self.assertIn("Latest articles", en)
-        self.assertIn("Patch notes and important changes", en)
-        self.assertIn("Recently updated sheets", en)
+        self.assertIn('class="wk-da-dash"', root)
+        self.assertIn("News & latest articles", en)
+        self.assertIn("Recommended guides", en)
+        self.assertIn("Quick tools", en)
 
     def test_portal_uses_real_dates_only(self):
         html = HOME_FR.read_text(encoding="utf-8")
