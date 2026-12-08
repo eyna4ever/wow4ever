@@ -253,3 +253,129 @@ if (preview) {
     }).observe(results, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
   }
 }
+
+/* ---------- lot 4 : 05 bestiaire (catalogue par zone, données réelles data/zones/*-bestiaire.json) ---------- */
+const best = document.querySelector('[data-wk-da-bestiary]');
+if (best) {
+  const L = best.dataset.lang === 'en' ? 'en' : 'fr';
+  const base = best.dataset.data;
+  const sel = best.querySelector('[data-wk-da-bzone]');
+  const grid = best.querySelector('[data-wk-da-bgrid]');
+  const status = best.querySelector('[data-wk-da-bstatus]');
+  const more = best.querySelector('[data-wk-da-bmore]');
+  const detail = best.querySelector('[data-wk-da-bdetail]');
+  const emptyDetail = Array.from(detail.childNodes);
+  const placeholders = Array.from(grid.childNodes);
+  const filters = new Set();
+  const ROLE = { fr: { giver: 'Donneur de quête', ender: 'Fin de quête', vendor: 'Vendeur', dropper: 'Butin', target: 'Cible de quête' },
+    en: { giver: 'Quest giver', ender: 'Quest ender', vendor: 'Vendor', dropper: 'Loot', target: 'Quest target' } }[L];
+  const ND = T('Non documenté', 'Not documented');
+  let data = null; let list = []; let shown = 0;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const nm = (o) => (o && o.name && (o.name[L] || o.name.fr || o.name.en)) || ND;
+  const lvl = (n) => (n.levelMin == null ? ND : (n.levelMax && n.levelMax !== n.levelMin ? `${n.levelMin}–${n.levelMax}` : String(n.levelMin)));
+  const pct = (v) => `${String(v).replace('.', L === 'fr' ? ',' : '.')} %`;
+  const match = (n) => {
+    for (const f of filters) {
+      const [k, v] = f.split(':');
+      if (k === 'rank' && String(n.rank) !== v) return false;
+      if (k === 'role' && !(n.roles || []).includes(v)) return false;
+      if (k === 'loot' && !(n.lootOfficial && n.lootOfficial.length)) return false;
+    }
+    return true;
+  };
+  const showDetail = (n, btn) => {
+    grid.querySelectorAll('.wk-da-bcard.is-current').forEach((b) => b.classList.remove('is-current'));
+    if (btn) btn.classList.add('is-current');
+    const box = el('div', 'wk-da-quick');
+    box.append(el('strong', 'wk-da-quick-name', nm(n)));
+    const dl = el('dl', 'wk-da-dl');
+    const row = (k, v) => { dl.append(el('dt', '', k), el('dd', '', v)); };
+    row(T('Niveau', 'Level'), lvl(n));
+    row(T('Rang', 'Rank'), (n.rankLabel && n.rankLabel[L]) || ND);
+    row(T('Rôles', 'Roles'), (n.roles || []).map((r) => ROLE[r] || r).join(', ') || ND);
+    const loc = n.locations && n.locations[0];
+    row(T('Coordonnées', 'Coordinates'), loc ? `${pct(loc.x).replace(' %', '')} · ${pct(loc.y).replace(' %', '')}${n.locationCount > 1 ? T(` (${n.locationCount} points)`, ` (${n.locationCount} spots)`) : ''}` : ND);
+    box.append(dl);
+    const loot = (n.lootOfficial || []).slice().sort((a, b) => (b.chance ?? -1) - (a.chance ?? -1));
+    const tb = el('div', 'wk-da-loottable');
+    const head = el('p', 'wk-da-lt-head'); head.append(el('span', '', T('Objet', 'Item')), el('span', '', T('Taux documenté', 'Documented rate')));
+    tb.append(head);
+    if (!loot.length) tb.append(el('p', 'wk-da-empty-p', T('Butin officiel : Non documenté', 'Official loot: Not documented')));
+    for (const l of loot.slice(0, 10)) {
+      const it = data.items && data.items[l.itemId];
+      const r = el('p', 'wk-da-lt-row');
+      const href = it && it.href && it.href[L];
+      const a = el(href ? 'a' : 'span', 'wk-da-loot-n', nm(it));
+      if (href) a.href = href;
+      if (it && it.quality != null) a.dataset.q = String(it.quality);
+      r.append(a, el('span', 'wk-da-loot-r', l.chance == null ? ND : pct(l.chance)));
+      tb.append(r);
+    }
+    box.append(tb);
+    const href = n.href && n.href[L];
+    if (href) { const a = el('a', 'wk-da-outline wk-da-quick-open', T('Ouvrir la fiche →', 'Open the page →')); a.href = href; box.append(a); }
+    else box.append(el('p', 'wk-da-empty-p', T('Fiche encyclopédique : Non documenté', 'Encyclopedia page: Not documented')));
+    detail.replaceChildren(box);
+  };
+  const card = (n) => {
+    const b = el('button', 'wk-da-bcard'); b.type = 'button';
+    if (n.rank != null) b.dataset.rank = String(n.rank);
+    b.append(el('span', 'wk-da-bcard-pic'), el('strong', '', nm(n)), el('span', '', `${T('Niv.', 'Lvl')} ${lvl(n)} · ${(n.rankLabel && n.rankLabel[L]) || ND}`));
+    b.addEventListener('click', () => showDetail(n, b));
+    return b;
+  };
+  const render = (reset) => {
+    if (!data) return;
+    if (reset) { list = data.npcs.filter(match).sort((a, b) => nm(a).localeCompare(nm(b), L)); shown = 0; grid.replaceChildren(); }
+    const frag = document.createDocumentFragment();
+    list.slice(shown, shown + 40).forEach((n) => frag.append(card(n)));
+    shown = Math.min(list.length, shown + 40);
+    grid.append(frag);
+    status.textContent = T(`${list.length} sur ${data.npcs.length} créatures et PNJ documentés`, `${list.length} of ${data.npcs.length} documented creatures and NPCs`);
+    more.hidden = shown >= list.length;
+    more.textContent = T(`Afficher plus (${list.length - shown})`, `Show more (${list.length - shown})`);
+  };
+  sel.addEventListener('change', async () => {
+    if (!sel.value) { data = null; grid.replaceChildren(...placeholders); status.textContent = ''; more.hidden = true; detail.replaceChildren(...emptyDetail); return; }
+    status.textContent = T('Chargement…', 'Loading…');
+    try {
+      const res = await fetch(base + sel.value + '?v=491e37', { credentials: 'same-origin' });
+      data = await res.json();
+      detail.replaceChildren(...emptyDetail);
+      render(true);
+    } catch { status.textContent = T('Données indisponibles.', 'Data unavailable.'); }
+  });
+  best.querySelectorAll('[data-wk-da-bf]').forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.wkDaBf;
+    if (filters.has(f)) filters.delete(f); else filters.add(f);
+    b.setAttribute('aria-pressed', filters.has(f) ? 'true' : 'false');
+    render(true);
+  }));
+  more.addEventListener('click', () => render(false));
+}
+
+/* ---------- lot 4 : 13 actualités, filtre par catégorie réelle (?cat=) sur la liste existante ---------- */
+const newsList = document.querySelector('.wk-news-list');
+if (newsList && document.querySelector('.wk-da-layout.is-news')) {
+  const links = document.querySelectorAll('.wk-da-layout.is-news [data-wk-da-cat]');
+  const apply = (cat) => {
+    newsList.querySelectorAll(':scope > li').forEach((li) => {
+      const c = li.querySelector('.wk-ds-cat')?.textContent.trim() || '';
+      li.hidden = !!cat && c !== cat;
+    });
+    document.querySelectorAll('.wk-da-layout.is-news .wk-da-sidelink').forEach((a) => {
+      const on = a.dataset.wkDaCat !== undefined && a.dataset.wkDaCat === cat;
+      a.classList.toggle('is-current', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  };
+  links.forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const cat = a.dataset.wkDaCat || '';
+    history.replaceState(null, '', cat ? `?cat=${encodeURIComponent(cat)}#articles` : location.pathname);
+    apply(cat);
+    if (cat) document.getElementById('articles')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+  apply(new URLSearchParams(location.search).get('cat') || '');
+}

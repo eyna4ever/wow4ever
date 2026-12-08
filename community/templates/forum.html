@@ -1,39 +1,45 @@
 {% extends 'base.html' %}{% from 'macros.html' import token,pager %}
 {% block title %}Forums communautaires{% endblock %}
+{% block band_tag %}h1{% endblock %}{% block band_aria %} id="forum-title"{% endblock %}{% block band_title %}Forum{% endblock %}
+{% block band_qid %}forum-q{% endblock %}
+{% block band_hidden %}{% if selected %}<input type="hidden" name="category" value="{{ selected }}">{% endif %}{% if mode %}<input type="hidden" name="filter" value="{{ mode }}">{% endif %}{% endblock %}
 {% block content %}
-<header class="wk-forum-hero">
-  <p class="wk-forum-kicker">World of Warcraft: Forever</p>
-  <h1>Votre personnage a une histoire.</h1>
-  <p>Fiches, récits, rendez-vous en jeu et confréries. Bienvenue dans les forums de jeu de rôle de la communauté.</p>
-  <p class="wk-forum-actions"><a class="wk-forum-btn" href="{{ url_for('new_topic') if user else url_for('account') }}">Ouvrir une discussion</a><a class="wk-forum-text-link" href="/fr/guides/">Explorer le wiki</a></p>
-</header>
-<fieldset class="wk-ds-density" data-wk-density-switch>
-  <legend>Mode d’affichage (mémorisé sur cet appareil)</legend>
-  <label><input type="radio" name="wk-density" data-wk-density-value="ultra" value="ultra"> Ultra-compact</label>
-  <label><input type="radio" name="wk-density" data-wk-density-value="compact" value="compact"> Compact</label>
-  <label class="is-current"><input type="radio" name="wk-density" data-wk-density-value="confort" value="confort" checked> Confort</label>
-  <label><input type="radio" name="wk-density" data-wk-density-value="tv" value="tv"> TV</label>
-</fieldset>
-<nav class="wk-forum-tabs" aria-label="Discussions">
-  <a href="/community/" {% if not mode %}aria-current="page"{% endif %}>Toutes les discussions</a>
-  {% if user %}
-  <a href="/community/cockpit/">Mon cockpit</a>
-  <a href="?filter=followed" {% if mode=='followed' %}aria-current="page"{% endif %}>Discussions suivies</a>
-  <a href="?filter=favorites" {% if mode=='favorites' %}aria-current="page"{% endif %}>Mes favoris</a>
-  {% endif %}
-</nav>
-<div class="wk-forum-layout">
-  <aside class="wk-forum-side" aria-label="Catégories">
-    <div class="wk-ds-box">
-      <h2 class="wk-ds-box-title">Les salons</h2>
-      <a class="wk-forum-cat" href="/community/">Tous les salons</a>
-      {% for c in categories %}
-      <a class="wk-forum-cat {{ 'is-sub' if c.parent_id else '' }}" href="?category={{ c.id }}" {% if selected==c.id|string %}aria-current="page"{% endif %}>{{ c.name }}{% if cat_counts is defined %} <span class="wk-forum-cat-count">{{ cat_counts.get(c.id, 0) }}</span>{% endif %}</a>
-      {% endfor %}
+{# Étape 22, maquette 14 : composition DA (filtres à gauche, cadre « Forums » à droite) ; salons, compteurs et discussions réels. #}
+<div class="wk-da-layout is-2col is-forum">
+  <aside class="wk-da-side wk-da-frame is-filters wk-forum-side" aria-labelledby="da-ff-title">
+    <h2 class="wk-da-ribbon2" id="da-ff-title">Filtres de recherche</h2>
+    <form class="wk-da-subpanel wk-forum-search" role="search" method="get" action="/community/">
+      <label class="wk-da-subhead" for="forum-category"><picture class="wk-da-subico"><source type="image/webp" srcset="/assets/da-maquettes/side-zones.webp"><img src="/assets/da-maquettes/side-zones.png" width="46" height="40" alt="" decoding="async"></picture>Salon</label>
+      <div class="wk-da-fline">
+        <select name="category" id="forum-category" class="wk-da-nselect">
+          <option value="">Tous les salons</option>
+          {% for c in categories %}<option value="{{ c.id }}" {% if selected==c.id|string %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+        </select>
+        {% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}{% if mode %}<input type="hidden" name="filter" value="{{ mode }}">{% endif %}
+        <button type="submit" class="wk-da-outline">Afficher</button>
+      </div>
+      <picture class="wk-da-subimg"><source type="image/webp" srcset="/assets/da-maquettes/paysage-zone.webp"><img src="/assets/da-maquettes/paysage-zone.png" width="367" height="131" alt="" loading="lazy" decoding="async"></picture>
+    </form>
+    <div class="wk-da-subpanel">
+      <h3 class="wk-da-subhead"><picture class="wk-da-subico"><source type="image/webp" srcset="/assets/da-maquettes/side-pnj.webp"><img src="/assets/da-maquettes/side-pnj.png" width="46" height="40" alt="" decoding="async"></picture>Les salons</h3>
+      <nav aria-label="Salons"><ul class="wk-da-sidelist">
+        <li><a class="wk-da-sidelink wk-forum-cat{{ ' is-current' if not selected and not mode else '' }}" href="/community/" {% if not selected and not mode %}aria-current="page"{% endif %}><span>Tous les salons</span><span class="wk-da-chev" aria-hidden="true"></span></a></li>
+        {% for c in categories %}
+        <li><a class="wk-da-sidelink wk-forum-cat {{ 'is-sub' if c.parent_id else '' }}{{ ' is-current' if selected==c.id|string else '' }}" href="?category={{ c.id }}" {% if selected==c.id|string %}aria-current="page"{% endif %}><span>{{ c.name }}</span>{% if cat_counts is defined %}<span class="wk-forum-cat-count">{{ cat_counts.get(c.id, 0) }}</span>{% endif %}</a></li>
+        {% endfor %}
+      </ul></nav>
     </div>
-    <div class="wk-ds-box community-rules rp-charter" id="charte-rp">
-      <p class="wk-forum-kicker">Charte du jeu de rôle</p>
-      <h2 class="wk-ds-box-title">Jouer ensemble, avec respect</h2>
+    <nav class="wk-da-subpanel wk-forum-tabs" aria-label="Discussions">
+      <a href="/community/" {% if not mode %}aria-current="page"{% endif %}>Toutes les discussions</a>
+      {% if user %}
+      <a href="/community/cockpit/">Mon cockpit</a>
+      <a href="?filter=followed" {% if mode=='followed' %}aria-current="page"{% endif %}>Discussions suivies</a>
+      <a href="?filter=favorites" {% if mode=='favorites' %}aria-current="page"{% endif %}>Mes favoris</a>
+      {% endif %}
+    </nav>
+    <details class="wk-da-subpanel community-rules rp-charter" id="charte-rp">
+      <summary class="wk-da-subhead"><picture class="wk-da-subico"><source type="image/webp" srcset="/assets/da-maquettes/side-livre.webp"><img src="/assets/da-maquettes/side-livre.png" width="46" height="40" alt="" decoding="async"></picture>Charte du jeu de rôle</summary>
+      <p class="wk-da-charte-t">Jouer ensemble, avec respect</p>
       <ul>
         <li><strong>Immersion :</strong> écrivez en tant que votre personnage dans les salons RP.</li>
         <li><strong>Hors-RP :</strong> tout message hors personnage se met entre doubles parenthèses, par exemple ((je serai absent ce soir)).</li>
@@ -42,18 +48,19 @@
         <li><strong>Vie privée :</strong> gardez vos données personnelles pour vous.</li>
       </ul>
       <a href="/privacy/">Vos données et vos droits</a>
-    </div>
+    </details>
+    <fieldset class="wk-ds-density" data-wk-density-switch>
+      <legend>Mode d’affichage (mémorisé sur cet appareil)</legend>
+      <label><input type="radio" name="wk-density" data-wk-density-value="ultra" value="ultra"> Ultra-compact</label>
+      <label><input type="radio" name="wk-density" data-wk-density-value="compact" value="compact"> Compact</label>
+      <label class="is-current"><input type="radio" name="wk-density" data-wk-density-value="confort" value="confort" checked> Confort</label>
+      <label><input type="radio" name="wk-density" data-wk-density-value="tv" value="tv"> TV</label>
+    </fieldset>
   </aside>
-  <section class="wk-forum-main" aria-labelledby="discussions">
-    {% if current %}
-    <div class="wk-ds-box category-intro">
-      <p class="wk-forum-kicker">Salon</p>
-      <h2 id="discussions">{{ current.name }}</h2>
-      {% if current.description %}<p>{{ current.description }}</p>{% endif %}
-    </div>
-    {% else %}
-    <div class="wk-forum-heading"><h2 id="discussions">Au coin du feu</h2><span class="muted">Discussions récentes</span></div>
-    {% endif %}
+  <section class="wk-da-mainpanel wk-da-frame wk-forum-main" aria-labelledby="discussions">
+    <h2 class="wk-da-ribbon2" id="discussions">{{ current.name if current else 'Forums' }}</h2>
+    <picture class="wk-da-banner"><source type="image/webp" srcset="/assets/da-maquettes/f-banniere.webp"><img src="/assets/da-maquettes/f-banniere.png" width="1184" height="183" alt="" decoding="async"></picture>
+    {% if current and current.description %}<p class="wk-da-note category-intro">{{ current.description }}</p>{% endif %}
     {% if story and not current and not q and not mode %}
     <a class="wk-ds-box story-week" href="{{ url_for('topic',topic_id=story.id) }}">
       <p class="wk-forum-kicker">Récit de la semaine</p>
@@ -61,17 +68,7 @@
       <span class="muted"> · {{ story.n }} messages ces 7 derniers jours</span>
     </a>
     {% endif %}
-    <form class="wk-forum-search" role="search" method="get">
-      <label class="vh" for="forum-q">Rechercher dans les discussions</label>
-      <input type="search" id="forum-q" name="q" value="{{ q }}" maxlength="100" placeholder="Rechercher une discussion…">
-      <label class="vh" for="forum-category">Catégorie</label>
-      <select name="category" id="forum-category">
-        <option value="">Tous les salons</option>
-        {% for c in categories %}<option value="{{ c.id }}" {% if selected==c.id|string %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
-      </select>
-      {% if mode %}<input type="hidden" name="filter" value="{{ mode }}">{% endif %}
-      <button type="submit">Rechercher</button>
-    </form>
+    {% if topics %}<p class="wk-forum-actions"><a class="wk-da-goldbtn" href="{{ url_for('new_topic') if user else url_for('account') }}">{{ 'Ouvrir une discussion' if user else 'Se connecter pour participer' }}</a></p>{% endif %}
     <div class="wk-ds-table-wrap">
       <table class="wk-ds-table wk-forum-table">
         <caption class="vh">Liste des discussions</caption>
@@ -103,9 +100,12 @@
         {% else %}
           <tr class="wk-forum-empty">
             <td colspan="3">
-              <div class="empty-state">
-                <h3>{{ 'Aucun résultat' if q or selected or mode else 'Le premier chapitre vous appartient' }}</h3>
-                <p>{{ 'Essayez une autre recherche ou un autre salon.' if q or selected or mode else 'Aucune discussion pour le moment. Présentez votre personnage ou ouvrez le premier récit.' }}</p>
+              <div class="empty-state wk-da-empty">
+                <picture class="wk-da-empty-img"><source type="image/webp" srcset="/assets/da-maquettes/f-bulles.webp"><img src="/assets/da-maquettes/f-bulles.png" width="122" height="90" alt="" decoding="async"></picture>
+                <h3 class="wk-da-empty-t">{{ 'Aucun résultat.' if q or selected or mode else 'Aucun sujet à afficher.' }}</h3>
+                <p class="wk-da-empty-p">{{ 'Essayez une autre recherche ou un autre salon.' if q or selected or mode else 'Aucune discussion pour le moment. Présentez votre personnage ou ouvrez le premier récit.' }}</p>
+                <span class="wk-da-orn2" aria-hidden="true"></span>
+                {% if user %}<a class="wk-da-goldbtn" href="{{ url_for('new_topic') }}">Ouvrir une discussion</a>{% else %}<a class="wk-da-goldbtn is-login" href="{{ url_for('account') }}">Se connecter</a>{% endif %}
               </div>
             </td>
           </tr>
@@ -116,12 +116,4 @@
     {{ pager(page,more,'forum') }}
   </section>
 </div>
-<section class="wk-forum-callout">
-  <div>
-    <p class="wk-forum-kicker">La connaissance est une aventure collective</p>
-    <h2>Un doute ? Le wiki vous attend.</h2>
-    <p>Classes, races, donjons et systèmes : retrouvez les informations sourcées de Forever.</p>
-  </div>
-  <a class="wk-forum-btn is-secondary" href="/fr/">Consulter l’encyclopédie</a>
-</section>
 {% endblock %}

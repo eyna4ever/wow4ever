@@ -112,3 +112,20 @@ for name, (x, y) in {'ci-zones': (388, 518), 'ci-creatures': (804, 518), 'ci-pnj
                      'ci-objets': (388, 770), 'ci-quetes': (804, 770), 'ci-metiers': (1222, 770)}.items():
     crop_save('01-encyclopedie.png', name, (x + 8, y, x + 88, y + 76))
 crop_save('02-atlas.png', 'vide-carte', (1370, 440, 1610, 640))
+
+# --- Lot 4 (bestiaire, butin, guides, actualités, article, forum) -----------------------------
+LOT4 = {
+ '05-bestiaire.png': {'silhouette': (624, 322, 748, 441), 'vide-bestiaire': (1233, 367, 1609, 539),
+     'b-betes': (60, 637, 131, 694), 'b-humanoides': (150, 637, 222, 694), 'b-monstres': (245, 637, 318, 694), 'b-dragons': (340, 637, 412, 694),
+     'b-elementaires': (60, 727, 131, 784), 'b-morts': (150, 727, 222, 784), 'b-constructions': (245, 727, 318, 784), 'b-autres': (340, 727, 412, 784)},
+ '06-loot.png': {'vide-coffre': (882, 416, 1151, 629), 'l-objet': (490, 327, 526, 363), 'l-source': (950, 327, 986, 363), 'l-taux': (1359, 327, 1391, 363)},
+ '12-guides.png': {'g-banniere': (576, 306, 1633, 418), 'g-progression': (51, 398, 418, 490), 'g-exploration': (51, 588, 418, 674),
+     'g-professions': (51, 760, 418, 821), 'g-carte': (490, 461, 1072, 800)},
+ '13-actualites.png': {'a-une': (398, 302, 1225, 453), 'a-articles': (398, 480, 792, 596), 'a-guides': (817, 480, 1211, 596),
+     'a-maj': (1235, 480, 1629, 596), 'a-retour': (398, 663, 980, 827), 'a-cote': (41, 629, 347, 827)},
+ '16-article.png': {'art-hero': (398, 378, 1343, 612), 'art-vue': (404, 637, 612, 729), 'art-sources': (404, 745, 612, 833)},
+ '14-forum.png': {'f-banniere': (457, 302, 1641, 485), 'f-bulles': (972, 514, 1094, 604)},
+}
+for src, boxes in LOT4.items():
+    for name, box in boxes.items():
+        crop_save(src, name, box)

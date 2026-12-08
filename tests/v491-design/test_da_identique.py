@@ -45,6 +45,30 @@ class DaIdentique(unittest.TestCase):
         home = (W / 'fr/index.html').read_text('utf-8')
         self.assertIn('Grande griffe de gnoll', home)  # butin officiel réel de Lardeur (PNJ 448)
 
+    def test_lot4_pages_05_06_12_13_14_16(self):
+        for rel in ('fr/creatures/bestiaire', 'en/creatures/bestiary', 'fr/actualites', 'en/news', 'fr/guides', 'en/guides'):
+            s = (W / rel / 'index.html').read_text('utf-8')
+            blk = re.search(r'<!-- e22-page:debut -->(.*?)<!-- e22-page:fin -->', s, re.S)
+            self.assertIsNotNone(blk, rel)
+            self.assertNotIn(' style=', blk.group(1), rel)
+            self.assertNotIn('<script', blk.group(1), rel)
+        self.assertIn('data-wk-da-bestiary', (W / 'fr/creatures/bestiaire/index.html').read_text('utf-8'))
+        self.assertIn('>Guides</p>', (W / 'fr/guides/index.html').read_text('utf-8'))
+        art = (W / 'fr/actualites/calendrier-forever/index.html').read_text('utf-8')
+        self.assertIn('wk-da-art', art)
+        self.assertIn('data-wk-da-section="article"', art)
+        css = (Path(__file__).resolve().parents[2] / 'outils/etape22/da-identique.css').read_text('utf-8')
+        for sel in ('.wk-panel-loot .wk-loot-table thead th', 'body.wk-da-art', 'body.community .wk-forum-empty'):
+            self.assertIn(sel, css)
+        tpl = Path(__file__).resolve().parents[2] / 'community/templates'
+        forum = (tpl / 'forum.html').read_text('utf-8')
+        base = (tpl / 'base.html').read_text('utf-8')
+        for hook in ('wk-da-layout is-2col is-forum', 'f-banniere', 'f-bulles', '{% block band_qid %}forum-q{% endblock %}', 'id="forum-category"', 'wk-forum-table', 'Charte du jeu de rôle'):
+            self.assertIn(hook, forum + base, hook)
+        self.assertIn('<!-- e22-band:debut -->', base)
+        for t in (forum, base):
+            self.assertNotRegex(t, r'\sstyle="|<style|<script(?![^>]*\bsrc=")')
+
     def test_visuels_maquettes_seulement(self):
         css = (Path(__file__).resolve().parents[2] / 'outils/etape22/da-identique.css').read_text('utf-8')
         for u in re.findall(r'url\("([^"]+)"\)', css):

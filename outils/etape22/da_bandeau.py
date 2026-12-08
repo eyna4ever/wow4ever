@@ -14,6 +14,8 @@ SUB = {
            'outils': 'Les outils de Wowkipedia pour World of Warcraft Forever.',
            'guides': 'Des guides détaillés pour vous accompagner dans toutes vos aventures.',
            'news': 'Toute l’actualité de Wowkipedia : nouveautés, mises à jour et articles.',
+           'bestiaire': 'Consultez les créatures et PNJ documentés de World of Warcraft Forever, zone par zone.',
+           'article': 'Toute l’encyclopédie Wowkipedia, un article de référence.',
            'recherche': 'Retrouvez une zone, une créature, un PNJ, un objet ou une quête.',
            '': 'Wowkipedia, l’encyclopédie de World of Warcraft Forever.'},
     'en': {'accueil': 'Your complete encyclopedia and essential tools for World of Warcraft Forever: data, maps, loot, guides and much more.',
@@ -22,6 +24,8 @@ SUB = {
            'outils': 'Wowkipedia tools for World of Warcraft Forever.',
            'guides': 'Detailed guides to help you through all your adventures.',
            'news': 'All Wowkipedia news: what’s new, updates and articles.',
+           'bestiaire': 'Browse the documented creatures and NPCs of World of Warcraft Forever, zone by zone.',
+           'article': 'The whole Wowkipedia encyclopedia, a reference article.',
            'recherche': 'Find a zone, a creature, an NPC, an item or a quest.',
            '': 'Wowkipedia, the World of Warcraft Forever encyclopedia.'},
 }
@@ -37,6 +41,7 @@ def section(rel):
     if re.search(r'/guides/(simulateur-de-talents|talent-builder|generateur-de-leveling|leveling-builder)/', p): return 'outils'
     if re.search(r'/(actualites|news)/', p): return 'news'
     if re.search(r'/guides/', p): return 'guides'
+    if re.search(r'^/(fr/creatures/bestiaire|en/creatures/bestiary)/$', p): return 'bestiaire'
     if re.fullmatch(r'/(fr/|en/)?', p): return 'accueil'
     if re.search(r'^/(fr|en)/wiki/$', p): return 'recherche'
     return 'ency'
@@ -60,6 +65,9 @@ def band(s, rel):
     else:
         h1 = re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S)
         title = html.escape(text_of(h1.group(1)) if h1 else 'Wowkipedia', quote=False)
+        if rel in ('fr/guides/index.html', 'en/guides/index.html'): title = 'Guides'  # maquette 12
+        if sec in ('news', 'guides') and re.search(r'/(actualites|news|guides)/[^/]+/index\.html$', '/' + rel):
+            title, sec = 'Article', 'article'  # maquette 16
         tag, endtag, aria = 'p', 'p', ' aria-hidden="true"'
     long_cls = ' is-long' if len(text_of(title)) > 34 else ''
     sub = SUB[lang][sec]

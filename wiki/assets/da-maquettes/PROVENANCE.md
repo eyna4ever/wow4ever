@@ -33,5 +33,11 @@ Mêmes source, autorisation et réserve (droits non vérifiés). Découpes Pillo
 | vide-carte | 02 | état vide « Fiche rapide » de l'atlas |
 | vide-livre, vide-parchemin, paysage-zone, t-quetes … t-professions (8) | 03 | états vides, paysage du filtre Zone, tuiles de type |
 | paysage-hyjal, vue-ensemble, ico-casque, ico-parchemin, ico-livre-ouvert | 11 | visuels de fiche (zones : paysage ; bandeau « Vue d'ensemble ») |
+| silhouette, vide-bestiaire, b-betes … b-autres (8) | 05 | cases vides du catalogue, état vide « Détail », tuiles rang/rôle du bestiaire |
+| vide-coffre, l-objet, l-source, l-taux | 06 | coffre « aucun butin », icônes d'en-tête des tables de loot |
+| g-banniere, g-progression, g-exploration, g-professions, g-carte | 12 | bannière et paysages des filtres des guides, carte du guide à la une |
+| a-une, a-articles, a-guides, a-maj, a-retour, a-cote | 13 | vignettes décoratives du fil éditorial (sans lien avec le contenu) |
+| art-hero, art-vue, art-sources | 16 | héros d'article, vignettes des sections |
+| f-banniere, f-bulles | 14 | bannière du cadre « Forums », état vide |
 
 Police : `wiki/assets/marcellus-latin.woff2` (Marcellus, SIL Open Font License 1.1, texte de licence dans `outils/etape22/polices/OFL-Marcellus.txt`), servie localement (CSP font-src 'self').

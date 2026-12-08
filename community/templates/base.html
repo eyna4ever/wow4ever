@@ -10,8 +10,11 @@
 </head>
 <body class="v2 community"><a class="skip-link" href="#main">Aller au contenu</a>
 {% if user %}{% filter replace(login_label, account_label) %}{% include '_v2_header.html' %}{% endfilter %}{% else %}{% include '_v2_header.html' %}{% endif %}
+<!-- e22-band:debut -->
+<div class="wk-da-band" data-wk-da-band data-wk-da-section="forum"><div class="wk-da-band-in"><{% block band_tag %}p{% endblock %} class="wk-da-band-title"{% block band_aria %} aria-hidden="true"{% endblock %}>{% block band_title %}Communauté{% endblock %}</{{ self.band_tag() }}><p class="wk-da-band-sub">{% block band_sub %}Échangez et discutez avec la communauté Wowkipedia.{% endblock %}</p><span class="wk-da-band-orn" aria-hidden="true"></span><form class="wk-da-band-search" role="search" action="/community/" method="get"><label for="{% block band_qid %}wk-da-q{% endblock %}" class="visually-hidden">Rechercher dans les discussions</label><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="{{ self.band_qid() }}" name="q" type="search" maxlength="100" autocomplete="off" value="{{ q or '' }}" placeholder="Rechercher une discussion…">{% block band_hidden %}{% endblock %}<button type="submit" class="wk-da-band-btn">Rechercher</button></form></div></div>
+<!-- e22-band:fin -->
 <main id="main" class="v2-wrap community-main wk-ds-shell" data-wk-density="confort">
-<nav class="community-bar" aria-label="Espace communauté"><a href="/community/" {% if request.endpoint == 'forum' %}aria-current="page"{% endif %}>Forums</a>{% if user %}<a href="/notifications/" {% if request.endpoint == 'notifications' %}aria-current="page"{% endif %}>Notifications{% if unread %} <span class="badge b-A">{{ unread }} non lues</span>{% endif %}</a>{% if staff %}<a href="/moderation/">Modération</a>{% endif %}<a class="community-account" href="/account/">{{ user.name }}</a>{% endif %}</nav>
+{% if user %}<nav class="community-bar" aria-label="Espace communauté"><a href="/community/" {% if request.endpoint == 'forum' %}aria-current="page"{% endif %}>Forums</a>{% if user %}<a href="/notifications/" {% if request.endpoint == 'notifications' %}aria-current="page"{% endif %}>Notifications{% if unread %} <span class="badge b-A">{{ unread }} non lues</span>{% endif %}</a>{% if staff %}<a href="/moderation/">Modération</a>{% endif %}<a class="community-account" href="/account/">{{ user.name }}</a>{% endif %}</nav>{% endif %}
 {% block content %}{% endblock %}
 </main>
 {% include '_v2_footer.html' %}

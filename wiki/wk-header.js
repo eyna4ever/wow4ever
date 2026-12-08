@@ -45,7 +45,7 @@ const headerAsset = name => {
 
 /* Étape 12 : droits des écussons/panorama à vérifier. true = art actuel (défaut).
    false = n’injecte ni panorama, ni écussons Alliance/Horde, ni logo-w (pages wiki).
-   Le forum (body.community) les ignore déjà. Ne pas changer ici sans un Oui de Mathieu. */
+   Le forum (body.community) ignore l’art élite ; il prend l’en-tête DA (étape 22, lot 4). Ne pas changer ici sans un Oui de Mathieu. */
 const ELITE_HEADER_ART = true;
 const DA_HEADER = true;  /* étape 22 : maquettes autorisées par Mathieu (t562u/t563u) */
 
@@ -79,7 +79,7 @@ function scheduleResidualScrollSettle() {
 function enhanceEliteHeader(header) {
   if (!ELITE_HEADER_ART) return;
   if (!header || header.dataset.wkEliteArt === '1') return;
-  if (document.body?.classList.contains('community')) return;
+  if (!DA_HEADER && document.body?.classList.contains('community')) return;  /* étape 22 lot 4 : le forum prend l’en-tête DA (maquette 14) */
   const bar = header.querySelector('.wk-bar');
   const brand = header.querySelector('.wk-brand');
   if (!bar || !brand) return;
@@ -88,6 +88,11 @@ function enhanceEliteHeader(header) {
      panorama et blasons passent dans le bandeau titre (.wk-da-band, CSS). */
   if (DA_HEADER) {
     header.classList.add('is-da');
+    /* forum (gabarit v2) : la navigation passe après la barre, comme dans l’en-tête du wiki */
+    const navIn = bar.querySelector(':scope > .wk-nav');
+    if (navIn) bar.after(navIn);
+    const langIn = header.querySelector('.wk-lang > span[aria-hidden="true"]:not(.v39-seg)');
+    if (langIn) { langIn.className = 'v39-seg'; langIn.replaceChildren(Object.assign(document.createElement('b'), { textContent: 'FR' }), Object.assign(document.createElement('span'), { textContent: 'EN' })); }
     if (brand.querySelector('.wk-da-logo')) { const h0 = header.querySelector('.wk-heroes'); if (h0) h0.hidden = true; return; }
     const heroesDa = header.querySelector('.wk-heroes');
     if (heroesDa) heroesDa.hidden = true;
