@@ -95,7 +95,7 @@ def page_atlas(lang, pre, s):
     root = m.group(0) if m else ''
     return (f'<div class="wk-da-layout is-3col">{ency_side(lang, pre, "atlas")}'
             f'<section class="wk-da-mainpanel wk-da-frame" aria-labelledby="da-atlas-title">{head(pre, "ico-atlas-titre", 42, 44, t["atlas_t"], t["atlas_note"], "da-atlas-title")}'
-            f'<div class="wk-da-atlasbox">{root}</div></section>'
+            f'<div class="wk-da-atlasbox wk-atlas">{root}</div></section>'
             f'<aside class="wk-da-aside wk-da-frame" aria-labelledby="da-quick-title">{head(pre, "ico-info", 46, 45, t["quick"], t["quick_note"], "da-quick-title")}'
             f'<div class="wk-da-empty" data-wk-da-atlas-quick>{pic(pre, "vide-carte", 240, 200, "wk-da-empty-img")}<p class="wk-da-empty-p">{t["quick_empty"]}</p></div></aside></div>'), root
 
