@@ -84,8 +84,8 @@ async function start() {
   const rootEl = document.getElementById('wk-tal-root');
   if (!rootEl || rootEl.dataset.ready) return;
   rootEl.dataset.ready = '1';
-  document.head.append(h('link', {rel: 'stylesheet', href: new URL('wk-talents.css?v=491e32', import.meta.url).href}));
-  document.head.append(h('link', {rel: 'stylesheet', href: new URL('wk-tools.css?v=491e21', import.meta.url).href}));
+  if (!document.querySelector('link[href*="wk-site.css"]')) document.head.append(h('link', {rel: 'stylesheet', href: new URL('wk-talents.css?v=491e32', import.meta.url).href}));  /* étape 22 */
+  if (document.querySelector('link[href*="wk-site.css"]')) document.body.classList.add('wk-css-tools'); else document.head.append(h('link', {rel: 'stylesheet', href: new URL('wk-tools.css?v=491e21', import.meta.url).href}));  /* étape 22 */
   rootEl.classList.add('wk-tal'); rootEl.setAttribute('lang', lang);
   rootEl.textContent = T.loading;
   let data;

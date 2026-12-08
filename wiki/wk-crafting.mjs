@@ -43,8 +43,8 @@ async function start() {
   const panel = h('section', {class: 'article-section wk-craft', id: 'calculateur', 'aria-labelledby': 'calculateur-title'}, h('h2', {id: 'calculateur-title', text: T.title}), h('p', {class: 'wk-craft-note', text: T.loading}));
   const anchor = article.querySelector('#lire-cette-liste') ?? article.querySelector('#en-bref');
   if (anchor) anchor.after(panel); else article.prepend(panel);
-  const css = h('link', {rel: 'stylesheet', href: new URL('wk-crafting.css?v=491e32', import.meta.url).href}); document.head.append(css);
-  document.head.append(h('link', {rel: 'stylesheet', href: new URL('wk-tools.css?v=491e21', import.meta.url).href}));
+  const css = h('link', {rel: 'stylesheet', href: new URL('wk-crafting.css?v=491e32', import.meta.url).href}); if (!document.querySelector('link[href*="wk-site.css"]')) document.head.append(css);  /* étape 22 */
+  if (document.querySelector('link[href*="wk-site.css"]')) document.body.classList.add('wk-css-tools'); else document.head.append(h('link', {rel: 'stylesheet', href: new URL('wk-tools.css?v=491e21', import.meta.url).href}));  /* étape 22 */
   if (!document.querySelector('script[src*="wk-elite-shell.js"]')) document.body.append(h('script', {src: new URL('wk-elite-shell.js?v=491e18', import.meta.url).href}));
   try { data = await (await fetch(new URL('crafting-data.json?v=46mm3', import.meta.url))).json(); } catch { panel.querySelector('.wk-craft-note').textContent = T.error; return; }
   const own = data.professions.findIndex(p => path.endsWith(`/${p.u[lang]}`));

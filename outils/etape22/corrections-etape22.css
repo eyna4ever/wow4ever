@@ -1,0 +1,57 @@
+/* Corrections d'affichage étape 22 — écrites mobile d'abord (règle de base = 360 px, puis min-width).
+   Même direction artistique : couleurs, panorama, blasons et typographie inchangés. */
+
+/* 24.1 Garde-fou débordement horizontal : aucun bloc ne doit élargir la page à 360 px. */
+html, body { max-width: 100%; }
+body { overflow-x: clip; }
+img, svg, video, canvas, iframe { max-width: 100%; }
+.v2-article, .v39-main { min-width: 0; overflow-wrap: break-word; }
+.wk-ds-shell { min-width: 0; }
+
+/* 24.2 Icône de qualité des fiches objet : un carré plein ressemblait à une image cassée ;
+   on garde la couleur de rareté en liseré sur le panneau sombre, avec un losange central. */
+html[data-theme="wow"] body .wk-title-panel .wk-sheet-ico[data-q] {
+  position: relative; color: #9d9d9d; background: var(--wk-elite-panel, #0b1c2a);
+  border: 2px solid currentColor; border-radius: .45rem; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .55), 0 0 10px -4px currentColor;
+}
+html[data-theme="wow"] body .wk-title-panel .wk-sheet-ico[data-q]::after {
+  content: ""; position: absolute; inset: 30%; background: currentColor; transform: rotate(45deg); border-radius: 2px; opacity: .9;
+}
+html[data-theme="wow"] body .wk-title-panel .wk-sheet-ico[data-q="1"] { color: #f2f2f2; }
+html[data-theme="wow"] body .wk-title-panel .wk-sheet-ico[data-q="2"] { color: #1eff00; }
+html[data-theme="wow"] body .wk-title-panel .wk-sheet-ico[data-q="3"] { color: #3d9bff; }
+html[data-theme="wow"] body .wk-title-panel .wk-sheet-ico[data-q="4"] { color: #b46cf5; }
+html[data-theme="wow"] body .wk-title-panel .wk-sheet-ico[data-q="5"] { color: #ff8000; }
+
+/* 24.3 Forum : bouton doré « Ouvrir une discussion » — le texte bleu des liens passait devant (contraste 1,6:1). */
+html[data-theme="wow"] body.community a.wk-forum-btn,
+html[data-theme="wow"] body.community a.wk-forum-btn:hover,
+html[data-theme="wow"] body.community a.wk-forum-btn:focus-visible { color: var(--wk-elite-ink, #07131f); }
+
+/* 24.4 PC : bouton loupe rond de l'en-tête élite — le texte d'aide « Rechercher… » débordait du cercle (« R. »). */
+html.wk-v13 .wk-header.is-elite-art .wk-art-side .v39-search-ph,
+html.wk-v13 .wk-header.is-elite-art .wk-art-side .v39-kbd { display: none !important; }
+
+/* 24.5 Forum PC : la barre unique (logo + recherche + 6 menus + langue + armurerie) se chevauchait.
+   Comme sur le wiki, les menus passent sur une seconde ligne pleine largeur. */
+@media (min-width: 1221px) {
+  html.wk-v13[data-theme="wow"] body.community .wk-header > .wk-bar { flex-wrap: wrap !important; row-gap: 0; }
+  html.wk-v13[data-theme="wow"] body.community .wk-header > .wk-bar > .wk-v13-search { flex: 1 1 320px; max-width: 640px; margin-inline: auto; }
+  html.wk-v13[data-theme="wow"] body.community .wk-header > .wk-bar > .wk-nav {
+    order: 10; flex: 1 0 100% !important; width: 100% !important; max-width: none !important; justify-content: center;
+    border-top: 1px solid rgba(233, 189, 66, .22); margin: 0; min-width: 0;
+  }
+  html.wk-v13[data-theme="wow"] body.community .wk-header > .wk-bar > .wk-nav > .wk-menu { justify-content: center; flex-wrap: nowrap; width: auto; }
+}
+
+/* 24.6 Tableaux (butin, forum, listes) : largeur « max-content » héritée de la nav v13 ; un tableau plus étroit que son cadre
+   laissait un vide à droite et des lignes de séparation coupées. Il remplit désormais son cadre et ne défile que s'il est plus large. */
+html.wk-v13 body .wk-v13-table-wrap:not(.wk-v13-is-cards) > table,
+html.wk-v13 body .wk-table-wrap:not(.wk-v13-is-cards) > table,
+html.wk-v13 body .wk-ds-table-wrap:not(.wk-v13-is-cards) > table { min-width: 100%; }
+
+/* 24.7 Fiches de zone PC : la carte « Données clés » est déjà dans la carte latérale (wk-v13-has-card) ; la colonne 1 restait vide
+   et les panneaux étaient poussés à droite. La bande carte/lieux vide gardait aussi 14rem de hauteur. */
+html.wk-v13 body.wk-v13-has-card .wk-pilot-panels { grid-template-columns: minmax(0, 1fr) !important; }
+html.wk-v13 body.wk-v13-has-card .wk-pilot-panels > .wk-pilot-card { grid-column: 1 / -1 !important; }
+html.wk-v13 body .v39-main > .wk-v13-fiche-band:not(:has(> :not([hidden]))) { display: none !important; }

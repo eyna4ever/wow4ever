@@ -1,6 +1,6 @@
 
 (function injectEliteEncyCss() {
-  if (document.getElementById("wk-ency-css") || document.querySelector('link[href*="wk-ency.css"]')) return;
+  if (document.getElementById("wk-ency-css") || document.querySelector('link[href*="wk-ency.css"]') || document.querySelector('link[href*="wk-site.css"]')) return;  /* étape 22 : feuille unique */
   /* Étape 11 : feuilles d'index seulement. Recherche / raretés / tableaux sont dans wk-design.css. */
   if (!document.body || !document.body.classList.contains("wk-elite-ency")) return;
   const link = document.createElement("link");
@@ -17,6 +17,7 @@
   const need = document.body.classList.contains("wk-elite-fiche")
     || document.querySelector(".v39-layout.is-entry, .wk-pilot-zone, .wk-loot");
   if (!need) return;
+  if (document.querySelector('link[href*="wk-site.css"]')) { document.body.classList.add("wk-css-fiche"); return; }  /* étape 22 : feuille unique, portée fiche */
   const link = document.createElement("link");
   link.id = "wk-fiche-css";
   link.rel = "stylesheet";
@@ -345,7 +346,7 @@ if (header && !header.dataset.wkReady) {
     return '';
   }
   function injectPositionsCss() {
-    if (document.querySelector('link[href*="wk-search-positions.css"]')) return;
+    if (document.querySelector('link[href*="wk-search-positions.css"]') || document.querySelector('link[href*="wk-site.css"]')) return;  /* étape 22 */
     const link = document.createElement('link');
     link.rel = 'stylesheet';
     link.href = new URL('wk-search-positions.css?v=491e16', import.meta.url).href;
@@ -853,10 +854,10 @@ if (document.body?.classList.contains('v39')) {
 }
 
 // v46 mm2 (t441u): component calculator + recipe filters on the profession recipe pages. No HTML change: the page path decides; the module checks it again against crafting-data.json.
-if (/\/(fr\/metiers\/recettes-(?!et-plans-avances)|en\/professions\/[a-z-]+-recipes\/)/.test(location.pathname) && document.querySelector('article.v2-article')) import('./wk-crafting.mjs?v=46mm3');
+if (/\/(fr\/metiers\/recettes-(?!et-plans-avances)|en\/professions\/[a-z-]+-recipes\/)/.test(location.pathname) && document.querySelector('article.v2-article')) import('./wk-crafting.mjs?v=491e37');
 
 // v47 mm2 (t447u): leveling builder (its own page only) + one extra link in the « Plus » menu. The page path decides; the module checks #wk-lvl-root again.
-if (/\/(fr\/guides\/generateur-de-leveling|en\/guides\/leveling-builder)\//.test(location.pathname) && document.getElementById('wk-lvl-root')) import('./wk-leveling.mjs?v=48mm2');
+if (/\/(fr\/guides\/generateur-de-leveling|en\/guides\/leveling-builder)\//.test(location.pathname) && document.getElementById('wk-lvl-root')) import('./wk-leveling.mjs?v=491e37');
 {
   const list = document.querySelector('#wk-panel-plus .v2-panel-list');
   if (list && !list.querySelector('[data-wk-lvl]')) {
@@ -872,7 +873,7 @@ if (/\/(fr\/guides\/generateur-de-leveling|en\/guides\/leveling-builder)\//.test
 }
 
 // v48 mm2 (t450u): talent builder (its own page only) + one extra link in the « Plus » menu, after the leveling link.
-if (/\/(fr\/guides\/simulateur-de-talents|en\/guides\/talent-builder)\//.test(location.pathname) && document.getElementById('wk-tal-root')) import('./wk-talents.mjs?v=48mm3');
+if (/\/(fr\/guides\/simulateur-de-talents|en\/guides\/talent-builder)\//.test(location.pathname) && document.getElementById('wk-tal-root')) import('./wk-talents.mjs?v=491e37');
 {
   const list = document.querySelector('#wk-panel-plus .v2-panel-list');
   if (list && !list.querySelector('[data-wk-tal]')) {
@@ -888,7 +889,7 @@ if (/\/(fr\/guides\/simulateur-de-talents|en\/guides\/talent-builder)\//.test(lo
 }
 
 // v49 mm2 (t455u): world atlas (its own page only) + one extra link in the « Plus » menu, after the talent link.
-if (/\/(fr\/guides\/atlas-mondial|en\/guides\/world-atlas)\//.test(location.pathname) && document.getElementById('wk-atlas-root')) import('./wk-atlas.mjs?v=491e35');
+if (/\/(fr\/guides\/atlas-mondial|en\/guides\/world-atlas)\//.test(location.pathname) && document.getElementById('wk-atlas-root')) import('./wk-atlas.mjs?v=491e37');
 {
   const list = document.querySelector('#wk-panel-plus .v2-panel-list');
   if (list && !list.querySelector('[data-wk-atlas]')) {
@@ -1055,11 +1056,11 @@ enhanceEliteFiches();
   (document.body || document.documentElement).appendChild(s);
 })();
 
-import('./wk-nav-v13.js?v=491e35');
+import('./wk-nav-v13.js?v=491e37');
 (function loadZoneBestiary() {
   const path = (typeof location !== 'undefined' && location.pathname) || '';
   const m = path.match(/\/zones\/([^/]+)/);
   if (!m || /^(liste-des-zones|zones-forever|lieux-nommes-acces|named-places-access|zone-list|forever-zones)?$/.test(m[1])) return;
-  import('./wk-zone-bestiaire.js?v=491e30');
+  import('./wk-zone-bestiaire.js?v=491e37');
 })();
 

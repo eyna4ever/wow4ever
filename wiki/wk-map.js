@@ -29,6 +29,7 @@ const ZSTEP = 0.5;
 
 (function loadEliteMapChrome() {
   if (typeof document === 'undefined') return;
+  if (document.querySelector('link[href*="wk-site.css"]')) { if (document.body) document.body.classList.add('wk-css-tools'); return; }  /* étape 22 : feuille unique, portée outils */
   if (document.querySelector('link[href*="wk-tools.css"]')) return;
   const l = document.createElement('link');
   l.rel = 'stylesheet';

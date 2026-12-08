@@ -7,7 +7,7 @@ const RAIL_KEY = 'wk-rail';
 const ROOT = new URL('.', import.meta.url);
 
 function injectCss() {
-  if (document.querySelector('link[href*="wk-nav-v13.css"]')) return;
+  if (document.querySelector('link[href*="wk-nav-v13.css"]') || document.querySelector('link[href*="wk-site.css"]')) return;  /* étape 22 */
   const link = document.createElement('link');
   link.rel = 'stylesheet';
   link.href = new URL('wk-nav-v13.css?v=' + VER, import.meta.url).href;

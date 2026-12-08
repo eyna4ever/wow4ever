@@ -1,0 +1,136 @@
+/* Direction artistique cible (maquettes de Mathieu, 08/12/2026) — mobile d'abord.
+   Fond bleu nuit, panneaux encadrés d'or à coins ornés, titres or, cartes à icônes, boutons or, onglet actif encadré,
+   en-tête panorama (visuels découpés des maquettes : assets/da-maquettes/, voir PROVENANCE.md). Aucune donnée ni fonction ajoutée. */
+
+/* 25.1 Jetons */
+:root {
+  --da-bg: #070b14; --da-bg2: #0b1120; --da-panel: #0f1626; --da-panel2: #0a0f1b;
+  --da-gold: #e3b450; --da-gold-hi: #ffd979; --da-gold-lo: #8d6a24; --da-line: rgba(227, 180, 80, .55);
+  --da-ink: #1b1305; --da-text: #ede6d4; --da-muted: #bdb5a3; --da-radius: 10px;
+  --da-corner-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M1 17V5l4-4h12' fill='none' stroke='%23e3b450' stroke-width='1.6'/%3E%3Cpath d='M5 5l2.5-2.5L10 5 7.5 7.5z' fill='%23ffd979'/%3E%3C/svg%3E");
+  --da-corner-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M17 17V5l-4-4H1' fill='none' stroke='%23e3b450' stroke-width='1.6'/%3E%3Cpath d='M13 5l-2.5-2.5L8 5l2.5 2.5z' fill='%23ffd979'/%3E%3C/svg%3E");
+  --da-corner-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M1 1v12l4 4h12' fill='none' stroke='%23e3b450' stroke-width='1.6'/%3E%3Cpath d='M5 13l2.5 2.5L10 13l-2.5-2.5z' fill='%23ffd979'/%3E%3C/svg%3E");
+  --da-corner-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M17 1v12l-4 4H1' fill='none' stroke='%23e3b450' stroke-width='1.6'/%3E%3Cpath d='M13 13l-2.5 2.5L8 13l2.5-2.5z' fill='%23ffd979'/%3E%3C/svg%3E");
+  --da-panel-bg: var(--da-corner-tl) top 3px left 3px / 18px no-repeat, var(--da-corner-tr) top 3px right 3px / 18px no-repeat,
+                 var(--da-corner-bl) bottom 3px left 3px / 18px no-repeat, var(--da-corner-br) bottom 3px right 3px / 18px no-repeat,
+                 linear-gradient(180deg, var(--da-panel) 0%, var(--da-panel2) 100%);
+}
+
+/* 25.2 Fond de page bleu nuit */
+html[data-theme="wow"], html[data-theme="wow"] body { background-color: var(--da-bg); }
+html[data-theme="wow"] body { background-image: radial-gradient(120% 60% at 50% 0%, #13203a 0%, var(--da-bg) 60%); background-attachment: fixed; color: var(--da-text); }
+
+/* 25.3 Panneaux encadrés d'or, coins ornés (SVG en data:, autorisé par la CSP img-src) */
+html[data-theme="wow"] body :is(.wk-ds-box, .wk-title-panel, .v39-pagehead, .v2-article, .article-section, .wk-pilot-card, .v2-infocard,
+  .v2-rail, .v39-related, .wk-ency-group, .wk-forum-hero, .wk-forum-callout, .v2-lead) {
+  background: var(--da-panel-bg) !important; border: 1px solid var(--da-line) !important; border-radius: var(--da-radius) !important;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .6), inset 0 0 0 3px rgba(227, 180, 80, .10), 0 10px 26px -14px #000 !important;
+}
+html[data-theme="wow"] body .v2-article .article-section { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .6) !important; }
+html[data-theme="wow"] body .wk-ds-news { border-color: rgba(227, 180, 80, .35) !important; background: rgba(9, 14, 25, .7) !important; border-radius: 8px !important; }
+
+/* 25.4 Titres or (Cinzel, déjà servie localement) */
+html[data-theme="wow"] body :is(h1, .v39-h1, .wk-ds-box-title, .wk-da-title, .v39-box-t, .article-section > h2, .wk-ency-group h2) {
+  color: var(--da-gold-hi) !important; font-family: "Cinzel", Georgia, "Times New Roman", serif !important; letter-spacing: .02em;
+  text-shadow: 0 1px 0 #000, 0 0 14px rgba(227, 180, 80, .22);
+}
+html[data-theme="wow"] body :is(h1, .v39-h1) { -webkit-text-fill-color: currentColor; }
+
+/* 25.5 Boutons or */
+html[data-theme="wow"] body :is(.wk-da-btn, .wk-ds-action.is-primary, .wk-forum-btn, button[type="submit"], .wk-subbtn) {
+  background: linear-gradient(180deg, #ffe08a 0%, #f0b93c 55%, #c98c1c 100%) !important; color: var(--da-ink) !important; border: 1px solid #6f4f12 !important;
+  border-radius: 8px !important; font-weight: 700; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 2px 8px -2px #000 !important; text-decoration: none !important;
+}
+html[data-theme="wow"] body .wk-ds-action:not(.is-primary) { border: 1px solid var(--da-line) !important; background: rgba(13, 20, 34, .9) !important; color: var(--da-text) !important; border-radius: 8px !important; }
+
+/* 25.6 En-tête panorama : visuels des maquettes (la réserve 491e36 --wk-art-min et le fond opaque restent dessous) */
+html[data-theme="wow"] .wk-header.is-elite-art .wk-header-panorama {
+  background: linear-gradient(90deg, rgba(7, 11, 20, .15), rgba(7, 11, 20, .62) 30%, rgba(7, 11, 20, .62) 70%, rgba(7, 11, 20, .15)),
+              url("assets/da-maquettes/panorama-alliance.webp") left center / auto 100% no-repeat,
+              url("assets/da-maquettes/panorama-horde.webp") right center / auto 100% no-repeat,
+              linear-gradient(90deg, #0d1630 0%, #0a1020 50%, #1a0d14 100%) !important;
+}
+html.wk-v13[data-theme="wow"] :is(body.v2, body.v39) .wk-header.v2-header.is-elite-art .wk-header-panorama img.wk-header-panorama-img,
+html[data-theme="wow"] :is(body.v2, body.v39) .wk-header.v2-header.is-elite-art .wk-header-panorama img.wk-header-panorama-img { visibility: hidden !important; }
+html[data-theme="wow"] .wk-header.is-elite-art .wk-crest img { opacity: 0 !important; }
+html[data-theme="wow"] .wk-header.is-elite-art .wk-logo { background: url("assets/da-maquettes/logo-w.webp") center / contain no-repeat; }
+html[data-theme="wow"] .wk-header.is-elite-art .wk-logo img { opacity: 0 !important; }
+html[data-theme="wow"] .wk-header { border-bottom: 1px solid var(--da-gold) !important; box-shadow: 0 1px 0 #000, 0 6px 18px -8px rgba(227, 180, 80, .35) !important; }
+
+/* 25.7 Barre de navigation : onglet actif encadré d'or */
+html.wk-v13[data-theme="wow"] body .wk-v13-cats > .wk-item > .wk-top { border: 1px solid transparent; border-radius: 7px; }
+html.wk-v13[data-theme="wow"] body .wk-v13-cats > .wk-item:is(.is-current, .is-active) > .wk-top {
+  border-color: var(--da-gold) !important; background: linear-gradient(180deg, rgba(255, 217, 121, .16), rgba(227, 180, 80, .06)) !important;
+  color: var(--da-gold-hi) !important; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .5), 0 0 12px -4px rgba(227, 180, 80, .7) !important;
+}
+html.wk-v13[data-theme="wow"] body .wk-v13-cats > .wk-item:is(.is-current, .is-active) > .wk-top::after { display: none !important; }
+
+/* 25.8 Recherche globale : champ clair et bouton or comme la maquette */
+html[data-theme="wow"] body.wk-da-home .wk-home-search :is(input[type="search"], .v39-hero-search) {
+  background: linear-gradient(180deg, #fbf5e6, #e9dfc6) !important; color: #1b1305 !important; border: 2px solid var(--da-gold) !important; border-radius: 999px !important;
+}
+
+/* 25.9 Accueil en tableau de bord — 360 px d'abord, puis grille desktop */
+.wk-da-dash { display: grid; gap: 14px; margin: 14px 0; grid-template-columns: minmax(0, 1fr); }
+.wk-da-panel { padding: 16px 16px 18px; min-width: 0; }
+.wk-da-panel .wk-ds-note { color: var(--da-muted); margin: 2px 0 12px; }
+.wk-da-toolgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.wk-da-tool { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 34px 8px 8px; position: relative; text-decoration: none !important;
+  border: 1px solid rgba(227, 180, 80, .45); border-radius: 8px; background: linear-gradient(180deg, #121b2e, #0b111e); color: var(--da-text) !important; }
+.wk-da-tool::after { content: ""; position: absolute; right: 12px; top: 50%; width: 8px; height: 8px; border: solid var(--da-gold); border-width: 2px 2px 0 0; transform: translateY(-50%) rotate(45deg); }
+.wk-da-tool:hover, .wk-da-tool:focus-visible { border-color: var(--da-gold-hi); box-shadow: 0 0 12px -4px rgba(227, 180, 80, .8); }
+.wk-da-tool-ico, .wk-da-fiche-ico { flex: 0 0 40px; width: 40px; height: 40px; display: block; }
+.wk-da-tool-ico img, .wk-da-fiche-ico img { width: 40px; height: 40px; object-fit: contain; border-radius: 6px; display: block; }
+.wk-da-tool-txt { display: grid; min-width: 0; }
+.wk-da-tool-txt strong { overflow-wrap: normal; word-break: normal; hyphens: manual; color: var(--da-gold-hi); font-family: "Cinzel", Georgia, serif; font-size: 1rem; line-height: 1.2; }
+.wk-da-tool-txt span { color: var(--da-muted); font-size: .82rem; line-height: 1.3; }
+.wk-da-atlas-map { position: relative; display: block; border: 1px solid var(--da-line); border-radius: 8px; overflow: hidden; aspect-ratio: 16 / 9; background: #0b1220; }
+.wk-da-atlas-map img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wk-da-atlas-map .wk-da-btn { position: absolute; right: 10px; bottom: 10px; padding: 8px 14px; }
+.wk-da-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 16px; }
+.wk-da-fiche-head { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+.wk-da-fiche-head p { margin: 0; display: grid; }
+.wk-da-fiche-head strong { color: var(--da-gold-hi); font-family: "Cinzel", Georgia, serif; font-size: 1.25rem; }
+.wk-da-fiche-head span { color: var(--da-muted); font-size: .85rem; }
+.wk-da-dl { margin: 0 0 14px; display: grid; gap: 0; }
+.wk-da-dl > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 8px; padding: 7px 0; border-top: 1px solid rgba(227, 180, 80, .18); }
+.wk-da-dl dt { color: var(--da-gold); font-weight: 600; }
+.wk-da-dl dd { margin: 0; color: var(--da-text); }
+.wk-da-statrow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.wk-da-stat { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid rgba(227, 180, 80, .35); border-radius: 8px; background: rgba(8, 13, 24, .7); text-decoration: none !important; min-width: 0; }
+.wk-da-svg { flex: 0 0 30px; width: 30px; height: 30px; fill: none; stroke: var(--da-gold-hi); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.wk-da-stat-txt { display: grid; min-width: 0; }
+.wk-da-stat-txt span { color: var(--da-muted); font-size: .78rem; line-height: 1.2; }
+.wk-da-stat-txt strong { color: var(--da-gold-hi); font-family: "Cinzel", Georgia, serif; font-size: 1.35rem; line-height: 1.15; }
+@media (min-width: 600px) {
+  .wk-da-toolgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wk-da-statrow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .wk-da-dash { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr) minmax(0, .9fr); }
+  .wk-da-stats { grid-column: 1 / -1; }
+  .wk-da-stats .wk-ds-note { display: none; }
+  .wk-da-stats .wk-da-title { margin-bottom: 8px; }
+}
+
+/* 25.10 Bandeau panorama en pied de contenu (maquettes), au-dessus du footer conservé */
+html[data-theme="wow"] body .v2-footer { border-top: 1px solid var(--da-line); background: url("assets/da-maquettes/bandeau-bas.webp") center top / cover no-repeat, var(--da-bg); background-size: auto 66px, auto; background-position: center top; padding-top: 80px; }
+
+/* 25.11 Accueil 360 px : recherche, titre, puis le tableau de bord (les modules repliables restent ceux du registre existant) */
+@media (max-width: 800px) { body.wk-da-home .wk-home-dash .wk-da-dash { order: 2; } }
+
+/* 25.12 En-tête ≥ 700 px : fondu des deux panoramas vers le ciel nocturne central (largeur = hauteur × ratio des découpes) */
+@media (min-width: 700px) {
+  html[data-theme="wow"] .wk-header.is-elite-art .wk-header-panorama {
+    --da-h: clamp(96px, calc(100vw * 178 / 2172), 178px);
+    background: linear-gradient(90deg, rgba(10, 16, 34, 0) calc(var(--da-h) * 3.15), #0a1022 calc(var(--da-h) * 4.05 - 2px),
+                  #0a1022 calc(100% - var(--da-h) * 3.63 + 2px), rgba(10, 16, 34, 0) calc(100% - var(--da-h) * 2.75)),
+                url("assets/da-maquettes/panorama-alliance.webp") left center / auto 100% no-repeat,
+                url("assets/da-maquettes/panorama-horde.webp") right center / auto 100% no-repeat,
+                radial-gradient(60% 120% at 50% 0%, #1b2a52 0%, #0a1022 70%) !important;
+  }
+}
+/* 25.13 Pas de double cadre : en-tête de page imbriqué dans le panneau titre */
+html[data-theme="wow"] body .wk-title-panel .v39-pagehead { background: none !important; border: 0 !important; box-shadow: none !important; }
+html[data-theme="wow"] body.wk-da-home .wk-home-search input[type="search"]::placeholder { color: #5b4a26 !important; opacity: 1; }
+html[data-theme="wow"] body.wk-da-home .wk-home-search .v39-hero-search span { color: #4a3b1c !important; }

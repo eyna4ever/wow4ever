@@ -148,7 +148,7 @@
     return window.matchMedia("(max-width: 800px)");
   }
 
-  var FOLD_OPEN = { categories: true, news: true, tools: true, quicklinks: true, account: true };
+  var FOLD_OPEN = { categories: true, news: true, tools: true, quicklinks: true, account: true, "outils-rapides": true, statistiques: true };  /* étape 22 */
   var foldBound = false;
 
   function wrapFold(sec) {

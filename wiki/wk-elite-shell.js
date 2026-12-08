@@ -6,7 +6,7 @@
   main.classList.add('wk-ds-shell', 'wk-has-density');
   if (!main.getAttribute('data-wk-density')) main.setAttribute('data-wk-density', 'confort');
 
-  if (!document.querySelector('link[href*="wk-theme-global.css"]')) {
+  if (!document.querySelector('link[href*="wk-theme-global.css"]') && !document.querySelector('link[href*="wk-site.css"]')) {  /* étape 22 */
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = new URL('wk-theme-global.css?v=491e19', document.currentScript && document.currentScript.src

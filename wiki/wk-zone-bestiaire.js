@@ -96,7 +96,7 @@ function el(tag, attrs = {}, text) {
 }
 function loadCss() {
   const href = new URL(`wk-zone-bestiaire.css?v=${TOKEN}`, import.meta.url).href;
-  if (!document.querySelector(`link[href="${href}"]`) && !document.querySelector('link[href*="wk-zone-bestiaire.css"]')) {
+  if (!document.querySelector(`link[href="${href}"]`) && !document.querySelector('link[href*="wk-zone-bestiaire.css"]') && !document.querySelector('link[href*="wk-site.css"]')) {  /* étape 22 */
     const l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = href;

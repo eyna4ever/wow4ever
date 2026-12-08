@@ -62,8 +62,8 @@ async function start() {
   if (!rootEl || rootEl.dataset.ready) return;
   rootEl.dataset.ready = '1';
   rootEl.append(h('p', {class: 'wk-lvl-note', text: T.loading}));
-  document.head.append(h('link', {rel: 'stylesheet', href: new URL('wk-leveling.css?v=491e32', import.meta.url).href}));
-  document.head.append(h('link', {rel: 'stylesheet', href: new URL('wk-tools.css?v=491e21', import.meta.url).href}));
+  if (!document.querySelector('link[href*="wk-site.css"]')) document.head.append(h('link', {rel: 'stylesheet', href: new URL('wk-leveling.css?v=491e32', import.meta.url).href}));  /* étape 22 */
+  if (document.querySelector('link[href*="wk-site.css"]')) document.body.classList.add('wk-css-tools'); else document.head.append(h('link', {rel: 'stylesheet', href: new URL('wk-tools.css?v=491e21', import.meta.url).href}));  /* étape 22 */
   let data;
   try { data = await (await fetch(new URL('leveling-data.json?v=47mm2', import.meta.url))).json(); } catch { rootEl.textContent = T.error; return; }
   if (data.v !== 1) { rootEl.textContent = T.error; return; }
