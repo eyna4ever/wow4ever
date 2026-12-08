@@ -62,7 +62,9 @@ class Elite09Tools(unittest.TestCase):
     def test_modules_load_shared_theme(self):
         for name in ("wk-leveling.mjs", "wk-talents.mjs", "wk-crafting.mjs", "wk-map.js"):
             t = (WIKI / name).read_text(encoding="utf-8")
-            self.assertIn("wk-site.css?v=491e37", t, name)
+            # étape 22 : la page charge wk-site.css ; le module n'injecte son ancienne feuille qu'en repli
+            self.assertIn('link[href*="wk-site.css"]', t, name)
+            self.assertRegex(t, r"wk-(leveling|talents|crafting|tools)\.css\?v=[0-9a-z]+")
         self.assertIn("wk-elite-shell.js", (WIKI / "wk-crafting.mjs").read_text(encoding="utf-8"))
         self.assertIn("wk-map.js?v=491e37", (WIKI / "wk-atlas.mjs").read_text(encoding="utf-8"))
 

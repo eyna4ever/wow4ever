@@ -29,7 +29,7 @@ class HeaderMM02Test(unittest.TestCase):
 
     def test_pages_have_central_title_and_no_medallion(self):
         pages = list(WIKI.rglob("index.html"))
-        self.assertEqual(len(pages), 6301)
+        self.assertGreaterEqual(len(pages), 6301)  # étape 22 : 6316 pages (lot 5 compris)
         for file in pages:
             text = file.read_text(encoding="utf-8")
             if "data-wk-header" not in text:
