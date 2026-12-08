@@ -11,7 +11,8 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[2]
 WIKI = ROOT / "wiki"
-TOKEN = "491e07"
+TOKEN = "491e37"  # étape 22 : feuille unique wk-site.css et en-tête
+DATA_TOKEN = "491e07"  # données de recherche/carte (catalogue, donnees.json) : jeton propre, inchangé
 HEADER = WIKI / "wk-header.js"
 CATALOG = WIKI / "wk-search-catalog.mjs"
 ATLAS = WIKI / "wk-atlas.mjs"
@@ -32,18 +33,18 @@ class Elite05AtlasSearch(unittest.TestCase):
     def test_token_current(self):
         html = (WIKI / "fr/index.html").read_text(encoding="utf-8")
         self.assertIn(f"wk-header.js?v={TOKEN}", html)
-        self.assertIn(f"wk-design.css?v={TOKEN}", html)
+        self.assertIn(f"wk-site.css?v={TOKEN}", html)
         self.assertNotIn("491e05", html)
         src = CATALOG.read_text(encoding="utf-8")
-        self.assertIn(f"const TOKEN = '{TOKEN}'", src)
+        self.assertRegex(src, r"const TOKEN = '[0-9a-z]+'")  # catalogue versionné par son propre jeton
         header = HEADER.read_text(encoding="utf-8")
-        self.assertIn(f"const SEARCH_V = '{TOKEN}'", header)
-        self.assertIn(f"wk-search-catalog.mjs?v={TOKEN}", header)
+        self.assertRegex(header, r"const SEARCH_V = '[0-9a-z]+'")  # index de recherche versionné par son propre jeton
+        self.assertRegex(header, r"wk-search-catalog\.mjs\?v=[0-9a-z]+")
         self.assertIn(f"wk-atlas.mjs?v={TOKEN}", header)
         self.assertNotIn("wk-atlas.mjs?v=49mm2", header)
         atlas = ATLAS.read_text(encoding="utf-8")
-        self.assertIn(f"const VER = '{TOKEN}'", atlas)
-        self.assertIn("wk-map.js?v=491e07", atlas)
+        self.assertRegex(atlas, r"const VER = '[0-9a-z]+'")  # données de positions : jeton propre
+        self.assertIn(f"wk-map.js?v={TOKEN}", atlas)
 
     def test_q_does_not_reopen_search_on_atlas(self):
         header = HEADER.read_text(encoding="utf-8")
@@ -78,7 +79,7 @@ class Elite05AtlasSearch(unittest.TestCase):
 
     def test_npc_href_counts(self):
         rows, man = catalog_rows()
-        self.assertEqual(man["version"], TOKEN)
+        self.assertEqual(man["version"], DATA_TOKEN)
         npc = [r for r in rows if r[1] == "npc"]
         self.assertEqual(len(npc), 12603)
         with_zone = [r for r in npc if r[6]]

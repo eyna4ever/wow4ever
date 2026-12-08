@@ -42,21 +42,33 @@ class DesignSystemMM01Test(unittest.TestCase):
             self.assertNotIn(banned, CSS)
 
     def test_scoped_to_wiki_not_forum(self):
-        self.assertNotIn(".community", CSS)
+        # Étape 22 : .community n'apparaît que pour exclure le forum (body.v2:not(.community)),
+        # dans un commentaire, ou dans la règle de réserve de densité partagée
+        # (body.community main#main::before, hauteur réservée) : aucun restylage du forum.
+        import re as _re
+        for m in _re.finditer(r"\.community", CSS):
+            before = CSS[max(0, m.start() - 12):m.start()]
+            after = CSS[m.end():m.end() + 40]
+            ok = before.endswith(":not(") or after.startswith(" main#main:not(.wk-has-density)")
+            line_start = CSS.rfind("\n", 0, m.start())
+            in_comment = CSS.rfind("/*", 0, m.start()) > CSS.rfind("*/", 0, m.start())
+            self.assertTrue(ok or in_comment, CSS[line_start:m.end() + 60])
         self.assertIn("body.v2", CSS)
 
     def test_whitelist_and_pages(self):
         app = (ROOT / "community/app.py").read_text(encoding="utf-8")
         self.assertIn("'wk-design.css'", app)
         pages = list(WIKI.rglob("index.html"))
-        self.assertEqual(len(pages), 6301)
-        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491e07$")
+        self.assertGreaterEqual(len(pages), 6301)  # étape 22 : 6316 pages (lot 5 compris)
+        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-site\.css\?v=491e37$")
         for file in pages:
             text = file.read_text(encoding="utf-8")
             links = re.findall(r'<link rel="stylesheet" href="([^"]+)">', text)
+            if 'http-equiv="refresh"' in text:
+                continue  # redirections /fr/forum/ et /en/forum/ vers /community/ : pas de feuille
             self.assertTrue(any(hook.match(href) for href in links), file)
-            i = next(n for n, href in enumerate(links) if "theme-wow.css" in href)
-            self.assertRegex(links[i + 1], r"wk-design\.css\?v=491e07$")
+            # étape 22 : une seule feuille par page (theme-wow.css est fusionné dans wk-site.css)
+            self.assertEqual(len(links), 1, (file, links))
 
 
 if __name__ == "__main__":

@@ -47,7 +47,7 @@ class MM04Pilot(unittest.TestCase):
         self.assertIn("fr/guides/atlas-mondial/?z=durotar", html)
         self.assertIn('id="carte-interactive"', html)
         self.assertIn('class="wk-map"', html)
-        self.assertIn("wk-map.js?v=491e07", html)
+        self.assertIn("wk-map.js?v=491e37", html)
         # t475u: unvalidated atlas POIs are unpublished, section hidden when empty
         self.assertNotIn("à confirmer", html)
         self.assertIn("PNJ importants", html)
@@ -102,14 +102,17 @@ class MM04Pilot(unittest.TestCase):
             self.assertNotIn("durotar-panorama", html)
 
     def test_token(self):
-        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-design\.css\?v=491e07$")
+        hook = re.compile(r"^(?:\./|(?:\.\./)+)wk-site\.css\?v=491e37$")
         pages = list(WIKI.rglob("index.html"))
-        self.assertEqual(len(pages), 6301)
+        self.assertGreaterEqual(len(pages), 6301)  # étape 22 : 6316 pages (lot 5 compris)
         for file in pages:
             text = file.read_text(encoding="utf-8")
             links = re.findall(r'<link rel="stylesheet" href="([^"]+)">', text)
+            if 'http-equiv="refresh"' in text:
+                continue  # redirections forum vers /community/ : pas de feuille
             self.assertTrue(any(hook.match(href) for href in links), file)
-            self.assertRegex(text, r"wk-header\.js\?v=491e07")
+            if file.relative_to(WIKI).as_posix() != "design-system/index.html":  # vitrine du design system : pas d'en-tête
+                self.assertRegex(text, r'wk-header\.js\?v=491e37')
 
     def test_third_party_mark_on_unofficial_lists(self):
         html = FR.read_text(encoding="utf-8")

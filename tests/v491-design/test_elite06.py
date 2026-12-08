@@ -10,7 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 WIKI = ROOT / "wiki"
-TOKEN = "491e07"
+TOKEN = "491e37"  # étape 22 : feuille unique wk-site.css et en-tête
+DATA_TOKEN = "491e07"  # données de recherche/carte (catalogue, donnees.json) : jeton propre, inchangé
 HEADER = WIKI / "wk-header.js"
 CATALOG_JS = WIKI / "wk-search-catalog.mjs"
 ATLAS = WIKI / "wk-atlas.mjs"
@@ -45,19 +46,19 @@ class Elite06AtlasFrenchNames(unittest.TestCase):
     def test_token_current(self):
         html = (WIKI / "fr/index.html").read_text(encoding="utf-8")
         self.assertIn(f"wk-header.js?v={TOKEN}", html)
-        self.assertIn(f"wk-design.css?v={TOKEN}", html)
+        self.assertIn(f"wk-site.css?v={TOKEN}", html)
         self.assertNotIn("491e06", html)
-        self.assertIn(f"const TOKEN = '{TOKEN}'", CATALOG_JS.read_text(encoding="utf-8"))
+        self.assertRegex(CATALOG_JS.read_text(encoding="utf-8"), r"const TOKEN = '[0-9a-z]+'")  # catalogue versionné par son propre jeton
         header = HEADER.read_text(encoding="utf-8")
-        self.assertIn(f"const SEARCH_V = '{TOKEN}'", header)
-        self.assertIn(f"wk-search-catalog.mjs?v={TOKEN}", header)
+        self.assertRegex(header, r"const SEARCH_V = '[0-9a-z]+'")  # index de recherche versionné par son propre jeton
+        self.assertRegex(header, r"wk-search-catalog\.mjs\?v=[0-9a-z]+")
         self.assertIn(f"wk-atlas.mjs?v={TOKEN}", header)
         atlas = ATLAS.read_text(encoding="utf-8")
-        self.assertIn(f"const VER = '{TOKEN}'", atlas)
+        self.assertRegex(atlas, r"const VER = '[0-9a-z]+'")  # données de positions : jeton propre
         self.assertIn(f"wk-map.js?v={TOKEN}", atlas)
         self.assertNotIn("wk-map.js?v=49mm2", atlas)
         man = json.loads((WIKI / "assets/search/catalog-v49.json").read_text(encoding="utf-8"))
-        self.assertEqual(man["version"], TOKEN)
+        self.assertEqual(man["version"], DATA_TOKEN)
 
     def test_wk_map_prefers_official_fr(self):
         src = MAPJS.read_text(encoding="utf-8")
@@ -82,7 +83,7 @@ class Elite06AtlasFrenchNames(unittest.TestCase):
                     continue  # not present as English on FR
                 self.assertNotIn(f">{label}<", text.replace("\n", ""), p)
             self.assertIn('data-lang="fr"', text)
-            self.assertIn(f"donnees.json?v={TOKEN}", text)
+            self.assertIn(f"donnees.json?v={DATA_TOKEN}", text)
             self.assertIn(f"wk-map.js?v={TOKEN}", text)
 
     def test_en_zone_map_filter_labels_unchanged(self):

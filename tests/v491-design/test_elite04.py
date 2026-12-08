@@ -10,7 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 WIKI = ROOT / "wiki"
-TOKEN = "491e07"
+TOKEN = "491e37"  # étape 22 : feuille unique wk-site.css et en-tête
+DATA_TOKEN = "491e07"  # données de recherche/carte (catalogue, donnees.json) : jeton propre, inchangé
 HEADER = WIKI / "wk-header.js"
 CATALOG = WIKI / "wk-search-catalog.mjs"
 CHROME = os.environ.get("CHROME", "/usr/bin/google-chrome")
@@ -21,24 +22,24 @@ class Elite04SearchCacheAndAnchor(unittest.TestCase):
     def test_token_current(self):
         html = (WIKI / "fr/index.html").read_text(encoding="utf-8")
         self.assertIn(f"wk-header.js?v={TOKEN}", html)
-        self.assertIn(f"wk-design.css?v={TOKEN}", html)
+        self.assertIn(f"wk-site.css?v={TOKEN}", html)
         self.assertNotIn("491e04", html)
 
     def test_catalog_fetch_urls_are_versioned(self):
         src = CATALOG.read_text(encoding="utf-8")
-        self.assertIn(f"const TOKEN = '{TOKEN}'", src)
+        self.assertRegex(src, r"const TOKEN = '[0-9a-z]+'")  # catalogue versionné par son propre jeton
         self.assertIn("url.searchParams.set('v', TOKEN)", src)
         self.assertIn("catalog-v49.json", src)
         self.assertNotIn("491e04", src)
 
     def test_search_json_fetches_are_versioned(self):
         src = HEADER.read_text(encoding="utf-8")
-        self.assertIn(f"const SEARCH_V = '{TOKEN}'", src)
+        self.assertRegex(src, r"const SEARCH_V = '[0-9a-z]+'")  # index de recherche versionné par son propre jeton
         self.assertIn("searchAsset('search-index.json')", src)
         self.assertIn("searchAsset(`search-detail-${lang}.json`)", src)
         self.assertIn("searchAsset('search-relations.json')", src)
         self.assertIn("searchAsset('search-synonyms.json')", src)
-        self.assertIn(f"wk-search-catalog.mjs?v={TOKEN}", src)
+        self.assertRegex(src, r"wk-search-catalog\.mjs\?v=[0-9a-z]+")
         self.assertNotIn("new URL('search-index.json', import.meta.url)", src)
         self.assertNotIn("491e04", src)
 

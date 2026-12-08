@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 WIKI = ROOT / "wiki"
-TOKEN = "491e07"
+TOKEN = "491e37"  # étape 22 : feuille unique wk-site.css et en-tête
 
 FILLER = re.compile(
     r"""
@@ -46,7 +46,7 @@ EXTS = {".html", ".json", ".js", ".mjs", ".css", ".md", ".txt"}
 class Elite01PublicData(unittest.TestCase):
     def test_token_on_home(self):
         html = (WIKI / "fr/index.html").read_text(encoding="utf-8")
-        self.assertIn(f"wk-design.css?v={TOKEN}", html)
+        self.assertIn(f"wk-site.css?v={TOKEN}", html)
         self.assertIn(f"wk-header.js?v={TOKEN}", html)
 
     # elite-05 honest copy: the search/Atlas may say that a precise map
@@ -60,6 +60,25 @@ class Elite01PublicData(unittest.TestCase):
         "No pin is invented",
         "Aucun pion n’est inventé",
         "Aucun pion n'est inventé",
+        # Étape 22 (DA des maquettes) : « Non documenté » est la mention honnête exigée
+        # par le brief pour une donnée absente (accueil, routes de farm, butin, bestiaire).
+        "non documenté",
+        "non documentée",
+        "not documented",
+        # Données des métiers : recette dont le vendeur n'est pas connu dans les sources.
+        "où l’obtenir : non indiqué",
+        "où l'obtenir : non indiqué",
+        "where to get it: not stated",
+        # Données du bestiaire : type de créature absent de forever.json.
+        '"en": "not specified"',
+        '"en":"not specified"',
+        # Rubrique éditoriale « À confirmer » d'un article d'actualité (et son index de recherche).
+        "à confirmer",
+        "to be confirmed",
+    )
+    # Commentaire de code (pas un texte public) : note interne sur les droits des visuels.
+    ALLOWED_CODE_COMMENT = (
+        "droits des écussons/panorama à vérifier",
     )
 
     def test_no_public_filler(self):
@@ -72,7 +91,9 @@ class Elite01PublicData(unittest.TestCase):
                 rel = p.relative_to(ROOT).as_posix()
                 start = max(0, m.start() - 80)
                 ctx = text[start:m.end() + 80]
-                if any(s in ctx for s in self.ALLOWED_ABSENCE):
+                if any(s in ctx.lower() for s in self.ALLOWED_ABSENCE):
+                    continue
+                if p.suffix.lower() in {".js", ".mjs", ".css"} and any(s in ctx for s in self.ALLOWED_CODE_COMMENT):
                     continue
                 hits.append(f"{rel}: {m.group(0)}")
                 if len(hits) >= 12:
