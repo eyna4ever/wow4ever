@@ -20,13 +20,13 @@ class RefonteEtape15(unittest.TestCase):
 
     def test_token_and_existing_chrome_untouched(self):
         self.assertEqual(self.data["token"], "491e30")
-        self.assertIn("const TOKEN = '491e30'", JS)
-        self.assertIn("wk-zone-bestiaire.js?v=491e30", HEADER)
-        self.assertIn("import('./wk-nav-v13.js?v=491e30')", HEADER)
-        self.assertIn("const VER = '491e30'", NAV)
-        self.assertIn("wk-header.js?v=491e34", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
+        self.assertRegex(JS, r"const TOKEN = '[0-9a-z]+'")  # données du bestiaire : jeton propre
+        self.assertIn("wk-zone-bestiaire.js?v=491e37", HEADER)
+        self.assertIn("import('./wk-nav-v13.js?v=491e37')", HEADER)
+        self.assertIn("const VER = '491e37'", NAV)
+        self.assertIn("wk-header.js?v=491e37", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
         self.assertIn("SEARCH_V = '491e08'", HEADER)
-        self.assertIn("wk-design.css?v=491e34", (WIKI / "fr/index.html").read_text(encoding="utf-8"))
+        self.assertIn("wk-site.css?v=491e37", (WIKI / "fr/index.html").read_text(encoding="utf-8"))
 
     def test_payload_is_durotar_only_and_sourced(self):
         d = self.data

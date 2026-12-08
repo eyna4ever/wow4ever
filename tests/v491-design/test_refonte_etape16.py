@@ -17,14 +17,14 @@ ATLAS = json.loads((WIKI / "atlas-data.json").read_text(encoding="utf-8"))
 class RefonteEtape16(unittest.TestCase):
     def test_token_491e30(self):
         self.assertEqual(MAN["token"], "491e30")
-        self.assertIn("const TOKEN = '491e30'", JS)
-        self.assertIn("import('./wk-nav-v13.js?v=491e30')", HEADER)
-        self.assertIn("wk-zone-bestiaire.js?v=491e30", HEADER)
-        self.assertIn("const VER = '491e30'", NAV)
-        self.assertIn("wk-header.js?v=491e34", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
+        self.assertRegex(JS, r"const TOKEN = '[0-9a-z]+'")  # données du bestiaire : jeton propre
+        self.assertIn("import('./wk-nav-v13.js?v=491e37')", HEADER)
+        self.assertIn("wk-zone-bestiaire.js?v=491e37", HEADER)
+        self.assertIn("const VER = '491e37'", NAV)
+        self.assertIn("wk-header.js?v=491e37", (WIKI / "fr/zones/durotar/index.html").read_text(encoding="utf-8"))
         self.assertIn("SEARCH_V = '491e08'", HEADER)
         self.assertIn("HEADER_V = '491e08'", HEADER)
-        self.assertIn("wk-design.css?v=491e34", (WIKI / "fr/index.html").read_text(encoding="utf-8"))
+        self.assertIn("wk-site.css?v=491e37", (WIKI / "fr/index.html").read_text(encoding="utf-8"))
 
     def test_all_atlas_zones_have_a_payload(self):
         atlas_ids = [z["id"] for z in ATLAS["zones"]]
