@@ -41,12 +41,12 @@ class RefonteEtape19(unittest.TestCase):
     def test_cache_token_491e34(self):
         home = (WIKI / "fr/index.html").read_text(encoding="utf-8")
         deep = (WIKI / "fr/objets/cursed-felblade-14145/index.html").read_text(encoding="utf-8")
-        self.assertIn("wk-design.css?v=491e36", home)
-        self.assertIn("wk-header.js?v=491e36", home)
-        self.assertIn("wk-design.css?v=491e36", deep)
-        self.assertIn("wk-header.js?v=491e36", deep)
-        self.assertIn("wk-nav-v13.js?v=491e35", HEADER)
-        self.assertIn("const VER = '491e35'", (WIKI / "wk-nav-v13.js").read_text(encoding="utf-8"))
+        self.assertIn("wk-site.css?v=491e37", home)
+        self.assertIn("wk-header.js?v=491e37", home)
+        self.assertIn("wk-site.css?v=491e37", deep)
+        self.assertIn("wk-header.js?v=491e37", deep)
+        self.assertIn("wk-nav-v13.js?v=491e37", HEADER)
+        self.assertIn("const VER = '491e37'", (WIKI / "wk-nav-v13.js").read_text(encoding="utf-8"))
         self.assertIn("wk-search-catalog.mjs?v=491e34", HEADER)
         self.assertIn("wk-fiche.css?v=491e34", HEADER)
 

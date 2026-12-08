@@ -64,7 +64,7 @@ class ThemeGlobal(unittest.TestCase):
         # catalog / atlas data tokens unchanged
         self.assertIn("const SEARCH_V = '491e08'", HEADER)
         self.assertIn("const VER = '491e16'", ATLAS)
-        self.assertIn("wk-map.js?v=491e21", ATLAS)
+        self.assertIn("wk-map.js?v=491e37", ATLAS)
         self.assertIn("positions-forever-491e16", ATLAS)
         self.assertLess(len(THEME.encode()), 2048)
 
@@ -80,12 +80,12 @@ class ThemeGlobal(unittest.TestCase):
             if rel in ("fr/forum/index.html", "en/forum/index.html"):
                 self.assertIn("noindex", t)
                 continue
-            if "wk-header.js?v=491e34" not in t:
+            if "wk-header.js?v=491e37" not in t:
                 missing.append(rel)
         self.assertEqual(missing, [])
 
     def test_community_base_and_allowlist(self):
-        self.assertIn("wk-header.js?v=491e34", BASE)
+        self.assertIn("wk-header.js?v=491e37", BASE)
         self.assertIn('class="v2-wrap community-main wk-ds-shell"', BASE)
         self.assertIn("wk-density.js?v=491e10", BASE)
         for name in ("wk-elite-shell.js", "wk-theme-global.css", "wk-density.js"):
