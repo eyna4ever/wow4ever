@@ -308,7 +308,12 @@ const EN_LABELS = [
       document.querySelectorAll('details.wk-v13-map-legend').forEach(d => { d.open = true; });
     });
     await page.waitForTimeout(200);
-    const text = await page.locator('.wk-map-filters:not(.wk-zb-cats)').first().innerText();
+    const text = await page.locator('.wk-map-filters:not(.wk-zb-cats)').first().evaluate(f => {
+      // « Afficher » / « Show » est le <summary> de la légende repliable ; le <legend> interne est masqué (hidden).
+      const d = f.closest('details');
+      const summary = d && d.querySelector('summary') ? d.querySelector('summary').textContent : '';
+      return summary + ' ' + f.textContent;
+    });
     const problems = [];
     for (const lab of ['Afficher', 'Donneurs de quêtes', 'Fins de quêtes', 'Cibles', 'Objets de quête']) {
       if (!text.includes(lab)) problems.push(`missing ${lab}`);
@@ -338,7 +343,12 @@ const EN_LABELS = [
       document.querySelectorAll('details.wk-v13-map-legend').forEach(d => { d.open = true; });
     });
     await page.waitForTimeout(200);
-    const text = await page.locator('.wk-map-filters:not(.wk-zb-cats)').first().innerText();
+    const text = await page.locator('.wk-map-filters:not(.wk-zb-cats)').first().evaluate(f => {
+      // « Afficher » / « Show » est le <summary> de la légende repliable ; le <legend> interne est masqué (hidden).
+      const d = f.closest('details');
+      const summary = d && d.querySelector('summary') ? d.querySelector('summary').textContent : '';
+      return summary + ' ' + f.textContent;
+    });
     const problems = [];
     for (const lab of ['Show', 'Quest givers', 'Quest turn-ins', 'Targets', 'Quest items']) {
       if (!text.includes(lab)) problems.push(`missing ${lab}`);

@@ -18,10 +18,10 @@ class MM06Validation(unittest.TestCase):
         self.assertGreaterEqual(len(pages), 6301)  # étape 22 : 6316 pages (lot 5 compris)
         for file in pages:
             text = file.read_text(encoding="utf-8")
-            self.assertIn('content="width=device-width,initial-scale=1,viewport-fit=cover"', text)
             links = re.findall(r'<link rel="stylesheet" href="([^"]+)">', text)
             if 'http-equiv="refresh"' in text:
-                continue  # redirections forum vers /community/ : pas de feuille
+                continue  # redirections forum vers /community/ : pas de feuille ni de viewport-fit (page jamais affichée)
+            self.assertIn('content="width=device-width,initial-scale=1,viewport-fit=cover"', text)
             self.assertTrue(any(hook.match(href) for href in links), file)
             if file.relative_to(WIKI).as_posix() != "design-system/index.html":  # vitrine du design system : pas d'en-tête
                 self.assertRegex(text, r'wk-header\.js\?v=491e37')

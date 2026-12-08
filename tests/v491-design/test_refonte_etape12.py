@@ -78,7 +78,9 @@ class RefonteEtape12(unittest.TestCase):
         self.assertIn("cat_counts", APP)
         self.assertTrue((ROOT / "community/static/wk-forum.css").is_file())
         base = (ROOT / "community/templates/base.html").read_text(encoding="utf-8")
-        self.assertIn("wk-forum.css", base)
+        # étape 22 : le forum charge la feuille unique wk-site.css (section forum), plus wk-forum.css
+        self.assertIn("wk-site.css?v=491e37", base)
+        self.assertNotIn("wk-forum.css", base)
         self.assertIn("wk-ds-shell", base)
         self.assertIn("wk-density.js", base)
         self.assertIn("wk-header.js?v=491e37", base)
