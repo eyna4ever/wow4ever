@@ -1,6 +1,7 @@
 // Wowkipedia : Atlas mondial. Module sans dépendance, compatible CSP (script-src 'self', style-src 'self').
 // Réutilise el / T de wk-map.js. Les positions et le zoom passent par le CSSOM, jamais par un attribut style.
 import { el } from './wk-map.js?v=491e37';
+import { locationsInMap, recordsForMap } from './wk-atlas-zone-data.mjs?v=atlas-zone-v1';
 
 const ROOT = new URL('.', import.meta.url);
 const BOX = document.getElementById('wk-atlas-root');
@@ -10,7 +11,8 @@ const MIN_Z = 1, MAX_Z = 6;
 const I18N = {
   fr: {
     zone: 'Zone', search: 'Rechercher un nom', searchPh: 'Nom en français ou en anglais',
-    filters: 'Légende et filtres', documented: n => `${n} dans cette zone`, empty: '',
+    filters: 'Légende et filtres', documented: n => `${n} dans cette zone`,
+    zoneCats: { npc: 'PNJ et créatures', treasure: 'Objets et points interactifs' }, loadingZone: 'Chargement des repères…',
     zoomIn: 'Zoom avant', zoomOut: 'Zoom arrière', zoomReset: 'Réinitialiser le zoom',
     xy: 'Coordonnées', noCoords: 'hors carte',
     loadFail: 'Cette zone n’a pas pu être chargée. Réessaie, ou choisis une autre zone.',
@@ -38,7 +40,8 @@ const I18N = {
   },
   en: {
     zone: 'Zone', search: 'Search a name', searchPh: 'Name in French or English',
-    filters: 'Legend and filters', documented: n => `${n} in this zone`, empty: '',
+    filters: 'Legend and filters', documented: n => `${n} in this zone`,
+    zoneCats: { npc: 'NPCs and creatures', treasure: 'Objects and interactables' }, loadingZone: 'Loading map markers…',
     zoomIn: 'Zoom in', zoomOut: 'Zoom out', zoomReset: 'Reset zoom',
     xy: 'Coordinates', noCoords: 'off the map',
     loadFail: 'This zone could not be loaded. Try again, or pick another zone.',
@@ -76,6 +79,8 @@ function setup() {
   let catalog, searchIndex, current = null, markers = [], view = { s: 1, x: 0, y: 0 };
   let selected = null, redrawQueued = false;
   let focusId = null, posIndexPromise = null;
+  let zoneRequest = 0, focusRequest = 0, zoneReady = false;
+  const mutedCats = new Set();
 
   const bar = el('div', { class: 'wk-atlas-bar' });
   const zoneLab = el('label', {});
@@ -130,6 +135,11 @@ function setup() {
   function frenchName(id) {
     const key = String(id ?? '').replace(/^creature:/, 'npc:');
     return Object.hasOwn(frenchNames, key) && typeof frenchNames[key] === 'string' ? frenchNames[key] : '';
+  }
+
+  function categoryName(id) {
+    const name = catalog.categories.find(c => c.id === id)?.name;
+    return t.zoneCats[id] || name?.[lang] || name?.en || id;
   }
 
   function nameOf(rec) {
@@ -310,8 +320,7 @@ function setup() {
     if (open) d.open = true;
     const s = el('summary');
     s.append(el('span', { class: 'wk-map-n' }, nameOf(rec)));
-    const cat = (catalog.categories.find(c => c.id === rec.category) || {}).name || {};
-    s.append(el('small', {}, cat[lang] || cat.en || rec.category));
+    s.append(el('small', {}, categoryName(rec.category)));
     d.append(s);
     const st = el('p');
     st.append(el('span', { class: 'wk-atlas-status', 'data-s': rec.status || 'estimated' }, statusLabel(rec.status)));
@@ -340,21 +349,19 @@ function setup() {
   }
 
   function draw() {
-    if (!current) return;
+    if (!current || !zoneReady) return;
     const on = onCats();
     const points = [];
     for (const rec of markers) {
       if (focusId && rec.id !== focusId) continue;
       if (!on.has(rec.category) && !(focusId && rec.id === focusId)) continue;
-      for (const loc of rec.locations || []) {
-        if (loc.map !== current.map || loc.x == null || loc.y == null) continue;
+      for (const loc of locationsInMap(rec.locations, current.map)) {
         points.push({ x: loc.x, y: loc.y, rec, loc });
       }
     }
     pins.replaceChildren();
     if (!points.length) {
-      const total = markers.some(m => (m.locations || []).some(L => L.map === current.map && L.x != null));
-      msg.textContent = total ? t.none : t.noneZone;
+      msg.textContent = markers.length ? t.none : t.noneZone;
       return;
     }
     msg.textContent = '';
@@ -383,18 +390,6 @@ function setup() {
         openCard(g.items, b);
       });
       pins.append(b);
-    }
-    // refresh legend counts
-    const count = {};
-    for (const rec of markers) {
-      if (!(rec.locations || []).some(L => L.map === current.map && L.x != null)) continue;
-      count[rec.category] = (count[rec.category] || 0) + 1;
-    }
-    for (const lab of filters.querySelectorAll('label[data-cat]')) {
-      const id = lab.getAttribute('data-cat');
-      const small = lab.querySelector('small');
-      const nGlob = catalog.counts.by_category[id] || 0;
-      if (small && nGlob) small.textContent = t.documented(count[id] || 0);
     }
   }
   function queueDraw() {
@@ -451,6 +446,7 @@ function setup() {
       return res.json();
     })();
     mem.set(key, job);
+    job.catch(() => mem.delete(key));
     return job;
   }
 
@@ -463,13 +459,8 @@ function setup() {
     return posIndexPromise;
   }
 
-  const posZoneCache = new Map();
   function loadZonePositions(mapId) {
-    const key = String(mapId);
-    if (!posZoneCache.has(key)) {
-      posZoneCache.set(key, cachedFetch('assets/atlas/positions-forever-491e16/' + key + '.json').catch(() => ({ entities: {} })));
-    }
-    return posZoneCache.get(key);
+    return cachedFetch('assets/atlas/positions-forever-491e16/' + mapId + '.json');
   }
 
   async function loadPositionRecord(mid) {
@@ -480,11 +471,12 @@ function setup() {
     let rec = null;
     const locs = [];
     for (const mapId of maps) {
-      const chunk = await loadZonePositions(mapId);
-      const ent = chunk && chunk.entities && chunk.entities[mid];
-      if (!ent) continue;
+      const chunk = await loadZonePositions(mapId).catch(() => null);
+      const ent = chunk?.entities?.[mid];
+      const positions = locationsInMap(ent?.locations, mapId);
+      if (!ent || !positions.length) continue;
       if (!rec) rec = Object.assign({}, ent, { locations: [] });
-      locs.push.apply(locs, ent.locations || []);
+      locs.push(...positions);
     }
     if (!rec || !locs.length) return null;
     rec.locations = locs;
@@ -532,6 +524,7 @@ function setup() {
     if (!markers.some(m => m.id === rec.id)) markers = markers.concat([rec]);
     else markers = markers.map(m => m.id === rec.id ? Object.assign({}, m, { locations: rec.locations, status: rec.status, name: rec.name, category: rec.category }) : m);
     focusId = rec.id;
+    filters.disabled = true;
     BOX.classList.add('is-focus');
     showFocusBanner(rec);
     return rec;
@@ -540,6 +533,7 @@ function setup() {
   function clearFocus() {
     focusId = null;
     lastFocusLocs = null;
+    filters.disabled = false;
     BOX.classList.remove('is-focus');
     filterBanner.hidden = true;
     filterBanner.replaceChildren();
@@ -554,7 +548,12 @@ function setup() {
     if (otherMaps.size) filterBanner.append(el('p', {}, t.alsoMaps(otherMaps.size)));
     const clear = el('button', { type: 'button', class: 'wk-atlas-clear-focus' }, t.clearFocus);
     clear.addEventListener('click', async () => {
+      ++focusRequest;
       clearFocus();
+      const url = new URL(location.href);
+      url.searchParams.delete('m');
+      url.searchParams.delete('q');
+      history.replaceState(null, '', url);
       if (current) await loadZone(current.map);
     });
     filterBanner.append(clear);
@@ -582,7 +581,9 @@ function setup() {
   }
 
   async function applySearchFocus(mid, query, zone) {
+    const request = ++focusRequest;
     const ent = await loadPositionRecord(mid);
+    if (request !== focusRequest) return;
     if (ent && ent.locations && ent.locations.length) {
       const wantMap = zone && zone.map;
       const onWant = wantMap && ent.locations.some(L => L.map === wantMap);
@@ -591,7 +592,7 @@ function setup() {
         if (next) zone = next;
       }
       if (!zone) { showUndocumented(mid, query); return false; }
-      await loadZone(zone.map, { id: mid });
+      if (!await loadZone(zone.map) || request !== focusRequest) return;
       const rec = injectFocus(ent);
       focusViewOnLocations(rec.locations);
       draw();
@@ -604,12 +605,16 @@ function setup() {
       history.replaceState(null, '', url);
       wrap.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       requestAnimationFrame(() => {
-        requestAnimationFrame(() => { focusViewOnLocations(rec.locations); applyView(); draw(); });
+        requestAnimationFrame(() => {
+          if (request !== focusRequest || focusId !== mid) return;
+          focusViewOnLocations(rec.locations); applyView(); draw();
+        });
       });
       return true;
     }
     if (zone) {
-      await loadZone(zone.map, { id: mid });
+      clearFocus();
+      if (!await loadZone(zone.map) || request !== focusRequest) return;
       showFocusFallback(mid, query, zone);
       return false;
     }
@@ -617,10 +622,15 @@ function setup() {
     return false;
   }
 
-  async function loadZone(mapId, focus) {
+  async function loadZone(mapId) {
     const zone = catalog.zones.find(z => z.map === Number(mapId));
-    if (!zone) return;
+    if (!zone) return false;
+    const request = ++zoneRequest;
     current = zone;
+    zoneReady = false;
+    markers = [];
+    pins.replaceChildren();
+    refreshLegend();
     sel.value = String(zone.map);
     view = { s: 1, x: 0, y: 0 };
     buildTiles(zone);
@@ -628,30 +638,23 @@ function setup() {
     updateZoneLink(zone);
     card.hidden = true;
     setPossibleArea(false);
-    msg.textContent = '';
+    msg.textContent = t.loadingZone;
     try {
-      const data = await cachedFetch(zone.chunk);
-      markers = data.markers || [];
+      const data = await loadZonePositions(zone.map);
+      if (request !== zoneRequest) return false;
+      markers = recordsForMap(data, zone.map);
+      zoneReady = true;
       const url = new URL(location.href);
       url.searchParams.set('z', zone.id);
       history.replaceState(null, '', url);
+      refreshLegend();
       draw();
-      if (focus) {
-        const rec = markers.find(m => m.id === focus.id);
-        if (rec) {
-          const loc = (rec.locations || []).find(L => L.map === zone.map) || (rec.locations || [])[0];
-          if (loc) openCard([{ rec, loc }], null);
-          BOX.scrollIntoView({ block: 'start' });
-        }
-      }
+      return true;
     } catch (e) {
-      markers = [];
-      pins.replaceChildren();
-      msg.textContent = t.loadFail;
+      if (request === zoneRequest) msg.textContent = t.loadFail;
+      return false;
     }
   }
-
-
 
   function setPossibleArea(on) {
     // Only the official loaded zone, never a guessed sub-area.
@@ -709,19 +712,34 @@ function setup() {
     }
   }
 
+  function refreshLegend() {
+    const counts = new Map();
+    for (const rec of markers) counts.set(rec.category, (counts.get(rec.category) || 0) + 1);
+    for (const lab of filters.querySelectorAll('label[data-cat]')) {
+      const id = lab.dataset.cat;
+      const n = counts.get(id) || 0;
+      const input = lab.querySelector('input');
+      const badge = lab.querySelector('small');
+      input.checked = n > 0 && !mutedCats.has(id);
+      input.disabled = !n;
+      lab.hidden = !n;
+      lab.classList.toggle('is-empty', !n);
+      badge.textContent = String(n);
+      badge.title = t.documented(n);
+    }
+  }
+
   function fillFilters() {
-    filters.querySelectorAll('label').forEach(n => n.remove());
     for (const c of catalog.categories) {
-      const n = catalog.counts.by_category[c.id] || 0;
-      const lab = el('label', { 'data-cat': c.id });
-      const inp = el('input', { type: 'checkbox', 'data-cat': c.id });
-      if (n) inp.checked = true; else { inp.disabled = true; lab.className = 'is-empty'; }
+      const lab = el('label', { 'data-cat': c.id, hidden: '', class: 'is-empty' });
+      const inp = el('input', { type: 'checkbox', 'data-cat': c.id, disabled: '' });
       const sw = el('span', { class: 'wk-swatch', 'data-cat': c.id, 'aria-hidden': 'true' });
-      lab.append(inp, sw, el('span', {}, c.name[lang] || c.name.en));
-      lab.append(el('small', {}, n ? t.documented(0) : t.empty));
-      if (!n) inp.checked = false;
-      inp.addEventListener('change', queueDraw);
-      // legend click already toggles the checkbox (label)
+      lab.append(inp, sw, el('span', {}, categoryName(c.id)), el('small', { class: 'wk-atlas-count' }));
+      inp.addEventListener('change', () => {
+        if (inp.checked) mutedCats.delete(c.id);
+        else mutedCats.add(c.id);
+        queueDraw();
+      });
       filters.append(lab);
     }
   }
@@ -766,9 +784,8 @@ function setup() {
         q.value = title;
         if (m.id) {
           const z = zid && catalog.zones.find(z => z.map === zid);
-          const ok = await applySearchFocus(m.id, title, z);
-          if (!ok && zid && !focusId) await loadZone(zid, { id: m.id });
-        } else if (zid) await loadZone(zid, { id: m.id });
+          await applySearchFocus(m.id, title, z);
+        } else if (zid) await loadZone(zid);
         else {
           card.replaceChildren();
           card.append(entry({ rec: { id: m.id, name: m.n, category: m.c, status: m.s, sheet: m.u ? { u: m.u } : null, locations: [] }, loc: null }, true));
@@ -791,15 +808,22 @@ function setup() {
     if (e.key === 'Escape') { card.hidden = true; hits.hidden = true; setPossibleArea(false); }
   });
   sel.addEventListener('change', async () => {
-    const mapId = sel.value;
-    if (focusId) {
-      const ent = await loadPositionRecord(focusId);
-      const here = ent && (ent.locations || []).some(L => String(L.map) === String(mapId));
-      await loadZone(mapId);
-      if (here) { injectFocus(ent); draw(); }
-      else clearFocus();
-    } else {
-      await loadZone(mapId);
+    const request = ++focusRequest;
+    const mapId = Number(sel.value);
+    const previousFocus = focusId;
+    clearFocus();
+    const url = new URL(location.href);
+    url.searchParams.delete('m');
+    url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+    if (!await loadZone(mapId) || request !== focusRequest || !previousFocus) return;
+    const ent = markers.find(rec => rec.id === previousFocus);
+    if (ent) {
+      injectFocus(ent);
+      url.searchParams.set('z', current.id);
+      url.searchParams.set('m', previousFocus);
+      history.replaceState(null, '', url);
+      draw();
     }
   });
   function refitMap() {

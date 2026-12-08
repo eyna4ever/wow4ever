@@ -3331,7 +3331,8 @@ html[data-theme="wow"] body .wk-da-quick-item { display: grid !important; gap: 4
 /* 02 : légende de l'atlas en rangée compacte, comme la maquette (filtres au-dessus de la carte) */
 html[data-theme="wow"] body .wk-da-atlasbox .wk-map-filters { display: flex !important; flex-wrap: wrap; gap: 6px !important; padding: 8px 10px !important; margin: 0 0 10px !important; border: 1px solid rgba(227, 180, 80, .5) !important; border-radius: 7px; }
 html[data-theme="wow"] body .wk-da-atlasbox .wk-map-filters > label { min-height: 30px !important; padding: 2px 10px !important; margin: 0 !important; border: 1px solid rgba(227, 180, 80, .65); border-radius: 6px; background: #0a0f1b; font-size: .8rem !important; gap: 6px; display: inline-flex !important; align-items: center; width: auto !important; }
-html[data-theme="wow"] body .wk-da-atlasbox .wk-map-filters > label.is-empty, html[data-theme="wow"] body .wk-da-atlasbox .wk-map-filters > label small { display: none !important; }
+#wk-atlas-root .wk-map-filters > label[hidden] { display: none !important; }
+#wk-atlas-root .wk-map-filters .wk-atlas-count { font-variant-numeric: tabular-nums; }
 html[data-theme="wow"] body .wk-da-atlasbox .wk-map-filters > legend { float: left; margin: 0 6px 0 0 !important; padding: 6px 0 0 !important; font: 400 .95rem/1.2 var(--da-serif) !important; color: #fbf3df !important; }
 html[data-theme="wow"] body .wk-da-atlasbox .wk-atlas-bar { margin: 0 0 8px !important; gap: 10px !important; }
 @media (min-width: 1100px) {
