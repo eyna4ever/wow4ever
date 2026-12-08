@@ -17,13 +17,15 @@ Menus du forum, loupe débordante, contraste du bouton forum, colonne vide des f
 - **Écarts restants** : « Navigation » et numéros d'annotation non repris ; sélecteur FR/EN conservé ; Faction et Ressources de Lardeur « Non documenté » ; page « Mes favoris » à créer (lot 5) ; personnalisation des modules de l'accueil masquée.
 - **Lot 3 (fait)** : 01 encyclopédie (colonne + 6 cartes, comptes réels), 02 atlas (vraie carte, légende compacte, fiche rapide à droite), 03 recherche (filtres type/zone réels, résultats, aperçu du résultat), 11 fiches (6 266 pages : retour, carte nom, tuiles, bandeau « Vue d'ensemble », panneaux à ruban ; anciennes illustrations masquées). Contenu existant conservé dessous.
 - **Lot 4 (fait)** : 05 bestiaire (zones et rangs réels, catalogue 5 colonnes, détail + butin officiel), 06 tables de loot sur les fiches créatures (en-tête Objet/Taux, coffre si aucun butin), 12 guides, 13 actualités (filtres réels), 16 article (bandeau « Article », titre, héros + sommaire, sections à vignette), 14 forum (en-tête et bandeau DA, filtres salons réels, cadre « Forums », état vide « Aucun sujet à afficher. » + Se connecter). Types de créatures absents des données : remplacés par rang et rôle.
-- **À faire (lot 5)** : hubs Outils/World Loot/Professions, routes de farm, « Mes favoris », habillage `/account/`.
+- **Lot 5 (fait)** : 10 hub Outils (8 outils réels), 07 Butin mondial (3 084 entrées worldLoot réelles, filtres zone/type), 08 Professions (12 métiers du client, recettes, composants, paliers), 09 Routes de farm (positions réelles herbes/minerais, itinéraire plus proche voisin + 2-opt ; ressources sans coordonnées « Non documenté »), « Mes favoris » (localStorage, catégories), 15 habillage de `/account/` (logique d'authentification, CSRF et routes inchangées). Liés depuis le menu Outils et les outils rapides de l'accueil.
+- **Mobile 360 px** : 17 pages contrôlées, aucune erreur JS, aucun défilement horizontal (planche `captures-etape22/maquette-rendu/planche-mobile-360.png`).
 
 ## Tests
 - `test_refonte_etape22`, `test_da_identique` (dont lot 4) : OK.
 - `test_loot_rates` : OK.
 - Étapes 15–21 : seuls échouent les jetons figés. Contraste de l'étape 18 OK.
 - `test_community` : mêmes échecs qu'avant le lot 4 (jetons et gabarits figés).
+- Suite complète `tests/v491-design/` (lot 5) : 271 tests, 71 échecs, **identiques à la base b9f8362b2d** (aucune régression). 42 = jetons épinglés ; 29 = attentes d'anciennes étapes contredites par la DA (images interdites dans les listes, ancien portail d'accueil, panorama, nombres de pages figés, « Non documenté » exigé par le brief, contraste du champ de recherche du bandeau mesuré sur l'image de fond).
 
 ## Non testé
 Safari/iOS, Firefox, nginx réel, forum connecté.
