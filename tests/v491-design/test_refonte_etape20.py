@@ -143,7 +143,7 @@ class RefonteEtape20(unittest.TestCase):
         self.assertIn("wk-header.js?v=491e37", atlas)
         self.assertIn("wk-site.css?v=491e37", atlas)
         self.assertIn("wk-site.css?v=491e37", en_atlas)
-        self.assertIn("wk-atlas.mjs?v=491e35", HEADER)
+        self.assertIn("wk-atlas.mjs?v=491e37", HEADER)
         self.assertIn("wk-nav-v13.js?v=491e37", HEADER)
         self.assertIn("const VER = '491e37'", NAV_JS)
 
@@ -320,9 +320,14 @@ class RefonteEtape20(unittest.TestCase):
                 page.wait_for_timeout(700)
                 try:
                     # Catégorie = bouton .wk-top ; le lien « Objets » est dans le panneau.
-                    page.locator("button.wk-top").filter(has_text="Objets").first.click(timeout=6000)
+                    # Étape 22 (DA) : les onglets sont Accueil, Encyclopédie, Atlas, Outils, Guides,
+                    # Forum ; « Objets » est dans le panneau Encyclopédie (wk-panel-da-ency).
+                    cat = page.locator("button.wk-top").filter(has_text="Objets")
+                    if cat.count() == 0:
+                        cat = page.locator('button.wk-top[aria-controls="wk-panel-da-ency"]')
+                    cat.first.click(timeout=6000)
                     page.wait_for_timeout(250)
-                    page.locator("#wk-panel-objets a[href*='/objets/'], .wk-panel a[href*='/objets/']").first.click(timeout=6000)
+                    page.locator("#wk-panel-da-ency a[href*='/objets/'], #wk-panel-objets a[href*='/objets/'], .wk-panel a[href*='/objets/']").first.click(timeout=6000)
                     page.wait_for_load_state("domcontentloaded", timeout=30000)
                     page.wait_for_timeout(500)
                     st = page.evaluate(MAP_STATE_JS)

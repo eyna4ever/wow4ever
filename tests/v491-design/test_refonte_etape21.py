@@ -39,6 +39,8 @@ GEO_JS = """() => {
     scrollY: Math.round(window.scrollY || 0),
     artMin: header ? getComputedStyle(header).getPropertyValue('--wk-art-min').trim() : '',
     bg: header ? getComputedStyle(header).backgroundColor : '',
+    bgImg: header ? getComputedStyle(header).backgroundImage : '',
+    barDisplay: bar ? getComputedStyle(bar).display : '',
     barH: bar ? Math.round(bar.getBoundingClientRect().height) : 0,
     elite: Boolean(header && header.classList.contains('is-elite-art')),
     enhanced: Boolean(header && header.classList.contains('is-enhanced')),
@@ -110,10 +112,15 @@ class Etape21Refresh(unittest.TestCase):
             ctx.close()
             # Sans JS le menu reste visible (media scripting:none) : on vérifie
             # seulement la réserve de barre (72 px) et le fond opaque.
-            self.assertGreaterEqual(geo["barH"], 72, geo)
+            # Étape 22 (DA) : .wk-bar est en display:contents ; la réserve est portée par
+            # l'en-tête lui-même (227 px à 360 px sans JS, menu visible). Fond : dégradé opaque.
+            reserved = geo["headerH"] if geo.get("barDisplay") == "contents" else geo["barH"]
+            self.assertGreaterEqual(reserved, 72, geo)
             self.assertEqual(geo["headerY"], 0, geo)
             self.assertEqual(geo["artMin"], "72px", geo)
-            self.assertTrue(geo["bg"] and "0, 0, 0, 0" not in geo["bg"] and geo["bg"] != "transparent", geo)
+            solid = bool(geo["bg"]) and "0, 0, 0, 0" not in geo["bg"] and geo["bg"] != "transparent"
+            gradient = "gradient(" in (geo.get("bgImg") or "") and "rgba(0, 0, 0, 0)" not in (geo.get("bgImg") or "")
+            self.assertTrue(solid or gradient, geo)
 
             # Avec JS : rafraîchir et retour arrière ne laissent pas un micro-scroll.
             ctx = browser.new_context(

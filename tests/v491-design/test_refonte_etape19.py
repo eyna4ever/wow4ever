@@ -138,18 +138,34 @@ class RefonteEtape19(unittest.TestCase):
                               const pano = h && h.querySelector('.wk-header-panorama');
                               const brand = h && h.querySelector('.wk-brand, .v24-brand');
                               const crest = h && h.querySelector('.wk-crest');
+                              // Étape 22 (DA, t564u) : panorama et blasons passent dans le bandeau titre
+                              // (.wk-da-band, fonds bandeau-gauche/droite) ; le logo DA est dans la barre.
+                              const band = document.querySelector('.wk-da-band');
+                              const bandBg = band ? getComputedStyle(band).backgroundImage : '';
+                              const daLogo = h && h.querySelector('.wk-da-logo');
                               return {has:!!h, elite:!!(h&&h.classList.contains('is-elite-art')),
-                                      header:box(h), pano:box(pano), brand:box(brand), crest:box(crest)};
+                                      header:box(h), pano:box(pano), brand:box(brand), crest:box(crest),
+                                      band:box(band), bandBg, daLogo:box(daLogo)};
                             }"""
                         )
                         hdr, pano, brand, crest = meas.get("header"), meas.get("pano"), meas.get("brand"), meas.get("crest")
                         if not meas.get("has") or not hdr or not hdr["inView"] or hdr["h"] < 50:
                             failures.append(f"{name} {path}: en-tête invisible ou trop bas ({hdr})")
-                        if not pano or pano["display"] == "none" or not pano["inView"] or pano["h"] < 70:
+                        band = meas.get("band")
+                        band_bg = meas.get("bandBg") or ""
+                        da_band = bool(band) and "bandeau-gauche" in band_bg and "bandeau-droite" in band_bg
+                        if da_band:
+                            if band["display"] == "none" or not band["inView"] or band["h"] < 70:
+                                failures.append(f"{name} {path}: bandeau DA (panorama) invisible ({band})")
+                        elif not pano or pano["display"] == "none" or not pano["inView"] or pano["h"] < 70:
                             failures.append(f"{name} {path}: panorama invisible ({pano})")
                         if not brand or not brand["inView"]:
                             failures.append(f"{name} {path}: wordmark/brand invisible")
-                        if not crest or not crest["inView"]:
+                        da_logo = meas.get("daLogo")
+                        if da_band:
+                            if not da_logo or not da_logo["inView"]:
+                                failures.append(f"{name} {path}: logo DA invisible ({da_logo})")
+                        elif not crest or not crest["inView"]:
                             failures.append(f"{name} {path}: écusson invisible ({crest})")
                         ctx.close()
                 browser.close()
