@@ -22,7 +22,7 @@ Branche `feature/elite-22-css-unique` (2da38f6796), jeton 491e37, hors ligne.
 Contrôle (36 chargements, CSP de prod) : 1 feuille, aucun débordement à 360 px, aucun texte vertical, aucune erreur.
 
 ## DA des maquettes
-- Visuels découpés (Pillow) dans `wiki/assets/da-maquettes/`, `PROVENANCE.md` : droits non vérifiés, autorisés par Mathieu.
+- Visuels découpés dans `wiki/assets/da-maquettes/`, `PROVENANCE.md` : droits non vérifiés, autorisés par Mathieu.
 - Appliqué : fond bleu nuit, cadres or à coins ornés, titres et boutons or, onglet actif encadré, panorama dans l'en-tête.
 - Accueil : outils rapides (8 fonctions réelles), aperçu de l'Atlas, fiche rapide Hogger (vraies données), statistiques comptées dans le dépôt (1 032 / 1 899 / 23 / 54). Les modules existants sont conservés.
 - **Écart avec « identique » (NO-GO) :** la composition des maquettes n'est pas reproduite page par page. Restent à faire :
