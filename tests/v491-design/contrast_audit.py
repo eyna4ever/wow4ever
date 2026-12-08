@@ -211,9 +211,14 @@ AUDIT_JS = r"""
     if (el.disabled || el.getAttribute('aria-disabled') === 'true') continue;
     const st = getComputedStyle(el);
     if ((parseFloat(st.fontSize) || 0) < 1) continue;
-    const hasGlyph = (el.innerText || '').trim().length > 0
+    // Étape 22 finalisation : ne juger un élément que sur ses propres nœuds texte.
+    // innerText inclut les descendants (ex. le libellé .visually-hidden du formulaire de
+    // recherche du bandeau), ce qui attribuait au <form> la couleur héritée #eeeae2 alors
+    // que les glyphes réels sont ceux de l'input et du bouton, jugés séparément.
+    const ownText = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent.trim()).join('');
+    const hasGlyph = ownText.length > 0
       || (el.matches('input,textarea') && (el.value || el.getAttribute('placeholder')));
-    const text = hasGlyph || (el.matches('select,option,a') && (el.innerText || '').trim());
+    const text = !!hasGlyph;
     if (text) {
       const fg = parse(st.color);
       if (fg) {
