@@ -28,5 +28,10 @@ Mêmes source, autorisation et réserve (droits non vérifiés). Découpes Pillo
 | stat-pnj, stat-objets, stat-quetes, stat-zones | 00 | icônes du bandeau statistiques |
 | actu-1 à actu-3 | 00 | vignettes décoratives des 3 dernières actualités (illustrations d'ambiance, sans lien avec le contenu) |
 | guide-1 à guide-3 | 00 | icônes des guides recommandés |
+| side-livre, side-zones, side-creatures, side-pnj, side-objets, side-quetes, side-metiers | 01 | icônes de la colonne Encyclopédie |
+| ci-zones, ci-creatures, ci-pnj, ci-objets, ci-quetes, ci-metiers | 01 | icônes des cartes de rubriques |
+| vide-carte | 02 | état vide « Fiche rapide » de l'atlas |
+| vide-livre, vide-parchemin, paysage-zone, t-quetes … t-professions (8) | 03 | états vides, paysage du filtre Zone, tuiles de type |
+| paysage-hyjal, vue-ensemble, ico-casque, ico-parchemin, ico-livre-ouvert | 11 | visuels de fiche (zones : paysage ; bandeau « Vue d'ensemble ») |
 
 Police : `wiki/assets/marcellus-latin.woff2` (Marcellus, SIL Open Font License 1.1, texte de licence dans `outils/etape22/polices/OFL-Marcellus.txt`), servie localement (CSP font-src 'self').

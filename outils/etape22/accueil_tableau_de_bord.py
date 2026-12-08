@@ -94,10 +94,21 @@ def pins_1429():
         seen.add(key)
         cats[c].append(p)
     return cats
+def lardeur():
+    """Lardeur / Hogger (PNJ 448) dans le bestiaire de la Forêt d'Elwynn (données Forever publiées)."""
+    z = json.loads((W / 'data/zones/foret-d-elwynn-bestiaire.json').read_text('utf-8'))
+    npc = next(n for n in z['npcs'] if n['id'] == 448)
+    return z, npc
 def loot_448(lang):
-    d = json.loads((W / 'assets/loot/zones/12/448.json').read_text('utf-8'))['creature:448']
-    d = sorted(d, key=lambda e: -(e.get('rate', {}).get('value') or 0))[:3]
-    return [((e['name'].get(lang) or e['name'].get('en')), e.get('rarity', 1), e.get('rate', {}).get('display', '')) for e in d]
+    z, npc = lardeur()
+    off = sorted([e for e in npc.get('lootOfficial', []) if e.get('chance') is not None], key=lambda e: -e['chance'])[:3]
+    out = []
+    for e in off:
+        it = z['items'].get(str(e['itemId']), {})
+        name = (it.get('name') or {}).get(lang) or (it.get('name') or {}).get('en') or f'#{e["itemId"]}'
+        pct = (f'{e["chance"]:g}'.replace('.', ',') if lang == 'fr' else f'{e["chance"]:g}') + '\u202f%'
+        out.append((name, it.get('quality', 1), pct))
+    return out
 def news_items(lang):
     return json.loads((W / 'data' / f'da-actualites-{lang}.json').read_text('utf-8'))[:3]
 def guide_items(lang):
@@ -125,15 +136,21 @@ def block(lang, pre):
         step = max(1, len(items) // 10)
         for p in items[::step][:10]:
             pins += f'<span class="wk-da-pin is-{cat}" data-x="{round(p["x"])}" data-y="{round(p["y"])}" title="{esc(p["n"])}"></span>'
-    pins += '<span class="wk-da-pin is-focus" data-x="25" data-y="93" title="Hogger"></span>'
+    _z, _n = lardeur()
+    pins += f'<span class="wk-da-pin is-focus" data-x="{round(_n["locations"][0]["x"])}" data-y="{round(_n["locations"][0]["y"])}" title="{esc(_n["name"][lang])}"></span>'
     legend = ''.join(f'<label class="wk-da-leg is-{k}"><input type="checkbox" checked data-wk-da-layer="{k}"><span class="wk-da-leg-dot"></span>{v}</label>' for k, v in h['legend'])
     atlas = (f'<div class="wk-da-map" data-wk-da-map><div class="wk-da-map-view"><div class="wk-da-map-inner" data-wk-da-zoom="1">'
              f'<div class="wk-da-tiles" role="img" aria-label="{esc(h["map_alt"])}">{tiles}</div>{pins}</div></div>'
              f'<a class="wk-da-map-zone" href="{atlas_href}?z=1429">{h["zone"]}</a>'
              f'<div class="wk-da-zoom"><button type="button" data-wk-da-zoom-in aria-label="{h["zin"]}">+</button><button type="button" data-wk-da-zoom-out aria-label="{h["zout"]}">−</button></div>'
              f'<fieldset class="wk-da-legend"><legend class="visually-hidden">{h["atlas_t"]}</legend>{legend}</fieldset></div>')
-    loot = ''.join(f'<span class="wk-da-loot" data-q="{q}" title="{esc(n)} {esc(r)}"><span class="visually-hidden">{esc(n)} {esc(r)}</span></span>' for n, q, r in loot_448(lang))
-    rows = [('niveau', '11'), ('faction', h['nd']), ('butin', loot), ('ressources', h['nd']), ('coords', h['zone'] + '<br>(25,0 · 92,9)' if lang == 'fr' else h['zone'] + '<br>(25.0 · 92.9)')]
+    loot = '<ul class="wk-da-lootlist">' + ''.join(f'<li><span class="wk-da-loot" data-q="{q}" aria-hidden="true"></span><span class="wk-da-loot-n" data-q="{q}">{esc(n)}</span> <span class="wk-da-loot-r">{esc(r)}</span></li>' for n, q, r in loot_448(lang)) + '</ul>'
+    z, npc = lardeur()
+    loc = npc['locations'][0]
+    coord = (f"{loc['x']:.1f} · {loc['y']:.1f}".replace('.', ',').replace(',', '.', 0) if lang == 'fr' else f"{loc['x']:.1f} · {loc['y']:.1f}")
+    if lang == 'fr': coord = f"{loc['x']:.1f}".replace('.', ',') + ' · ' + f"{loc['y']:.1f}".replace('.', ',')
+    lvl = str(npc['levelMin']) if npc['levelMin'] == npc['levelMax'] else f"{npc['levelMin']}–{npc['levelMax']}"
+    rows = [('niveau', lvl), ('faction', h['nd']), ('butin', loot), ('ressources', h['nd']), ('coords', f"{h['zone']}<br>({coord})")]
     dl = ''.join(f'<div><dt><svg class="wk-da-row-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{ROW_ICONS[k]}</svg>{h["rows"][k]}</dt><dd>{v}</dd></div>' for k, v in rows)
     stat_ico = {'creatures': 'stat-pnj', 'items': 'stat-objets', 'quests': 'stat-quetes', 'zones': 'stat-zones'}
     stats = ''.join(f'<a class="wk-da-stat" href="{pre}{lang}/{t["dirs"][k]}/">{pic(stat_ico[k], 58, 58, "wk-da-stat-ico")}<span class="wk-da-stat-txt"><span>{t[k]}</span>'
@@ -161,8 +178,8 @@ def block(lang, pre):
 </section>
 <section class="wk-da-panel wk-da-fiche" aria-labelledby="da-fiche-title">
 {head("ico-info", 46, 45, "da-fiche-title", t["fiche"], h["fiche_note"])}
-<div class="wk-da-fiche-card" data-wk-da-fav-target="{fiche_url}" data-wk-da-fav-title="Hogger" data-wk-da-fav-cat="{"Créatures" if lang == "fr" else "Creatures"}">
-<div class="wk-da-fiche-head">{pic("ico-bestiaire", 54, 51, "wk-da-fiche-ico")}<p><strong>{t["name"]}</strong><span>{h["kind"]}</span></p></div>
+<div class="wk-da-fiche-card" data-wk-da-fav-target="{fiche_url}" data-wk-da-fav-title="{npc["name"][lang]}" data-wk-da-fav-cat="{"Créatures" if lang == "fr" else "Creatures"}">
+<div class="wk-da-fiche-head">{pic("ico-bestiaire", 54, 51, "wk-da-fiche-ico")}<p><strong>{npc["name"][lang]}</strong><span>{h["kind"]}</span></p></div>
 <dl class="wk-da-dl">{dl}</dl>
 </div>
 <a class="wk-da-btn" href="{pre}{lang}/{t["hogger"]}/">{t["fiche_btn"]} <span aria-hidden="true">→</span></a>

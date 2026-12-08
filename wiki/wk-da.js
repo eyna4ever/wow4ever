@@ -200,3 +200,56 @@ document.querySelectorAll('[data-wk-da-map]').forEach((map) => {
   map.querySelector('[data-wk-da-zoom-in]')?.addEventListener('click', () => set(1));
   map.querySelector('[data-wk-da-zoom-out]')?.addEventListener('click', () => set(-1));
 });
+
+/* ---------- lot 3 : panneaux « Fiche rapide » des pages 02 (atlas) et 03 (recherche) ---------- */
+// 02 : la carte de l'atlas (wk-atlas.mjs) est déplacée dans le panneau de droite ; aucune donnée ajoutée.
+const atlasQuick = document.querySelector('[data-wk-da-atlas-quick]');
+if (atlasQuick) {
+  const move = () => {
+    const card = document.querySelector('#wk-atlas-root .wk-map-card');
+    if (!card) return false;
+    atlasQuick.after(card);
+    card.classList.add('is-da-quick');
+    return true;
+  };
+  if (!move()) {
+    const obs = new MutationObserver(() => { if (move()) obs.disconnect(); });
+    const root = document.getElementById('wk-atlas-root');
+    if (root) obs.observe(root, { childList: true, subtree: true });
+  }
+}
+// 03 : aperçu du résultat survolé ou sélectionné (texte repris du résultat lui-même).
+const preview = document.querySelector('[data-wk-da-preview]');
+if (preview) {
+  const empty = Array.from(preview.childNodes);
+  let current = null;
+  const show = (link) => {
+    if (!link || link === current) return;
+    current = link;
+    const box = document.createElement('div');
+    box.className = 'wk-da-quick';
+    const copy = link.cloneNode(true);
+    copy.removeAttribute('id');
+    copy.removeAttribute('role');
+    copy.removeAttribute('aria-selected');
+    copy.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+    copy.className = 'wk-da-quick-item';
+    copy.tabIndex = -1;
+    const open = document.createElement('a');
+    open.className = 'wk-da-outline wk-da-quick-open';
+    open.href = link.href;
+    open.textContent = T('Ouvrir la fiche →', 'Open the page →');
+    box.append(copy, open);
+    preview.replaceChildren(box);
+  };
+  const reset = () => { current = null; preview.replaceChildren(...empty); };
+  const results = document.getElementById('wk-search-results');
+  if (results) {
+    results.addEventListener('mouseover', (e) => show(e.target.closest('[role="option"]')));
+    results.addEventListener('focusin', (e) => show(e.target.closest('[role="option"]')));
+    new MutationObserver(() => {
+      const sel = results.querySelector('[role="option"][aria-selected="true"]') || results.querySelector('[role="option"]');
+      if (sel) show(sel); else reset();
+    }).observe(results, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
+  }
+}

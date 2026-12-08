@@ -23,6 +23,28 @@ class DaIdentique(unittest.TestCase):
             for n in news:
                 self.assertTrue((W / n['u'].strip('/') / 'index.html').exists(), n['u'])
 
+    def test_lot3_pages_01_02_03_11(self):
+        for rel in ('fr/encyclopedie', 'en/encyclopedia', 'fr/guides/atlas-mondial', 'en/guides/world-atlas', 'fr/wiki', 'en/wiki'):
+            s = (W / rel / 'index.html').read_text('utf-8')
+            blk = re.search(r'<!-- e22-page:debut -->(.*?)<!-- e22-page:fin -->', s, re.S)
+            self.assertIsNotNone(blk, rel)
+            self.assertNotIn(' style=', blk.group(1), rel)
+            self.assertNotIn('<script', blk.group(1), rel)
+            for i in set(re.findall(r' id="([^"]+)"', s)):
+                self.assertEqual(s.count(f' id="{i}"'), 1, (rel, i))
+        for rel in ('fr/guides/atlas-mondial', 'en/guides/world-atlas'):
+            self.assertEqual((W / rel / 'index.html').read_text('utf-8').count('id="wk-atlas-root"'), 1)
+        n = 0
+        for f in W.glob('[fe][rn]/**/index.html'):
+            s = f.read_text('utf-8')
+            if 'v39-layout is-entry' in s:
+                n += 1
+                self.assertEqual(s.count('<!-- e22-side:debut -->'), 1, f)
+                self.assertNotIn(' style=', s.split('<!-- e22-side:debut -->')[1].split('<!-- e22-side:fin -->')[0])
+        self.assertGreater(n, 6000)
+        home = (W / 'fr/index.html').read_text('utf-8')
+        self.assertIn('Grande griffe de gnoll', home)  # butin officiel réel de Lardeur (PNJ 448)
+
     def test_visuels_maquettes_seulement(self):
         css = (Path(__file__).resolve().parents[2] / 'outils/etape22/da-identique.css').read_text('utf-8')
         for u in re.findall(r'url\("([^"]+)"\)', css):

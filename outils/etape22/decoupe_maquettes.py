@@ -90,3 +90,25 @@ for name, box in HOME.items():
     im.save(OUT / f'{name}.webp', 'WEBP', quality=86, method=6)
     im.save(OUT / f'{name}.png', 'PNG', optimize=True)
     print(name, im.size)
+
+# --- Lot 3 (encyclopédie, atlas, recherche, fiches) -------------------------------------------
+def crop_save(src, name, box):
+    im = Image.open(SRC / src).convert('RGB').crop(box)
+    im.save(OUT / f'{name}.webp', 'WEBP', quality=84, method=6)
+    im.save(OUT / f'{name}.png', 'PNG', optimize=True)
+    print(name, im.size)
+for name, box in {'side-livre': (45, 289, 104, 336), 'side-zones': (48, 471, 94, 511), 'side-creatures': (48, 526, 92, 567),
+                  'side-pnj': (48, 587, 94, 620), 'side-objets': (51, 642, 94, 683), 'side-quetes': (51, 698, 89, 736),
+                  'side-metiers': (46, 760, 101, 792)}.items():
+    crop_save('01-encyclopedie.png', name, box)
+for name, box in {'vide-livre': (629, 395, 955, 550), 'vide-parchemin': (1265, 371, 1551, 542), 'paysage-zone': (49, 689, 416, 820),
+                  't-quetes': (60, 413, 136, 458), 't-creatures': (153, 413, 229, 458), 't-pnj': (245, 413, 320, 458), 't-objets': (334, 413, 410, 458),
+                  't-zones': (60, 503, 136, 548), 't-lieux': (153, 503, 229, 548), 't-metiers': (245, 503, 320, 548), 't-professions': (334, 503, 410, 548)}.items():
+    crop_save('03-recherche.png', name, box)
+for name, box in {'paysage-hyjal': (57, 358, 416, 534), 'vue-ensemble': (465, 308, 1633, 420), 'ico-casque': (710, 648, 768, 714),
+                  'ico-parchemin': (1298, 645, 1364, 717), 'ico-livre-ouvert': (988, 431, 1086, 485)}.items():
+    crop_save('11-fiche.png', name, box)
+for name, (x, y) in {'ci-zones': (388, 518), 'ci-creatures': (804, 518), 'ci-pnj': (1222, 518),
+                     'ci-objets': (388, 770), 'ci-quetes': (804, 770), 'ci-metiers': (1222, 770)}.items():
+    crop_save('01-encyclopedie.png', name, (x + 8, y, x + 88, y + 76))
+crop_save('02-atlas.png', 'vide-carte', (1370, 440, 1610, 640))
